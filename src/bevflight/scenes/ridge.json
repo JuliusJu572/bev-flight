@@ -1,0 +1,18 @@
+{
+  "name": "ridge",
+  "grid": {"width":53,"height":35,"cell":5},
+  "initial": {"position":[20,85,25],"velocity":[3,0,0],"yaw_deg":0,"pitch_deg":-3},
+  "goal": [240,90,20],
+  "sensor_range": 65,
+  "timeout": 110,
+  "features": [
+    {"kind":"water","box":[35,0,45,170],"height":0},
+    {"kind":"road","box":[0,45,260,55],"height":0},
+    {"kind":"bridge","box":[35,45,45,55],"height":2},
+    {"kind":"tree","disk":[125,35,20],"height":9},
+    {"kind":"tree","disk":[135,135,23],"height":10},
+    {"kind":"rock","disk":[120,80,25],"height":5},
+    {"kind":"tree","disk":[170,110,12],"height":11}
+  ],
+  "hills": [[128,85,36,29],[185,25,19,10]]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "skyline",
+  "grid": {"width":135,"height":65,"cell":5},
+  "initial": {"position":[105,160,25],"velocity":[3,0,0],"yaw_deg":0,"pitch_deg":-3},
+  "goal": [625,160,25],
+  "sensor_range": 245,
+  "footprint": {"front":200,"rear":100,"side":100},
+  "timeout": 202.8,
+  "features": [
+    {"kind":"road","line":[[0,160],[665,160]],"width":16,"height":0},
+    {"kind":"road","line":[[320,0],[320,320]],"width":12,"height":0},
+    {"kind":"road","line":[[40,235],[665,235]],"width":14,"height":0},
+    {"kind":"building","height":33,"box":[200,65,255,240]},
+    {"kind":"tower","height":80,"box":[365,105,410,200]},
+    {"kind":"building","height":38,"box":[350,250,420,280]},
+    {"kind":"building","height":65,"box":[480,150,520,250]},
+    {"kind":"building","height":21,"box":[505,40,535,125]},
+    {"kind":"tree","height":17,"disk":[210,285,17]},
+    {"kind":"tree","height":19,"disk":[265,45,22]},
+    {"kind":"tree","height":16,"disk":[400,60,15]},
+    {"kind":"tree","height":20,"disk":[570,260,18]},
+    {"kind":"water","height":0,"box":[290,25,320,70]}
+  ]
+}

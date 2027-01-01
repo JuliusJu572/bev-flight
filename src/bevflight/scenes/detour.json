@@ -1,0 +1,21 @@
+{
+  "name": "detour",
+  "grid": {"width":53,"height":35,"cell":5},
+  "initial": {"position":[20,85,25],"velocity":[3,0,0],"yaw_deg":0,"pitch_deg":-3},
+  "goal": [240,85,25],
+  "sensor_range": 65,
+  "timeout": 110,
+  "features": [
+    {"kind":"road","box":[0,80,260,90],"height":0},
+    {"kind":"water","box":[185,0,200,170],"height":0},
+    {"kind":"bridge","box":[185,80,200,90],"height":2},
+    {"kind":"tree","disk":[30,135,15],"height":11},
+    {"kind":"tree","disk":[55,30,14],"height":12},
+    {"kind":"tree","disk":[215,25,15],"height":11},
+    {"kind":"tree","disk":[215,145,16],"height":13},
+    {"kind":"building","box":[115,60,140,110],"height":77},
+    {"kind":"building","box":[110,5,140,40],"height":20},
+    {"kind":"building","box":[115,140,145,165],"height":24},
+    {"kind":"tree","disk":[90,100,10],"height":17}
+  ]
+}

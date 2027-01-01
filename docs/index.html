@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="起飞时只给搜索范围。看下视相机如何从草地中认出中圈，如何把像素变成世界坐标，再看 A* 怎样把巡航路线平顺地接到新目标上。">
+<meta property="og:image" content="https://juliusju572.github.io/bev-flight/media/poster.jpg">
+<title>让飞机自己找到足球场 · BEV Flight</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="zh" href="index.html">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body><div class="page">
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d2831"/><path d="M6 22L14 14L18 18L26 10M17 10L26 10L26 19" stroke="#5dffce" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>BEV Flight</a>
+<nav><a href="#s6" class="minor">实验结果</a><a href="#s7" class="minor">在本地跑</a><a href="en.html" data-translation="en.html" hreflang="en">English</a><a class="repo" href="https://github.com/JuliusJu572/bev-flight">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div class="tag">2.5D BEV &nbsp; / &nbsp; A* &nbsp; / &nbsp; 闭环仿真</div>
+<h1>让飞机自己找到足球场</h1>
+<p class="deck">起飞时只给搜索范围。看下视相机如何从草地中认出中圈，如何把像素变成世界坐标，再看 A* 怎样把巡航路线平顺地接到新目标上。</p>
+</div>
+<figure id="lab">
+<div class="switch" role="group" aria-label="切换仿真">
+<button type="button" data-name="zurich" data-at="43" data-note="54–56 秒，点右侧「原图」看三次确认。切到「已观测」可查看局部 BEV。金色标记在确认前指向扫描航点。">苏黎世搜寻</button>
+<button type="button" data-name="canal" data-at="9" data-note="先看三帧网络的观测，再开「任务代价」。橙色增加通行成本，红色禁止飞越。切换任务开关比较航迹。">沿河避楼</button>
+<button type="button" data-name="grove" data-at="9" data-note="高度固定为 10 米。树和建筑比飞机高，向上和向下的动作都已禁用。拖动主视图查看间隙。">超低空绕障</button>
+<button type="button" data-name="crossing" data-at="8" data-note="比较 C² 拼接与直接切换。红色短线是上一次参考，紫色是新旧轨迹间的过渡。完整版下方有速度和加加速度曲线。">重规划拼接</button>
+<button type="button" data-name="comfort" data-at="7" data-note="切换原速度规划，观察航点之间是否反复加减速。打开完整版查看三个方向的速度、加速度和加加速度。">舒适巡航</button>
+<button type="button" data-name="campus" data-at="6" data-note="高度足以飞过楼顶。打开禁飞规则后，建筑投影及缓冲区贯穿整个高度范围。">建筑禁飞</button>
+<button type="button" data-name="estuary" data-at="14" data-note="机头前 200 米，后方和两侧各 100 米。灰白虚线是对未知区的估价，飞机只跟踪有观测支持的参考段。">长航线</button>
+<button type="button" data-name="skyline" data-at="12" data-note="同一条长航线比较三帧感知和局部理想观测。网络把部分楼顶估高了，因而飞得更高。">升降与绕行</button>
+<button type="button" data-name="river" data-at="6" data-note="软约束允许离开河道。打开或关闭偏好，对比弯道切角和飞行用时。">沿河偏好</button>
+</div>
+<div class="visor"><iframe id="replay" title="飞行回放" allowfullscreen></iframe>
+<noscript><a href="media/flight.mp4">观看 27 秒演示</a></noscript></div>
+<figcaption><span id="notes"></span><div class="links"><a id="full" href="demos/zurich.html">完整回放与曲线 ↗</a><a href="media/flight.mp4">27 秒视频 ↗</a></div></figcaption>
+</figure>
+<div class="jump"><a href="#s1"><span>01</span> 找目标</a><a href="#s2"><span>02</span> 建图</a><a href="#s3"><span>03</span> 搜索代价</a><a href="#s4"><span>04</span> 平顺控制</a><a href="#s5"><span>05</span> 训练</a><a href="#s6"><span>06</span> 实验</a><a href="#s7"><span>07</span> 复现</a></div>
+
+<article>
+<p class="lede">我想从一条具体的飞行指令说起。假如我说「沿着河飞，别从楼顶经过，找到足球场后停在上空」，其中哪几个词要交给视觉，哪几个要交给搜索，哪几个决定最后一秒怎样减速？</p>
+<div class="author"><span>JuliusJu572 &nbsp; / &nbsp; 个人技术笔记</span><span>v0.1.0</span></div>
+<p>这个项目源自我在小鹏汇天工作时对飞行感知、规划与控制的积累。离开原来的实验环境后，我把还记得的设计拆开，用公开数据和重新编写的代码逐项验证。这里的实现与汇天内部仓库不同，没有使用公司的源代码、数据、权重或内部评测。全部数字来自这次个人仿真项目，观点仅代表我自己。</p>
+<p>我把这句话拆成两组实验。苏黎世飞行验证「找目标」，合成河道验证走廊、禁飞和避障。两者共用导航器。原先设想的自然语言层没有实现，这一版也没有把完整句子自动拆成多条约束。搜索支持短目标词，航线规则用 JSON 输入。</p>
+
+<section id="s1"><div class="counter">01 / 找目标</div><h2>从一个像素到一个悬停点</h2>
+<p>搜索区有边界，目标没有坐标。飞机先沿平行航带往返扫描。下视相机每秒给出一张 384 × 256 的仿真影像。开放词汇检测器可以直接接英文类别，中文里的「足球场」「学校」「林地」先映射为提示词。若有检测框，取框心附近有效深度的中位数做反投影。</p>
+<p>YOLO-World 在最初 10 个俯视裁片上没有检出足球场。我又在完整航线上用它优先检测，同样没有得到可用的球场框。开放词汇接口保留下来，成功的飞行靠另一个模型。</p>
+<p>我用苏黎世另外五个平方公里的正射影像做了一个 38 万参数的城市语义模型。建筑、林木、道路、水面来自公开矢量图。运动场多边形还包括其他球场，我用长宽、长宽比和矩形覆盖率筛选，再对照影像检查。这样得到的是弱标注。学校区域单独保存，避免把校内每栋建筑都画成同一种地物。</p>
+<p>留出的 1 km² 城区里，球场类有 92.5% 的参考像素被找回，但 IoU 只有 33.0%。普通草坪也会被染成球场。第二个判据来自球场本身。国际足球协会理事会规定中圈半径为 9.15 米。下视相机近似水平安装时，中圈在像素里的半径应接近 <code>9.15 f / d</code>。我在候选区找一圈相对周围更亮的标线，并检查它周围是否也像球场。 <a href="https://www.theifab.com/laws/latest/the-field-of-play/">IFAB · Law 1</a></p>
+<div class="formula">p = o + d Rᵀ K⁻¹ [u, v, 1]ᵀ
+goal = [median(pₓ), median(pᵧ), z<sub>survey</sub>]</div>
+<p>这里 d 是光轴深度，o 是相机世界坐标，R 把世界方向转入相机。三次观测必须在 6 秒内，观测位姿两两相隔至少 4 米，反投影结果相距不超过 6 米。确认后只替换目标的平面位置，保留扫描高度。真实场景演示使用仿真测距。没有把合成图上训练的深度网络当成实景测距仪。</p>
+<div class="matrix"><table><thead><tr><th>任务</th><th>确认时刻</th><th>结果</th></tr></thead><tbody><tr><td>足球场 · 航带 A</td><td>56 s</td><td>距参考中心 0.18 m</td></tr><tr><td>足球场 · 航带 B</td><td>66 s</td><td>距另一处中心 0.36 m</td></tr><tr><td>林地</td><td>30 s</td><td>落在参考林木掩码内</td></tr><tr><td>无球场航带</td><td>—</td><td>扫描结束，未锁定</td></tr></tbody></table></div>
+<p class="note">这些距离是同一张配准地图上的相对差值。影像和参考标注共享坐标系，标线阈值也在演示区调过。两个例子不能推导出真实飞行的定位精度。未找到时报告搜索耗尽。学校只提供开放词汇接口，尚未验证成功。</p>
+<a class="btn" href="demos/zurich.html?lang=zh&amp;at=53&amp;speed=1&amp;feed=rgb">从识别前一秒开始看 ↗</a>
+</section>
+
+<section id="s2"><div class="counter">02 / 建图</div><h2>地图只有一列高度，搜索可以爬升</h2>
+<p>主线假设只有一架飞行器，场景以静态地物为主。每个 5 米格保存可见性、地面高程、障碍顶高、语义分布和观测时间。地面高程回答「我离地多远」，顶高回答「飞过去还有多少空间」。楼下的架空通道会被实心柱填住，这是 2.5D 的取舍。</p>
+<div class="flow">
+<div><i>01 / RGB</i><b>前视与下视</b><span>各取三帧与标定位姿</span></div>
+<div><i>02 / LIFT</i><b>深度与语义</b><span>多高度逆向投影，检查遮挡</span></div>
+<div><i>03 / BEV</i><b>世界坐标地图</b><span>修正地面、顶高与类别</span></div>
+</div>
+<p>每秒更新一次地图。长航线按机头方向截取前 200 米、后 100 米、左右各 100 米的窗口。与网格对齐时正好 60 × 40 个中心点。相机视锥、遮挡和斜距会进一步减少本次能看到的格子。短地图另外配置更小的观测半径，方便在几十秒内看到多次重规划。</p>
+<p>近处默认保留 80 米内的精细块。远处将 4 × 4 或 6 × 6 个格合成 20 或 30 米块，保留最高障碍和可见子格位图。靠近之后重新测量，旧的粗块不压制新的精细观测。压缩节省的是常驻历史，搜索时仍会创建临时数组。</p>
+</section>
+
+<section id="s3"><div class="counter">03 / 搜索代价</div><h2>楼在前面，向上还是向左？</h2>
+<p>把一栋楼逐格抬高，先变化的是净空代价。接近高度上限之后，飞越动作不再可行。如果任务禁止飞越建筑，即使楼很低，整列也会关闭。相同的几何地图，因为任务不同，会产生不同的航线。</p>
+<p>搜索节点由水平格子、5 米高度层、八方向航向和上一段运动类型构成。直行、转向、原地升降和斜爬都能表达。斜爬同时消耗水平和垂直时间，取较慢的一项。默认上升限速 3.5 m/s，下降 2.5 m/s。搜索还加上转向、垂直位移、语义、净空和舒适度代价。</p>
+<div class="formula">T = max(Δs / v, Δz / v↑, −Δz / v↓)
+e = max(d − buffer, 0) / scale
+follow(d) = w (1 − exp(−e²))
+avoid(d)  = w exp(−e)</div>
+<p>d 是到最近地物格边缘的水平距离。沿河任务在缓冲带里成本最低。建筑周围的软代价随靠近而指数增加。叠加硬禁飞区后，搜索在计算代价之前先删去不可行的动作。拖动下面的尺度，比较两种规则的作用距离。</p>
+<div class="lab"><label for="scale">距离尺度<input id="scale" type="range" min="3" max="30" value="12" step="1"><output id="value">12 m</output></label><canvas id="plot" role="img" aria-label="偏好与规避代价曲线"></canvas><small><span style="color:#62e9c0">● 沿河偏好</span>　<span style="color:#ffb04e">● 建筑规避</span>　红色为可选的 3 米硬禁区。权重都取 1。</small></div>
+<p>终点超出视野时，每个可达的观测边界候选点都能接一段虚拟尾线。未知段按长度计固定单价。直线穿过已经发现的阻挡时，用宽松的绕行估价替代。尾线只参与候选点排序，真正交给控制器的是有观测依据的前半段。</p>
+<p>我把反向 Dijkstra 的平面下界扩展到分层高度下界，并加入不可避免的转向成本。在 20 张固定全图上，两种方法的 18 条可行路径代价一致，另两图均不可达。总扩展节点由 4,205,866 降至 478,428，减少 88.6%。预计算也有成本，小地图未必更快。 <a href="https://github.com/JuliusJu572/bev-flight/blob/main/reports/search.csv">逐图记录</a></p>
+<a class="btn" href="demos/estuary.html?lang=zh&amp;at=22&amp;angle=map2d">长航线的边界选择 ↗</a><a class="btn" href="demos/campus.html?lang=zh&amp;at=7&amp;view=cost">建筑上空禁飞 ↗</a>
+</section>
+<section id="s4"><div class="counter">04 / 平顺控制</div><h2>让重规划接得上上一秒</h2>
+<p>两条曲线在同一点相遇，飞机还是可能突然刹车。原因在于新轨迹的起点速度、加速度与旧轨迹正在执行的值不一致。我从旧参考上取切换瞬间的位置、速度和加速度，在新参考上选一个未来时刻，用五次曲线连接这六个边界条件。</p>
+<p>桥接时长和插入点都参与搜索。用 Bézier 控制点凸包与细分检查沿途净空和导数界。连接失败时先复核旧轨迹，必要时规划制动。仿真器继续积分到停稳，因此失败也会留下完整轨迹。C² 表示位置、速度、加速度连续，jerk 仍可能跳变。</p>
+<h3>舒适度要按方向看</h3>
+<p>先在世界坐标里求速度、加速度与加加速度，再投影到机头向前、向左、向上三个轴。期望速度取 [巡航速度, 0, 0]。三个方向分别归一化后，对速度误差、加速度、jerk 的平方和分配 0.18、0.46、0.36 的权重。这是用于对比的工程指标，没有用乘客数据标定。</p>
+<p>A* 用上一段速度和下一段速度估算一次平滑变速。取 3 秒多的响应窗口，三次速度过渡可以解析算出加速度和 jerk 的积分。真正的执行层再根据曲率限速，抑制短直线上的速度尖峰。常规巡航目标 7 m/s，低空例子 4 m/s。速度前馈、加速度补偿和位置反馈以 10 Hz 驱动带滞后和变化率限制的仿真器。</p>
+<div class="matrix"><table><thead><tr><th>18 条可达航线的均值</th><th>原速度规划</th><th>仅稳速</th><th>稳速与搜索代价</th></tr></thead><tbody><tr><td>巡航带内时间</td><td>17.9%</td><td>84.4%</td><td>82.9%</td></tr><tr><td>水平速度标准差</td><td>1.644 m/s</td><td>0.684 m/s</td><td>0.711 m/s</td></tr><tr><td>显著变速反转</td><td>11.33</td><td>3.39</td><td>4.50</td></tr><tr><td>舒适代价 RMS ↓</td><td>0.689</td><td>0.510</td><td>0.519</td></tr><tr><td>用时</td><td>64.4 s</td><td>62.8 s</td><td>62.2 s</td></tr></tbody></table></div>
+<p class="note">每条航线去掉首尾各 4 秒，以目标速度 ±0.75 m/s 计算巡航带。反转统计使用 0.6 m/s 滞回。稳速规划带来的改善最大。额外的 A* 舒适项在这一组上略缩短时间，舒适度反而逊于仅稳速。</p>
+<p>单独测试拼接，18 条航线每条在切换时的最大速度指令步差，再取平均，从直接切换的 3.76 降至 0.20 m/s。跟踪误差均方根的均值从 0.602 降到 0.017 米。</p>
+<a class="btn" href="demos/crossing.html?lang=zh&amp;at=11">逐次看拼接 ↗</a><a class="btn" href="demos/comfort.html?lang=zh&amp;at=12">打开三轴曲线 ↗</a>
+</section>
+
+<section id="s5"><div class="counter">05 / 训练</div><h2>把飞行本身变成采集流程</h2>
+<p>先用程序化场景生成器改变地形、遮挡、相机外参和飞行状态。预训练用了 32,768 段片段，其中 16,384 段来自八类航线，离地约 6–75 米，前向窗口 50–200 米，路线长度 60–820 米。每段取连续六个位姿，实际拍到的距离约 6.5–88.8 米。第一批训练数据就包含曝光、对比度、白平衡、噪声和量化变化。</p>
+<p>第二路数据让导航器在 160 张新地图上自行飞行，再从转弯、重规划、低净空和制动前的位置取片段。149 趟到达，9 趟无路径，2 趟超时，最后得到 2,718 段带标签的双视角片段。标签由仿真器生成，同一张地图不会跨训练和评估集合。这个流程减少了手工采集，也保留了失败轨迹。</p>
+<p>模型先用共享的四尺度编码器和门控注意力提取特征。利用当前帧的初步深度和相对位姿把旧特征对齐，按重投影深度误差降低遮挡区域的权重，再用门控差分记忆更新当前特征。前视与下视各自融合三帧，最后才在世界坐标合并。</p>
+<p>世界网格在多个高度上向图像反查，拒绝深度不一致或反投影落错格的样本。第二段小网络只读这些预测证据，学习修正地形、顶高和语义。原来的语言接入设想保留为可选的本地 Qwen3.5 视觉层与 LoRA 接口。本次训练使用轻量编码器，Qwen 接口只用随机小模型验证过接线。</p>
+</section>
+
+<section id="s6"><div class="counter">06 / 实验</div><h2>看清楚一个格子，不等于飞完一条航线</h2>
+<p>最早只有 24 张合成目标图，三帧把 mIoU 从 63.1% 提到 69.2%。扩充数据、更换模型之后，我在相同的 512 张留出目标图上重新比较。此时单帧略好。相机使用固定调色和距离雾化，模型能利用这些线索，干净图的高分不能外推到真实航拍。</p>
+<div class="matrix"><table><thead><tr><th>同一组目标帧</th><th>语义 mIoU ↑</th><th>深度 AbsRel ↓</th><th>δ₁ ↑</th></tr></thead><tbody><tr><td>干净图 · 单帧</td><td>96.15%</td><td>0.0231</td><td>99.63%</td></tr><tr><td>干净图 · 三帧</td><td>95.99%</td><td>0.0242</td><td>99.63%</td></tr><tr><td>扰动图 · 单帧</td><td>86.41%</td><td>0.0568</td><td>96.87%</td></tr><tr><td>扰动图 · 三帧</td><td>86.40%</td><td>0.0568</td><td>96.81%</td></tr></tbody></table></div>
+<p>干净图的目标是 mIoU 至少 85%、AbsRel 至多 0.09、δ₁ 至少 90%。扰动图使用 0.94 倍亮度、0.025 偏移和标准差 0.012 的高斯噪声。扰动深度通过目标，分割未到 90%。早期未增强多尺度模型在开发集从 97.5% 降到 54.4%，短期增强后恢复到 78.4%。这些是不同训练阶段、不同集合的结果。</p>
+<p>另一组长航线有 1,024 张目标图。三帧干净图 mIoU 为 93.45%，全量深度 AbsRel 却达到 0.391。距离不足 1 米的光线只占约 2.35%，贡献了约 82% 的相对误差。仅统计至少 1 米的射线时是 0.072。近距离失败需要解决，不能靠舍弃短射线掩盖。 <a href="https://github.com/JuliusJu572/bev-flight/blob/main/reports/depth.json">逐距离分解</a></p>
+<h3>四种输入，同样的起飞状态</h3>
+<p>每种输入都跑 20 张地图、五种初始状态。90 个任务有解，另 10 个刻意封死。表中的未到达包含规划失败和感知触发停车。没有用全图真值补救网络失败。</p>
+<div class="matrix"><table><thead><tr><th>观测模式</th><th>可达任务完成</th><th>无解任务误报成功</th><th>碰撞 / 禁飞违规</th></tr></thead><tbody><tr><td>可见柱体真值</td><td>90 / 90</td><td>0 / 10</td><td>0 / 0</td></tr><tr><td>理想相机像素</td><td>90 / 90</td><td>0 / 10</td><td>0 / 0</td></tr><tr><td>三帧 + 几何投影</td><td>75 / 90</td><td>0 / 10</td><td>0 / 0</td></tr><tr><td>三帧 + BEV 网络</td><td>69 / 90</td><td>0 / 10</td><td>0 / 0</td></tr></tbody></table></div>
+<p>在 140 段独立飞行片段上，第二阶段将 BEV 分割 mIoU 从 58.5% 提至 63.8%，原始顶高 MAE 从 4.53 降至 2.33 米。但低估超过 2 米的比例从 3.54% 升至 13.91%。所以执行时取几何和回归顶高中的较高值。低估比例降到 2.18%，顶高 MAE 回到 4.51 米。更多航线被判无解，学习版本都没有达到预设的 95% 完成率。</p>
+<p class="note">这里的零碰撞只描述这批仿真。单机、静态柱体、已知位姿、简化动力学都限制了结论。没有实机闭环、飞控接口、动态空域或载人舒适度验证。</p>
+<video controls muted playsinline preload="none" poster="media/poster.jpg" aria-label="27 秒双语飞行演示" src="media/flight.mp4"></video>
+</section>
+
+<section id="s7"><div class="counter">07 / 复现</div><h2>在本地复现</h2>
+<p>从仓库根目录执行下面的命令。两个 ONNX 图一共 913,660 字节，城市场景另有独立模型。打开生成的 replay.html，可以断网拖动时间轴、切换航线、检查重规划前后的三轴曲线。</p>
+<pre><code>python -m pip install -e '.[city]'
+python tools/search_city.py --out runs/zurich --lang zh
+bevflight run --scene canal --mode two-stage --compare mission --lang zh
+bevflight run --scene grove --mode visible --lang zh</code></pre>
+<p><a href="https://github.com/JuliusJu572/bev-flight">项目源码</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/EXPERIMENTS.md">训练与复现实验</a> · <a href="https://github.com/JuliusJu572/bev-flight/tree/main/reports">原始报告</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/DATA.md">数据与署名</a></p>
+<h3>数据与参考</h3>
+<p class="note">苏黎世影像、地形、地表与地图派生数据来自瑞士联邦地形局。实景中的楼立面与树冠由正射贴图和单层高度近似，演示中的相机视图由仿真生成。 ©swisstopo · <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">OGD</a></p>
+<div class="links-list"><a href="https://www.swisstopo.admin.ch/en/orthophotos-swissimage-10-cm">SWISSIMAGE</a><a href="https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster">swissSURFACE3D</a><a href="https://docs.geo.admin.ch/visualize-data/vector-tiles.html">Vector tiles</a><a href="https://doi.org/10.1109/TSSC.1968.300136">A*</a><a href="https://arxiv.org/abs/2206.07959">Simple-BEV</a><a href="https://arxiv.org/abs/2412.06464">Gated Delta</a><a href="https://arxiv.org/abs/2505.06708">Gated Attention</a><a href="https://docs.ultralytics.com/models/yolo-world/">YOLO-World</a></div>
+</section>
+</article>
+</main>
+<footer><a class="brand" href="#lab">BEV Flight ↑</a><span>个人研究项目 · 仅供仿真</span><a href="https://github.com/JuliusJu572/bev-flight">GitHub ↗</a></footer>
+</div></body></html>

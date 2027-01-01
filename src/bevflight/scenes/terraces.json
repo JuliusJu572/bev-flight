@@ -1,0 +1,17 @@
+{
+  "name": "terraces",
+  "grid": {"width":53,"height":35,"cell":5},
+  "initial": {"position":[20,30,25],"velocity":[2,1,0],"yaw_deg":25},
+  "goal": [235,125,35],
+  "sensor_range": 90,
+  "timeout": 140,
+  "hills": [[110,60,32,17],[155,120,34,23]],
+  "mission": {"rules":[{"kind":"road","effect":"follow","weight":1.25,"scale":16,"buffer":6}]},
+  "features": [
+    {"kind":"soil","box":[0,0,260,170],"height":0},
+    {"kind":"road","width":11,"line":[[0,20],[50,55],[100,52],[145,95],[200,115],[260,140]],"height":0},
+    {"kind":"rock","disk":[95,105,12],"height":10},
+    {"kind":"tree","disk":[165,45,10],"height":9},
+    {"kind":"rock","disk":[140,135,15],"height":14}
+  ]
+}

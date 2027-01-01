@@ -1,0 +1,156 @@
+{
+  "region": [
+    412.5,
+    912.5,
+    302.5,
+    402.5
+  ],
+  "query": "找到足球场",
+  "height_m": 90,
+  "detector": "city",
+  "metrics": {
+    "scene": "zurich",
+    "mode": "city",
+    "seed": 7,
+    "status": "arrived",
+    "time_s": 65.5,
+    "stop_at_s": null,
+    "stop_method": "",
+    "distance_m": 372.8717642214218,
+    "goal_error_m": 0.023821253883709172,
+    "min_gap_m": 20.599999999999994,
+    "peak_switch_dp_m": 0.0,
+    "peak_switch_dv_mps": 8.881784197001252e-16,
+    "peak_switch_da_mps2": 0.0,
+    "peak_switch_command_step_mps": 0.2440764118865886,
+    "peak_command_step_mps": 0.2869622550969418,
+    "min_z_m": 89.99999999999974,
+    "peak_z_m": 90.00000000000087,
+    "final_speed_mps": 0.014026180327763569,
+    "peak_speed_mps": 7.067349316059595,
+    "peak_accel_mps2": 2.6213949450500498,
+    "peak_jerk_mps3": 3.999999999999944,
+    "tracking_rmse_m": 0.021186170650393292,
+    "replans": 16,
+    "observations": 66,
+    "expanded": 1198,
+    "map_bytes": 163892,
+    "comfort_rms": 0.5587873125723655,
+    "comfort_p95": 0.9751396503266297,
+    "cruise_target_mps": 7.0,
+    "cruise_std_mps": 1.202737746811,
+    "cruise_share": 0.5850694444444444,
+    "speed_reversals": 10,
+    "speed_variation_mps": 21.7464935814773,
+    "speed_error_forward_rms": 2.044199646594807,
+    "speed_error_left_rms": 0.08143718058017897,
+    "speed_error_up_rms": 1.0315344236352977e-13,
+    "accel_forward_rms": 0.6966885473278798,
+    "accel_left_rms": 0.8827011695532652,
+    "accel_up_rms": 2.4614807059058916e-13,
+    "jerk_forward_rms": 0.7030478377239847,
+    "jerk_left_rms": 0.7943108597465697,
+    "jerk_up_rms": 3.494350740605805e-12,
+    "rules": [],
+    "detail": ""
+  },
+  "sightings": {
+    "none": 54,
+    "city+circle": 12
+  },
+  "postflight": {
+    "first_lock_s": 56.0,
+    "estimated_xy": [
+      758.4770407678409,
+      237.0763979897645
+    ],
+    "reference_label": "pitch",
+    "nearest_reference_m": 0.17788585422762282
+  },
+  "events": [
+    {
+      "time": 54.0,
+      "goal": [
+        912.5,
+        302.5,
+        90.0
+      ],
+      "leg": 0,
+      "locked": false,
+      "hits": 1,
+      "required": 3,
+      "det": {
+        "uv": [
+          244,
+          27
+        ],
+        "point": [
+          758.6255183431331,
+          237.07615775884565,
+          11.400001525878963
+        ],
+        "score": 0.3737632632255554,
+        "source": "city+circle",
+        "radius": 18.778728485107422,
+        "marking": 0.016443714499473572
+      },
+      "reason": null
+    },
+    {
+      "time": 55.0,
+      "goal": [
+        912.5,
+        302.5,
+        90.0
+      ],
+      "leg": 0,
+      "locked": false,
+      "hits": 2,
+      "required": 3,
+      "det": {
+        "uv": [
+          244,
+          42
+        ],
+        "point": [
+          758.3072879142525,
+          237.0769632591618,
+          11.400001525878963
+        ],
+        "score": 0.4001748561859131,
+        "source": "city+circle",
+        "radius": 18.778728485107422,
+        "marking": 0.016600195318460464
+      },
+      "reason": null
+    },
+    {
+      "time": 56.0,
+      "goal": [
+        758.4770407678409,
+        237.0763979897645,
+        90.0
+      ],
+      "leg": 0,
+      "locked": true,
+      "hits": 3,
+      "required": 3,
+      "det": {
+        "uv": [
+          244,
+          56
+        ],
+        "point": [
+          758.4770407678409,
+          237.0763979897645,
+          11.400001525878935
+        ],
+        "score": 0.4449184834957123,
+        "source": "city+circle",
+        "radius": 18.778728485107422,
+        "marking": 0.01642615720629692
+      },
+      "reason": "target confirmed"
+    }
+  ]
+}

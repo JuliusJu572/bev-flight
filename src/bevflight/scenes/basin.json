@@ -1,0 +1,14 @@
+{
+  "name": "basin",
+  "grid": {"width":53,"height":35,"cell":5},
+  "initial": {"position":[20,85,25],"velocity":[3,0,0],"yaw_deg":0,"pitch_deg":0},
+  "goal": [240,85,25],
+  "sensor_range": 50,
+  "timeout": 60,
+  "features": [
+    {"kind":"wall","box":[0,0,45,35],"height":80},
+    {"kind":"wall","box":[0,135,45,170],"height":80},
+    {"kind":"wall","box":[47,0,60,170],"height":80},
+    {"kind":"wall","box":[0,0,5,170],"height":80}
+  ]
+}

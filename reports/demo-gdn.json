@@ -1,0 +1,49 @@
+[
+  {
+    "phase": "temporal",
+    "epoch": 1,
+    "device": "mps",
+    "source_sizes": {
+      "wide": 1024,
+      "routes": 1024,
+      "rollouts": 1024
+    },
+    "params": 149311,
+    "architecture": "range-delta",
+    "seed": 718,
+    "batch": 2,
+    "steps": 1536,
+    "frames": {
+      "1": 0,
+      "2": 0,
+      "3": 3072,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "mean_loss": 0.36532208397693466,
+    "score": 1.0821354375,
+    "dev": {
+      "clean": {
+        "miou": 0.977664,
+        "abs_rel": 0.024086,
+        "delta_1": 0.995314
+      },
+      "shift": {
+        "miou": 0.82948,
+        "abs_rel": 0.062037,
+        "delta_1": 0.960642
+      },
+      "near": {
+        "miou": 0.962158,
+        "abs_rel": 0.031522,
+        "delta_1": 0.995721
+      },
+      "routes": {
+        "miou": 0.931456,
+        "abs_rel": 0.207531,
+        "delta_1": 0.860162
+      }
+    }
+  }
+]

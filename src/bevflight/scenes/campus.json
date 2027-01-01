@@ -1,0 +1,22 @@
+{
+  "name": "campus",
+  "grid": {"width":53,"height":35,"cell":5},
+  "initial": {"position":[20,85,35],"velocity":[2,0,0]},
+  "goal": [240,85,35],
+  "sensor_range": 78,
+  "timeout": 140,
+  "mission": {"rules":[{"kind":"building","effect":"exclude","weight":3,"scale":9,"buffer":3}]},
+  "features": [
+    {"kind":"tree","disk":[30,135,15],"height":10},
+    {"kind":"tree","disk":[55,30,12],"height":15},
+    {"kind":"tree","disk":[215,25,13],"height":11},
+    {"kind":"tree","disk":[215,145,14],"height":14},
+    {"kind":"road","box":[0,80,260,90],"height":0},
+    {"kind":"road","box":[110,0,120,170],"height":0},
+    {"kind":"building","box":[90,65,120,105],"height":12},
+    {"kind":"building","box":[150,70,175,110],"height":14},
+    {"kind":"building","box":[120,10,155,35],"height":11},
+    {"kind":"building","box":[105,145,155,165],"height":17},
+    {"kind":"water","disk":[70,30,12],"height":0}
+  ]
+}

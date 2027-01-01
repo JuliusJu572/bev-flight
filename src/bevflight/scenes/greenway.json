@@ -1,0 +1,31 @@
+{
+  "name": "greenway",
+  "grid": {"width":116,"height":65,"cell":5},
+  "initial": {"position":[105,160,10],"velocity":[3,0,0],"yaw_deg":0,"pitch_deg":-3},
+  "goal": [530,160,10],
+  "sensor_range": 245,
+  "footprint": {"front":200,"rear":100,"side":100},
+  "timeout": 180,
+  "mission": {"rules":[{"kind":"tree","effect":"avoid","weight":1.25,"scale":8}]},
+  "limits": {"z_min":10,"z_max":10,"cruise":5,"climb":1,"descend":1,"clearance":2.5,"radius":1.25},
+  "features": [
+    {"kind":"road","line":[[0,160],[565,160]],"width":10,"height":0},
+    {"kind":"water","line":[[0,20],[110,35],[205,65],[345,35],[445,15],[590,75]],"width":12,"height":0},
+    {"kind":"building","height":24,"box":[225,85,255,175]},
+    {"kind":"building","height":18,"box":[355,155,385,220]},
+    {"kind":"building","height":21,"box":[445,95,475,160]},
+    {"kind":"tree","height":19,"disk":[60,95,20]},
+    {"kind":"tree","height":19,"disk":[90,245,27]},
+    {"kind":"tree","height":19,"disk":[175,180,25]},
+    {"kind":"tree","height":19,"disk":[155,90,12]},
+    {"kind":"tree","height":19,"disk":[245,220,25]},
+    {"kind":"tree","height":19,"disk":[300,145,28]},
+    {"kind":"tree","height":19,"disk":[310,245,15]},
+    {"kind":"tree","height":19,"disk":[370,85,22]},
+    {"kind":"tree","height":19,"disk":[425,200,20]},
+    {"kind":"tree","height":19,"disk":[495,235,25]},
+    {"kind":"tree","height":19,"disk":[490,45,12]},
+    {"kind":"tree","height":19,"disk":[180,260,15]},
+    {"kind":"tree","height":19,"disk":[415,278,28]}
+  ]
+}

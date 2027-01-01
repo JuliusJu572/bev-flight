@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The aircraft starts with a search area. Watch a nadir camera pick out the centre circle, turn a pixel into a world coordinate and hand a new goal to a moving aircraft.">
+<meta property="og:image" content="https://juliusju572.github.io/bev-flight/media/poster.jpg">
+<title>How a drone finds a football pitch · BEV Flight</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="zh" href="index.html">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body><div class="page">
+<header>
+<a class="brand" href="en.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d2831"/><path d="M6 22L14 14L18 18L26 10M17 10L26 10L26 19" stroke="#5dffce" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>BEV Flight</a>
+<nav><a href="#s6" class="minor">Results</a><a href="#s7" class="minor">Run locally</a><a href="index.html" data-translation="index.html" hreflang="zh">中文</a><a class="repo" href="https://github.com/JuliusJu572/bev-flight">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div class="tag">2.5D BEV &nbsp; / &nbsp; A* &nbsp; / &nbsp; Closed-loop simulation</div>
+<h1>How a drone finds a football pitch</h1>
+<p class="deck">The aircraft starts with a search area. Watch a nadir camera pick out the centre circle, turn a pixel into a world coordinate and hand a new goal to a moving aircraft.</p>
+</div>
+<figure id="lab">
+<div class="switch" role="group" aria-label="Select a replay">
+<button type="button" data-name="zurich" data-at="43" data-note="At 54–56 s select RGB to see three sightings. Switch to Observed for the local BEV. Before confirmation, the gold marker is a survey waypoint.">Zürich search</button>
+<button type="button" data-name="canal" data-at="9" data-note="Inspect the two-stage predictions, then switch to Mission cost. Orange adds a penalty, red forbids overflight. Toggle the rules to compare routes.">Canal</button>
+<button type="button" data-name="grove" data-at="9" data-note="Altitude is fixed at 10 m. Trees and roofs extend above the aircraft, so both vertical actions are disabled. Drag the scene to inspect the gap.">Low slalom</button>
+<button type="button" data-name="crossing" data-at="8" data-note="Compare C² handoff and a hard switch. The old reference briefly turns red. Violet shows the bridge. The full replay includes velocity and jerk traces.">Handoff</button>
+<button type="button" data-name="comfort" data-at="7" data-note="Switch between the timing policies. Open the full replay for forward, lateral and vertical velocity, acceleration and jerk.">Cruise</button>
+<button type="button" data-name="campus" data-at="6" data-note="There is enough clearance to cross the roof. With the rule on, the footprint and buffer are forbidden at every altitude.">No overflight</button>
+<button type="button" data-name="estuary" data-at="14" data-note="The local window extends 200 m ahead, 100 m behind and 100 m to either side. The pale dashed segment only estimates future cost.">Long corridor</button>
+<button type="button" data-name="skyline" data-at="12" data-note="Compare the learned and ideal local observations. Overestimated roof heights push the learned route higher.">Climb or turn</button>
+<button type="button" data-name="river" data-at="6" data-note="A soft preference allows shortcuts. Toggle it to compare how the aircraft cuts corners and how long the flight takes.">River</button>
+</div>
+<div class="visor"><iframe id="replay" title="Flight replay" allowfullscreen></iframe>
+<noscript><a href="media/flight.mp4">Watch the 27-second demo</a></noscript></div>
+<figcaption><span id="notes"></span><div class="links"><a id="full" href="demos/zurich.html">Full replay &amp; plots ↗</a><a href="media/flight.mp4">27 s film ↗</a></div></figcaption>
+</figure>
+<div class="jump"><a href="#s1"><span>01</span> Grounding</a><a href="#s2"><span>02</span> Mapping</a><a href="#s3"><span>03</span> A* costs</a><a href="#s4"><span>04</span> Control</a><a href="#s5"><span>05</span> Training</a><a href="#s6"><span>06</span> Results</a><a href="#s7"><span>07</span> Reproduce</a></div>
+
+<article>
+<p class="lede">Suppose I say, “Follow the river, stay off rooftops, find a football pitch and hover above it.” Which words belong to vision? Which change the search problem? Which decide how to slow down in the last second?</p>
+<div class="author"><span>JuliusJu572 &nbsp; / &nbsp; Engineering notes</span><span>v0.1.0</span></div>
+<p>These ideas grew out of my work on perception, planning and control at XPENG AEROHT. I rebuilt the pieces I remembered using new code and public data. This implementation differs from the internal repository. It contains no company code, datasets, model weights or internal evaluations. All numbers come from this independent simulation project, and the views here are my own.</p>
+<p>I split the sentence into two experiments. Zürich tests visual search. Procedural rivers test corridors, exclusions and obstacle avoidance. Both use the same navigator. The original language layer was an idea. This version accepts short visual targets and explicit JSON rules. It does not parse the whole sentence into a mission.</p>
+
+<section id="s1"><div class="counter">01 / Grounding</div><h2>From a pixel to a hover point</h2>
+<p>The survey area has bounds, but the target has no coordinates. The aircraft begins a back-and-forth sweep. A simulated nadir camera supplies a 384 × 256 image each second. English categories can reach an open-vocabulary detector directly. A small dictionary also handles Chinese terms for pitch, school and woodland. For a box, I use the median valid depth near its centre.</p>
+<p>YOLO-World produced no pitch detections in ten initial overhead crops. Running it first on the full survey also produced no usable pitch box. I kept the open-vocabulary interface and used a separate model for the successful search.</p>
+<p>I trained a 380k-parameter urban model on five other square kilometres of orthophotos. Public vectors supply buildings, trees, roads and water. A sports polygon could represent many different games, so I filtered by side lengths, aspect ratio and rectangularity, then inspected the imagery. These are weak labels. School grounds are a separate mask so buildings inside them retain their own class.</p>
+<p>The held-out square kilometre explains the problem. The model recalled 92.5% of reference pitch pixels, yet pitch IoU was only 33.0%. Ordinary lawns often looked like pitches. A second cue comes from the game itself. The IFAB specifies a 9.15 m centre-circle radius. In a level nadir view I expect roughly <code>9.15 f / d</code> pixels. I look for a brighter annulus surrounded by predicted pitch pixels. <a href="https://www.theifab.com/laws/latest/the-field-of-play/">IFAB · Law 1</a></p>
+<div class="formula">p = o + d Rᵀ K⁻¹ [u, v, 1]ᵀ
+goal = [median(pₓ), median(pᵧ), z<sub>survey</sub>]</div>
+<p>Here d is optical-axis depth, o is the camera origin and R rotates world directions into camera space. Confirmation requires three sightings within six seconds, at least 4 m between observing positions and at most 6 m between projected points. Only the horizontal goal changes. The survey altitude stays fixed. The city experiment uses simulated range. The synthetic depth estimator has no role in measuring this urban scene.</p>
+<div class="matrix"><table><thead><tr><th>Query</th><th>First lock</th><th>Outcome</th></tr></thead><tbody><tr><td>Pitch · strip A</td><td>56 s</td><td>0.18 m from reference centre</td></tr><tr><td>Pitch · strip B</td><td>66 s</td><td>0.36 m from a second centre</td></tr><tr><td>Woodland</td><td>30 s</td><td>Inside the reference tree mask</td></tr><tr><td>Negative strip</td><td>—</td><td>Survey ended without a lock</td></tr></tbody></table></div>
+<p class="note">These distances are in-map differences. Image and labels share a coordinate system, and I tuned the marking threshold on this demo area. Two examples cannot establish real-world localization accuracy. An exhausted scan is reported explicitly. School prompts are available through the detector interface and have no demonstrated success here.</p>
+<a class="btn" href="demos/zurich.html?lang=en&amp;at=53&amp;speed=1&amp;feed=rgb">Replay one second before detection ↗</a>
+</section>
+
+<section id="s2"><div class="counter">02 / Mapping</div><h2>One column per cell, many flight levels</h2>
+<p>I assume one aircraft and predominantly static terrain. Each 5 m cell stores visibility, terrain, the top of the obstacle envelope, class probabilities and observation time. Terrain gives height above ground. The envelope gives overflight clearance. A column fills the space under an elevated bridge, a real limitation of this representation.</p>
+<div class="flow">
+<div><i>01 / RGB</i><b>Forward &amp; nadir</b><span>Three frames and poses per view</span></div>
+<div><i>02 / LIFT</i><b>Depth and classes</b><span>Inverse sampling and occlusion tests</span></div>
+<div><i>03 / BEV</i><b>World-aligned map</b><span>Refine terrain, top and class votes</span></div>
+</div>
+<p>Maps update once a second. On the long routes the heading-aligned window extends 200 m forward, 100 m aft and 100 m to either side. Aligned with the grid, that is 60 × 40 centres. Camera frusta, occlusion and slant range reduce actual coverage. Short maps use smaller sensor radii so several replans fit into a brief replay.</p>
+<p>Fine blocks are kept within 80 m by default. Distant 4 × 4 or 6 × 6 groups become 20 or 30 m blocks, retaining the maximum height and a bitmap of observed subcells. New measurements replace coarse values when the aircraft returns. This reduces persistent history. Search still creates temporary dense arrays.</p>
+</section>
+
+<section id="s3"><div class="counter">03 / A* costs</div><h2>A building ahead. Climb or turn?</h2>
+<p>Raise a building one cell at a time. First, clearance becomes expensive. Near the ceiling, overflight becomes impossible. A no-overflight rule closes the entire column even over a low roof. The same geometry can therefore produce different routes.</p>
+<p>A node tracks horizontal cell, 5 m altitude level, one of eight headings and the previous motion type. Moves include level travel, turns, pure vertical motion and diagonal climbs. Horizontal and vertical travel overlap, so the slower component determines time. Ascent and descent limits default to 3.5 and 2.5 m/s. Turn, altitude change, semantics, clearance and comfort add to the score.</p>
+<div class="formula">T = max(Δs / v, Δz / v↑, −Δz / v↓)
+e = max(d − buffer, 0) / scale
+follow(d) = w (1 − exp(−e²))
+avoid(d)  = w exp(−e)</div>
+<p>Here d is horizontal distance to the nearest semantic cell footprint. River following is cheapest inside a buffer. Near buildings, a stand-off penalty rises exponentially on approach. A hard exclusion removes infeasible actions before scoring. Adjust the scale below to change how far the two rules reach.</p>
+<div class="lab"><label for="scale">Distance scale<input id="scale" type="range" min="3" max="30" value="12" step="1"><output id="value">12 m</output></label><canvas id="plot" role="img" aria-label="Cost curves for attraction and avoidance"></canvas><small><span style="color:#62e9c0">● Follow</span>　<span style="color:#ffb04e">● Avoid</span>　Optional 3 m exclusion in red. Both weights are 1.</small></div>
+<p>When the goal is outside the view, each reachable frontier competes with a virtual continuation. Unknown distance has a fixed price per metre. A known obstruction can replace the straight continuation with an optimistic detour estimate. The tail ranks candidates. The controller only receives the supported prefix.</p>
+<p>I extended a planar reverse-Dijkstra bound with relaxed altitude layers and unavoidable turn costs. On 20 frozen full maps, both methods returned the same costs for 18 feasible paths and rejected two impossible maps. Total expansions fell from 4,205,866 to 478,428, down 88.6%. Precomputation has a cost and some small maps run slower. <a href="https://github.com/JuliusJu572/bev-flight/blob/main/reports/search.csv">Per-map results</a></p>
+<a class="btn" href="demos/estuary.html?lang=en&amp;at=22&amp;angle=map2d">Long-route frontiers ↗</a><a class="btn" href="demos/campus.html?lang=en&amp;at=7&amp;view=cost">Building exclusions ↗</a>
+</section>
+<section id="s4"><div class="counter">04 / Control</div><h2>Joining a new plan to the previous second</h2>
+<p>Two paths can meet at exactly the same point and still cause abrupt braking. The new path may start with a different velocity or acceleration. I sample position, velocity and acceleration from the active reference, choose a future point on the replacement, and connect all six boundary conditions with a quintic bridge.</p>
+<p>Both bridge duration and insertion point are searched. Bézier control hulls and subdivision check clearance and derivative limits. If no bridge fits, the navigator rechecks the previous reference or attempts a stop. The simulated plant keeps moving while it brakes. C² continuity covers position, velocity and acceleration. Jerk may still change abruptly.</p>
+<h3>Comfort depends on direction</h3>
+<p>I compute inertial velocity, acceleration and jerk first, then project them onto forward, left and up. The target velocity is [cruise, 0, 0]. After normalizing each axis separately, I weight squared velocity error, acceleration and jerk by 0.18, 0.46 and 0.36. This comparison metric has no passenger calibration.</p>
+<p>A* estimates a smooth change between incoming and proposed velocities. A cubic blend over a 3.2 s response window gives closed-form integrals for acceleration and jerk. Timing then caps speed by curvature and suppresses short peaks. Targets are 7 m/s in normal cruise and 4 m/s in the low example. Velocity feedforward, acceleration compensation and position feedback drive a lagged, slew-limited plant at 10 Hz.</p>
+<div class="matrix"><table><thead><tr><th>Mean on 18 routes</th><th>Original</th><th>Timing only</th><th>Timing + A* cost</th></tr></thead><tbody><tr><td>In cruise band</td><td>17.9%</td><td>84.4%</td><td>82.9%</td></tr><tr><td>Horizontal speed SD</td><td>1.644 m/s</td><td>0.684 m/s</td><td>0.711 m/s</td></tr><tr><td>Speed reversals</td><td>11.33</td><td>3.39</td><td>4.50</td></tr><tr><td>Comfort RMS ↓</td><td>0.689</td><td>0.510</td><td>0.519</td></tr><tr><td>Duration</td><td>64.4 s</td><td>62.8 s</td><td>62.2 s</td></tr></tbody></table></div>
+<p class="note">Cruise statistics trim four seconds from each end, with a ±0.75 m/s band and 0.6 m/s reversal hysteresis. Timing accounts for most of the change. Adding the A* comfort term slightly reduced duration in this sample and scored slightly worse than timing alone on measured comfort.</p>
+<p>In a separate handoff experiment I took the largest command change at a switch on each route, then averaged those maxima. It fell from 3.76 to 0.20 m/s. Mean tracking RMSE fell from 0.602 to 0.017 m.</p>
+<a class="btn" href="demos/crossing.html?lang=en&amp;at=11">Inspect a handoff ↗</a><a class="btn" href="demos/comfort.html?lang=en&amp;at=12">Explore the three axes ↗</a>
+</section>
+
+<section id="s5"><div class="counter">05 / Training</div><h2>Let the simulation collect its own training clips</h2>
+<p>I vary terrain, occlusion, camera pose and flight state procedurally. Pretraining used 32,768 clips. Of these, 16,384 came from eight route families spanning about 6–75 m above ground, 50–200 m forward windows and 60–820 m routes. Six sampled poses cover 6.5–88.8 m within each such route. Exposure, contrast, white balance, noise and quantization varied from the first training batch.</p>
+<p>A separate collector flew 160 new maps and selected turns, replans, low-clearance encounters and moments before stopping. It recorded 149 arrivals, nine no-path outcomes and two timeouts, yielding 2,718 labelled dual-view clips. The simulator supplies the labels and whole maps stay in one split. Failed flights can contribute useful clips too.</p>
+<p>A shared four-scale encoder and gated attention extract features. Provisional depth and relative pose align previous views. Reprojection error downweights inconsistent correspondences before a gated delta update. Three frames are fused separately per camera. The views meet in world space.</p>
+<p>World-grid samples at multiple heights query the image. A sample must agree with measured depth and project back into the requested column. An optional second network refines terrain, top and semantics from this predicted evidence. The repository also has optional local Qwen3.5 vision taps and LoRA support. The runs here use the compact encoder. Qwen integration was checked only with a small random configuration.</p>
+</section>
+
+<section id="s6"><div class="counter">06 / Results</div><h2>A better cell prediction can still lose a flight</h2>
+<p>In an early 24-view pilot, three frames raised mIoU from 63.1% to 69.2%. After scaling the data and changing the model, I compared both history lengths on the same 512 held-out target views. Single-frame inference now has a small edge. The procedural renderer uses a fixed palette and distance-dependent haze. Its clean scores do not establish real aerial performance.</p>
+<div class="matrix"><table><thead><tr><th>Matching target views</th><th>mIoU ↑</th><th>AbsRel ↓</th><th>δ₁ ↑</th></tr></thead><tbody><tr><td>Clean · one frame</td><td>96.15%</td><td>0.0231</td><td>99.63%</td></tr><tr><td>Clean · three frames</td><td>95.99%</td><td>0.0242</td><td>99.63%</td></tr><tr><td>Shift · one frame</td><td>86.41%</td><td>0.0568</td><td>96.87%</td></tr><tr><td>Shift · three frames</td><td>86.40%</td><td>0.0568</td><td>96.81%</td></tr></tbody></table></div>
+<p>The clean targets were at least 85% mIoU and 90% δ₁, with AbsRel at most 0.09. The shift multiplies RGB by 0.94, adds 0.025 and Gaussian noise with standard deviation 0.012. Shifted depth met its target. Segmentation missed 90%. On an earlier development split the unaugmented pyramid dropped from 97.5% to 54.4%, recovering to 78.4% with augmentation. The earlier and later splits are different.</p>
+<p>A separate long-route set has 1,024 target views. Three-frame clean mIoU was 93.45%, yet full-depth AbsRel reached 0.391. Rays shorter than 1 m account for about 2.35% of samples and 82% of the relative error. At 1 m and beyond the value is 0.072. The near-field failure remains in the headline result. <a href="https://github.com/JuliusJu572/bev-flight/blob/main/reports/depth.json">Depth breakdown</a></p>
+<h3>Four inputs, identical initial states</h3>
+<p>Each input runs 20 maps with five starts. Ninety missions are reachable, ten intentionally blocked. Misses include planner failures and perception stops. The simulator never uses its full map to rescue a failed prediction.</p>
+<div class="matrix"><table><thead><tr><th>Input</th><th>Arrivals / reachable</th><th>False arrivals / blocked</th><th>Hits / violations</th></tr></thead><tbody><tr><td>Visible columns</td><td>90 / 90</td><td>0 / 10</td><td>0 / 0</td></tr><tr><td>Ideal camera pixels</td><td>90 / 90</td><td>0 / 10</td><td>0 / 0</td></tr><tr><td>Three frames + geometry</td><td>75 / 90</td><td>0 / 10</td><td>0 / 0</td></tr><tr><td>Three frames + BEV head</td><td>69 / 90</td><td>0 / 10</td><td>0 / 0</td></tr></tbody></table></div>
+<p>On 140 independent flight clips, the second stage raised BEV mIoU from 58.5% to 63.8% and reduced raw top-height MAE from 4.53 to 2.33 m. But underestimates exceeding 2 m rose from 3.54% to 13.91%. For navigation I keep the higher of geometric and regressed tops. This brings underestimates down to 2.18% and top MAE back to 4.51 m. More routes were declared infeasible. Neither learned version met the 95% completion target.</p>
+<p class="note">Zero collisions refers only to these simulations. One aircraft, static columns, known poses and simplified dynamics limit the conclusions. There is no hardware interface, real flight validation, dynamic airspace handling or passenger study.</p>
+<video controls muted playsinline preload="none" poster="media/poster.jpg" aria-label="27-second bilingual flight reel" src="media/flight.mp4"></video>
+</section>
+
+<section id="s7"><div class="counter">07 / Reproduce</div><h2>Run the experiment locally</h2>
+<p>Run these commands from the repository root. The two ONNX graphs total 913,660 bytes. Zürich has a separate model. Open the generated replay.html offline to scrub the timeline, switch runs and inspect three-axis traces around each replan.</p>
+<pre><code>python -m pip install -e '.[city]'
+python tools/search_city.py --out runs/zurich --lang en
+bevflight run --scene canal --mode two-stage --compare mission --lang en
+bevflight run --scene grove --mode visible --lang en</code></pre>
+<p><a href="https://github.com/JuliusJu572/bev-flight">Repository</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/EXPERIMENTS.md">Training recipes</a> · <a href="https://github.com/JuliusJu572/bev-flight/tree/main/reports">Raw reports</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/DATA.md">Data credits</a></p>
+<h3>Data and further reading</h3>
+<p class="note">Zürich imagery, terrain, surface and vector derivatives come from the Federal Office of Topography swisstopo. Façades and canopies are approximate. Simulated cameras render the orthophoto over a single surface. ©swisstopo · <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">OGD</a></p>
+<div class="links-list"><a href="https://www.swisstopo.admin.ch/en/orthophotos-swissimage-10-cm">SWISSIMAGE</a><a href="https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster">swissSURFACE3D</a><a href="https://docs.geo.admin.ch/visualize-data/vector-tiles.html">Vector tiles</a><a href="https://doi.org/10.1109/TSSC.1968.300136">A*</a><a href="https://arxiv.org/abs/2206.07959">Simple-BEV</a><a href="https://arxiv.org/abs/2412.06464">Gated Delta</a><a href="https://arxiv.org/abs/2505.06708">Gated Attention</a><a href="https://docs.ultralytics.com/models/yolo-world/">YOLO-World</a></div>
+</section>
+</article>
+</main>
+<footer><a class="brand" href="#lab">BEV Flight ↑</a><span>Independent project · Simulation only</span><a href="https://github.com/JuliusJu572/bev-flight">GitHub ↗</a></footer>
+</div></body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "port",
+  "grid": {"width":53,"height":35,"cell":5},
+  "initial": {"position":[20,55,25],"velocity":[1,1,0],"yaw_deg":15},
+  "goal": [240,105,30],
+  "sensor_range": 70,
+  "timeout": 140,
+  "features": [
+    {"kind":"water","box":[0,0,260,170],"height":0},
+    {"kind":"pavement","box":[0,0,50,170],"height":0},
+    {"kind":"pavement","box":[205,0,260,170],"height":0},
+    {"kind":"bridge","box":[115,0,130,170],"height":17},
+    {"kind":"tower","box":[110,55,135,75],"height":80},
+    {"kind":"tower","box":[110,120,135,145],"height":70},
+    {"kind":"platform","box":[60,40,80,70],"height":12},
+    {"kind":"platform","box":[150,95,175,120],"height":19},
+    {"kind":"building","box":[210,40,240,55],"height":18}
+  ]
+}
