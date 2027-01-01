@@ -107,3 +107,54 @@ def test_offline_qwen_taps_and_lora_roundtrip(tmp_path):
         after = model(x)[1]
     torch.testing.assert_close(before, after, atol=3e-5, rtol=3e-5)
     assert all(not block._forward_hooks for block in tower.blocks)
+
+
+def test_quick_prefix_is_deterministic_and_never_reused_as_a_full_split(tmp_path):
+    from bevflight.vision.corpus import generate, open_split, prepare
+
+    prepare(tmp_path, "wide", limit=2)
+    expected = generate("wide", 1)
+    for actual, reference in zip(open_split(tmp_path, "wide"), expected, strict=True):
+        assert len(actual) == 2
+        np.testing.assert_array_equal(actual[1], reference)
+    with pytest.raises(ValueError, match="different size"):
+        prepare(tmp_path, "wide")
+    assert len(open_split(tmp_path, "wide")[0]) == 2
+
+
+def test_torch_second_stage_matches_onnx_with_and_without_history():
+    pytest.importorskip("onnxruntime")
+    from dataclasses import replace
+
+    from bevflight.simulation import make_sensor
+    from bevflight.vision.runtime import setup
+    from bevflight.world import load_scene
+
+    scene = load_scene("canal")
+    portable = make_sensor(scene, "two-stage")
+    torch_sensor = make_sensor(scene, "torch-bev", device=setup("auto", memory_gib=3))
+    for i in range(3):
+        state = replace(scene.initial, position=(20 + 3 * i, 85, 25))
+        a, b = portable(state, float(i)), torch_sensor(state, float(i))
+        seen = a.visible & b.visible
+        assert seen.sum() > 20
+        assert np.mean(a.visible == b.visible) > 0.99
+        assert np.mean(np.abs(a.top[seen] - b.top[seen])) < 0.05
+        assert np.mean(a.semantic[seen].argmax(1) == b.semantic[seen].argmax(1)) > 0.99
+
+
+def test_memory_budget_and_unavailable_device(monkeypatch):
+    from bevflight.vision.runtime import setup
+
+    with pytest.raises(ValueError):
+        setup("auto", memory_gib=0)
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
+    monkeypatch.setattr(torch.mps, "recommended_max_memory", lambda: 16 * 2**30)
+    fractions = []
+    monkeypatch.setattr(torch.mps, "set_per_process_memory_fraction", fractions.append)
+    assert setup("auto", memory_gib=3) == "mps"
+    assert setup("mps", memory_gib=15) == "mps"
+    assert fractions == [3 / 16, 0.45]
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: False)
+    with pytest.raises(ValueError, match="unavailable"):
+        setup("mps")

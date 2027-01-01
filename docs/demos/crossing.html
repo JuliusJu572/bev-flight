@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzIgMzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBkMjgzMSIvPjxwYXRoIGQ9Ik02IDIyTDE0IDE0TDE4IDE4TDI2IDEwTTE3IDEwTDI2IDEwTDI2IDE5IiBzdHJva2U9IiM1ZGZmY2UiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>BEV Flight · Replay</title>
@@ -150,6 +151,7 @@ let lang=query.get("lang")==="zh"?"zh":query.get("lang")==="en"?"en":DATA.langua
 const pick=(en,zh)=>lang==="zh"?zh:en;
 const words={
  zurich:["Zürich · Find the pitch","苏黎世 · 寻找足球场"],city:["Aerial RGB + simulated range · CityNet","正射影像与仿真测距 · CityNet"],"city-world":["YOLO-World + range","YOLO-World 与测距"],"city-hybrid":["YOLO-World + CityNet","YOLO-World 与城市语义"],"target confirmed":["Target confirmed","目标已确认"],"scan leg":["Next scan leg","下一条搜索航段"],search_exhausted:["Search exhausted","未找到目标"],
+ "torch-bev":["PyTorch · RGB → depth + semantics → BEV","PyTorch 双阶段 · 图像 → 深度和语义 → BEV"],
  "two-stage":["ONNX · RGB → depth + semantics → BEV","ONNX 双阶段 · 图像 → 深度和语义 → BEV"],
  chase:["3D follow","3D 跟飞"],map2d:["2D map","俯视图"],
  cruising:["Cruise","巡航"],velocity:["Velocity","速度"],acceleration:["Acceleration","加速度"],jerk:["Jerk","加加速度"],effort:["Comfort","舒适度"],
@@ -499,7 +501,7 @@ function positionControls(){
   txt("downLabel",pick("02   DOWN","02   下视"));
   $("front").setAttribute("aria-label",label("front"));
   $("down").setAttribute("aria-label",label("down"));
-  const learned=["onnx","temporal","single","two-stage"].includes(run.mode);
+  const learned=["onnx","temporal","single","two-stage","torch-bev"].includes(run.mode);
   txt("source",feedMode==="pov"?pick("3D from pose · full scene","位姿重建 · 全场景示意"):
     feedMode==="rgb"?(learned?pick("Camera input","模型输入"):pick("Rendered RGB","仿真相机画面")):
     (learned?pick("Model prediction","模型预测"):pick("Synthetic labels","仿真真值")));
@@ -1247,7 +1249,7 @@ switchRun(0,true);layout();media.addEventListener("change",layout);
 window.addEventListener("resize",()=>{cache="";draw()});
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{active=es[0].isIntersecting}).observe($("mapbox"));
 if(embed&&"ResizeObserver" in window)new ResizeObserver(()=>{
-  parent.postMessage({bevHeight:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*")
+  parent.postMessage({demo:location.pathname.split("/").pop(),bevHeight:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*")
 }).observe(document.querySelector(".wrap"));
 requestAnimationFrame(playLoop);
 </script>

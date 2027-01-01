@@ -1,4 +1,4 @@
-"""Pick a local training device, with a per-process budget for Apple GPUs."""
+"""Pick a local PyTorch device, with a per-process budget for Apple GPUs."""
 
 from __future__ import annotations
 
@@ -15,9 +15,11 @@ def setup(device="auto", *, memory_gib=3.0, threads=2):
             if torch.backends.mps.is_available()
             else ("cuda" if torch.cuda.is_available() else "cpu")
         )
+    if device == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA unavailable. Try --device auto")
     if device == "mps":
         if not torch.backends.mps.is_available():
-            raise RuntimeError("MPS unavailable. Try --device auto")
+            raise ValueError("MPS unavailable. Try --device auto")
         budget = min(0.45, memory_gib * 2**30 / torch.mps.recommended_max_memory())
         torch.mps.set_per_process_memory_fraction(budget)
     return device

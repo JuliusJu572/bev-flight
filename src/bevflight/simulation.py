@@ -120,10 +120,13 @@ class Run:
 Sensor = Callable[[FlightState, float], Observation]
 
 
-MODES = ("visible", "global", "noisy", "camera", "single", "temporal", "onnx", "two-stage")
+TORCH_MODES = ("single", "temporal", "torch-bev")
+MODES = ("visible", "global", "noisy", "camera", *TORCH_MODES, "onnx", "two-stage")
 
 
-def make_sensor(scene: Scene, mode: str, seed: int = 7, model: str | Path | None = None) -> Sensor:
+def make_sensor(
+    scene: Scene, mode: str, seed: int = 7, model: str | Path | None = None, *, device: str = "cpu"
+) -> Sensor:
     """Return a fresh sensor per flight. Neural backends are loaded on demand."""
     if mode in {"global", "visible", "noisy"}:
         rng = np.random.default_rng(seed)
@@ -141,13 +144,17 @@ def make_sensor(scene: Scene, mode: str, seed: int = 7, model: str | Path | None
         )
     if mode == "onnx":
         return CameraSensor(scene, temporal=PortablePredictor(model or ASSETS / "temporal.onnx"))
-    if mode in {"single", "temporal"}:
+    if mode in TORCH_MODES:
+        from .vision.bev import load_refiner
         from .vision.temporal import load_temporal
 
         network = load_temporal(
-            model or ASSETS / "temporal.safetensors", frames=1 if mode == "single" else 3
+            model or ASSETS / "temporal.safetensors",
+            device=device,
+            frames=1 if mode == "single" else 3,
         )
-        return CameraSensor(scene, temporal=network)
+        refine = load_refiner(device) if mode == "torch-bev" else None
+        return CameraSensor(scene, temporal=network, refine=refine)
     raise ValueError(f"unknown sensor mode: {mode}")
 
 
@@ -162,6 +169,7 @@ def simulate(
     sensor: Sensor | None = None,
     keep_maps: bool = True,
     model: str | Path | None = None,
+    device: str = "cpu",
     search: Search | None = None,
 ) -> Run:
     """Advance a fresh navigator and plant. The sensor may be a user-supplied adapter."""
@@ -171,7 +179,7 @@ def simulate(
     if stride < 1 or abs(stride * dt - sensor_period) > 1e-7:
         raise ValueError("sensor period must be a positive multiple of dt")
     if sensor is None:
-        sensor = make_sensor(scene, mode, seed, model)
+        sensor = make_sensor(scene, mode, seed, model, device=device)
     actor = Navigator(
         scene.grid, search.goal if search else scene.goal, scene.limits, policy, scene.mission
     )

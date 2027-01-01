@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzIgMzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBkMjgzMSIvPjxwYXRoIGQ9Ik02IDIyTDE0IDE0TDE4IDE4TDI2IDEwTTE3IDEwTDI2IDEwTDI2IDE5IiBzdHJva2U9IiM1ZGZmY2UiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="The aircraft starts with a search area. Watch a nadir camera pick out the centre circle, turn a pixel into a world coordinate and hand a new goal to a moving aircraft.">
@@ -9,8 +10,8 @@
 <title>How a drone finds a football pitch · BEV Flight</title>
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="alternate" hreflang="zh" href="index.html">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="site.css?v=1">
+<script src="site.js?v=1" defer></script>
 </head>
 <body><div class="page">
 <header>
@@ -35,7 +36,7 @@
 <button type="button" data-name="skyline" data-at="12" data-note="Compare the learned and ideal local observations. Overestimated roof heights push the learned route higher.">Climb or turn</button>
 <button type="button" data-name="river" data-at="6" data-note="A soft preference allows shortcuts. Toggle it to compare how the aircraft cuts corners and how long the flight takes.">River</button>
 </div>
-<div class="visor"><iframe id="replay" title="Flight replay" allowfullscreen></iframe>
+<div class="visor"><div id="loading" role="status" hidden><span id="pending"></span><a href="media/flight.mp4">Watch the 27 s film ↗</a></div><iframe id="replay" title="Flight replay" allowfullscreen></iframe>
 <noscript><a href="media/flight.mp4">Watch the 27-second demo</a></noscript></div>
 <figcaption><span id="notes"></span><div class="links"><a id="full" href="demos/zurich.html">Full replay &amp; plots ↗</a><a href="media/flight.mp4">27 s film ↗</a></div></figcaption>
 </figure>
@@ -122,6 +123,11 @@ avoid(d)  = w exp(−e)</div>
 python tools/search_city.py --out runs/zurich --lang en
 bevflight run --scene canal --mode two-stage --compare mission --lang en
 bevflight run --scene grove --mode visible --lang en</code></pre>
+<h3>Timing the two networks on Apple silicon</h3>
+<p>I warmed each backend once and rotated their order over three canal flights. The median time for both networks fell from 17.80 ms with two PyTorch CPU threads to 9.03 ms on MPS. The 95th percentile rose slightly from 18.24 to 18.58 ms. Total simulation time fell from 1.44 to 1.04 seconds, excluding model loading and HTML output. Projection, A* and flight dynamics still use CPU. <a href="https://github.com/JuliusJu572/bev-flight/blob/main/reports/devices.json">Flight timings</a></p>
+<pre><code>python -m pip install -e '.[vision]'
+bevflight run --scene canal --mode torch-bev --device auto --memory-gib 3 --lang en</code></pre>
+<p>For a short training check, add <code>--quick</code> to the temporal trainer. It removes its temporary clips after 16 updates at the default batch size. The MPS budget covers this process’s GPU allocator. <a href="https://github.com/JuliusJu572/bev-flight/blob/main/EXPERIMENTS.md#quick-gpu-check">Training commands</a></p>
 <p><a href="https://github.com/JuliusJu572/bev-flight">Repository</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/EXPERIMENTS.md">Training recipes</a> · <a href="https://github.com/JuliusJu572/bev-flight/tree/main/reports">Raw reports</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/DATA.md">Data credits</a></p>
 <h3>Data and further reading</h3>
 <p class="note">Zürich imagery, terrain, surface and vector derivatives come from the Federal Office of Topography swisstopo. Façades and canopies are approximate. Simulated cameras render the orthophoto over a single surface. ©swisstopo · <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">OGD</a></p>

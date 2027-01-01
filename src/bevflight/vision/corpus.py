@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from dataclasses import replace
 from math import cos, sin
 from pathlib import Path
@@ -117,12 +118,19 @@ def _job(task):
     return generate(*task)
 
 
-def prepare(root: Path, split: str, workers: int = 1):
+def prepare(root: Path, split: str, workers: int = 1, *, limit: int | None = None):
+    """Write just the requested prefix. Refuse to mix quick and full caches."""
+    if workers < 1 or (limit is not None and limit < 1):
+        raise ValueError("positive clip count and worker count required")
     count = SPLITS[split][1]
+    if limit is not None:
+        count = min(count, limit)
     folder = root / split
     folder.mkdir(parents=True, exist_ok=True)
     done = folder / "READY"
     if done.exists():
+        if len(open_split(root, split)[0]) != count:
+            raise ValueError(f"{split} cache has a different size. Choose a new --root.")
         return
     arrays = [
         np.lib.format.open_memmap(
@@ -130,9 +138,11 @@ def prepare(root: Path, split: str, workers: int = 1):
         )
         for key, (dtype, shape) in arrays_for(split).items()
     ]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    executor = ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext()
+    with executor as pool:
         jobs = ((split, i) for i in range(count))
-        for i, values in enumerate(pool.map(_job, jobs, chunksize=8)):
+        results = map(_job, jobs) if pool is None else pool.map(_job, jobs, chunksize=8)
+        for i, values in enumerate(results):
             for a, sample in zip(arrays, values, strict=True):
                 a[i] = sample
             if (i + 1) % 256 == 0 or i + 1 == count:

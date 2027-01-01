@@ -10,7 +10,7 @@ from pathlib import Path
 from .mission import Mission
 from .navigation import Policy
 from .report import write_replay, write_tables
-from .simulation import MODES, simulate
+from .simulation import MODES, TORCH_MODES, simulate
 from .world import load_scene, names
 
 
@@ -22,6 +22,18 @@ def parser():
     run.add_argument("--scene", default="river", help="built-in name or path to a scene JSON")
     run.add_argument("--mode", choices=MODES, default="visible")
     run.add_argument("--model", type=Path, help="local .onnx or .safetensors checkpoint")
+    run.add_argument(
+        "--device",
+        choices=("auto", "mps", "cuda", "cpu"),
+        default="auto",
+        help="PyTorch inference device for single, temporal and torch-bev",
+    )
+    run.add_argument(
+        "--memory-gib",
+        type=float,
+        default=3.0,
+        help="Apple MPS per-process allocator budget, in GiB",
+    )
     run.add_argument("--seed", type=int, default=7, help="noise generator seed")
     run.add_argument(
         "--sensor-period", type=float, default=1.0, help="seconds between observations"
@@ -59,12 +71,16 @@ def run_examples(args):
         scene = replace(scene, limits=replace(scene.limits, nominal=args.cruise))
     if args.mission:
         scene = replace(scene, mission=Mission.read(args.mission))
-    if args.model is not None and args.mode not in {"onnx", "single", "temporal", "two-stage"}:
-        raise ValueError("--model needs --mode onnx, two-stage, single or temporal")
-    if args.mode in ("single", "temporal"):
-        import torch
+    if args.model is not None and args.mode not in {"onnx", "two-stage", *TORCH_MODES}:
+        raise ValueError("--model needs a neural sensor mode")
+    device = "cpu"
+    if args.mode in TORCH_MODES:
+        from .vision.runtime import setup
 
-        torch.set_num_threads(min(4, torch.get_num_threads()))
+        device = setup(args.device, memory_gib=args.memory_gib)
+        print(f"PyTorch perception device={device}", flush=True)
+    elif args.device not in ("auto", "cpu"):
+        raise ValueError("for GPU perception select --mode torch-bev, temporal or single")
     policy = Policy(
         smooth_handoff=not args.raw_handoff,
         block_factor=args.block_factor,
@@ -72,7 +88,13 @@ def run_examples(args):
     )
     if args.compare == "sensor" and args.mode == "visible":
         raise ValueError("select a sensor such as --mode onnx to compare with visible")
-    options = dict(seed=args.seed, dt=args.dt, sensor_period=args.sensor_period, model=args.model)
+    options = dict(
+        seed=args.seed,
+        dt=args.dt,
+        sensor_period=args.sensor_period,
+        model=args.model,
+        device=device,
+    )
     first = simulate(scene, args.mode, policy=policy, **options)
     key = "raw" if args.raw_handoff else "smooth"
     title = {"handoff": key, "mission": "rules", "sensor": args.mode, "comfort": "steady"}.get(
@@ -109,6 +131,10 @@ def run_examples(args):
             print(run.detail)
     write_replay(folder / "replay.html", results, args.lang)
     print((folder / "replay.html").resolve().as_uri())
+    if device != "cpu":
+        from .vision.runtime import used_mib
+
+        print(f"{device} memory sample after flight {used_mib(device)} MiB")
     return 0 if args.allow_incomplete or first.status == "arrived" else 2
 
 

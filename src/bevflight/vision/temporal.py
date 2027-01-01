@@ -106,9 +106,19 @@ def load_temporal(path: str | Path, device: str = "cpu", frames: int = 3):
 
     @torch.inference_mode()
     def predict(rgb: np.ndarray, matrices: np.ndarray):
-        images = torch.as_tensor(rgb[-frames:], device=device, dtype=torch.float32)
-        poses = torch.as_tensor(matrices[-frames:], device=device, dtype=torch.float32)
-        logits, depth = model(images.permute(0, 1, 4, 2, 3)[None], poses[None])
+        # Work out the tiny 4 by 4 transforms before transferring data. One
+        # fixed shape keeps MPS from compiling separate cold-start graphs.
+        if frames == 3 and rgb.shape[1:] == (2, 64, 96, 3) and device != "cpu":
+            from .portable import inputs
+
+            feed = inputs(rgb[-3:], matrices[-3:])
+            images = torch.from_numpy(feed["rgb"]).to(device)
+            poses = torch.from_numpy(feed["relative"]).to(device)
+            logits, depth = model(images, poses, relative=True)
+        else:
+            images = torch.as_tensor(rgb[-frames:], device=device, dtype=torch.float32)
+            poses = torch.as_tensor(matrices[-frames:], device=device, dtype=torch.float32)
+            logits, depth = model(images.permute(0, 1, 4, 2, 3)[None], poses[None])
         label = logits[0].argmax(1)
         valid = label != SKY
         return (

@@ -6,6 +6,7 @@ import argparse
 import json
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
@@ -249,7 +250,31 @@ def main():
     parser.add_argument(
         "--limit", type=int, help="short local smoke test, first N clips of each source"
     )
-    train(parser.parse_args())
+    parser.add_argument(
+        "--quick",
+        action="store_true",
+        help="smoke-test the bundled model on 32 temporary clips, then remove temporary data",
+    )
+    args = parser.parse_args()
+    if not args.quick:
+        train(args)
+        return
+    if args.arch != "range-delta" or args.rollouts or args.limit or args.frames != 3:
+        parser.error("--quick expects the default architecture and three-frame sampling")
+    from .corpus import prepare
+    from .portable import ASSETS
+
+    if args.out == Path("runs/range"):
+        args.out = Path("runs/quick")
+    args.out.mkdir(parents=True, exist_ok=True)
+    args.init = args.init or ASSETS / "temporal.safetensors"
+    args.limit = 16
+    args.pre_epochs, args.temporal_epochs = 0, 1
+    with TemporaryDirectory(dir=args.out, prefix="clips-") as scratch:
+        args.root = Path(scratch)
+        for split in ("wide", "routes", "dev", "near_dev", "routes_dev"):
+            prepare(args.root, split, workers=1, limit=16 if split in ("wide", "routes") else 8)
+        train(args)
 
 
 if __name__ == "__main__":

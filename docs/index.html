@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzIgMzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBkMjgzMSIvPjxwYXRoIGQ9Ik02IDIyTDE0IDE0TDE4IDE4TDI2IDEwTTE3IDEwTDI2IDEwTDI2IDE5IiBzdHJva2U9IiM1ZGZmY2UiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="起飞时只给搜索范围。看下视相机如何从草地中认出中圈，如何把像素变成世界坐标，再看 A* 怎样把巡航路线平顺地接到新目标上。">
@@ -9,8 +10,8 @@
 <title>让飞机自己找到足球场 · BEV Flight</title>
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="alternate" hreflang="zh" href="index.html">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="site.css?v=1">
+<script src="site.js?v=1" defer></script>
 </head>
 <body><div class="page">
 <header>
@@ -35,7 +36,7 @@
 <button type="button" data-name="skyline" data-at="12" data-note="同一条长航线比较三帧感知和局部理想观测。网络把部分楼顶估高了，因而飞得更高。">升降与绕行</button>
 <button type="button" data-name="river" data-at="6" data-note="软约束允许离开河道。打开或关闭偏好，对比弯道切角和飞行用时。">沿河偏好</button>
 </div>
-<div class="visor"><iframe id="replay" title="飞行回放" allowfullscreen></iframe>
+<div class="visor"><div id="loading" role="status" hidden><span id="pending"></span><a href="media/flight.mp4">先看 27 秒视频 ↗</a></div><iframe id="replay" title="飞行回放" allowfullscreen></iframe>
 <noscript><a href="media/flight.mp4">观看 27 秒演示</a></noscript></div>
 <figcaption><span id="notes"></span><div class="links"><a id="full" href="demos/zurich.html">完整回放与曲线 ↗</a><a href="media/flight.mp4">27 秒视频 ↗</a></div></figcaption>
 </figure>
@@ -122,6 +123,11 @@ avoid(d)  = w exp(−e)</div>
 python tools/search_city.py --out runs/zurich --lang zh
 bevflight run --scene canal --mode two-stage --compare mission --lang zh
 bevflight run --scene grove --mode visible --lang zh</code></pre>
+<h3>在 Apple 芯片上加速双阶段推理</h3>
+<p>我在同一条运河航线上各预热一次，轮换顺序测了三轮。两段网络合计的中位耗时从双线程 PyTorch CPU 的 17.80 ms 降到 MPS 的 9.03 ms。第 95 百分位从 18.24 ms 略升至 18.58 ms。仿真整段从 1.44 s 缩至 1.04 s，未计入模型加载与网页生成。规划、反投影和动力学仍占用 CPU。 <a href="https://github.com/JuliusJu572/bev-flight/blob/main/reports/devices.json">逐次计时记录</a></p>
+<pre><code>python -m pip install -e '.[vision]'
+bevflight run --scene canal --mode torch-bev --device auto --memory-gib 3 --lang zh</code></pre>
+<p>想快速试训时，在训练命令中加 <code>--quick</code>。按默认批量更新 16 次，训练结束后自动清理临时片段。3 GiB 的预算仅用于当前进程的 MPS 分配。 <a href="https://github.com/JuliusJu572/bev-flight/blob/main/EXPERIMENTS.md#quick-gpu-check">短训命令</a></p>
 <p><a href="https://github.com/JuliusJu572/bev-flight">项目源码</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/EXPERIMENTS.md">训练与复现实验</a> · <a href="https://github.com/JuliusJu572/bev-flight/tree/main/reports">原始报告</a> · <a href="https://github.com/JuliusJu572/bev-flight/blob/main/DATA.md">数据与署名</a></p>
 <h3>数据与参考</h3>
 <p class="note">苏黎世影像、地形、地表与地图派生数据来自瑞士联邦地形局。实景中的楼立面与树冠由正射贴图和单层高度近似，演示中的相机视图由仿真生成。 ©swisstopo · <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">OGD</a></p>

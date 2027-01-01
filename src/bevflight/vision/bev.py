@@ -65,3 +65,22 @@ class Refiner:
         if output[0].shape[1] != len(Land):
             raise ValueError("unexpected BEV class count")
         return corrected(obs, output)
+
+
+def load_refiner(device="cpu", path=ASSETS / "bev.safetensors"):
+    """Same trained spatial correction and guard, with a PyTorch backend."""
+    import torch
+    from safetensors.torch import load_file
+
+    from .bev_model import BEVHead
+
+    net = BEVHead()
+    net.load_state_dict(load_file(str(path)))
+    net.to(device).eval()
+
+    @torch.inference_mode()
+    def refine(obs):
+        x = torch.from_numpy(features(obs)[None]).to(device)
+        return corrected(obs, tuple(y.cpu().numpy() for y in net(x)))
+
+    return refine

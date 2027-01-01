@@ -9,7 +9,11 @@ function show(button){
   select("notes").textContent=note;
   const address="demos/"+name+".html?lang="+(zh?"zh":"en");
   frame.title=button.textContent;
-  frame.src=address+"&compact&embed&at="+at+"&speed="+(name==="zurich"?2:4);
+  frame.dataset.demo=name+".html";
+  select("pending").textContent=(zh?"正在载入 · ":"Loading · ")+frame.title;
+  select("loading").hidden=false;
+  frame.setAttribute("aria-busy","true");
+  frame.src=address+"&v=1&compact&embed&at="+at+"&speed="+(name==="zurich"?2:4);
   select("full").href=address+"&at="+at;
   document.querySelectorAll("a[data-translation]").forEach(a=>a.href=a.dataset.translation+"?demo="+name);
 }
@@ -19,8 +23,13 @@ for(const button of cases)button.addEventListener("click",()=>{
 });
 window.addEventListener("message",ev=>{
  if(ev.source!==frame.contentWindow||(ev.origin!==location.origin&&location.protocol!=="file:")||!ev.data)return;
+ if(ev.data.demo!==frame.dataset.demo)return;
  const height=ev.data.bevHeight;
- if(Number.isFinite(height)&&height>=200&&height<2200)frame.style.height=(height+3)+"px";
+ if(Number.isFinite(height)&&height>=200&&height<2200){
+   frame.style.height=(height+3)+"px";
+   select("loading").hidden=true;
+   frame.setAttribute("aria-busy","false");
+ }
 });
 const activeCase=new URLSearchParams(location.search).get("demo");
 show(cases.find(b=>b.dataset.name===activeCase)||cases[0]);

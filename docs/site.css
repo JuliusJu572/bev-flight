@@ -26,6 +26,10 @@ h1{margin:12px 0;font-weight:720;line-height:1.15;font-size:clamp(36px,4.7vw,65p
 .switch button{line-height:1.2;font-size:14px;font-weight:570;color:#36535b;border:1px solid var(--line);padding:10px 15px;border-radius:40px;background:#fff;transition:background .15s}
 .switch button:hover{border-color:#4e8d80}
 .switch button[aria-pressed=true]{border-color:var(--night);background:var(--night);color:#fff}
+.visor{position:relative}
+#loading:not([hidden]){position:absolute;inset:13px 15px 12px;z-index:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;padding-top:clamp(65px,14vw,180px);gap:15px;text-align:center;background:linear-gradient(#0d2630e6,#0d2630ab),url('media/poster.jpg') 50% 40%/cover;color:#fff}
+#pending{font-size:clamp(17px,2.3vw,25px);font-weight:700}
+#loading a{color:#99f7de;font-size:15px;border-bottom:1px solid}
 .visor{background:#e4eae6;border-radius:19px;padding:13px 15px 12px;border:1px solid var(--line)}
 iframe{width:100%;border:0;display:block;border-radius:10px;height:720px;background:transparent}
 figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.65;color:var(--sub);font-size:14px;padding:13px 3px 0}

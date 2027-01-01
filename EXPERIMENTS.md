@@ -74,6 +74,27 @@ The [stage-two report](reports/bev.json) compares 24,910 observed cells from 140
 
 The [export check](reports/export.json) tested one, two and three frames over 12 clips each. Missing frames use zero projection matrices. No class mismatches occurred on the sample. Median CPU time for one complete image-model call on this host with a single ONNX Runtime thread was 31.2 ms. This excludes rendering, BEV projection, planning and control. The 149,311-parameter image graph is 800,116 bytes, and the 27,156-parameter BEV graph is 113,544 bytes. The separate urban detector is larger and uses a different domain.
 
+## Quick GPU check
+
+Use the bundled weights to fly first. For a small training check, the quick preset generates only the first 16 clips of each training source and 8 clips of each of three development splits in a temporary folder. It fine-tunes the supplied temporal model for one epoch, skipping pretraining. At batch size two this is 16 optimizer updates. The scratch folder is removed on normal exit, including when Python raises an exception. Outputs go to `runs/quick` by default. These checks do not replace the published evaluation.
+
+```bash
+python -m pip install -e '.[vision,onnx]'
+bevflight run --scene canal --mode torch-bev --device auto --memory-gib 3
+python tools/benchmark_devices.py --device auto --repeats 3
+python -m bevflight.vision.train_range --quick --device auto --memory-gib 3 --batch 2 --threads 2 --lr-factor 0.1 --noisy
+```
+
+The [M4 measurements](reports/devices.json) cover two cameras, up to three frames, and the two trained networks on the same canal mission. One warm-up flight per backend was discarded. The order rotates over three measured flights. Each reached the goal at simulated time 49.4 s with 50 updates and 10 replans. The table gives medians across flights of the within-flight percentiles. Inference includes tensor transfers, host readback and the BEV correction guard. Wall time includes rendering the input, inverse projection, planning, the simulated plant and memory sampling. It excludes imports, checkpoint loading and writing the replay.
+
+| Backend | Inference p50 | Inference p95 | Wall time | Largest MPS sample |
+| --- | ---: | ---: | ---: | ---: |
+| ONNX Runtime, one CPU thread | 31.24 ms | 33.48 ms | 2.14 s | — |
+| PyTorch, two CPU threads | 17.80 ms | 18.24 ms | 1.44 s | — |
+| PyTorch, MPS | 9.03 ms | 18.58 ms | 1.04 s | 124 MiB |
+
+Median PyTorch inference sped up by 1.97× on MPS. The 95th percentile was slightly higher. The sampled driver allocation is not a continuous high-water measurement or the total memory used by the machine. In the CLI, `single`, `temporal` and `torch-bev` use PyTorch. The last of these runs both networks. The traditional `two-stage` mode uses ONNX Runtime on CPU. With `--device auto` the PyTorch CLI prefers MPS, then CUDA, then CPU. Use `--device mps` to require the Apple GPU. CPU handles A*, the geometry and the flight dynamics in every mode.
+
 ## Rebuild the checkpoints
 
 No training is required to use the demos. The full recipe uses roughly 16 GiB of disposable synthetic data. A small check may limit the number of training clips via `--limit`, which shortens optimization but does not shrink pre-generated splits. On Apple GPUs the trainer can use `--device mps --memory-gib 3 --batch 2 --frames 3`. That is a per-process allocator limit, not a cap on total system memory. The fixed three-frame settings avoided growth observed with changing sequence lengths. GPU runs may vary slightly by library version and hardware.

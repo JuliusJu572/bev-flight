@@ -145,7 +145,7 @@ function positionControls(){
   txt("downLabel",pick("02   DOWN","02   下视"));
   $("front").setAttribute("aria-label",label("front"));
   $("down").setAttribute("aria-label",label("down"));
-  const learned=["onnx","temporal","single","two-stage"].includes(run.mode);
+  const learned=["onnx","temporal","single","two-stage","torch-bev"].includes(run.mode);
   txt("source",feedMode==="pov"?pick("3D from pose · full scene","位姿重建 · 全场景示意"):
     feedMode==="rgb"?(learned?pick("Camera input","模型输入"):pick("Rendered RGB","仿真相机画面")):
     (learned?pick("Model prediction","模型预测"):pick("Synthetic labels","仿真真值")));

@@ -47,6 +47,17 @@ python tools/search_city.py --query 'soccer field' --lang en --out runs/zurich
 
 The last command takes a search area and a phrase. The pitch coordinates and reference mask are absent from the detector inputs. The local model also accepts woodland. The optional [YOLO-World adapter](DATA.md#optional-open-vocabulary-detector) takes user-supplied weights. School prompts are experimental. The original natural-language mission layer remains future work.
 
+### Accelerate both perception stages
+
+```bash
+python -m pip install -e '.[vision]'
+bevflight run --scene canal --mode torch-bev --device auto --memory-gib 3 --out runs/accelerated
+```
+
+Auto selects MPS on Apple silicon, CUDA when available elsewhere, and CPU otherwise. The 3 GiB budget limits the MPS allocator in this process. Geometry and planning stay on CPU. In a [canal benchmark on an M4](reports/devices.json), median PyTorch inference time for the two networks fell from 17.80 ms on two CPU threads to 9.03 ms on MPS. The warmed simulation took 1.44 s and 1.04 s respectively, excluding model loading and HTML generation.
+
+To try a short training pass, run `python -m bevflight.vision.train_range --quick --device auto --noisy --lr-factor 0.1`. This makes 16 updates from 32 training clips by default, writes separate checkpoints to `runs/quick` and removes the scratch dataset. [How the timing and training checks work](EXPERIMENTS.md#quick-gpu-check)
+
 ## How it fits together
 
 1. **Observe.** The [camera rig](src/bevflight/vision/camera.py) renders two views. A shared [multiscale encoder](src/bevflight/vision/range_model.py) uses gated attention. [Pose-aware fusion](src/bevflight/vision/temporal.py) warps prior features with predicted depth. A gated delta update combines evidence.

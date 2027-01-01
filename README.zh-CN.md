@@ -44,6 +44,17 @@ python tools/search_city.py --query '寻找林地' --region 282.5 912.5 302.5 30
 
 城市搜索只给扫描范围与短目标词。球场中心和参考掩码没有进入检测器。演示采用独立训练的城市语义模型、仿真测距和中圈标线核验。也可以接入 [YOLO-World](DATA.md#optional-open-vocabulary-detector)。学校仅提供词汇入口，尚未验证识别成功。完整句子的语言理解与多目标组合留作后续工作。
 
+### 在 Mac 上用 GPU 跑一次
+
+```bash
+python -m pip install -e '.[vision]'
+bevflight run --scene canal --mode torch-bev --device auto --memory-gib 3 --lang zh --out runs/accelerated
+```
+
+`torch-bev` 用 PyTorch 跑双阶段感知。自动选择设备时，Apple 芯片优先用 MPS，也可以指定 `--device mps`。规划和几何运算仍在 CPU 上。默认 3 GiB 仅限制当前进程的 MPS 分配。在一台 M4 上，[运河任务实测](reports/devices.json)两段推理的中位耗时由双线程 PyTorch CPU 的 17.80 ms 降到 MPS 的 9.03 ms。整条仿真从 1.44 s 缩至 1.04 s，未计入载入模型和生成回放。
+
+若只想试训练，运行 `python -m bevflight.vision.train_range --quick --device auto --noisy --lr-factor 0.1`。默认用 32 个训练片段做 16 次更新，结束自动删除临时样本。输出在 `runs/quick`，不会覆盖演示权重。[完整实验说明](EXPERIMENTS.md#quick-gpu-check)
+
 ## 设计取舍
 
 - **感知**　前视与下视各取三帧。共享四尺度视觉编码器，用门控注意力、位姿对齐和门控差分记忆融合历史，预测语义与光轴深度。第二段网络只读取反投影后的预测证据。两个合成场景 ONNX 图合计 913,660 字节。
