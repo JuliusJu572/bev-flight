@@ -2,7 +2,7 @@
 let traceMode="cruising";
 const traceColours=["#00705b","#9050a6","#c46038"];
 function telemetryControls(){
- segments("traceTabs",["cruising","velocity","acceleration","jerk","effort"],traceMode,k=>{
+ segments("traceTabs",["cruising","yawTrace","velocity","acceleration","jerk","effort"],traceMode,k=>{
    traceMode=k;telemetryControls();plotTrace()
  });
  $("telemetry").setAttribute("aria-label",label(traceMode));
@@ -11,15 +11,22 @@ function plotTrace(){
  if(!$("telemetry").clientWidth)return;
  const {ctx:c,w,h}=prepare($("telemetry")),m=run.metrics,yData=run.dynamics;
  const x0=38,x1=w-16,y0=8,y1=h-25;
- const series=[],units={velocity:"m/s",acceleration:"m/s²",jerk:"m/s³",cruising:"m/s",effort:""};
+ const series=[],units={yawTrace:"°",velocity:"m/s",acceleration:"m/s²",jerk:"m/s³",cruising:"m/s",effort:""};
  const field=traceMode==="effort"?r=>r.dynamics.map(t=>t[9]):r=>r.dynamics.map(t=>Math.hypot(t[0],t[1]));
  const cruise=traceMode==="cruising";
  let horizon=end;
- if(cruise||traceMode==="effort"){
-   const other=DATA.runs[1-index];
+ if(traceMode==="yawTrace"){
+   let h=0;
+   const values=run.ticks.map((a,i)=>{
+     if(i){const delta=a[4]-run.ticks[i-1][4];h+=Math.atan2(Math.sin(delta),Math.cos(delta))*180/Math.PI}
+     return h
+   });
+   series.push({name:pick("Yaw from start","相对初始航向"),r:run,v:values,c:traceColours[0]})
+ }else if(cruise||traceMode==="effort"){
    series.push({name:run.id==="main"?label(traceMode):label(run.id),r:run,v:field(run),c:traceColours[0]});
-   if(other){
-     series.push({name:label(other.id),r:other,v:field(other),c:traceColours[1]});horizon=Math.max(horizon,other.ticks.at(-1)[0])
+   for(const other of DATA.runs){
+     if(other===run)continue;
+     series.push({name:label(other.id),r:other,v:field(other),c:traceColours[series.length%3]});horizon=Math.max(horizon,other.ticks.at(-1)[0])
    }
  }else{
    const col={velocity:0,acceleration:3,jerk:6}[traceMode];
@@ -60,7 +67,10 @@ function plotTrace(){
  }
  while(legend.children.length>series.length)legend.lastChild.remove();
  path(c,[[x(clock),y0-3],[x(clock),y1+3]],"#172c36",1.1);
- txt("traceSummary",cruise?pick("Target ","目标 ")+format(m.cruise_target_mps)+" m/s · "+pick("In band ","巡航带内 ")+(m.cruise_share==null?"—":format(m.cruise_share*100)+"%")+" · "+pick("Reversals ","反转 ")+m.speed_reversals:
+ if(traceMode==="yawTrace"){
+    const turn=series[0].v.reduce((s,v,i,a)=>s+(i?Math.abs(v-a[i-1]):0),0);
+    txt("traceSummary",pick("Total turn ","累计转角 ")+format(turn,0)+"° · "+pick("Replans ","重规划 ")+m.replans)
+ }else txt("traceSummary",cruise?pick("Target ","目标 ")+format(m.cruise_target_mps)+" m/s · "+pick("In band ","巡航带内 ")+(m.cruise_share==null?"—":format(m.cruise_share*100)+"%")+" · "+pick("Reversals ","反转 ")+m.speed_reversals:
     pick("Comfort proxy · RMS ","舒适度代价 · RMS ")+format(m.comfort_rms,3)+"  /  P95 "+format(m.comfort_p95,3));
  $("telemetry").onclick=ev=>seek((ev.offsetX-x0)*horizon/(x1-x0));
 }

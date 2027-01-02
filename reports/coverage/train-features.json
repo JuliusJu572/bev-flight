@@ -1,0 +1,554 @@
+{
+  "design": {
+    "fit": [
+      "2677-1250",
+      "2678-1250",
+      "2679-1248",
+      "2686-1251",
+      "2680-1250",
+      "2681-1248",
+      "2683-1246",
+      "2681-1247",
+      "2683-1252",
+      "2677-1249",
+      "2678-1249",
+      "2680-1249",
+      "2681-1249",
+      "2682-1245",
+      "2683-1245",
+      "2684-1252"
+    ],
+    "dev": [
+      "2682-1248",
+      "2684-1248",
+      "2685-1252"
+    ],
+    "views": [
+      "clean",
+      "dim",
+      "bright"
+    ],
+    "patrol_channels": 37,
+    "features": 44,
+    "classes": [
+      "other",
+      "building",
+      "tree",
+      "water",
+      "road",
+      "field"
+    ],
+    "water_types": [
+      "river",
+      "lake",
+      "pool"
+    ],
+    "cover": [
+      "street",
+      "flowing",
+      "still",
+      "basin",
+      "path",
+      "woodland",
+      "roof"
+    ],
+    "acquisition": "Six survey strips at a 20 m/s set point. A prior with no commands or supplied target locations.",
+    "evaluation": "Only locations outside both splits. The 55 tiles have already been used in other studies and are not a fresh geographic holdout."
+  },
+  "inputs": {
+    "2677-1249": {
+      "source": "sweeps/guarded/20",
+      "rgb": "5ee1dc45d2141052cb184c5d1c866640fbc96f968c72b604597df2dd259b60de",
+      "returns": "90aa4dd476bd5790a87d81848fba089db042d191a007fa5daa245b4e203a1f90",
+      "fraction": "ab730a748a1cd2852aad2cfd1858c94095eb5070c47a386ddf94eb9f3ffa1335",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 38939,
+      "counts": [
+        21144,
+        5582,
+        10493,
+        23,
+        1697,
+        0
+      ],
+      "water": [
+        0,
+        17,
+        6
+      ],
+      "file": "293905020f9a61af0ad53b34f3fb3a3577ca3dd7862b5feda09c92ddcf3669fd"
+    },
+    "2677-1250": {
+      "source": "sweeps/guarded/20",
+      "rgb": "4413960ff7123a206cd5816af1acfa7f60760d966f6ce99b64232057785de1b0",
+      "returns": "c04a0f4dc450b572f736c3d1ac10ca2bef73621c4d96c1435f5c0d751e12a16f",
+      "fraction": "73e191459ceedf2766d84b8f01332ce5701b50fac3304f11b61cbb3e7ff60be6",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39522,
+      "counts": [
+        13066,
+        9625,
+        8272,
+        2485,
+        3718,
+        2356
+      ],
+      "water": [
+        2427,
+        46,
+        12
+      ],
+      "file": "2c702ada1ba642bbe838165611bfcd1169c3d9d010e8f26a19c2a126e104ea81"
+    },
+    "2678-1249": {
+      "source": "sweeps/guarded/20",
+      "rgb": "c5b8bcc45384ac355fc72d2795701cc2fc8fd21ecf1b00a9c479264af682d92a",
+      "returns": "0541c340f3ab522d91f6a1c4441d243e81aa55f136859710be30bf1e5c094277",
+      "fraction": "cc239dfd1ed22f15088f8f120af7572545426da738e8f13aaa83926c2e14c9aa",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39345,
+      "counts": [
+        10984,
+        15093,
+        8641,
+        5,
+        4490,
+        132
+      ],
+      "water": [
+        0,
+        0,
+        5
+      ],
+      "file": "d3bd7060d054d5c14a231a497c5776cc1fb2c3cd7b986b9304ae81e7fa2859bd"
+    },
+    "2678-1250": {
+      "source": "sweeps/guarded/20",
+      "rgb": "3cbf83356960a46f5c78d760cb29737b65b56c243a82cd70d61adb2605dda6f0",
+      "returns": "204e6b4d3cc455ed8425707949f3a2085a39cbfd56e42bd197181d7a105310e7",
+      "fraction": "0a075741cebc381505f20fb802a47e7bd96fdc11a2423332aef3c28e954c04b5",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39476,
+      "counts": [
+        13169,
+        5180,
+        11228,
+        5184,
+        3577,
+        1138
+      ],
+      "water": [
+        3190,
+        0,
+        1994
+      ],
+      "file": "97105e87981644784a2bd13750bfab0684c60abed418ff720b49f9d0a5d16cac"
+    },
+    "2679-1248": {
+      "source": "sweeps/guarded/20",
+      "rgb": "e09ba7094532ea287bd18a42595f54d5d7b54ed2da64cd4d2989a729fc4cdef6",
+      "returns": "14a58408f24ee334f0a88273cff171f6a41a28ed07220e6a42a4a302e049f676",
+      "fraction": "1d7fbdda17c3fce933a1bfc93810d098291f1b6f9fe06fe3c0602de2059fed70",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39233,
+      "counts": [
+        8338,
+        17297,
+        9495,
+        7,
+        3578,
+        518
+      ],
+      "water": [
+        0,
+        0,
+        7
+      ],
+      "file": "4b43cfb6ca8a154617e70f8ac51faad32a7b1c41abb9629d0126953c55f3012c"
+    },
+    "2680-1249": {
+      "source": "sweeps/guarded/20",
+      "rgb": "4554e3c312b25fd2ab3c7d1c96ef913fd8b9179b2c85fe7fd3d8ad2c95f83192",
+      "returns": "0e085bbdeafc50d046444b93ebc083ca18a4109694da315286b944f9fc77dee8",
+      "fraction": "32c760ec2b2c32a32535cd964ea5e465e6c58e585264d35ced7ec5fb9bf5120f",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39492,
+      "counts": [
+        15189,
+        11013,
+        7901,
+        2090,
+        3091,
+        208
+      ],
+      "water": [
+        1720,
+        0,
+        370
+      ],
+      "file": "b0084c7879573c31f4265f83f2cf4b9d5302d83414f9473a0bf1f6bf172cd28c"
+    },
+    "2680-1250": {
+      "source": "sweeps/guarded/20",
+      "rgb": "3ec440b22f6e1776745e97f9a6813e3d1c9779ed13cdc6f19514e22055edf6bc",
+      "returns": "76c0d0ce8d48572509b5267db35b0ab71b9b5ef1f9767d91e9d4cb4988b2dfc0",
+      "fraction": "20947fa5ed1049609b2374fdf9a2d0b4338ff54b197422eb0463d0d3a6f14587",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 33335,
+      "counts": [
+        7448,
+        10937,
+        10800,
+        1059,
+        2517,
+        574
+      ],
+      "water": [
+        1042,
+        0,
+        17
+      ],
+      "file": "40dc2f58d230ee536e8181aab28cb0fac96c4a2773830a99b6e5c58050c910c1"
+    },
+    "2681-1247": {
+      "source": "sweeps/guarded/20",
+      "rgb": "079a378e457c727694d88a26e4c11910368877f3b91af55d460121cd66f62170",
+      "returns": "333f812208c3ff27cc6c1d4d7a0cb5f7401c8bdf02d8e149b6e308e1703f367a",
+      "fraction": "e870dab6aa3efa997ea13e3627dd2e766149c207deeb4ba73f64a1ad0f37c2af",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 38814,
+      "counts": [
+        3754,
+        21603,
+        8870,
+        17,
+        4570,
+        0
+      ],
+      "water": [
+        0,
+        0,
+        17
+      ],
+      "file": "dc9d1da6741aed5110d4e010e5825508a3c148994f2f2f63a819a3752ae45f3f"
+    },
+    "2681-1248": {
+      "source": "sweeps/guarded/20",
+      "rgb": "1fdac9aec0828e15f998a77ca302669c2a452ecc3c114c278efdcd48abb93604",
+      "returns": "2efa2e2779adc80cb983d74c989cb56e480578a863049583029f5f728de54f12",
+      "fraction": "56529d919eab0e84338095b37af7ae822e9a3ace5ce4802c9e78f0c6cabb79ed",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39344,
+      "counts": [
+        13456,
+        13661,
+        9608,
+        41,
+        2578,
+        0
+      ],
+      "water": [
+        0,
+        0,
+        41
+      ],
+      "file": "13e669ef63b0a750509327a0a066b86efe896b1d84785bfc44de88c684b681ce"
+    },
+    "2681-1249": {
+      "source": "sweeps/guarded/20",
+      "rgb": "66bc7ebe3eabc3554f49d9e90653e7d694f3b2e7cad3e23a1b522baae767eedf",
+      "returns": "c79585915f20d7d19f681cec031670403e9466053575296d0d31bc31df1a125a",
+      "fraction": "a8c703ac60bdf036640f5fac8e593c23ede6151f808c9f7398f7525e23b01b71",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39125,
+      "counts": [
+        6234,
+        17628,
+        9182,
+        2423,
+        3658,
+        0
+      ],
+      "water": [
+        2401,
+        0,
+        22
+      ],
+      "file": "3d760f752e1c636f809773ef7a4d7ef278c8b64b3ceecf5db0f5fd988d5d0226"
+    },
+    "2682-1245": {
+      "source": "sweeps/guarded/20",
+      "rgb": "d768256816ccdeec3f883172d3d1efe740cbf4edc1b0b9a5e416929ddd90eedc",
+      "returns": "31d847b535cb232dcb3cfbebeec04519640c167090ab0bde44daf92c5083f581",
+      "fraction": "b2d34ea2e578dc161ef6ab0766b4b8cb304637b59c583c0f53c1fa92ff7819cc",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39279,
+      "counts": [
+        5604,
+        10895,
+        15899,
+        4102,
+        2779,
+        0
+      ],
+      "water": [
+        741,
+        3306,
+        55
+      ],
+      "file": "37879281cdaf81cdf5755e5d107993694fd2521d98f8088adc6e3b9ed8f88422"
+    },
+    "2682-1248": {
+      "source": "sweeps/guarded/20",
+      "rgb": "ad6194edd055818b7ff9e4640dcbf96aaa598ad1c651ce12ae96d6bad0baa958",
+      "returns": "caaf7dcc7b9c7bed54550aa654edf8e1ff075eb99068d23ee65b98c19d098b75",
+      "fraction": "046f18fb8d0e057227c579c4e82152d262d5accadf9901dafcf7ff65a32a6e0a",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 38962,
+      "counts": [
+        7499,
+        19010,
+        7522,
+        1877,
+        3054,
+        0
+      ],
+      "water": [
+        1865,
+        0,
+        12
+      ],
+      "file": "8b77791d4cd68c9623fb931b44fbb1f785ae2773d189e5be7ac6fc204d2ee094"
+    },
+    "2683-1245": {
+      "source": "sweeps/guarded/20",
+      "rgb": "646c72f53c3f295c6ca9177b7b1ad55b3733172e07620acf7ac145e3d23fd8fa",
+      "returns": "5f5977064021b1e6bb10bb790f0d1286290e4337fc4d14b885b1fee736e28ad7",
+      "fraction": "ec77da1cb570c997d884523b1405be811b356d6ae342d062c7f1dc3372d67b2a",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39865,
+      "counts": [
+        474,
+        908,
+        1625,
+        36645,
+        213,
+        0
+      ],
+      "water": [
+        0,
+        36645,
+        0
+      ],
+      "file": "a2b9a2f3ea7b33f29c6f06a05d92b5245e8b708573e8251a66d928c489c28a0a"
+    },
+    "2683-1246": {
+      "source": "sweeps/guarded/20",
+      "rgb": "43b0657bf278c75c1c5da41aa8145aa189ec7a0dea040c7cc667aa5147e2fc42",
+      "returns": "0e5972fdaee64e9c1c976e723a6753eb059be32506edc3bf105ad749b67e5e0d",
+      "fraction": "3cc7236b6210571e22dbb72dd477d0820ac43cbf435ad34e21e4e0dc4f1b5a4a",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39413,
+      "counts": [
+        2144,
+        9538,
+        4967,
+        20312,
+        2452,
+        0
+      ],
+      "water": [
+        1325,
+        18985,
+        2
+      ],
+      "file": "33d042788190f71920d3a634b3b745c5d954ed40a6c3ddec8458dc8398cc9ba8"
+    },
+    "2683-1252": {
+      "source": "sweeps/guarded/20",
+      "rgb": "d098dcad147d907eb0d367ac9aa9d81c830b022d6935f3c32e1fd7183b80991f",
+      "returns": "7de54d27e94f8c5343b38c1fc22f31e71760a5c8c88e27ee83c340173e501091",
+      "fraction": "cf00e64da696765b32f7cd0f9a6177c1c4769448e14363b719fe720a2ba59ba8",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39176,
+      "counts": [
+        9194,
+        15207,
+        10721,
+        25,
+        4029,
+        0
+      ],
+      "water": [
+        0,
+        14,
+        11
+      ],
+      "file": "89ceeb704d1d8c19f0ca87c07e99fad65d6d3d374656ee87fbecca561904428f"
+    },
+    "2684-1248": {
+      "source": "sweeps/guarded/20",
+      "rgb": "7c3fda8cba21ec34cc81057e2fbd0d42c520f2b30bb17ac08bfb80f3d407d1ec",
+      "returns": "fbe0da27f1e12f4c8d488ca25a1a8bce93aa6b34356070786877c998a07e567b",
+      "fraction": "2823217281cac4badacb60aca625a76859d2f3cb663cd40839a6fd5538552c52",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 26865,
+      "counts": [
+        3301,
+        11346,
+        10716,
+        34,
+        1468,
+        0
+      ],
+      "water": [
+        0,
+        0,
+        34
+      ],
+      "file": "91a8a5bd28da7d528b5ed15a66e9fb408d732a5cf6c898ae2c56d70842c2c420"
+    },
+    "2684-1252": {
+      "source": "sweeps/guarded/20",
+      "rgb": "a959cfbb15d26895f7de703a548b4ecdc282b504f5f8bc5a37783e6de880fcea",
+      "returns": "eea6d6d15b853cea451f5b7672ee1152eb86e12a315275be75c3e49b9cd7e905",
+      "fraction": "4a07fc6ddea4d155b8eaf5664c7583831f436109fff9a63562f377eec2f7023e",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39308,
+      "counts": [
+        11423,
+        14423,
+        9057,
+        702,
+        3703,
+        0
+      ],
+      "water": [
+        0,
+        648,
+        54
+      ],
+      "file": "5e4a72600d8a307226fd5b00c09d2112eba24f1956cc74026cf9077d9ceaed0a"
+    },
+    "2685-1252": {
+      "source": "sweeps/guarded/20",
+      "rgb": "c025b173fc7c5167fa524cf1388f2f1c089f759d4e97aca73f7f7573b42db9e9",
+      "returns": "2b27677c4872fd30b0f5d89bb013ff275fa6acfdd41f6d22047411284929de3c",
+      "fraction": "bcf018aeac88034a1ce86f1f6b89a728d9c2c50938c6255ee8d497d2fb57ff1c",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39533,
+      "counts": [
+        15384,
+        5919,
+        13592,
+        1039,
+        3214,
+        385
+      ],
+      "water": [
+        602,
+        67,
+        370
+      ],
+      "file": "d7cb30970e85bad3b5ac91ac3ae15e7dae85c5f8dd1a7a9ac085905b369d962c"
+    },
+    "2686-1251": {
+      "source": "sweeps/guarded/20",
+      "rgb": "6b219808d82f93a3ccefebbf279845aac1550bd74fe06e75555a247abc5679cb",
+      "returns": "051e3b0f6355d97cf0bab0865a9edfe8f89a3d7c806d6c72fffaf20b1d7260a3",
+      "fraction": "20776094b0606a113fb60cabb9fd88718ce515bce62281291eb2c7703554d389",
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "observed": 39383,
+      "counts": [
+        10043,
+        11131,
+        12309,
+        1181,
+        4719,
+        0
+      ],
+      "water": [
+        1060,
+        117,
+        4
+      ],
+      "file": "b01620d2cd7e07197a5d305acfacef67da8a358cab0d512faf8ae909e6c589d3"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "mode": "context",
+  "fit": [
+    "2677-1250",
+    "2678-1250",
+    "2679-1248",
+    "2686-1251",
+    "2680-1250",
+    "2681-1248",
+    "2683-1246",
+    "2681-1247",
+    "2683-1252",
+    "2677-1249",
+    "2678-1249",
+    "2680-1249",
+    "2681-1249",
+    "2682-1245",
+    "2683-1245",
+    "2684-1252"
+  ],
+  "dev": [
+    "2682-1248",
+    "2684-1248",
+    "2685-1252"
+  ],
+  "views": [
+    "clean",
+    "dim",
+    "bright"
+  ],
+  "seed": 618031,
+  "sample_groups": [
+    17,
+    15,
+    64
+  ],
+  "labels": [
+    "land",
+    "river",
+    "lake",
+    "pool"
+  ],
+  "counts": [
+    546748,
+    13906,
+    59778,
+    2617
+  ],
+  "calibration": {
+    "temperature": 1.443379154547418,
+    "raw": 0.03382215015466947,
+    "nll": 0.02842636943912538
+  },
+  "epoch": 11,
+  "onnx_sha256": "6d82b418bfe1fb535f0dd14f2604191312f4326fab90e112ab15748f8be90747",
+  "onnx_bytes": 457718,
+  "weights_sha256": "464829a9a92efa766121ba194c5eacd0d52025944e0e117b82380ede9cc7e589",
+  "parent": "3f987ad348e7729b8c737a6464d5aca069fcadebc6a935a60c7a7231ae4b0cf0",
+  "parameters": 7236,
+  "graph_elements": 101146,
+  "max_error": [
+    2.3245811462402344e-06,
+    1.430511474609375e-06
+  ],
+  "flips": [
+    0,
+    0
+  ],
+  "selection": "Mean river, lake and pool IoU against all observed dev cells, including land false positives. Context uses all three exposures.",
+  "sampling": "Rotate evenly through the three water types. Pixels draws uniformly over all class cells. Objects and context select a within-tile component uniformly, then select a cell. Three uniform and five targeted crops per step.",
+  "caveat": "Development follow-up after examining the earlier 55-tile results. The supervised sources may share geographic provenance."
+}

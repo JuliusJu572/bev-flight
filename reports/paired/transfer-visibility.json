@@ -1,0 +1,6412 @@
+{
+  "split": "transfer",
+  "meaning": {
+    "pixels": "Visible first-surface pixels in reference images, front then down",
+    "boxes": "Whole-frame detections for the broad requested class. Includes boxes on unrelated objects.",
+    "in_search": "Reference pixel projects inside the forward region with a simulated range observation",
+    "windows": "Eligible shutter times with three positions 3 m apart within five seconds and sufficient initial travel",
+    "direct": "Some target pixel in every pose, possibly different targets",
+    "visible": "Same true 5 m cell, ignoring registration error and the required agreement in Z",
+    "broad": "Same cell in the normal search sector",
+    "range": "Same cell in the search sector with a current return in each of three poses",
+    "extended": "Same cell with returns under a wider angular gate",
+    "boxed": "Like range, also inside a broad cue box in one or more poses",
+    "repeated": "Like range, inside a broad cue box at all three poses",
+    "either": "Like range, including at least one sparse depth sample"
+  },
+  "groups": {
+    "building": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "either": 24,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24,
+      "repeated": 23
+    },
+    "tree": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "repeated": 24,
+      "either": 24,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24
+    },
+    "road": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "either": 24,
+      "boxed": 20,
+      "repeated": 20,
+      "any_box": 21,
+      "any_in_search": 24,
+      "any_supported": 21
+    },
+    "water": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "either": 24,
+      "any_in_search": 24,
+      "any_box": 5,
+      "boxed": 2,
+      "repeated": 1,
+      "any_supported": 2
+    },
+    "sequence": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "repeated": 23,
+      "either": 24,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24
+    },
+    "four_turns": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "either": 24,
+      "repeated": 23,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24
+    },
+    "absent": {
+      "n": 24,
+      "direct": 8,
+      "visible": 5,
+      "any_box": 4
+    }
+  },
+  "rows": {
+    "new_building-01": {
+      "frames": 33,
+      "tile": "2675-1248",
+      "cue": "building",
+      "pixels": [
+        8805,
+        58080
+      ],
+      "in_search": [
+        5395,
+        7050
+      ],
+      "boxes": [
+        2,
+        4
+      ],
+      "supported": [
+        144,
+        0
+      ],
+      "views_with_pixels": [
+        15,
+        19
+      ],
+      "views_with_boxes": [
+        2,
+        2
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 14,
+        "range": 14,
+        "extended": 28,
+        "boxed": 12,
+        "either": 13
+      }
+    },
+    "new_building-02": {
+      "frames": 29,
+      "tile": "2689-1246",
+      "cue": "building",
+      "pixels": [
+        48243,
+        103853
+      ],
+      "in_search": [
+        30353,
+        30883
+      ],
+      "boxes": [
+        73,
+        3
+      ],
+      "supported": [
+        4725,
+        23
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        25,
+        3
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 13,
+        "either": 24
+      }
+    },
+    "new_building-03": {
+      "frames": 28,
+      "tile": "2681-1243",
+      "cue": "building",
+      "pixels": [
+        68843,
+        122580
+      ],
+      "in_search": [
+        45796,
+        45051
+      ],
+      "boxes": [
+        85,
+        18
+      ],
+      "supported": [
+        22172,
+        22521
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        28,
+        13
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 21,
+        "repeated": 20,
+        "either": 21
+      }
+    },
+    "new_building-04": {
+      "frames": 29,
+      "tile": "2686-1247",
+      "cue": "building",
+      "pixels": [
+        10151,
+        24236
+      ],
+      "in_search": [
+        5764,
+        6455
+      ],
+      "boxes": [
+        21,
+        27
+      ],
+      "supported": [
+        821,
+        1313
+      ],
+      "views_with_pixels": [
+        24,
+        29
+      ],
+      "views_with_boxes": [
+        13,
+        20
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 9,
+        "either": 24
+      }
+    },
+    "new_building-05": {
+      "frames": 28,
+      "tile": "2674-1249",
+      "cue": "building",
+      "pixels": [
+        67755,
+        101262
+      ],
+      "in_search": [
+        50618,
+        44337
+      ],
+      "boxes": [
+        125,
+        28
+      ],
+      "supported": [
+        21721,
+        30343
+      ],
+      "views_with_pixels": [
+        28,
+        25
+      ],
+      "views_with_boxes": [
+        28,
+        20
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 23,
+        "either": 23
+      }
+    },
+    "new_building-06": {
+      "frames": 29,
+      "tile": "2683-1242",
+      "cue": "building",
+      "pixels": [
+        45706,
+        75022
+      ],
+      "in_search": [
+        26653,
+        29634
+      ],
+      "boxes": [
+        91,
+        4
+      ],
+      "supported": [
+        5939,
+        777
+      ],
+      "views_with_pixels": [
+        29,
+        28
+      ],
+      "views_with_boxes": [
+        25,
+        4
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 19,
+        "repeated": 9,
+        "either": 22
+      }
+    },
+    "new_building-07": {
+      "frames": 29,
+      "tile": "2688-1246",
+      "cue": "building",
+      "pixels": [
+        6551,
+        11074
+      ],
+      "in_search": [
+        4407,
+        5519
+      ],
+      "boxes": [
+        11,
+        0
+      ],
+      "supported": [
+        146,
+        0
+      ],
+      "views_with_pixels": [
+        22,
+        18
+      ],
+      "views_with_boxes": [
+        7,
+        0
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "extended": 23,
+        "broad": 21,
+        "range": 20,
+        "either": 20,
+        "boxed": 6,
+        "repeated": 2
+      }
+    },
+    "new_building-08": {
+      "frames": 33,
+      "tile": "2676-1249",
+      "cue": "building",
+      "pixels": [
+        16298,
+        17357
+      ],
+      "in_search": [
+        9096,
+        7910
+      ],
+      "boxes": [
+        52,
+        24
+      ],
+      "supported": [
+        1248,
+        2148
+      ],
+      "views_with_pixels": [
+        28,
+        18
+      ],
+      "views_with_boxes": [
+        23,
+        6
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "extended": 28,
+        "broad": 26,
+        "range": 26,
+        "either": 26,
+        "boxed": 16,
+        "repeated": 8
+      }
+    },
+    "new_building-09": {
+      "frames": 25,
+      "tile": "2681-1242",
+      "cue": "building",
+      "pixels": [
+        46745,
+        82934
+      ],
+      "in_search": [
+        31612,
+        30402
+      ],
+      "boxes": [
+        55,
+        20
+      ],
+      "supported": [
+        1781,
+        5596
+      ],
+      "views_with_pixels": [
+        25,
+        25
+      ],
+      "views_with_boxes": [
+        18,
+        12
+      ],
+      "windows": {
+        "direct": 18,
+        "visible": 18,
+        "broad": 18,
+        "range": 18,
+        "extended": 18,
+        "boxed": 18,
+        "either": 18,
+        "repeated": 8
+      }
+    },
+    "new_building-10": {
+      "frames": 40,
+      "tile": "2673-1249",
+      "cue": "building",
+      "pixels": [
+        11602,
+        46689
+      ],
+      "in_search": [
+        5735,
+        6161
+      ],
+      "boxes": [
+        7,
+        25
+      ],
+      "supported": [
+        0,
+        2061
+      ],
+      "views_with_pixels": [
+        40,
+        40
+      ],
+      "views_with_boxes": [
+        5,
+        16
+      ],
+      "windows": {
+        "direct": 35,
+        "visible": 35,
+        "broad": 35,
+        "range": 35,
+        "extended": 35,
+        "either": 35,
+        "boxed": 18,
+        "repeated": 8
+      }
+    },
+    "new_building-11": {
+      "frames": 31,
+      "tile": "2687-1246",
+      "cue": "building",
+      "pixels": [
+        20299,
+        69161
+      ],
+      "in_search": [
+        11486,
+        13722
+      ],
+      "boxes": [
+        19,
+        9
+      ],
+      "supported": [
+        1065,
+        2043
+      ],
+      "views_with_pixels": [
+        13,
+        16
+      ],
+      "views_with_boxes": [
+        13,
+        9
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 11,
+        "range": 11,
+        "extended": 14,
+        "boxed": 11,
+        "either": 11,
+        "repeated": 4
+      }
+    },
+    "new_building-12": {
+      "frames": 34,
+      "tile": "2683-1243",
+      "cue": "building",
+      "pixels": [
+        39767,
+        57754
+      ],
+      "in_search": [
+        26263,
+        25866
+      ],
+      "boxes": [
+        142,
+        49
+      ],
+      "supported": [
+        5062,
+        4582
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        34,
+        25
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 27,
+        "either": 28
+      }
+    },
+    "new_building-13": {
+      "frames": 38,
+      "tile": "2682-1243",
+      "cue": "building",
+      "pixels": [
+        35225,
+        43016
+      ],
+      "in_search": [
+        21111,
+        17662
+      ],
+      "boxes": [
+        227,
+        6
+      ],
+      "supported": [
+        5809,
+        560
+      ],
+      "views_with_pixels": [
+        38,
+        27
+      ],
+      "views_with_boxes": [
+        38,
+        5
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "boxed": 33,
+        "repeated": 26,
+        "either": 33
+      }
+    },
+    "new_building-14": {
+      "frames": 25,
+      "tile": "2673-1248",
+      "cue": "building",
+      "pixels": [
+        4954,
+        14557
+      ],
+      "in_search": [
+        3466,
+        4273
+      ],
+      "boxes": [
+        6,
+        12
+      ],
+      "supported": [
+        1413,
+        12
+      ],
+      "views_with_pixels": [
+        17,
+        18
+      ],
+      "views_with_boxes": [
+        6,
+        8
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 15,
+        "range": 15,
+        "extended": 20,
+        "either": 15,
+        "boxed": 12,
+        "repeated": 3
+      }
+    },
+    "new_building-15": {
+      "frames": 31,
+      "tile": "2687-1247",
+      "cue": "building",
+      "pixels": [
+        2897,
+        4710
+      ],
+      "in_search": [
+        2114,
+        3976
+      ],
+      "boxes": [
+        7,
+        8
+      ],
+      "supported": [
+        1819,
+        2910
+      ],
+      "views_with_pixels": [
+        14,
+        12
+      ],
+      "views_with_boxes": [
+        7,
+        7
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 22,
+        "broad": 19,
+        "range": 15,
+        "extended": 15,
+        "either": 14,
+        "boxed": 12,
+        "repeated": 9
+      }
+    },
+    "new_building-16": {
+      "frames": 29,
+      "tile": "2686-1246",
+      "cue": "building",
+      "pixels": [
+        60839,
+        79079
+      ],
+      "in_search": [
+        37320,
+        32443
+      ],
+      "boxes": [
+        59,
+        20
+      ],
+      "supported": [
+        1552,
+        14607
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        27,
+        10
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "either": 24,
+        "repeated": 19
+      }
+    },
+    "new_building-17": {
+      "frames": 28,
+      "tile": "2682-1242",
+      "cue": "building",
+      "pixels": [
+        16961,
+        28192
+      ],
+      "in_search": [
+        9409,
+        9872
+      ],
+      "boxes": [
+        29,
+        27
+      ],
+      "supported": [
+        4596,
+        4312
+      ],
+      "views_with_pixels": [
+        28,
+        26
+      ],
+      "views_with_boxes": [
+        11,
+        18
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 14,
+        "repeated": 7,
+        "either": 23
+      }
+    },
+    "new_building-18": {
+      "frames": 35,
+      "tile": "2674-1248",
+      "cue": "building",
+      "pixels": [
+        90832,
+        151100
+      ],
+      "in_search": [
+        64541,
+        57433
+      ],
+      "boxes": [
+        211,
+        25
+      ],
+      "supported": [
+        16678,
+        15143
+      ],
+      "views_with_pixels": [
+        35,
+        35
+      ],
+      "views_with_boxes": [
+        35,
+        14
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 29,
+        "repeated": 27,
+        "either": 29
+      }
+    },
+    "new_building-19": {
+      "frames": 32,
+      "tile": "2688-1247",
+      "cue": "building",
+      "pixels": [
+        24648,
+        43313
+      ],
+      "in_search": [
+        16484,
+        18427
+      ],
+      "boxes": [
+        14,
+        25
+      ],
+      "supported": [
+        889,
+        967
+      ],
+      "views_with_pixels": [
+        32,
+        26
+      ],
+      "views_with_boxes": [
+        11,
+        11
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "either": 27,
+        "boxed": 25,
+        "repeated": 7
+      }
+    },
+    "new_building-20": {
+      "frames": 27,
+      "tile": "2675-1249",
+      "cue": "building",
+      "pixels": [
+        23414,
+        76623
+      ],
+      "in_search": [
+        12170,
+        16290
+      ],
+      "boxes": [
+        24,
+        26
+      ],
+      "supported": [
+        1609,
+        519
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        13,
+        15
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "either": 22,
+        "boxed": 17,
+        "repeated": 7
+      }
+    },
+    "new_building-21": {
+      "frames": 38,
+      "tile": "2682-1243",
+      "cue": "building",
+      "pixels": [
+        67725,
+        80575
+      ],
+      "in_search": [
+        47761,
+        35671
+      ],
+      "boxes": [
+        231,
+        24
+      ],
+      "supported": [
+        21399,
+        16279
+      ],
+      "views_with_pixels": [
+        38,
+        30
+      ],
+      "views_with_boxes": [
+        37,
+        12
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 30,
+        "either": 31
+      }
+    },
+    "new_building-22": {
+      "frames": 34,
+      "tile": "2688-1247",
+      "cue": "building",
+      "pixels": [
+        26114,
+        58744
+      ],
+      "in_search": [
+        17119,
+        18474
+      ],
+      "boxes": [
+        21,
+        21
+      ],
+      "supported": [
+        1128,
+        2248
+      ],
+      "views_with_pixels": [
+        29,
+        32
+      ],
+      "views_with_boxes": [
+        11,
+        13
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "either": 29,
+        "boxed": 19,
+        "repeated": 6
+      }
+    },
+    "new_building-23": {
+      "frames": 31,
+      "tile": "2682-1242",
+      "cue": "building",
+      "pixels": [
+        22251,
+        51626
+      ],
+      "in_search": [
+        13239,
+        15883
+      ],
+      "boxes": [
+        61,
+        8
+      ],
+      "supported": [
+        389,
+        0
+      ],
+      "views_with_pixels": [
+        31,
+        22
+      ],
+      "views_with_boxes": [
+        26,
+        6
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "either": 26,
+        "boxed": 19,
+        "repeated": 8
+      }
+    },
+    "new_building-24": {
+      "frames": 33,
+      "tile": "2674-1249",
+      "cue": "building",
+      "pixels": [
+        71944,
+        120082
+      ],
+      "in_search": [
+        53679,
+        47482
+      ],
+      "boxes": [
+        157,
+        24
+      ],
+      "supported": [
+        25048,
+        15950
+      ],
+      "views_with_pixels": [
+        33,
+        29
+      ],
+      "views_with_boxes": [
+        33,
+        17
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 26,
+        "either": 26
+      }
+    },
+    "new_tree-01": {
+      "frames": 34,
+      "tile": "2686-1246",
+      "cue": "tree",
+      "pixels": [
+        86517,
+        144263
+      ],
+      "in_search": [
+        39622,
+        45158
+      ],
+      "boxes": [
+        356,
+        144
+      ],
+      "supported": [
+        27158,
+        22745
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        34,
+        32
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 29,
+        "repeated": 29,
+        "either": 29
+      }
+    },
+    "new_tree-02": {
+      "frames": 38,
+      "tile": "2683-1243",
+      "cue": "tree",
+      "pixels": [
+        20465,
+        62862
+      ],
+      "in_search": [
+        13284,
+        15939
+      ],
+      "boxes": [
+        250,
+        20
+      ],
+      "supported": [
+        2118,
+        698
+      ],
+      "views_with_pixels": [
+        20,
+        24
+      ],
+      "views_with_boxes": [
+        27,
+        15
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 17,
+        "range": 17,
+        "extended": 31,
+        "boxed": 17,
+        "repeated": 14,
+        "either": 17
+      }
+    },
+    "new_tree-03": {
+      "frames": 36,
+      "tile": "2673-1248",
+      "cue": "tree",
+      "pixels": [
+        135733,
+        308102
+      ],
+      "in_search": [
+        88208,
+        89578
+      ],
+      "boxes": [
+        160,
+        55
+      ],
+      "supported": [
+        75343,
+        89505
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        36
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "new_tree-04": {
+      "frames": 33,
+      "tile": "2674-1249",
+      "cue": "tree",
+      "pixels": [
+        38793,
+        66935
+      ],
+      "in_search": [
+        25063,
+        24006
+      ],
+      "boxes": [
+        573,
+        27
+      ],
+      "supported": [
+        5522,
+        1305
+      ],
+      "views_with_pixels": [
+        33,
+        33
+      ],
+      "views_with_boxes": [
+        33,
+        14
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 28,
+        "either": 28
+      }
+    },
+    "new_tree-05": {
+      "frames": 32,
+      "tile": "2689-1246",
+      "cue": "tree",
+      "pixels": [
+        36411,
+        67933
+      ],
+      "in_search": [
+        19398,
+        20596
+      ],
+      "boxes": [
+        475,
+        52
+      ],
+      "supported": [
+        3078,
+        493
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        32,
+        25
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 26,
+        "either": 26
+      }
+    },
+    "new_tree-06": {
+      "frames": 30,
+      "tile": "2681-1243",
+      "cue": "tree",
+      "pixels": [
+        12856,
+        30572
+      ],
+      "in_search": [
+        5570,
+        6599
+      ],
+      "boxes": [
+        124,
+        57
+      ],
+      "supported": [
+        700,
+        246
+      ],
+      "views_with_pixels": [
+        30,
+        30
+      ],
+      "views_with_boxes": [
+        25,
+        16
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "either": 25,
+        "boxed": 24,
+        "repeated": 19
+      }
+    },
+    "new_tree-07": {
+      "frames": 39,
+      "tile": "2686-1247",
+      "cue": "tree",
+      "pixels": [
+        78852,
+        80567
+      ],
+      "in_search": [
+        42763,
+        33181
+      ],
+      "boxes": [
+        76,
+        29
+      ],
+      "supported": [
+        39398,
+        24960
+      ],
+      "views_with_pixels": [
+        39,
+        30
+      ],
+      "views_with_boxes": [
+        33,
+        25
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 32,
+        "either": 34,
+        "repeated": 18
+      }
+    },
+    "new_tree-08": {
+      "frames": 37,
+      "tile": "2675-1249",
+      "cue": "tree",
+      "pixels": [
+        44521,
+        111758
+      ],
+      "in_search": [
+        24933,
+        29280
+      ],
+      "boxes": [
+        747,
+        417
+      ],
+      "supported": [
+        3947,
+        1805
+      ],
+      "views_with_pixels": [
+        37,
+        37
+      ],
+      "views_with_boxes": [
+        37,
+        37
+      ],
+      "windows": {
+        "direct": 30,
+        "visible": 30,
+        "broad": 30,
+        "range": 30,
+        "extended": 30,
+        "boxed": 30,
+        "repeated": 30,
+        "either": 30
+      }
+    },
+    "new_tree-09": {
+      "frames": 38,
+      "tile": "2680-1242",
+      "cue": "tree",
+      "pixels": [
+        32957,
+        130673
+      ],
+      "in_search": [
+        10530,
+        14291
+      ],
+      "boxes": [
+        273,
+        88
+      ],
+      "supported": [
+        877,
+        11883
+      ],
+      "views_with_pixels": [
+        38,
+        38
+      ],
+      "views_with_boxes": [
+        38,
+        36
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "boxed": 33,
+        "repeated": 30,
+        "either": 33
+      }
+    },
+    "new_tree-10": {
+      "frames": 35,
+      "tile": "2675-1248",
+      "cue": "tree",
+      "pixels": [
+        166223,
+        322518
+      ],
+      "in_search": [
+        114806,
+        116992
+      ],
+      "boxes": [
+        70,
+        37
+      ],
+      "supported": [
+        110832,
+        97469
+      ],
+      "views_with_pixels": [
+        35,
+        35
+      ],
+      "views_with_boxes": [
+        35,
+        30
+      ],
+      "windows": {
+        "direct": 30,
+        "visible": 30,
+        "broad": 30,
+        "range": 30,
+        "extended": 30,
+        "boxed": 30,
+        "repeated": 30,
+        "either": 30
+      }
+    },
+    "new_tree-11": {
+      "frames": 28,
+      "tile": "2683-1242",
+      "cue": "tree",
+      "pixels": [
+        36808,
+        94705
+      ],
+      "in_search": [
+        23026,
+        25645
+      ],
+      "boxes": [
+        118,
+        25
+      ],
+      "supported": [
+        5212,
+        6746
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        24,
+        16
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 21,
+        "repeated": 20,
+        "either": 21
+      }
+    },
+    "new_tree-12": {
+      "frames": 30,
+      "tile": "2688-1246",
+      "cue": "tree",
+      "pixels": [
+        126378,
+        235374
+      ],
+      "in_search": [
+        79084,
+        75473
+      ],
+      "boxes": [
+        51,
+        23
+      ],
+      "supported": [
+        79011,
+        45894
+      ],
+      "views_with_pixels": [
+        30,
+        30
+      ],
+      "views_with_boxes": [
+        30,
+        19
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "boxed": 25,
+        "repeated": 25,
+        "either": 25
+      }
+    },
+    "new_tree-13": {
+      "frames": 27,
+      "tile": "2687-1247",
+      "cue": "tree",
+      "pixels": [
+        129318,
+        248832
+      ],
+      "in_search": [
+        91055,
+        89109
+      ],
+      "boxes": [
+        43,
+        26
+      ],
+      "supported": [
+        91029,
+        83294
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        27,
+        26
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 22,
+        "repeated": 22,
+        "either": 22
+      }
+    },
+    "new_tree-14": {
+      "frames": 34,
+      "tile": "2682-1242",
+      "cue": "tree",
+      "pixels": [
+        21417,
+        20775
+      ],
+      "in_search": [
+        8408,
+        7021
+      ],
+      "boxes": [
+        633,
+        42
+      ],
+      "supported": [
+        1952,
+        1044
+      ],
+      "views_with_pixels": [
+        34,
+        25
+      ],
+      "views_with_boxes": [
+        34,
+        13
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 22,
+        "repeated": 22,
+        "either": 27
+      }
+    },
+    "new_tree-15": {
+      "frames": 39,
+      "tile": "2676-1249",
+      "cue": "tree",
+      "pixels": [
+        110030,
+        112649
+      ],
+      "in_search": [
+        63627,
+        52453
+      ],
+      "boxes": [
+        47,
+        19
+      ],
+      "supported": [
+        61042,
+        22742
+      ],
+      "views_with_pixels": [
+        39,
+        37
+      ],
+      "views_with_boxes": [
+        33,
+        14
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "either": 34,
+        "boxed": 31,
+        "repeated": 24
+      }
+    },
+    "new_tree-16": {
+      "frames": 27,
+      "tile": "2674-1248",
+      "cue": "tree",
+      "pixels": [
+        46318,
+        97126
+      ],
+      "in_search": [
+        29193,
+        30395
+      ],
+      "boxes": [
+        631,
+        48
+      ],
+      "supported": [
+        16691,
+        2039
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        27,
+        18
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 22,
+        "repeated": 22,
+        "either": 22
+      }
+    },
+    "new_tree-17": {
+      "frames": 32,
+      "tile": "2688-1247",
+      "cue": "tree",
+      "pixels": [
+        122633,
+        209767
+      ],
+      "in_search": [
+        78496,
+        69941
+      ],
+      "boxes": [
+        59,
+        39
+      ],
+      "supported": [
+        72870,
+        48089
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        32,
+        29
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 26,
+        "either": 26
+      }
+    },
+    "new_tree-18": {
+      "frames": 39,
+      "tile": "2681-1242",
+      "cue": "tree",
+      "pixels": [
+        61532,
+        138919
+      ],
+      "in_search": [
+        30467,
+        39330
+      ],
+      "boxes": [
+        367,
+        26
+      ],
+      "supported": [
+        5619,
+        765
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        19
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 31,
+        "either": 34
+      }
+    },
+    "new_tree-19": {
+      "frames": 30,
+      "tile": "2687-1246",
+      "cue": "tree",
+      "pixels": [
+        34528,
+        92727
+      ],
+      "in_search": [
+        12242,
+        15333
+      ],
+      "boxes": [
+        407,
+        221
+      ],
+      "supported": [
+        2077,
+        2275
+      ],
+      "views_with_pixels": [
+        30,
+        30
+      ],
+      "views_with_boxes": [
+        30,
+        27
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "boxed": 25,
+        "repeated": 25,
+        "either": 25
+      }
+    },
+    "new_tree-20": {
+      "frames": 31,
+      "tile": "2673-1249",
+      "cue": "tree",
+      "pixels": [
+        41128,
+        90991
+      ],
+      "in_search": [
+        22794,
+        24869
+      ],
+      "boxes": [
+        381,
+        67
+      ],
+      "supported": [
+        4771,
+        1007
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        31,
+        29
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 24,
+        "either": 24
+      }
+    },
+    "new_tree-21": {
+      "frames": 39,
+      "tile": "2682-1243",
+      "cue": "tree",
+      "pixels": [
+        49728,
+        86158
+      ],
+      "in_search": [
+        33349,
+        30160
+      ],
+      "boxes": [
+        788,
+        13
+      ],
+      "supported": [
+        8316,
+        1186
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        11
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "new_tree-22": {
+      "frames": 37,
+      "tile": "2689-1247",
+      "cue": "tree",
+      "pixels": [
+        151418,
+        334900
+      ],
+      "in_search": [
+        89753,
+        94621
+      ],
+      "boxes": [
+        44,
+        24
+      ],
+      "supported": [
+        68139,
+        48399
+      ],
+      "views_with_pixels": [
+        37,
+        37
+      ],
+      "views_with_boxes": [
+        31,
+        21
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 32,
+        "repeated": 27,
+        "either": 32
+      }
+    },
+    "new_tree-23": {
+      "frames": 34,
+      "tile": "2676-1248",
+      "cue": "tree",
+      "pixels": [
+        147972,
+        311252
+      ],
+      "in_search": [
+        74672,
+        78751
+      ],
+      "boxes": [
+        36,
+        17
+      ],
+      "supported": [
+        69947,
+        30175
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        33,
+        17
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 27,
+        "either": 28
+      }
+    },
+    "new_tree-24": {
+      "frames": 36,
+      "tile": "2682-1243",
+      "cue": "tree",
+      "pixels": [
+        58851,
+        94865
+      ],
+      "in_search": [
+        35654,
+        34693
+      ],
+      "boxes": [
+        1001,
+        200
+      ],
+      "supported": [
+        10550,
+        9222
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        33
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "new_road-01": {
+      "frames": 33,
+      "tile": "2681-1243",
+      "cue": "road",
+      "pixels": [
+        5036,
+        21806
+      ],
+      "in_search": [
+        2900,
+        4009
+      ],
+      "boxes": [
+        0,
+        9
+      ],
+      "supported": [
+        0,
+        615
+      ],
+      "views_with_pixels": [
+        18,
+        22
+      ],
+      "views_with_boxes": [
+        0,
+        9
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 16,
+        "range": 16,
+        "extended": 27,
+        "either": 16,
+        "boxed": 11,
+        "repeated": 1
+      }
+    },
+    "new_road-02": {
+      "frames": 38,
+      "tile": "2686-1247",
+      "cue": "road",
+      "pixels": [
+        7393,
+        19339
+      ],
+      "in_search": [
+        5135,
+        6591
+      ],
+      "boxes": [
+        15,
+        21
+      ],
+      "supported": [
+        1978,
+        4430
+      ],
+      "views_with_pixels": [
+        30,
+        32
+      ],
+      "views_with_boxes": [
+        14,
+        21
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 29,
+        "range": 29,
+        "extended": 33,
+        "boxed": 29,
+        "either": 28,
+        "repeated": 24
+      }
+    },
+    "new_road-03": {
+      "frames": 31,
+      "tile": "2676-1248",
+      "cue": "road",
+      "pixels": [
+        1218,
+        4286
+      ],
+      "in_search": [
+        36,
+        295
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        2,
+        6
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 4,
+        "extended": 6,
+        "either": 4
+      }
+    },
+    "new_road-04": {
+      "frames": 32,
+      "tile": "2673-1249",
+      "cue": "road",
+      "pixels": [
+        10156,
+        45907
+      ],
+      "in_search": [
+        4979,
+        6629
+      ],
+      "boxes": [
+        10,
+        24
+      ],
+      "supported": [
+        958,
+        4316
+      ],
+      "views_with_pixels": [
+        30,
+        32
+      ],
+      "views_with_boxes": [
+        9,
+        24
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 19,
+        "either": 26
+      }
+    },
+    "new_road-05": {
+      "frames": 38,
+      "tile": "2689-1246",
+      "cue": "road",
+      "pixels": [
+        13169,
+        24936
+      ],
+      "in_search": [
+        6543,
+        7467
+      ],
+      "boxes": [
+        0,
+        24
+      ],
+      "supported": [
+        0,
+        5415
+      ],
+      "views_with_pixels": [
+        36,
+        26
+      ],
+      "views_with_boxes": [
+        0,
+        20
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 31,
+        "boxed": 20,
+        "repeated": 15
+      }
+    },
+    "new_road-06": {
+      "frames": 27,
+      "tile": "2682-1243",
+      "cue": "road",
+      "pixels": [
+        3889,
+        8149
+      ],
+      "in_search": [
+        1747,
+        4144
+      ],
+      "boxes": [
+        0,
+        9
+      ],
+      "supported": [
+        0,
+        2574
+      ],
+      "views_with_pixels": [
+        19,
+        11
+      ],
+      "views_with_boxes": [
+        0,
+        8
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 20,
+        "range": 18,
+        "extended": 18,
+        "either": 13,
+        "boxed": 6,
+        "repeated": 3
+      }
+    },
+    "new_road-07": {
+      "frames": 27,
+      "tile": "2675-1249",
+      "cue": "road",
+      "pixels": [
+        4259,
+        7501
+      ],
+      "in_search": [
+        1660,
+        2291
+      ],
+      "boxes": [
+        0,
+        7
+      ],
+      "supported": [
+        0,
+        534
+      ],
+      "views_with_pixels": [
+        24,
+        21
+      ],
+      "views_with_boxes": [
+        0,
+        7
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 20,
+        "range": 20,
+        "extended": 20,
+        "either": 18,
+        "boxed": 13,
+        "repeated": 5
+      }
+    },
+    "new_road-08": {
+      "frames": 32,
+      "tile": "2688-1246",
+      "cue": "road",
+      "pixels": [
+        10620,
+        20307
+      ],
+      "in_search": [
+        5675,
+        7075
+      ],
+      "boxes": [
+        0,
+        12
+      ],
+      "supported": [
+        0,
+        2003
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        0,
+        11
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "either": 27,
+        "boxed": 17,
+        "repeated": 8
+      }
+    },
+    "new_road-09": {
+      "frames": 28,
+      "tile": "2681-1242",
+      "cue": "road",
+      "pixels": [
+        7835,
+        13739
+      ],
+      "in_search": [
+        3897,
+        4117
+      ],
+      "boxes": [
+        0,
+        13
+      ],
+      "supported": [
+        0,
+        1680
+      ],
+      "views_with_pixels": [
+        28,
+        23
+      ],
+      "views_with_boxes": [
+        0,
+        13
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "either": 23,
+        "boxed": 16,
+        "repeated": 9
+      }
+    },
+    "new_road-10": {
+      "frames": 28,
+      "tile": "2687-1246",
+      "cue": "road",
+      "pixels": [
+        5416,
+        11810
+      ],
+      "in_search": [
+        2622,
+        3308
+      ],
+      "boxes": [
+        0,
+        19
+      ],
+      "supported": [
+        0,
+        1287
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        0,
+        19
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 13,
+        "either": 21,
+        "repeated": 6
+      }
+    },
+    "new_road-11": {
+      "frames": 36,
+      "tile": "2674-1248",
+      "cue": "road",
+      "pixels": [
+        15740,
+        34765
+      ],
+      "in_search": [
+        6536,
+        8119
+      ],
+      "boxes": [
+        0,
+        14
+      ],
+      "supported": [
+        0,
+        1404
+      ],
+      "views_with_pixels": [
+        36,
+        30
+      ],
+      "views_with_boxes": [
+        0,
+        12
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 30,
+        "extended": 31,
+        "either": 20,
+        "boxed": 18,
+        "repeated": 3
+      }
+    },
+    "new_road-12": {
+      "frames": 36,
+      "tile": "2682-1242",
+      "cue": "road",
+      "pixels": [
+        17757,
+        61118
+      ],
+      "in_search": [
+        14041,
+        17014
+      ],
+      "boxes": [
+        0,
+        12
+      ],
+      "supported": [
+        0,
+        11649
+      ],
+      "views_with_pixels": [
+        20,
+        22
+      ],
+      "views_with_boxes": [
+        0,
+        12
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 18,
+        "range": 17,
+        "extended": 22,
+        "boxed": 12,
+        "repeated": 7,
+        "either": 17
+      }
+    },
+    "new_road-13": {
+      "frames": 32,
+      "tile": "2680-1242",
+      "cue": "road",
+      "pixels": [
+        1668,
+        9737
+      ],
+      "in_search": [
+        1412,
+        2236
+      ],
+      "boxes": [
+        0,
+        20
+      ],
+      "supported": [
+        0,
+        1374
+      ],
+      "views_with_pixels": [
+        23,
+        32
+      ],
+      "views_with_boxes": [
+        0,
+        19
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "boxed": 21,
+        "repeated": 12,
+        "either": 17
+      }
+    },
+    "new_road-14": {
+      "frames": 38,
+      "tile": "2676-1249",
+      "cue": "road",
+      "pixels": [
+        8555,
+        25101
+      ],
+      "in_search": [
+        4515,
+        6708
+      ],
+      "boxes": [
+        1,
+        18
+      ],
+      "supported": [
+        27,
+        2380
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        1,
+        17
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 19,
+        "extended": 29,
+        "boxed": 13,
+        "repeated": 1,
+        "either": 18
+      }
+    },
+    "new_road-15": {
+      "frames": 34,
+      "tile": "2688-1247",
+      "cue": "road",
+      "pixels": [
+        7849,
+        13732
+      ],
+      "in_search": [
+        5208,
+        6473
+      ],
+      "boxes": [
+        0,
+        29
+      ],
+      "supported": [
+        0,
+        4427
+      ],
+      "views_with_pixels": [
+        34,
+        27
+      ],
+      "views_with_boxes": [
+        0,
+        19
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "either": 29,
+        "boxed": 23,
+        "repeated": 14
+      }
+    },
+    "new_road-16": {
+      "frames": 30,
+      "tile": "2683-1243",
+      "cue": "road",
+      "pixels": [
+        2974,
+        2975
+      ],
+      "in_search": [
+        1199,
+        1612
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        24,
+        15
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 23,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "either": 17
+      }
+    },
+    "new_road-17": {
+      "frames": 29,
+      "tile": "2673-1248",
+      "cue": "road",
+      "pixels": [
+        8948,
+        27726
+      ],
+      "in_search": [
+        5465,
+        8204
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "either": 24
+      }
+    },
+    "new_road-18": {
+      "frames": 28,
+      "tile": "2686-1246",
+      "cue": "road",
+      "pixels": [
+        5361,
+        10530
+      ],
+      "in_search": [
+        2219,
+        3069
+      ],
+      "boxes": [
+        1,
+        25
+      ],
+      "supported": [
+        0,
+        2410
+      ],
+      "views_with_pixels": [
+        27,
+        26
+      ],
+      "views_with_boxes": [
+        1,
+        23
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 21,
+        "extended": 23,
+        "boxed": 18,
+        "repeated": 11,
+        "either": 18
+      }
+    },
+    "new_road-19": {
+      "frames": 31,
+      "tile": "2675-1248",
+      "cue": "road",
+      "pixels": [
+        8996,
+        18548
+      ],
+      "in_search": [
+        4765,
+        5734
+      ],
+      "boxes": [
+        0,
+        5
+      ],
+      "supported": [
+        0,
+        79
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        0,
+        5
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "either": 24
+      }
+    },
+    "new_road-20": {
+      "frames": 32,
+      "tile": "2683-1242",
+      "cue": "road",
+      "pixels": [
+        7836,
+        22733
+      ],
+      "in_search": [
+        2472,
+        4208
+      ],
+      "boxes": [
+        1,
+        29
+      ],
+      "supported": [
+        0,
+        2019
+      ],
+      "views_with_pixels": [
+        31,
+        28
+      ],
+      "views_with_boxes": [
+        1,
+        25
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 24,
+        "either": 27,
+        "repeated": 7
+      }
+    },
+    "new_road-21": {
+      "frames": 29,
+      "tile": "2688-1247",
+      "cue": "road",
+      "pixels": [
+        4329,
+        16521
+      ],
+      "in_search": [
+        2228,
+        3051
+      ],
+      "boxes": [
+        0,
+        16
+      ],
+      "supported": [
+        0,
+        2255
+      ],
+      "views_with_pixels": [
+        18,
+        19
+      ],
+      "views_with_boxes": [
+        0,
+        15
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 16,
+        "extended": 20,
+        "boxed": 15,
+        "repeated": 9,
+        "either": 16
+      }
+    },
+    "new_road-22": {
+      "frames": 32,
+      "tile": "2674-1249",
+      "cue": "road",
+      "pixels": [
+        12862,
+        24902
+      ],
+      "in_search": [
+        8815,
+        10669
+      ],
+      "boxes": [
+        2,
+        31
+      ],
+      "supported": [
+        0,
+        8898
+      ],
+      "views_with_pixels": [
+        30,
+        26
+      ],
+      "views_with_boxes": [
+        2,
+        28
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "extended": 24,
+        "range": 21,
+        "either": 21,
+        "boxed": 17,
+        "repeated": 10
+      }
+    },
+    "new_road-23": {
+      "frames": 29,
+      "tile": "2686-1246",
+      "cue": "road",
+      "pixels": [
+        5374,
+        11568
+      ],
+      "in_search": [
+        2209,
+        3591
+      ],
+      "boxes": [
+        0,
+        33
+      ],
+      "supported": [
+        0,
+        2892
+      ],
+      "views_with_pixels": [
+        29,
+        23
+      ],
+      "views_with_boxes": [
+        0,
+        21
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "either": 24,
+        "boxed": 18,
+        "repeated": 16
+      }
+    },
+    "new_road-24": {
+      "frames": 35,
+      "tile": "2682-1243",
+      "cue": "road",
+      "pixels": [
+        4782,
+        12768
+      ],
+      "in_search": [
+        1436,
+        2341
+      ],
+      "boxes": [
+        0,
+        24
+      ],
+      "supported": [
+        0,
+        1428
+      ],
+      "views_with_pixels": [
+        35,
+        22
+      ],
+      "views_with_boxes": [
+        0,
+        24
+      ],
+      "windows": {
+        "direct": 30,
+        "visible": 30,
+        "broad": 30,
+        "range": 29,
+        "extended": 30,
+        "boxed": 17,
+        "repeated": 9,
+        "either": 16
+      }
+    },
+    "new_water-01": {
+      "frames": 32,
+      "tile": "2676-1248",
+      "cue": "water",
+      "pixels": [
+        742,
+        3828
+      ],
+      "in_search": [
+        177,
+        719
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        9,
+        10
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 20,
+        "broad": 13,
+        "range": 10,
+        "extended": 17,
+        "either": 4
+      }
+    },
+    "new_water-02": {
+      "frames": 27,
+      "tile": "2681-1242",
+      "cue": "water",
+      "pixels": [
+        7469,
+        25725
+      ],
+      "in_search": [
+        3564,
+        4956
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        14,
+        14
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 9,
+        "range": 9,
+        "extended": 17,
+        "either": 8
+      }
+    },
+    "new_water-03": {
+      "frames": 36,
+      "tile": "2681-1243",
+      "cue": "water",
+      "pixels": [
+        7530,
+        22328
+      ],
+      "in_search": [
+        4326,
+        7046
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        29,
+        31
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 25,
+        "range": 24,
+        "extended": 29,
+        "either": 24
+      }
+    },
+    "new_water-04": {
+      "frames": 39,
+      "tile": "2674-1249",
+      "cue": "water",
+      "pixels": [
+        1359,
+        5219
+      ],
+      "in_search": [
+        913,
+        1099
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        11,
+        8
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 21,
+        "broad": 9,
+        "range": 9,
+        "extended": 15,
+        "either": 9
+      }
+    },
+    "new_water-05": {
+      "frames": 38,
+      "tile": "2683-1242",
+      "cue": "water",
+      "pixels": [
+        37512,
+        71909
+      ],
+      "in_search": [
+        16770,
+        18764
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        38,
+        37
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 33
+      }
+    },
+    "new_water-06": {
+      "frames": 29,
+      "tile": "2674-1248",
+      "cue": "water",
+      "pixels": [
+        5342,
+        8058
+      ],
+      "in_search": [
+        4852,
+        6326
+      ],
+      "boxes": [
+        1,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        23,
+        14
+      ],
+      "views_with_boxes": [
+        1,
+        0
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 22,
+        "range": 20,
+        "extended": 20,
+        "either": 17
+      }
+    },
+    "new_water-07": {
+      "frames": 38,
+      "tile": "2683-1243",
+      "cue": "water",
+      "pixels": [
+        104206,
+        175977
+      ],
+      "in_search": [
+        66104,
+        70376
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        38,
+        36
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 33
+      }
+    },
+    "new_water-08": {
+      "frames": 37,
+      "tile": "2674-1249",
+      "cue": "water",
+      "pixels": [
+        2753,
+        2386
+      ],
+      "in_search": [
+        2014,
+        1832
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        22,
+        8
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 20,
+        "broad": 18,
+        "range": 18,
+        "extended": 18,
+        "either": 10
+      }
+    },
+    "new_water-09": {
+      "frames": 29,
+      "tile": "2682-1242",
+      "cue": "water",
+      "pixels": [
+        2120,
+        5912
+      ],
+      "in_search": [
+        1743,
+        2453
+      ],
+      "boxes": [
+        3,
+        0
+      ],
+      "supported": [
+        570,
+        0
+      ],
+      "views_with_pixels": [
+        15,
+        10
+      ],
+      "views_with_boxes": [
+        3,
+        0
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 17,
+        "range": 15,
+        "extended": 21,
+        "either": 14,
+        "boxed": 8,
+        "repeated": 1
+      }
+    },
+    "new_water-10": {
+      "frames": 30,
+      "tile": "2676-1248",
+      "cue": "water",
+      "pixels": [
+        1834,
+        4503
+      ],
+      "in_search": [
+        1411,
+        1963
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        20,
+        14
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 19,
+        "range": 19,
+        "extended": 25,
+        "either": 12
+      }
+    },
+    "new_water-11": {
+      "frames": 27,
+      "tile": "2681-1243",
+      "cue": "water",
+      "pixels": [
+        4470,
+        14664
+      ],
+      "in_search": [
+        944,
+        1365
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        7,
+        11
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 6,
+        "range": 6,
+        "extended": 15,
+        "either": 6
+      }
+    },
+    "new_water-12": {
+      "frames": 32,
+      "tile": "2676-1248",
+      "cue": "water",
+      "pixels": [
+        1350,
+        2016
+      ],
+      "in_search": [
+        1067,
+        1695
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        17,
+        10
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 17,
+        "broad": 17,
+        "range": 13,
+        "extended": 13,
+        "either": 13
+      }
+    },
+    "new_water-13": {
+      "frames": 39,
+      "tile": "2683-1243",
+      "cue": "water",
+      "pixels": [
+        92817,
+        126839
+      ],
+      "in_search": [
+        52877,
+        55058
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        39,
+        33
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "either": 34
+      }
+    },
+    "new_water-14": {
+      "frames": 27,
+      "tile": "2674-1249",
+      "cue": "water",
+      "pixels": [
+        1617,
+        3978
+      ],
+      "in_search": [
+        1026,
+        2298
+      ],
+      "boxes": [
+        1,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        10,
+        10
+      ],
+      "views_with_boxes": [
+        1,
+        0
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 19,
+        "broad": 18,
+        "range": 13,
+        "extended": 13,
+        "either": 10
+      }
+    },
+    "new_water-15": {
+      "frames": 28,
+      "tile": "2681-1242",
+      "cue": "water",
+      "pixels": [
+        8507,
+        17317
+      ],
+      "in_search": [
+        5124,
+        7446
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "either": 21
+      }
+    },
+    "new_water-16": {
+      "frames": 30,
+      "tile": "2676-1248",
+      "cue": "water",
+      "pixels": [
+        632,
+        2461
+      ],
+      "in_search": [
+        223,
+        598
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        12,
+        17
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 18,
+        "range": 16,
+        "extended": 23,
+        "either": 15
+      }
+    },
+    "new_water-17": {
+      "frames": 27,
+      "tile": "2683-1242",
+      "cue": "water",
+      "pixels": [
+        60556,
+        147114
+      ],
+      "in_search": [
+        38391,
+        49405
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "either": 22
+      }
+    },
+    "new_water-18": {
+      "frames": 25,
+      "tile": "2674-1249",
+      "cue": "water",
+      "pixels": [
+        1352,
+        3007
+      ],
+      "in_search": [
+        1182,
+        2555
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        18,
+        11
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 19,
+        "visible": 19,
+        "broad": 19,
+        "range": 19,
+        "extended": 19,
+        "either": 19
+      }
+    },
+    "new_water-19": {
+      "frames": 40,
+      "tile": "2682-1242",
+      "cue": "water",
+      "pixels": [
+        2432,
+        5776
+      ],
+      "in_search": [
+        1538,
+        2128
+      ],
+      "boxes": [
+        1,
+        3
+      ],
+      "supported": [
+        266,
+        0
+      ],
+      "views_with_pixels": [
+        24,
+        13
+      ],
+      "views_with_boxes": [
+        1,
+        3
+      ],
+      "windows": {
+        "direct": 35,
+        "visible": 35,
+        "extended": 32,
+        "broad": 25,
+        "range": 25,
+        "either": 19,
+        "boxed": 6
+      }
+    },
+    "new_water-20": {
+      "frames": 31,
+      "tile": "2674-1248",
+      "cue": "water",
+      "pixels": [
+        4522,
+        5374
+      ],
+      "in_search": [
+        4117,
+        4732
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        17,
+        11
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 20,
+        "broad": 19,
+        "range": 14,
+        "extended": 14,
+        "either": 11
+      }
+    },
+    "new_water-21": {
+      "frames": 34,
+      "tile": "2683-1242",
+      "cue": "water",
+      "pixels": [
+        41929,
+        58935
+      ],
+      "in_search": [
+        19595,
+        23043
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        28,
+        24
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 27,
+        "extended": 27,
+        "range": 26,
+        "either": 25
+      }
+    },
+    "new_water-22": {
+      "frames": 36,
+      "tile": "2674-1249",
+      "cue": "water",
+      "pixels": [
+        1771,
+        4887
+      ],
+      "in_search": [
+        1578,
+        2207
+      ],
+      "boxes": [
+        0,
+        1
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        12,
+        10
+      ],
+      "views_with_boxes": [
+        0,
+        1
+      ],
+      "windows": {
+        "direct": 17,
+        "visible": 17,
+        "broad": 10,
+        "range": 10,
+        "extended": 13,
+        "either": 9
+      }
+    },
+    "new_water-23": {
+      "frames": 32,
+      "tile": "2674-1248",
+      "cue": "water",
+      "pixels": [
+        5520,
+        7680
+      ],
+      "in_search": [
+        4602,
+        5892
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        21,
+        11
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 23,
+        "broad": 21,
+        "range": 18,
+        "extended": 18,
+        "either": 13
+      }
+    },
+    "new_water-24": {
+      "frames": 30,
+      "tile": "2681-1243",
+      "cue": "water",
+      "pixels": [
+        6915,
+        17057
+      ],
+      "in_search": [
+        3676,
+        4404
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        16,
+        13
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 20,
+        "broad": 11,
+        "range": 11,
+        "extended": 14,
+        "either": 11
+      }
+    },
+    "new_sequence-01": {
+      "frames": 27,
+      "tile": "2682-1243",
+      "cue": "building",
+      "pixels": [
+        63866,
+        108388
+      ],
+      "in_search": [
+        44525,
+        36097
+      ],
+      "boxes": [
+        86,
+        3
+      ],
+      "supported": [
+        8070,
+        1515
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        26,
+        3
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 22,
+        "repeated": 21,
+        "either": 22
+      }
+    },
+    "new_sequence-02": {
+      "frames": 28,
+      "tile": "2686-1246",
+      "cue": "tree",
+      "pixels": [
+        117220,
+        258048
+      ],
+      "in_search": [
+        58911,
+        64229
+      ],
+      "boxes": [
+        41,
+        1
+      ],
+      "supported": [
+        55545,
+        2335
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        27,
+        1
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 21,
+        "repeated": 20,
+        "either": 21
+      }
+    },
+    "new_sequence-03": {
+      "frames": 30,
+      "tile": "2674-1248",
+      "cue": "building",
+      "pixels": [
+        59134,
+        88907
+      ],
+      "in_search": [
+        40515,
+        35551
+      ],
+      "boxes": [
+        160,
+        7
+      ],
+      "supported": [
+        7987,
+        8693
+      ],
+      "views_with_pixels": [
+        30,
+        30
+      ],
+      "views_with_boxes": [
+        30,
+        7
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "boxed": 25,
+        "repeated": 23,
+        "either": 25
+      }
+    },
+    "new_sequence-04": {
+      "frames": 28,
+      "tile": "2675-1248",
+      "cue": "tree",
+      "pixels": [
+        128363,
+        258048
+      ],
+      "in_search": [
+        88866,
+        88405
+      ],
+      "boxes": [
+        28,
+        12
+      ],
+      "supported": [
+        54498,
+        32602
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        22,
+        12
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 23,
+        "either": 23
+      }
+    },
+    "new_sequence-05": {
+      "frames": 36,
+      "tile": "2686-1247",
+      "cue": "building",
+      "pixels": [
+        12677,
+        22048
+      ],
+      "in_search": [
+        9802,
+        10711
+      ],
+      "boxes": [
+        70,
+        40
+      ],
+      "supported": [
+        1606,
+        10336
+      ],
+      "views_with_pixels": [
+        36,
+        26
+      ],
+      "views_with_boxes": [
+        24,
+        33
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 29,
+        "either": 29,
+        "repeated": 25
+      }
+    },
+    "new_sequence-06": {
+      "frames": 36,
+      "tile": "2681-1243",
+      "cue": "tree",
+      "pixels": [
+        32415,
+        133295
+      ],
+      "in_search": [
+        12500,
+        17166
+      ],
+      "boxes": [
+        194,
+        200
+      ],
+      "supported": [
+        1025,
+        707
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        35,
+        32
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "either": 31,
+        "repeated": 28
+      }
+    },
+    "new_sequence-07": {
+      "frames": 32,
+      "tile": "2673-1249",
+      "cue": "building",
+      "pixels": [
+        7572,
+        8291
+      ],
+      "in_search": [
+        1236,
+        1867
+      ],
+      "boxes": [
+        9,
+        19
+      ],
+      "supported": [
+        14,
+        948
+      ],
+      "views_with_pixels": [
+        21,
+        22
+      ],
+      "views_with_boxes": [
+        6,
+        18
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 22,
+        "range": 22,
+        "extended": 27,
+        "boxed": 21,
+        "repeated": 10,
+        "either": 20
+      }
+    },
+    "new_sequence-08": {
+      "frames": 34,
+      "tile": "2681-1242",
+      "cue": "tree",
+      "pixels": [
+        54514,
+        148288
+      ],
+      "in_search": [
+        27768,
+        34847
+      ],
+      "boxes": [
+        520,
+        25
+      ],
+      "supported": [
+        4047,
+        4688
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        32,
+        16
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 27,
+        "either": 28
+      }
+    },
+    "new_sequence-09": {
+      "frames": 38,
+      "tile": "2688-1247",
+      "cue": "building",
+      "pixels": [
+        12812,
+        13638
+      ],
+      "in_search": [
+        7535,
+        8800
+      ],
+      "boxes": [
+        15,
+        11
+      ],
+      "supported": [
+        712,
+        725
+      ],
+      "views_with_pixels": [
+        27,
+        18
+      ],
+      "views_with_boxes": [
+        10,
+        8
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 26,
+        "extended": 26,
+        "range": 25,
+        "either": 22,
+        "boxed": 13,
+        "repeated": 8
+      }
+    },
+    "new_sequence-10": {
+      "frames": 28,
+      "tile": "2683-1243",
+      "cue": "tree",
+      "pixels": [
+        33729,
+        100624
+      ],
+      "in_search": [
+        20915,
+        23216
+      ],
+      "boxes": [
+        165,
+        11
+      ],
+      "supported": [
+        2099,
+        281
+      ],
+      "views_with_pixels": [
+        22,
+        28
+      ],
+      "views_with_boxes": [
+        18,
+        8
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 20,
+        "repeated": 10,
+        "either": 20
+      }
+    },
+    "new_sequence-11": {
+      "frames": 38,
+      "tile": "2674-1249",
+      "cue": "building",
+      "pixels": [
+        58171,
+        86085
+      ],
+      "in_search": [
+        36224,
+        30127
+      ],
+      "boxes": [
+        163,
+        34
+      ],
+      "supported": [
+        6226,
+        14445
+      ],
+      "views_with_pixels": [
+        38,
+        38
+      ],
+      "views_with_boxes": [
+        37,
+        28
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 30,
+        "repeated": 27,
+        "either": 31
+      }
+    },
+    "new_sequence-12": {
+      "frames": 36,
+      "tile": "2688-1246",
+      "cue": "tree",
+      "pixels": [
+        180556,
+        305001
+      ],
+      "in_search": [
+        126587,
+        110813
+      ],
+      "boxes": [
+        64,
+        35
+      ],
+      "supported": [
+        120932,
+        92748
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        31
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "new_sequence-13": {
+      "frames": 31,
+      "tile": "2676-1249",
+      "cue": "building",
+      "pixels": [
+        26405,
+        38992
+      ],
+      "in_search": [
+        19517,
+        18563
+      ],
+      "boxes": [
+        136,
+        1
+      ],
+      "supported": [
+        10113,
+        0
+      ],
+      "views_with_pixels": [
+        31,
+        16
+      ],
+      "views_with_boxes": [
+        27,
+        1
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "either": 26,
+        "repeated": 17
+      }
+    },
+    "new_sequence-14": {
+      "frames": 25,
+      "tile": "2680-1242",
+      "cue": "tree",
+      "pixels": [
+        51476,
+        155276
+      ],
+      "in_search": [
+        20833,
+        26587
+      ],
+      "boxes": [
+        70,
+        25
+      ],
+      "supported": [
+        6131,
+        15548
+      ],
+      "views_with_pixels": [
+        25,
+        25
+      ],
+      "views_with_boxes": [
+        18,
+        17
+      ],
+      "windows": {
+        "direct": 18,
+        "visible": 18,
+        "broad": 18,
+        "range": 18,
+        "extended": 18,
+        "boxed": 18,
+        "either": 18,
+        "repeated": 16
+      }
+    },
+    "new_sequence-15": {
+      "frames": 36,
+      "tile": "2687-1247",
+      "cue": "building",
+      "pixels": [
+        4348,
+        4428
+      ],
+      "in_search": [
+        3242,
+        3553
+      ],
+      "boxes": [
+        14,
+        8
+      ],
+      "supported": [
+        2313,
+        2586
+      ],
+      "views_with_pixels": [
+        22,
+        16
+      ],
+      "views_with_boxes": [
+        12,
+        8
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 27,
+        "broad": 21,
+        "extended": 21,
+        "range": 20,
+        "either": 17,
+        "boxed": 15,
+        "repeated": 11
+      }
+    },
+    "new_sequence-16": {
+      "frames": 25,
+      "tile": "2683-1242",
+      "cue": "tree",
+      "pixels": [
+        30207,
+        67530
+      ],
+      "in_search": [
+        21176,
+        23736
+      ],
+      "boxes": [
+        277,
+        29
+      ],
+      "supported": [
+        5529,
+        11643
+      ],
+      "views_with_pixels": [
+        25,
+        25
+      ],
+      "views_with_boxes": [
+        25,
+        21
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 20,
+        "range": 20,
+        "extended": 20,
+        "boxed": 20,
+        "repeated": 20,
+        "either": 20
+      }
+    },
+    "new_sequence-17": {
+      "frames": 28,
+      "tile": "2687-1246",
+      "cue": "building",
+      "pixels": [
+        18959,
+        39192
+      ],
+      "in_search": [
+        8254,
+        8460
+      ],
+      "boxes": [
+        11,
+        16
+      ],
+      "supported": [
+        356,
+        26
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        9,
+        11
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 12,
+        "either": 22
+      }
+    },
+    "new_sequence-18": {
+      "frames": 36,
+      "tile": "2673-1248",
+      "cue": "tree",
+      "pixels": [
+        172603,
+        331776
+      ],
+      "in_search": [
+        125269,
+        115736
+      ],
+      "boxes": [
+        44,
+        31
+      ],
+      "supported": [
+        125269,
+        92597
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        28
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "new_sequence-19": {
+      "frames": 33,
+      "tile": "2675-1249",
+      "cue": "building",
+      "pixels": [
+        20816,
+        54783
+      ],
+      "in_search": [
+        9843,
+        10689
+      ],
+      "boxes": [
+        17,
+        41
+      ],
+      "supported": [
+        149,
+        610
+      ],
+      "views_with_pixels": [
+        33,
+        33
+      ],
+      "views_with_boxes": [
+        9,
+        25
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "either": 28,
+        "boxed": 23,
+        "repeated": 13
+      }
+    },
+    "new_sequence-20": {
+      "frames": 29,
+      "tile": "2682-1242",
+      "cue": "tree",
+      "pixels": [
+        54920,
+        79270
+      ],
+      "in_search": [
+        31075,
+        30120
+      ],
+      "boxes": [
+        636,
+        39
+      ],
+      "supported": [
+        6767,
+        1916
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        29,
+        22
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 21,
+        "repeated": 21,
+        "either": 21
+      }
+    },
+    "new_sequence-21": {
+      "frames": 36,
+      "tile": "2689-1246",
+      "cue": "building",
+      "pixels": [
+        50827,
+        83042
+      ],
+      "in_search": [
+        30977,
+        30153
+      ],
+      "boxes": [
+        125,
+        78
+      ],
+      "supported": [
+        2021,
+        28161
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        31,
+        32
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "either": 31,
+        "repeated": 30
+      }
+    },
+    "new_sequence-22": {
+      "frames": 39,
+      "tile": "2689-1247",
+      "cue": "tree",
+      "pixels": [
+        167476,
+        356828
+      ],
+      "in_search": [
+        104717,
+        107980
+      ],
+      "boxes": [
+        61,
+        49
+      ],
+      "supported": [
+        90840,
+        86739
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        34,
+        37
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "new_sequence-23": {
+      "frames": 35,
+      "tile": "2682-1243",
+      "cue": "building",
+      "pixels": [
+        79182,
+        128649
+      ],
+      "in_search": [
+        44476,
+        42234
+      ],
+      "boxes": [
+        109,
+        40
+      ],
+      "supported": [
+        2028,
+        21565
+      ],
+      "views_with_pixels": [
+        35,
+        35
+      ],
+      "views_with_boxes": [
+        34,
+        23
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 22,
+        "either": 28
+      }
+    },
+    "new_sequence-24": {
+      "frames": 36,
+      "tile": "2676-1248",
+      "cue": "tree",
+      "pixels": [
+        152210,
+        331702
+      ],
+      "in_search": [
+        72335,
+        80838
+      ],
+      "boxes": [
+        53,
+        9
+      ],
+      "supported": [
+        72334,
+        10042
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        7
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "new_four_turns-01": {
+      "frames": 38,
+      "tile": "2687-1246",
+      "cue": "building",
+      "pixels": [
+        46801,
+        103453
+      ],
+      "in_search": [
+        26105,
+        30079
+      ],
+      "boxes": [
+        7,
+        13
+      ],
+      "supported": [
+        269,
+        216
+      ],
+      "views_with_pixels": [
+        38,
+        38
+      ],
+      "views_with_boxes": [
+        5,
+        12
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 19,
+        "either": 31,
+        "repeated": 2
+      }
+    },
+    "new_four_turns-02": {
+      "frames": 39,
+      "tile": "2682-1243",
+      "cue": "tree",
+      "pixels": [
+        54042,
+        108975
+      ],
+      "in_search": [
+        35770,
+        31478
+      ],
+      "boxes": [
+        662,
+        69
+      ],
+      "supported": [
+        11740,
+        13688
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        34
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "new_four_turns-03": {
+      "frames": 29,
+      "tile": "2673-1249",
+      "cue": "building",
+      "pixels": [
+        35880,
+        73790
+      ],
+      "in_search": [
+        16930,
+        20664
+      ],
+      "boxes": [
+        24,
+        24
+      ],
+      "supported": [
+        802,
+        403
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        19,
+        16
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "either": 24,
+        "repeated": 7
+      }
+    },
+    "new_four_turns-04": {
+      "frames": 31,
+      "tile": "2687-1247",
+      "cue": "tree",
+      "pixels": [
+        147327,
+        285696
+      ],
+      "in_search": [
+        82569,
+        78725
+      ],
+      "boxes": [
+        45,
+        17
+      ],
+      "supported": [
+        82569,
+        27385
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        31,
+        15
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 24,
+        "either": 24
+      }
+    },
+    "new_four_turns-05": {
+      "frames": 37,
+      "tile": "2682-1242",
+      "cue": "building",
+      "pixels": [
+        32413,
+        30027
+      ],
+      "in_search": [
+        21653,
+        20638
+      ],
+      "boxes": [
+        141,
+        17
+      ],
+      "supported": [
+        7944,
+        15902
+      ],
+      "views_with_pixels": [
+        34,
+        16
+      ],
+      "views_with_boxes": [
+        37,
+        9
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "either": 32,
+        "boxed": 28,
+        "repeated": 24
+      }
+    },
+    "new_four_turns-06": {
+      "frames": 25,
+      "tile": "2675-1249",
+      "cue": "tree",
+      "pixels": [
+        19530,
+        61748
+      ],
+      "in_search": [
+        9219,
+        11452
+      ],
+      "boxes": [
+        192,
+        112
+      ],
+      "supported": [
+        687,
+        703
+      ],
+      "views_with_pixels": [
+        22,
+        25
+      ],
+      "views_with_boxes": [
+        25,
+        24
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 20,
+        "range": 20,
+        "extended": 20,
+        "boxed": 10,
+        "repeated": 9,
+        "either": 20
+      }
+    },
+    "new_four_turns-07": {
+      "frames": 33,
+      "tile": "2674-1248",
+      "cue": "building",
+      "pixels": [
+        56066,
+        76421
+      ],
+      "in_search": [
+        36070,
+        29132
+      ],
+      "boxes": [
+        166,
+        26
+      ],
+      "supported": [
+        6584,
+        13523
+      ],
+      "views_with_pixels": [
+        33,
+        33
+      ],
+      "views_with_boxes": [
+        33,
+        18
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 25,
+        "either": 26
+      }
+    },
+    "new_four_turns-08": {
+      "frames": 39,
+      "tile": "2686-1246",
+      "cue": "tree",
+      "pixels": [
+        86025,
+        262394
+      ],
+      "in_search": [
+        45071,
+        53557
+      ],
+      "boxes": [
+        404,
+        48
+      ],
+      "supported": [
+        30371,
+        35889
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        34
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "new_four_turns-09": {
+      "frames": 29,
+      "tile": "2683-1243",
+      "cue": "building",
+      "pixels": [
+        24545,
+        21426
+      ],
+      "in_search": [
+        14705,
+        14239
+      ],
+      "boxes": [
+        18,
+        6
+      ],
+      "supported": [
+        466,
+        190
+      ],
+      "views_with_pixels": [
+        29,
+        18
+      ],
+      "views_with_boxes": [
+        11,
+        4
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "either": 21,
+        "boxed": 16,
+        "repeated": 2
+      }
+    },
+    "new_four_turns-10": {
+      "frames": 31,
+      "tile": "2673-1248",
+      "cue": "tree",
+      "pixels": [
+        125421,
+        241532
+      ],
+      "in_search": [
+        76433,
+        75880
+      ],
+      "boxes": [
+        37,
+        37
+      ],
+      "supported": [
+        74013,
+        57647
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        31,
+        26
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 24,
+        "either": 24
+      }
+    },
+    "new_four_turns-11": {
+      "frames": 29,
+      "tile": "2681-1242",
+      "cue": "building",
+      "pixels": [
+        28319,
+        79177
+      ],
+      "in_search": [
+        18277,
+        22070
+      ],
+      "boxes": [
+        41,
+        19
+      ],
+      "supported": [
+        2674,
+        2016
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        22,
+        17
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "either": 24,
+        "repeated": 17
+      }
+    },
+    "new_four_turns-12": {
+      "frames": 32,
+      "tile": "2689-1247",
+      "cue": "tree",
+      "pixels": [
+        96943,
+        184214
+      ],
+      "in_search": [
+        44768,
+        52368
+      ],
+      "boxes": [
+        27,
+        51
+      ],
+      "supported": [
+        23303,
+        37111
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        22,
+        28
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "either": 27,
+        "repeated": 21
+      }
+    },
+    "new_four_turns-13": {
+      "frames": 26,
+      "tile": "2689-1246",
+      "cue": "building",
+      "pixels": [
+        18334,
+        34247
+      ],
+      "in_search": [
+        8900,
+        9505
+      ],
+      "boxes": [
+        65,
+        4
+      ],
+      "supported": [
+        1710,
+        504
+      ],
+      "views_with_pixels": [
+        26,
+        22
+      ],
+      "views_with_boxes": [
+        20,
+        4
+      ],
+      "windows": {
+        "direct": 19,
+        "visible": 19,
+        "broad": 19,
+        "range": 19,
+        "extended": 19,
+        "boxed": 19,
+        "either": 19,
+        "repeated": 10
+      }
+    },
+    "new_four_turns-14": {
+      "frames": 30,
+      "tile": "2683-1242",
+      "cue": "tree",
+      "pixels": [
+        48384,
+        90231
+      ],
+      "in_search": [
+        33637,
+        33537
+      ],
+      "boxes": [
+        388,
+        39
+      ],
+      "supported": [
+        6109,
+        15179
+      ],
+      "views_with_pixels": [
+        30,
+        30
+      ],
+      "views_with_boxes": [
+        30,
+        23
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "boxed": 25,
+        "repeated": 25,
+        "either": 25
+      }
+    },
+    "new_four_turns-15": {
+      "frames": 31,
+      "tile": "2674-1249",
+      "cue": "building",
+      "pixels": [
+        49268,
+        73107
+      ],
+      "in_search": [
+        33274,
+        26458
+      ],
+      "boxes": [
+        165,
+        34
+      ],
+      "supported": [
+        21301,
+        13379
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        31,
+        20
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 24,
+        "either": 26
+      }
+    },
+    "new_four_turns-16": {
+      "frames": 34,
+      "tile": "2676-1249",
+      "cue": "tree",
+      "pixels": [
+        35560,
+        70757
+      ],
+      "in_search": [
+        19211,
+        20619
+      ],
+      "boxes": [
+        715,
+        184
+      ],
+      "supported": [
+        4802,
+        2392
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        34,
+        34
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 28,
+        "either": 28
+      }
+    },
+    "new_four_turns-17": {
+      "frames": 36,
+      "tile": "2681-1243",
+      "cue": "building",
+      "pixels": [
+        39750,
+        86419
+      ],
+      "in_search": [
+        12085,
+        16040
+      ],
+      "boxes": [
+        56,
+        5
+      ],
+      "supported": [
+        481,
+        18
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        24,
+        5
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "either": 31,
+        "boxed": 21
+      }
+    },
+    "new_four_turns-18": {
+      "frames": 31,
+      "tile": "2688-1247",
+      "cue": "tree",
+      "pixels": [
+        64991,
+        73303
+      ],
+      "in_search": [
+        32458,
+        23049
+      ],
+      "boxes": [
+        114,
+        21
+      ],
+      "supported": [
+        22383,
+        16900
+      ],
+      "views_with_pixels": [
+        30,
+        21
+      ],
+      "views_with_boxes": [
+        29,
+        14
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 25,
+        "range": 25,
+        "extended": 26,
+        "either": 24,
+        "boxed": 20,
+        "repeated": 13
+      }
+    },
+    "new_four_turns-19": {
+      "frames": 31,
+      "tile": "2688-1246",
+      "cue": "building",
+      "pixels": [
+        8990,
+        15619
+      ],
+      "in_search": [
+        6936,
+        8503
+      ],
+      "boxes": [
+        19,
+        6
+      ],
+      "supported": [
+        1042,
+        72
+      ],
+      "views_with_pixels": [
+        30,
+        26
+      ],
+      "views_with_boxes": [
+        14,
+        5
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 10,
+        "either": 24
+      }
+    },
+    "new_four_turns-20": {
+      "frames": 32,
+      "tile": "2675-1248",
+      "cue": "tree",
+      "pixels": [
+        156023,
+        294846
+      ],
+      "in_search": [
+        106407,
+        97985
+      ],
+      "boxes": [
+        49,
+        28
+      ],
+      "supported": [
+        102573,
+        69174
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        32,
+        24
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "repeated": 27,
+        "either": 27
+      }
+    },
+    "new_four_turns-21": {
+      "frames": 34,
+      "tile": "2681-1242",
+      "cue": "building",
+      "pixels": [
+        39617,
+        72430
+      ],
+      "in_search": [
+        20338,
+        22547
+      ],
+      "boxes": [
+        35,
+        42
+      ],
+      "supported": [
+        833,
+        14901
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        21,
+        26
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 29,
+        "either": 29,
+        "repeated": 24
+      }
+    },
+    "new_four_turns-22": {
+      "frames": 30,
+      "tile": "2686-1247",
+      "cue": "tree",
+      "pixels": [
+        95049,
+        106839
+      ],
+      "in_search": [
+        48725,
+        42223
+      ],
+      "boxes": [
+        122,
+        39
+      ],
+      "supported": [
+        39609,
+        5802
+      ],
+      "views_with_pixels": [
+        30,
+        30
+      ],
+      "views_with_boxes": [
+        29,
+        19
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 22,
+        "either": 23
+      }
+    },
+    "new_four_turns-23": {
+      "frames": 32,
+      "tile": "2681-1243",
+      "cue": "building",
+      "pixels": [
+        24228,
+        98958
+      ],
+      "in_search": [
+        6696,
+        9542
+      ],
+      "boxes": [
+        20,
+        42
+      ],
+      "supported": [
+        434,
+        3483
+      ],
+      "views_with_pixels": [
+        27,
+        32
+      ],
+      "views_with_boxes": [
+        10,
+        25
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 25,
+        "repeated": 13,
+        "either": 27
+      }
+    },
+    "new_four_turns-24": {
+      "frames": 28,
+      "tile": "2676-1248",
+      "cue": "tree",
+      "pixels": [
+        124176,
+        253604
+      ],
+      "in_search": [
+        77852,
+        72637
+      ],
+      "boxes": [
+        56,
+        46
+      ],
+      "supported": [
+        75404,
+        71857
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        28,
+        28
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 23,
+        "either": 23
+      }
+    },
+    "new_absent-01": {
+      "frames": 36,
+      "tile": "2687-1246",
+      "cue": "water",
+      "pixels": [
+        13,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        6,
+        1
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        6,
+        1
+      ],
+      "windows": {
+        "direct": 3,
+        "visible": 2
+      }
+    },
+    "new_absent-02": {
+      "frames": 28,
+      "tile": "2681-1242",
+      "cue": "building",
+      "pixels": [
+        512,
+        413
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 10,
+        "visible": 9
+      }
+    },
+    "new_absent-03": {
+      "frames": 28,
+      "tile": "2673-1248",
+      "cue": "road",
+      "pixels": [
+        198,
+        95
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 15,
+        "visible": 8
+      }
+    },
+    "new_absent-04": {
+      "frames": 39,
+      "tile": "2674-1248",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-05": {
+      "frames": 26,
+      "tile": "2683-1243",
+      "cue": "building",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-06": {
+      "frames": 33,
+      "tile": "2686-1246",
+      "cue": "road",
+      "pixels": [
+        3,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-07": {
+      "frames": 29,
+      "tile": "2673-1249",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-08": {
+      "frames": 27,
+      "tile": "2689-1247",
+      "cue": "building",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-09": {
+      "frames": 38,
+      "tile": "2682-1242",
+      "cue": "road",
+      "pixels": [
+        2,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        3
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        3
+      ],
+      "windows": {}
+    },
+    "new_absent-10": {
+      "frames": 39,
+      "tile": "2687-1247",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-11": {
+      "frames": 29,
+      "tile": "2676-1248",
+      "cue": "building",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-12": {
+      "frames": 28,
+      "tile": "2683-1243",
+      "cue": "road",
+      "pixels": [
+        25,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        1,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        1,
+        0
+      ],
+      "windows": {
+        "direct": 8
+      }
+    },
+    "new_absent-13": {
+      "frames": 29,
+      "tile": "2688-1247",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-14": {
+      "frames": 26,
+      "tile": "2676-1249",
+      "cue": "building",
+      "pixels": [
+        0,
+        219
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-15": {
+      "frames": 38,
+      "tile": "2682-1242",
+      "cue": "road",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        16
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        15
+      ],
+      "windows": {}
+    },
+    "new_absent-16": {
+      "frames": 40,
+      "tile": "2682-1243",
+      "cue": "water",
+      "pixels": [
+        2,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-17": {
+      "frames": 28,
+      "tile": "2686-1247",
+      "cue": "building",
+      "pixels": [
+        82,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 13,
+        "visible": 10
+      }
+    },
+    "new_absent-18": {
+      "frames": 32,
+      "tile": "2675-1248",
+      "cue": "road",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-19": {
+      "frames": 39,
+      "tile": "2674-1249",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-20": {
+      "frames": 26,
+      "tile": "2688-1246",
+      "cue": "building",
+      "pixels": [
+        14,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 4
+      }
+    },
+    "new_absent-21": {
+      "frames": 27,
+      "tile": "2681-1242",
+      "cue": "road",
+      "pixels": [
+        351,
+        1
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 17,
+        "visible": 12
+      }
+    },
+    "new_absent-22": {
+      "frames": 36,
+      "tile": "2680-1242",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "new_absent-23": {
+      "frames": 28,
+      "tile": "2675-1249",
+      "cue": "building",
+      "pixels": [
+        5,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 2
+      }
+    },
+    "new_absent-24": {
+      "frames": 30,
+      "tile": "2686-1246",
+      "cue": "road",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    }
+  }
+}

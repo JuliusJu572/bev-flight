@@ -1,0 +1,24 @@
+{
+  "utc": "2027-01-02T09:31:05.750051+00:00",
+  "recipe": {
+    "parent": "f1492cc4396686d9858e3b0cdfa39cdbc04cbdd4939556d3c0d0d79da2a8acc0",
+    "policy": "On a rejected course crossing a measured obstruction, prefer an alternative on connected measured cells. It cannot grant a movement. The 5 m influence is soft.",
+    "selection": "Execute every baseline with a local planner rejection, even if its mission passed. Retry missing proposals too. Include the fixed parity controls. Otherwise reuse the unchanged trace.",
+    "pilot": "Selected after seeing low-16 on transfer. Both panels are development repeats here. The original registration stays separate.",
+    "controls": [
+      "low-01",
+      "roofs-01",
+      "canopy-01"
+    ],
+    "files": {
+      "reports/extended/control/brake-protocol.json": "f1492cc4396686d9858e3b0cdfa39cdbc04cbdd4939556d3c0d0d79da2a8acc0",
+      "tools/detour_study.py": "960d3be0e6bc50965bfb7151520c6906779e2fe02b5d8be6f50e70a6d203b645",
+      "tools/brake_study.py": "569ccbd5d742fe7efa8b22a2136ca000ff61b240d31acdd8e59c3f23311900e9",
+      "src/bevflight/vision/detour.py": "89f841e509323ad970a141157f29019349c2331e861491f0b85b168ee3462820",
+      "src/bevflight/vision/passages.py": "7869afade1a544e78186180c9395fea267ccbef33eb3d1557756d77318da3c14",
+      "tools/route_breakdown.py": "d40be0185ad5fab94382e4c59a0c788319fc10066ef09b891f20e2d960cfcf23",
+      "reports/extended/control/admission.json": "69a7119f5792b1b297896cafcacf4685f7826e4929172d980d6dc61eff97d881",
+      "reports/transfer24/routes/admission.json": "1200c8c7e488d6e4df9f7e531ac995894460eb254c871403bc7c39748cf4f4bc"
+    }
+  }
+}

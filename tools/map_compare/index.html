@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f3">
+<title>BEV Flight · Zürich</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none"><rect x="1" y="1" width="34" height="34" rx="9" fill="#0c3034"/><path d="m8 24 9-9 4 4 7-8m-8 0h8v8" stroke="#82efd0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>BEV Flight</span><small>ZÜRICH / <span data-l="audit"></span></small></div>
+ <button id="lang" type="button">English</button>
+</header>
+<main>
+ <div class="intro">
+  <div><h1 data-l="title"></h1><p id="lead"></p></div>
+  <div class="region"><label for="area" data-l="area"></label><div class="pick"><button id="back">‹</button><select id="area"></select><button id="next">›</button></div></div>
+ </div>
+ <section id="dashboard" aria-busy="true">
+  <div class="card mapcard">
+   <div class="tools"><nav class="tabs" id="layers"></nav>
+    <div class="zoom"><button id="less">−</button><button id="reset">1×</button><button id="more">+</button></div>
+   </div>
+   <div class="map" id="map">
+    <canvas id="surface" tabindex="0" role="img"></canvas>
+    <div class="badges" id="badges"><span id="lhs"></span><span id="rhs"></span></div>
+    <div class="north">▲<br>N</div>
+    <div id="divider"><span>‹ &nbsp; ›</span></div>
+    <button id="handle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+    <div class="credit">© swisstopo · GIS-ZH</div>
+    <div id="scale"></div>
+    <div id="status" role="status"></div>
+   </div>
+   <div id="key"></div>
+   <div class="timeline" id="time" hidden><button id="play">▶</button>
+    <input type="range" id="seek" min="0" max="400" step="0.1" value="0">
+    <output id="clock"></output>
+    <div class="progress"><span id="readout"></span><span id="frame"></span></div>
+   </div>
+   <div class="note" id="how"></div>
+  </div>
+  <aside>
+   <section class="card panel">
+    <h2 data-l="pair"></h2>
+    <div class="models">
+     <label class="field"><span class="letter">A</span><select id="ma"></select></label>
+     <label class="field"><span class="letter b">B</span><select id="mb"></select></label>
+    </div>
+    <nav class="tabs conditions" id="exposure"></nav>
+    <div class="source" id="source"></div>
+    <div class="comparison" id="summary"></div>
+   </section>
+   <section class="card panel">
+    <div class="split"><h2 data-l="probe"></h2><button id="different" data-l="different"></button></div>
+    <div id="pickrow"></div>
+    <div id="cell"></div>
+    <div id="detail"></div>
+    <div id="hoverinfo" class="note"></div>
+   </section>
+  </aside>
+ </section>
+ <section class="card scorecard">
+  <div class="split"><h2 data-l="table"></h2><nav class="tabs" id="pool"></nav></div>
+  <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  <p class="note" id="metric"></p>
+ </section>
+ <section class="about">
+  <article><h3 data-l="head1"></h3><p data-l="body1"></p></article>
+  <article><h3 data-l="head2"></h3><p data-l="body2"></p></article>
+  <article><h3 data-l="head3"></h3><p data-l="body3"></p></article>
+ </section>
+</main>
+<footer><span>BEV Flight · 2.5D / 5 m</span><span data-l="footer"></span></footer>
+</div>
+<script type="application/json" id="table">/*TABLE*/</script>
+/*OFFLINE*/
+<script>/*RUN*/</script>
+</body>
+</html>

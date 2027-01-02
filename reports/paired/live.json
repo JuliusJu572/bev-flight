@@ -1,0 +1,238 @@
+{
+  "source": "Two online flights with fresh RGB and an external detector process, no chart.",
+  "scope": "ONNX Runtime CPU for geometry. CPU vs Apple MPS for YOLO-World only.",
+  "example": {
+    "tile": "2680-1248",
+    "start": [
+      467.5,
+      267.5,
+      60.0
+    ],
+    "yaw_deg": 165.0,
+    "scan_m": 235.0,
+    "speed": 8.0,
+    "seed": 527213,
+    "prompt": "\u770b\u5230\u5efa\u7b51\u7269\u540e\u53f3\u8f6c\u98de\u884c140\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c140\u7c73"
+  },
+  "mps": {
+    "weights": "b614d33aa35b8e61d988041ff6939dfb3ed627af88ccaf643e4cdb822eb41d71",
+    "versions": {
+      "torch": "2.16.0",
+      "ultralytics": "8.4.271"
+    },
+    "rgb": [
+      "8eab64027d145ed755b7d5cc54304a1a2ca8d5489d5040034dd08eb7e037815b",
+      "7640b25a73dea3dab3a00d754c64a5501742dec44bb35d9ebeaeb9e80891531a",
+      "cefe196905def867c16b3fcf1c81a162fdff898464f172aeff5e0e95479ffd33",
+      "b8c35a0d11d91b32563c8bf4b72b108195bdfd0b13691b5435b7d2dbb4f4acc7",
+      "698fcf4432d5cc3b4b78f40f0fcc1ad21fe3a06aab58607568f34cb1bf7a2d9e",
+      "db0dd361e98522d923ad5a9c2a58384883430f93914f74b7d37658728e24af6f"
+    ],
+    "box_counts": [
+      [
+        20,
+        2
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "driver": 1256980480,
+    "point": [
+      424.79434324602545,
+      278.44312762770386,
+      39.42370642290382
+    ],
+    "body": [
+      20.352218873932262,
+      6.752941409031562,
+      19.41825287445233
+    ],
+    "time": 5.0,
+    "hashes": {
+      "comfort.csv": "f8e4707b755065b7ea223051367814045e66cb7355bf22d637f862481d3e16ba",
+      "command.json": "19b76e532a954b80c711f5ef1816a8698a50a2e604ef8d6c911a3884b2652569",
+      "events.json": "685755dc49dc0fe2a43914492398beb25147eaf3f82434432afb65b35c33f317",
+      "flight.csv": "d10c36ced48277f5d722b5ee6327872cf5c324fe9e5382b3b051621856e4eeb9",
+      "localization.json": "b233e27a2867dbdecbb0cc25448567c934ead4bf4c9405258a339938319f02b9",
+      "metrics.json": "2ceddbaa6e1670bf11af41fa26129e978011e1b47bbf1a17d148567a06600419",
+      "references.csv": "eec4942d068836741b12b923455bfa9d448b89e9fc5b2f7a1ec2021ce6f1ae94",
+      "search.json": "7502804a3c6dc6157038767715e1e8ecd0132981af496c715bb41680edbaaf94",
+      "settings.json": "ba68a126f83086f2dc11526d310373d28e57d6d116dd03d93c2f7acc0c0684fa"
+    }
+  },
+  "cpu": {
+    "weights": "b614d33aa35b8e61d988041ff6939dfb3ed627af88ccaf643e4cdb822eb41d71",
+    "versions": {
+      "torch": "2.16.0",
+      "ultralytics": "8.4.271"
+    },
+    "rgb": [
+      "8eab64027d145ed755b7d5cc54304a1a2ca8d5489d5040034dd08eb7e037815b",
+      "7640b25a73dea3dab3a00d754c64a5501742dec44bb35d9ebeaeb9e80891531a",
+      "cefe196905def867c16b3fcf1c81a162fdff898464f172aeff5e0e95479ffd33",
+      "b8c35a0d11d91b32563c8bf4b72b108195bdfd0b13691b5435b7d2dbb4f4acc7",
+      "698fcf4432d5cc3b4b78f40f0fcc1ad21fe3a06aab58607568f34cb1bf7a2d9e",
+      "db0dd361e98522d923ad5a9c2a58384883430f93914f74b7d37658728e24af6f"
+    ],
+    "box_counts": [
+      [
+        20,
+        2
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "driver": 0,
+    "point": [
+      424.79434422693777,
+      278.44313283224415,
+      39.42370656204015
+    ],
+    "body": [
+      20.352218471338812,
+      6.752946689385243,
+      19.418252717700884
+    ],
+    "time": 5.0,
+    "hashes": {
+      "comfort.csv": "f8e4707b755065b7ea223051367814045e66cb7355bf22d637f862481d3e16ba",
+      "command.json": "5a37358e87d904b7aa84f56d780ede7d58df06b5dff9eeceb030897b56f65689",
+      "events.json": "685755dc49dc0fe2a43914492398beb25147eaf3f82434432afb65b35c33f317",
+      "flight.csv": "d10c36ced48277f5d722b5ee6327872cf5c324fe9e5382b3b051621856e4eeb9",
+      "localization.json": "4c339e824a3f82d235dc605acf14e582a143ee52e194cb2645e19aa975d8e658",
+      "metrics.json": "2ceddbaa6e1670bf11af41fa26129e978011e1b47bbf1a17d148567a06600419",
+      "references.csv": "eec4942d068836741b12b923455bfa9d448b89e9fc5b2f7a1ec2021ce6f1ae94",
+      "search.json": "dc532241c5a3cef45cd9da8508311a3523536305c81a9f3acaf903a17e64d8df",
+      "settings.json": "ba68a126f83086f2dc11526d310373d28e57d6d116dd03d93c2f7acc0c0684fa"
+    }
+  },
+  "coordinate_difference_m": 5.297998442046569e-06,
+  "identical_outputs": [
+    "flight.csv",
+    "references.csv",
+    "comfort.csv",
+    "metrics.json",
+    "events.json"
+  ],
+  "flight": {
+    "scene": "rig",
+    "mode": "urban-five",
+    "seed": 527213,
+    "status": "arrived",
+    "time_s": 48.2,
+    "stop_at_s": null,
+    "stop_method": "",
+    "distance_m": 328.9967557038498,
+    "goal_error_m": 0.023599385880873933,
+    "min_gap_m": 10.0,
+    "peak_switch_dp_m": 0.0,
+    "peak_switch_dv_mps": 0.0,
+    "peak_switch_da_mps2": 5.551115123125783e-17,
+    "peak_switch_command_step_mps": 0.15651207342146656,
+    "peak_command_step_mps": 0.25769944785043464,
+    "min_z_m": 60.0,
+    "peak_z_m": 60.0,
+    "final_speed_mps": 0.016305999689374216,
+    "peak_speed_mps": 9.93114918378113,
+    "peak_accel_mps2": 2.478009834500514,
+    "peak_jerk_mps3": 2.7515966135208902,
+    "tracking_rmse_m": 0.014154900377819803,
+    "replans": 4,
+    "observations": 49,
+    "expanded": 473,
+    "proposals": 5,
+    "frontier_renewals": 2,
+    "risk_updates": 0,
+    "retained_joins": 2,
+    "yaw_travel_deg": 206.57066981794327,
+    "yaw_rate_p95_dps": 17.999999999999893,
+    "yaw_rate_peak_dps": 18.000000000000497,
+    "yaw_reversals_10deg": 1,
+    "course_travel_deg": 222.89748161860055,
+    "yaw_accel_peak_dps2": 24.000000000005507,
+    "lateral_peak_mps2": 2.405086478599953,
+    "tilt_peak_deg": 14.181032052297656,
+    "switch_velocity_step_mps": 0.15824125646515846,
+    "switch_speed_step_mps": 0.15824081327920148,
+    "switch_yaw_step_deg": 0.3767284451497363,
+    "switch_course_step_deg": 0.13521026358703933,
+    "switch_course_samples": 8,
+    "switch_accel_step_mps2": 0.09679890528205855,
+    "map_bytes": 4551850,
+    "comfort_rms": 0.5979772187233386,
+    "comfort_p95": 1.1257866138746486,
+    "cruise_target_mps": 8.0,
+    "cruise_std_mps": 1.2591711948790592,
+    "cruise_share": 0.6178660049627791,
+    "speed_reversals": 5,
+    "speed_variation_mps": 21.286205516469607,
+    "speed_error_forward_rms": 2.4596840728629674,
+    "speed_error_left_rms": 0.4052365828158444,
+    "speed_error_up_rms": 7.225313085160412e-15,
+    "accel_forward_rms": 0.8328650754824992,
+    "accel_left_rms": 0.8656315044190425,
+    "accel_up_rms": 7.999352826850065e-14,
+    "jerk_forward_rms": 0.5051511380802055,
+    "jerk_left_rms": 0.45895653792980773,
+    "jerk_up_rms": 1.2907696592897263e-12,
+    "rules": [
+      {
+        "kind": "building",
+        "effect": "avoid",
+        "mean_distance_m": 4.439686288273429,
+        "min_distance_m": 0.0,
+        "within_buffer_fraction": 0.46786133262861224
+      },
+      {
+        "kind": "tree",
+        "effect": "avoid",
+        "mean_distance_m": 7.208926162299991,
+        "min_distance_m": 0.0,
+        "within_buffer_fraction": 0.16100012250106174
+      }
+    ],
+    "detail": ""
+  },
+  "web": {
+    "flight.bev": "f40375df08131e37d87de585ca7937dceea5b27242afcf640fc684cd0bb4957b",
+    "flight.html": "d7ca6e14f2ed625205aa671fa8555e7ef76d4e5341d4193e261a9ee0ee67f484",
+    "player.css": "3d92b5cfd0de65d4fa93362662d7fa7ace00a91a7968896c9cc953b9ed9e61b4",
+    "player.js": "ac0cd365aa4267d3fda4e8811fc40f0895ecf92f11a37daeca11ea575382f381"
+  }
+}

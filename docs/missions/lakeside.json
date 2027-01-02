@@ -1,0 +1,42 @@
+{
+  "tile": "2681-1245",
+  "crop": [
+    325,
+    0,
+    795,
+    765
+  ],
+  "start": [
+    647.5,
+    617.5,
+    27
+  ],
+  "band": [
+    27,
+    27
+  ],
+  "cruise_mps": 20.0,
+  "timeout_s": 300.0,
+  "launch": {
+    "yaw_offset_deg": 0.0,
+    "speed_mps": 2.0,
+    "pitch_deg": 0.0
+  },
+  "forbid_roofs": false,
+  "no_fly_boxes": [],
+  "rules": [
+    {
+      "kind": "tree",
+      "effect": "avoid",
+      "weight": 0.55,
+      "scale": 5.0,
+      "buffer": 0.0
+    }
+  ],
+  "via": [],
+  "goal": [
+    472.5,
+    122.5,
+    27
+  ]
+}

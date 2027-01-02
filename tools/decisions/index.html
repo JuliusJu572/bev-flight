@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f3">
+<title>BEV Flight · Zürich</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none"><rect x="1" y="1" width="34" height="34" rx="9" fill="#0c3034"/><path d="m8 24 9-9 4 4 7-8m-8 0h8v8" stroke="#82efd0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg> BEV Flight <small>ZÜRICH / <span data-i="desk"></span></small></div>
+ <button id="language"></button>
+</header>
+<h1 data-i="title"></h1>
+<div id="tabs"></div>
+<section class="story">
+<div><span id="id"></span><h2 id="task"></h2></div>
+<p id="why"></p>
+</section>
+<p id="pending" role="status"></p>
+<div id="stage" hidden>
+ <section class="compares">
+  <article id="card0"><div class="bar"><span class="tag">A</span><select id="a" aria-label="A"></select><strong></strong></div><p></p></article>
+  <article id="card1"><div class="bar"><span class="tag">B</span><select id="b" aria-label="B"></select><strong></strong></div><p></p></article>
+ </section>
+ <div class="choices">
+  <div class="badge"><i></i><span data-i="aRay"></span><i></i><span data-i="bRay"></span></div>
+  <div><label><input type="checkbox" id="boxes" checked> <span data-i="showbox"></span></label><label><input id="crop" type="checkbox"> <span data-i="tight"></span></label></div>
+  <button id="jump" data-i="jump"></button>
+ </div>
+ <div class="strip">
+  <figure><canvas width="960" height="960" id="view0"></canvas><figcaption><span data-i="front"></span><b></b></figcaption></figure>
+  <figure><canvas width="960" height="960" id="view1"></canvas><figcaption><span data-i="down"></span><b></b></figcaption></figure>
+  <figure><canvas width="960" height="960" id="trace"></canvas><figcaption><span data-i="route"></span><b id="routeHint"></b></figcaption></figure>
+ </div>
+ <div class="slider">
+  <button id="play"></button>
+  <div class="seek"><div id="marks"></div><input id="frame" type="range" min="0" value="0" step="0.1" aria-label="t"></div>
+  <output id="now"></output>
+  <button id="prev" aria-label="− 1 s">−1 s</button><button id="next" aria-label="+ 1 s">+1 s</button>
+ </div>
+ <p class="note" id="caption"></p>
+ <div class="stats"><div id="s0"></div><div id="s1"></div></div>
+ <h2 data-i="heading"></h2>
+ <p class="help" data-i="detail"></p>
+ <div class="matrix">
+  <div class="desk"><div id="choose"></div><div class="measure" id="numbers"></div></div>
+  <div class="desk inset"><canvas id="lens" width="400" height="400"></canvas><div id="proof"></div></div>
+ </div>
+ <div id="ledger"><table><thead></thead><tbody></tbody></table></div>
+ <div class="notes">
+  <article><h3 data-i="visible"></h3><div id="available"></div><p data-i="availableHelp"></p></article>
+  <article><h3 data-i="read"></h3><p data-i="counts"></p><p data-i="readHelp"></p></article>
+ </div>
+ <details><summary data-i="all"></summary><div id="results"></div><p class="help" data-i="limits"></p></details>
+ <details><summary data-i="integrity"></summary><p data-i="integrityHint"></p><div id="hashes"></div><button id="download" data-i="export"></button></details>
+</div>
+<footer><p data-i="source"></p><a href="https://github.com/JuliusJu572/bev-flight/blob/main/ONBOARD.md" data-i="method"></a></footer>
+</main>
+<script>
+const catalog=/*DATA*/;
+const cache=new Map();
+function addTrace(d){cache.set(d.key,d)}
+/*EMBED*/
+/*SCRIPT*/
+</script>
+</body></html>

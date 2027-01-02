@@ -1,0 +1,67 @@
+{
+  "frozen": "2027-01-01T12:00:53.253078+00:00",
+  "train": [
+    "2677-1250",
+    "2678-1250",
+    "2679-1248",
+    "2685-1252",
+    "2686-1251",
+    "2682-1248",
+    "2680-1250",
+    "2681-1248",
+    "2683-1246",
+    "2681-1247",
+    "2683-1252"
+  ],
+  "development": [
+    "2681-1245",
+    "2679-1250",
+    "2680-1248",
+    "2683-1247",
+    "2682-1247"
+  ],
+  "blind": [
+    "2679-1249",
+    "2682-1246",
+    "2683-1248",
+    "2678-1248",
+    "2686-1252"
+  ],
+  "selected": "large + scan, 5 cameras, 5 timestamps, no temporal residual",
+  "external_encoder_sha256": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+  "sha256": {
+    "reports/urban-tasks.json": "e984941551776f09a839ee7e91beb83139ef189c9ddd596f3fc8185b070712ca",
+    "tools/evaluate_urban.py": "ae89a9aa375d9fd2e2ca819bcf6ea97cf6a1e6e0d5fc30d87fb66069db6266ce",
+    "tools/check_zurich.py": "205a8bca43274c04092e533d19225b6bb6b35ec0c056d8d0c2ba0cd6cbc29d00",
+    "tools/zurich_cases.py": "faa0650fff2f46d96b1b79b04a95fd3e7205e7b7552a8eeabaf6f273e733f115",
+    "src/bevflight/vision/urban.py": "5326d9c865ecdad01c41018551dbf4f8045df49ee9bbf1cb92acafead2f93500",
+    "src/bevflight/vision/scan.py": "fd65910b01c16921a4d09f83322e23490048bff9a62d69656f65e02c132da49e",
+    "src/bevflight/vision/urban_features.py": "19ac08d59df0b19cee431e0e1ea0147969fd34be15af038171238b51b9dd6c68",
+    "src/bevflight/vision/urban_model.py": "2124869de560c1c1cc00d5bb90e8dd65087e6fb2608925860bdf1071d2b5cba1",
+    "src/bevflight/vision/transfer.py": "bcff698064feb696bed430a03788141b72ebeb3027441ae1add6e4b817f83df9",
+    "src/bevflight/zurich.py": "03e2fca2b426a7a3a314e6a0a714bfdaa7bb8d6efe5178df90bded8b8650f8fd",
+    "examples/zurich/large/columns.safetensors": "e0f5c0e5c8490f6bb5eb03d56b84dc3a3646c7f27bf1d4babaed49482c20f6e5",
+    "examples/zurich/large/view.safetensors": "cbe45080cf3acc487244623d567de66ef388bd241096d194f49714d1614e1563",
+    "examples/zurich/scan/refined.safetensors": "37069e481a16adf92c0617258c0700f6170f591a7a48c52a4dbaa541454e14bc",
+    "examples/zurich/scan/scan.safetensors": "3610214ea1585c62ce4c20827a873d9d9a085aa89d2b09833e3734ee0df8fc45"
+  },
+  "protocol": {
+    "seed": 6842,
+    "clips_per_tile": 16,
+    "frames": 5,
+    "conditions": [
+      "clean",
+      "perturbed"
+    ],
+    "selection": "Best joint clean and perturbed development image mIoU among models passing both conditions. Selected before first evaluation on blind geography. No tuning against that evaluation.",
+    "development_gate_both": {
+      "min_image_mIoU": 0.5,
+      "max_depth_absrel": 0.05,
+      "min_five_mIoU": 0.55,
+      "max_top_mae_m": 0.22,
+      "underbound": 0
+    },
+    "blind": "Report same scores on five untouched tiles, including any missed targets. Never use these scores for model selection.",
+    "flights": "Development geography. Greater than 90% overall and in every positive family. All 15 controls and safety checks must pass. Count disconnected flights separately and report the original denominator."
+  }
+}

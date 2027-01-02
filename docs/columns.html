@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d38">
+<title>水体辨识 · Zürich · BEV Flight</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="columns.css">
+</head>
+<body>
+<header><a id="home" class="brand"><i>↗</i>BEV Flight</a><nav><a id="essay"></a><a id="flight"></a><a id="words"></a><button id="lang"></button></nav></header>
+<main>
+<div class="headline row"><div><p class="kicker">ZÜRICH &nbsp; / &nbsp; WATER CLASSIFICATION</p><h1 id="headline">在城市里找出一格水</h1><p id="intro"></p></div><div id="total"></div></div>
+<section id="board">
+ <div id="bar">
+  <div id="tiles"><button id="prev">‹</button><select id="tile"></select><button id="next">›</button></div>
+  <div id="switches"><select id="mode"></select><select id="species"></select><select id="zoom"></select></div>
+ </div>
+ <div id="stage">
+  <div id="image">
+   <div id="window"><canvas id="scene" width="1152" height="1152" tabindex="0"></canvas>
+    <div id="markers"><span id="leftKey"></span><span id="rightKey"></span></div>
+    <div id="north"><b>↑ N</b><span id="scale"></span></div><span id="judgement"></span>
+    <div id="divider"><button id="knob">↔</button></div>
+    <span id="busy"></span>
+   </div>
+   <div id="tools"><button id="auto"></button><input type="range" min="2" max="98" step="0.1" value="50" id="range"><button id="centre"></button></div>
+  </div>
+  <div id="inspect">
+   <div class="line"><div><p class="small" id="readout"></p><h2 id="column"></h2></div><span id="label"></span></div>
+   <div id="models">
+   <div><div class="pick"><b>A</b><select id="left"></select></div><div id="a"></div></div>
+   <div><div class="pick"><b>B</b><select id="right"></select></div><div id="b"></div></div>
+   </div>
+   <div id="zoomBoard">
+    <canvas id="loc" width="400" height="400" tabindex="0"></canvas>
+    <div><p class="small" id="local"></p><div id="cellCounts"></div><p id="fraction"></p></div>
+   </div>
+   <div id="jump"></div><div id="legend"></div>
+   <p id="help"></p>
+  </div>
+ </div>
+</section>
+<p id="disclose"></p>
+<section id="results">
+ <div class="row"><h2 id="scores"></h2><p id="source"></p></div>
+ <div class="sheet"><table><thead id="heads"></thead><tbody id="rows"></tbody></table></div>
+ <p id="notes"></p>
+</section>
+<section id="explain"><div><h2 id="why"></h2><p id="method"></p></div><div><h2 id="limits"></h2><p id="boundary"></p></div></section>
+</main>
+<footer><span id="credit"></span><a id="repo" href="https://github.com/JuliusJu572/bev-flight"></a></footer>
+<script src="columns-data.js"></script>
+<script src="columns.js"></script>
+</body></html>

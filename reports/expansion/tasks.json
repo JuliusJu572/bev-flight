@@ -1,0 +1,5840 @@
+{
+  "seed": 719203,
+  "tiles": {
+    "2681-1244": 12,
+    "2685-1244": 5,
+    "2682-1244": 6,
+    "2683-1250": 8,
+    "2684-1245": 8,
+    "2680-1246": 5,
+    "2684-1244": 5,
+    "2685-1248": 7,
+    "2683-1249": 5,
+    "2683-1251": 6,
+    "2684-1251": 6,
+    "2682-1251": 5,
+    "2686-1249": 4,
+    "2686-1244": 6,
+    "2679-1251": 4,
+    "2677-1246": 4
+  },
+  "endpoints": 192,
+  "min_separation_m": 25.0,
+  "min_to_earlier_m": 25.0,
+  "speeds": {
+    "8": 34,
+    "12": 40,
+    "20": 22
+  },
+  "perturb": 48,
+  "tasks": {
+    "low-01": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 26,
+      "chord_m": 432.2615,
+      "chord_obstacles": 10,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719460,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          335,
+          240,
+          895,
+          960
+        ],
+        "start": [
+          507.5,
+          412.5,
+          20.0
+        ],
+        "band": [
+          20,
+          20
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          722.5,
+          787.5,
+          20.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-02": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 5,
+      "chord_m": 400.7805,
+      "chord_obstacles": 8,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719461,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1244",
+        "crop": [
+          0,
+          435,
+          680,
+          1000
+        ],
+        "start": [
+          507.5,
+          827.5,
+          75.0
+        ],
+        "band": [
+          75,
+          75
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          172.5,
+          607.5,
+          75.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-03": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 9,
+      "chord_m": 443.0011,
+      "chord_obstacles": 15,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719462,
+      "perturb": false,
+      "task": {
+        "tile": "2682-1244",
+        "crop": [
+          45,
+          515,
+          805,
+          1000
+        ],
+        "start": [
+          217.5,
+          842.5,
+          55.0
+        ],
+        "band": [
+          55,
+          55
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          632.5,
+          687.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-04": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 10,
+      "chord_m": 428.0771,
+      "chord_obstacles": 10,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719463,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          185,
+          515,
+          945,
+          965
+        ],
+        "start": [
+          772.5,
+          687.5,
+          45.0
+        ],
+        "band": [
+          45,
+          45
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          357.5,
+          792.5,
+          45.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-05": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 20,
+      "chord_m": 425.4409,
+      "chord_obstacles": 7,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719464,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          135,
+          280,
+          690,
+          995
+        ],
+        "start": [
+          517.5,
+          452.5,
+          35.0
+        ],
+        "band": [
+          35,
+          35
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          307.5,
+          822.5,
+          35.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-06": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 2,
+      "chord_m": 450.4442,
+      "chord_obstacles": 40,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719465,
+      "perturb": true,
+      "task": {
+        "tile": "2680-1246",
+        "crop": [
+          690,
+          0,
+          1000,
+          780
+        ],
+        "start": [
+          882.5,
+          157.5,
+          35.0
+        ],
+        "band": [
+          35,
+          35
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          862.5,
+          607.5,
+          35.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-07": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 6861,
+      "chord_m": 498.1215,
+      "chord_obstacles": 6,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719466,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1244",
+        "crop": [
+          255,
+          535,
+          1000,
+          1000
+        ],
+        "start": [
+          897.5,
+          707.5,
+          25.0
+        ],
+        "band": [
+          25,
+          25
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          427.5,
+          872.5,
+          25.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-08": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 3,
+      "chord_m": 477.6243,
+      "chord_obstacles": 23,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719467,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          115,
+          0,
+          870,
+          530
+        ],
+        "start": [
+          697.5,
+          357.5,
+          85.0
+        ],
+        "band": [
+          85,
+          85
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          287.5,
+          112.5,
+          85.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-09": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 27,
+      "chord_m": 480.8326,
+      "chord_obstacles": 8,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719468,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1249",
+        "crop": [
+          330,
+          70,
+          1000,
+          755
+        ],
+        "start": [
+          502.5,
+          582.5,
+          95.0
+        ],
+        "band": [
+          95,
+          95
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          842.5,
+          242.5,
+          95.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-10": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 15,
+      "chord_m": 391.1521,
+      "chord_obstacles": 12,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719469,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1251",
+        "crop": [
+          130,
+          300,
+          685,
+          975
+        ],
+        "start": [
+          512.5,
+          802.5,
+          55.0
+        ],
+        "band": [
+          55,
+          55
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          302.5,
+          472.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-11": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 70,
+      "chord_m": 465.0,
+      "chord_obstacles": 56,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719470,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1251",
+        "crop": [
+          0,
+          240,
+          285,
+          1000
+        ],
+        "start": [
+          112.5,
+          412.5,
+          30.0
+        ],
+        "band": [
+          30,
+          30
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          112.5,
+          877.5,
+          30.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "low-12": {
+      "group": "low",
+      "criterion": "fixed",
+      "draw": 4,
+      "chord_m": 392.7467,
+      "chord_obstacles": 35,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 719471,
+      "perturb": true,
+      "task": {
+        "tile": "2682-1251",
+        "crop": [
+          0,
+          0,
+          445,
+          660
+        ],
+        "start": [
+          272.5,
+          122.5,
+          75.0
+        ],
+        "band": [
+          75,
+          75
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          127.5,
+          487.5,
+          75.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-01": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 7,
+      "chord_m": 570.1973,
+      "chord_obstacles": 24,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720460,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          90,
+          685,
+          1000,
+          1000
+        ],
+        "start": [
+          262.5,
+          872.5,
+          40.0
+        ],
+        "band": [
+          40,
+          40
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          832.5,
+          857.5,
+          40.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-02": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 1,
+      "chord_m": 539.1892,
+      "chord_obstacles": 13,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720461,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          0,
+          365,
+          810,
+          935
+        ],
+        "start": [
+          637.5,
+          537.5,
+          40.0
+        ],
+        "band": [
+          40,
+          40
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          147.5,
+          762.5,
+          40.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-03": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 53,
+      "chord_m": 467.1723,
+      "chord_obstacles": 12,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720462,
+      "perturb": false,
+      "task": {
+        "tile": "2680-1246",
+        "crop": [
+          55,
+          50,
+          745,
+          710
+        ],
+        "start": [
+          572.5,
+          222.5,
+          65.0
+        ],
+        "band": [
+          65,
+          65
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          227.5,
+          537.5,
+          65.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-04": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 1823,
+      "chord_m": 458.939,
+      "chord_obstacles": 6,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720463,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1244",
+        "crop": [
+          665,
+          265,
+          1000,
+          1000
+        ],
+        "start": [
+          837.5,
+          892.5,
+          25.0
+        ],
+        "band": [
+          25,
+          25
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          897.5,
+          437.5,
+          25.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-05": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 23,
+      "chord_m": 479.2703,
+      "chord_obstacles": 17,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720464,
+      "perturb": false,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          210,
+          130,
+          995,
+          665
+        ],
+        "start": [
+          822.5,
+          492.5,
+          85.0
+        ],
+        "band": [
+          85,
+          85
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          382.5,
+          302.5,
+          85.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-06": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 25,
+      "chord_m": 447.2695,
+      "chord_obstacles": 7,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720465,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1249",
+        "crop": [
+          0,
+          650,
+          735,
+          1000
+        ],
+        "start": [
+          562.5,
+          822.5,
+          90.0
+        ],
+        "band": [
+          90,
+          90
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          117.5,
+          867.5,
+          90.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-07": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 1,
+      "chord_m": 521.7279,
+      "chord_obstacles": 35,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720466,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1251",
+        "crop": [
+          130,
+          0,
+          985,
+          430
+        ],
+        "start": [
+          812.5,
+          147.5,
+          65.0
+        ],
+        "band": [
+          65,
+          65
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          302.5,
+          257.5,
+          65.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-08": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 15,
+      "chord_m": 425.0,
+      "chord_obstacles": 7,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720467,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1251",
+        "crop": [
+          80,
+          255,
+          845,
+          665
+        ],
+        "start": [
+          252.5,
+          492.5,
+          25.0
+        ],
+        "band": [
+          25,
+          25
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          672.5,
+          427.5,
+          25.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-09": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 17,
+      "chord_m": 452.1338,
+      "chord_obstacles": 11,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720468,
+      "perturb": false,
+      "task": {
+        "tile": "2682-1251",
+        "crop": [
+          510,
+          175,
+          935,
+          965
+        ],
+        "start": [
+          762.5,
+          347.5,
+          45.0
+        ],
+        "band": [
+          45,
+          45
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          682.5,
+          792.5,
+          45.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-10": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 17,
+      "chord_m": 591.3544,
+      "chord_obstacles": 8,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720469,
+      "perturb": true,
+      "task": {
+        "tile": "2686-1249",
+        "crop": [
+          505,
+          75,
+          890,
+          1000
+        ],
+        "start": [
+          677.5,
+          837.5,
+          125.0
+        ],
+        "band": [
+          125,
+          125
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          717.5,
+          247.5,
+          125.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-11": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 54,
+      "chord_m": 455.4119,
+      "chord_obstacles": 11,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720470,
+      "perturb": false,
+      "task": {
+        "tile": "2686-1244",
+        "crop": [
+          0,
+          10,
+          775,
+          505
+        ],
+        "start": [
+          602.5,
+          332.5,
+          90.0
+        ],
+        "band": [
+          90,
+          90
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          172.5,
+          182.5,
+          90.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "canopy-12": {
+      "group": "canopy",
+      "criterion": "fixed",
+      "draw": 13,
+      "chord_m": 468.1079,
+      "chord_obstacles": 6,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 720471,
+      "perturb": true,
+      "task": {
+        "tile": "2679-1251",
+        "crop": [
+          25,
+          175,
+          800,
+          705
+        ],
+        "start": [
+          197.5,
+          347.5,
+          100.0
+        ],
+        "band": [
+          100,
+          100
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          627.5,
+          532.5,
+          100.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-01": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 1,
+      "chord_m": 692.2608,
+      "chord_obstacles": 0,
+      "chord_fences": 72,
+      "chord_corridor": null,
+      "seed": 721460,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1244",
+        "crop": [
+          95,
+          10,
+          1000,
+          755
+        ],
+        "start": [
+          832.5,
+          182.5,
+          35.0
+        ],
+        "band": [
+          30,
+          55
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            615.0,
+            265.0,
+            685.0,
+            355.0
+          ],
+          [
+            405.0,
+            420.0,
+            495.0,
+            490.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          267.5,
+          582.5,
+          35.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-02": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 1,
+      "chord_m": 639.5506,
+      "chord_obstacles": 0,
+      "chord_fences": 76,
+      "chord_corridor": null,
+      "seed": 721461,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          160,
+          195,
+          1000,
+          820
+        ],
+        "start": [
+          332.5,
+          647.5,
+          140.0
+        ],
+        "band": [
+          135,
+          160
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            485.0,
+            520.0,
+            545.0,
+            600.0
+          ],
+          [
+            670.0,
+            405.0,
+            780.0,
+            505.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          907.5,
+          367.5,
+          140.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-03": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 1,
+      "chord_m": 608.9745,
+      "chord_obstacles": 0,
+      "chord_fences": 84,
+      "chord_corridor": null,
+      "seed": 721462,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1249",
+        "crop": [
+          180,
+          195,
+          850,
+          1000
+        ],
+        "start": [
+          352.5,
+          367.5,
+          100.0
+        ],
+        "band": [
+          95,
+          120
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            405.0,
+            480.0,
+            505.0,
+            580.0
+          ],
+          [
+            545.0,
+            675.0,
+            605.0,
+            765.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          677.5,
+          882.5,
+          100.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-04": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 4,
+      "chord_m": 599.4372,
+      "chord_obstacles": 0,
+      "chord_fences": 72,
+      "chord_corridor": null,
+      "seed": 721463,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1251",
+        "crop": [
+          155,
+          265,
+          1000,
+          925
+        ],
+        "start": [
+          837.5,
+          752.5,
+          70.0
+        ],
+        "band": [
+          65,
+          90
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            640.0,
+            600.0,
+            710.0,
+            700.0
+          ],
+          [
+            445.0,
+            490.0,
+            535.0,
+            590.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          327.5,
+          437.5,
+          70.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-05": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 4,
+      "chord_m": 672.4024,
+      "chord_obstacles": 0,
+      "chord_fences": 84,
+      "chord_corridor": null,
+      "seed": 721464,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1251",
+        "crop": [
+          130,
+          0,
+          710,
+          940
+        ],
+        "start": [
+          302.5,
+          137.5,
+          55.0
+        ],
+        "band": [
+          50,
+          75
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            335.0,
+            300.0,
+            425.0,
+            380.0
+          ],
+          [
+            425.0,
+            510.0,
+            495.0,
+            620.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          537.5,
+          767.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-06": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 2,
+      "chord_m": 570.0219,
+      "chord_obstacles": 0,
+      "chord_fences": 84,
+      "chord_corridor": null,
+      "seed": 721465,
+      "perturb": true,
+      "task": {
+        "tile": "2682-1251",
+        "crop": [
+          35,
+          640,
+          950,
+          990
+        ],
+        "start": [
+          207.5,
+          812.5,
+          50.0
+        ],
+        "band": [
+          45,
+          70
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            335.0,
+            780.0,
+            445.0,
+            850.0
+          ],
+          [
+            555.0,
+            775.0,
+            635.0,
+            855.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          777.5,
+          817.5,
+          50.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-07": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 5,
+      "chord_m": 569.4295,
+      "chord_obstacles": 0,
+      "chord_fences": 76,
+      "chord_corridor": null,
+      "seed": 721466,
+      "perturb": false,
+      "task": {
+        "tile": "2686-1249",
+        "crop": [
+          460,
+          0,
+          1000,
+          870
+        ],
+        "start": [
+          632.5,
+          162.5,
+          150.0
+        ],
+        "band": [
+          145,
+          170
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            645.0,
+            300.0,
+            745.0,
+            370.0
+          ],
+          [
+            710.0,
+            475.0,
+            820.0,
+            575.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          827.5,
+          697.5,
+          150.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-08": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 22,
+      "chord_m": 548.2928,
+      "chord_obstacles": 0,
+      "chord_fences": 84,
+      "chord_corridor": null,
+      "seed": 721467,
+      "perturb": true,
+      "task": {
+        "tile": "2686-1244",
+        "crop": [
+          0,
+          110,
+          770,
+          720
+        ],
+        "start": [
+          597.5,
+          282.5,
+          105.0
+        ],
+        "band": [
+          100,
+          125
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            395.0,
+            335.0,
+            495.0,
+            395.0
+          ],
+          [
+            225.0,
+            410.0,
+            315.0,
+            520.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          117.5,
+          547.5,
+          105.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-09": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 2,
+      "chord_m": 590.0212,
+      "chord_obstacles": 0,
+      "chord_fences": 84,
+      "chord_corridor": null,
+      "seed": 721468,
+      "perturb": false,
+      "task": {
+        "tile": "2679-1251",
+        "crop": [
+          150,
+          390,
+          1000,
+          905
+        ],
+        "start": [
+          322.5,
+          562.5,
+          120.0
+        ],
+        "band": [
+          115,
+          140
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            460.0,
+            560.0,
+            550.0,
+            670.0
+          ],
+          [
+            655.0,
+            640.0,
+            755.0,
+            720.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          887.5,
+          732.5,
+          120.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-10": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 13,
+      "chord_m": 690.2898,
+      "chord_obstacles": 0,
+      "chord_fences": 76,
+      "chord_corridor": null,
+      "seed": 721469,
+      "perturb": true,
+      "task": {
+        "tile": "2677-1246",
+        "crop": [
+          0,
+          210,
+          845,
+          985
+        ],
+        "start": [
+          672.5,
+          812.5,
+          95.0
+        ],
+        "band": [
+          90,
+          115
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            460.0,
+            630.0,
+            540.0,
+            720.0
+          ],
+          [
+            260.0,
+            460.0,
+            350.0,
+            580.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          132.5,
+          382.5,
+          95.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-11": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 3,
+      "chord_m": 595.483,
+      "chord_obstacles": 0,
+      "chord_fences": 74,
+      "chord_corridor": null,
+      "seed": 721470,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          145,
+          20,
+          940,
+          755
+        ],
+        "start": [
+          317.5,
+          192.5,
+          65.0
+        ],
+        "band": [
+          60,
+          85
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            405.0,
+            275.0,
+            515.0,
+            355.0
+          ],
+          [
+            590.0,
+            425.0,
+            660.0,
+            495.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          767.5,
+          582.5,
+          65.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "double-12": {
+      "group": "double",
+      "criterion": "closures",
+      "draw": 3,
+      "chord_m": 504.5047,
+      "chord_obstacles": 0,
+      "chord_fences": 80,
+      "chord_corridor": null,
+      "seed": 721471,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1244",
+        "crop": [
+          100,
+          0,
+          615,
+          745
+        ],
+        "start": [
+          272.5,
+          97.5,
+          80.0
+        ],
+        "band": [
+          75,
+          100
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            290.0,
+            195.0,
+            360.0,
+            305.0
+          ],
+          [
+            340.0,
+            385.0,
+            440.0,
+            455.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          442.5,
+          572.5,
+          80.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-01": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 3,
+      "chord_m": 385.8108,
+      "chord_obstacles": 13,
+      "chord_fences": 101,
+      "chord_corridor": null,
+      "seed": 722460,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1251",
+        "crop": [
+          335,
+          240,
+          805,
+          950
+        ],
+        "start": [
+          507.5,
+          777.5,
+          55.0
+        ],
+        "band": [
+          50,
+          75
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          632.5,
+          412.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-02": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 5,
+      "chord_m": 404.5986,
+      "chord_obstacles": 0,
+      "chord_fences": 58,
+      "chord_corridor": null,
+      "seed": 722461,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1251",
+        "crop": [
+          130,
+          70,
+          735,
+          725
+        ],
+        "start": [
+          562.5,
+          242.5,
+          40.0
+        ],
+        "band": [
+          35,
+          60
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          302.5,
+          552.5,
+          40.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-03": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 3,
+      "chord_m": 522.8049,
+      "chord_obstacles": 0,
+      "chord_fences": 57,
+      "chord_corridor": null,
+      "seed": 722462,
+      "perturb": false,
+      "task": {
+        "tile": "2682-1251",
+        "crop": [
+          200,
+          15,
+          980,
+          650
+        ],
+        "start": [
+          807.5,
+          187.5,
+          55.0
+        ],
+        "band": [
+          50,
+          75
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          372.5,
+          477.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-04": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 36,
+      "chord_m": 390.8005,
+      "chord_obstacles": 0,
+      "chord_fences": 8,
+      "chord_corridor": null,
+      "seed": 722463,
+      "perturb": true,
+      "task": {
+        "tile": "2686-1249",
+        "crop": [
+          325,
+          65,
+          1000,
+          435
+        ],
+        "start": [
+          887.5,
+          262.5,
+          145.0
+        ],
+        "band": [
+          140,
+          165
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          497.5,
+          237.5,
+          145.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-05": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 2,
+      "chord_m": 531.5073,
+      "chord_obstacles": 0,
+      "chord_fences": 16,
+      "chord_corridor": null,
+      "seed": 722464,
+      "perturb": false,
+      "task": {
+        "tile": "2686-1244",
+        "crop": [
+          115,
+          270,
+          990,
+          655
+        ],
+        "start": [
+          287.5,
+          442.5,
+          120.0
+        ],
+        "band": [
+          115,
+          140
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          817.5,
+          482.5,
+          120.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-06": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 1,
+      "chord_m": 489.949,
+      "chord_obstacles": 0,
+      "chord_fences": 21,
+      "chord_corridor": null,
+      "seed": 722465,
+      "perturb": true,
+      "task": {
+        "tile": "2679-1251",
+        "crop": [
+          75,
+          160,
+          625,
+          950
+        ],
+        "start": [
+          452.5,
+          332.5,
+          120.0
+        ],
+        "band": [
+          115,
+          140
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          247.5,
+          777.5,
+          120.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-07": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 8,
+      "chord_m": 381.9031,
+      "chord_obstacles": 0,
+      "chord_fences": 14,
+      "chord_corridor": null,
+      "seed": 722466,
+      "perturb": false,
+      "task": {
+        "tile": "2677-1246",
+        "crop": [
+          220,
+          410,
+          840,
+          1000
+        ],
+        "start": [
+          392.5,
+          847.5,
+          95.0
+        ],
+        "band": [
+          90,
+          115
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          667.5,
+          582.5,
+          95.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-08": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 4,
+      "chord_m": 392.8422,
+      "chord_obstacles": 6,
+      "chord_fences": 15,
+      "chord_corridor": null,
+      "seed": 722467,
+      "perturb": true,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          435,
+          110,
+          1000,
+          745
+        ],
+        "start": [
+          607.5,
+          282.5,
+          50.0
+        ],
+        "band": [
+          45,
+          70
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          872.5,
+          572.5,
+          50.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-09": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 1,
+      "chord_m": 491.1721,
+      "chord_obstacles": 0,
+      "chord_fences": 54,
+      "chord_corridor": null,
+      "seed": 722468,
+      "perturb": false,
+      "task": {
+        "tile": "2685-1244",
+        "crop": [
+          40,
+          0,
+          570,
+          740
+        ],
+        "start": [
+          397.5,
+          567.5,
+          75.0
+        ],
+        "band": [
+          70,
+          95
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          212.5,
+          112.5,
+          75.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-10": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 6,
+      "chord_m": 330.6433,
+      "chord_obstacles": 5,
+      "chord_fences": 43,
+      "chord_corridor": null,
+      "seed": 722469,
+      "perturb": true,
+      "task": {
+        "tile": "2682-1244",
+        "crop": [
+          400,
+          0,
+          1000,
+          380
+        ],
+        "start": [
+          882.5,
+          92.5,
+          55.0
+        ],
+        "band": [
+          50,
+          75
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          572.5,
+          207.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-11": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 2,
+      "chord_m": 400.0312,
+      "chord_obstacles": 0,
+      "chord_fences": 57,
+      "chord_corridor": null,
+      "seed": 722470,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          0,
+          590,
+          670,
+          1000
+        ],
+        "start": [
+          497.5,
+          887.5,
+          50.0
+        ],
+        "band": [
+          45,
+          70
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          117.5,
+          762.5,
+          50.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "roofs-12": {
+      "group": "roofs",
+      "criterion": "roofs",
+      "draw": 3,
+      "chord_m": 335.4102,
+      "chord_obstacles": 0,
+      "chord_fences": 46,
+      "chord_corridor": null,
+      "seed": 722471,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          10,
+          575,
+          655,
+          1000
+        ],
+        "start": [
+          482.5,
+          897.5,
+          45.0
+        ],
+        "band": [
+          40,
+          65
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": true,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          182.5,
+          747.5,
+          45.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-01": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 8,
+      "chord_m": 496.4877,
+      "chord_obstacles": 0,
+      "chord_fences": 28,
+      "chord_corridor": null,
+      "seed": 723460,
+      "perturb": false,
+      "task": {
+        "tile": "2686-1249",
+        "crop": [
+          305,
+          305,
+          1000,
+          930
+        ],
+        "start": [
+          887.5,
+          757.5,
+          120.0
+        ],
+        "band": [
+          115,
+          175
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            640.0,
+            570.0,
+            700.0,
+            650.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          477.5,
+          477.5,
+          175.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-02": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 3,
+      "chord_m": 530.8484,
+      "chord_obstacles": 0,
+      "chord_fences": 44,
+      "chord_corridor": null,
+      "seed": 723461,
+      "perturb": true,
+      "task": {
+        "tile": "2686-1244",
+        "crop": [
+          165,
+          620,
+          1000,
+          995
+        ],
+        "start": [
+          337.5,
+          792.5,
+          180.0
+        ],
+        "band": [
+          120,
+          180
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            570.0,
+            765.0,
+            670.0,
+            855.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          867.5,
+          822.5,
+          125.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-03": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 11,
+      "chord_m": 521.1766,
+      "chord_obstacles": 0,
+      "chord_fences": 48,
+      "chord_corridor": null,
+      "seed": 723462,
+      "perturb": false,
+      "task": {
+        "tile": "2679-1251",
+        "crop": [
+          0,
+          90,
+          335,
+          955
+        ],
+        "start": [
+          127.5,
+          782.5,
+          115.0
+        ],
+        "band": [
+          110,
+          170
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            105.0,
+            450.0,
+            185.0,
+            560.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          162.5,
+          262.5,
+          170.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-04": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 6,
+      "chord_m": 654.7137,
+      "chord_obstacles": 6,
+      "chord_fences": 40,
+      "chord_corridor": null,
+      "seed": 723463,
+      "perturb": true,
+      "task": {
+        "tile": "2677-1246",
+        "crop": [
+          475,
+          15,
+          1000,
+          985
+        ],
+        "start": [
+          647.5,
+          187.5,
+          170.0
+        ],
+        "band": [
+          110,
+          170
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            710.0,
+            475.0,
+            790.0,
+            565.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          842.5,
+          812.5,
+          115.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-05": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 12,
+      "chord_m": 500.4498,
+      "chord_obstacles": 0,
+      "chord_fences": 44,
+      "chord_corridor": null,
+      "seed": 723464,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          70,
+          535,
+          880,
+          1000
+        ],
+        "start": [
+          707.5,
+          707.5,
+          75.0
+        ],
+        "band": [
+          70,
+          130
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            410.0,
+            775.0,
+            510.0,
+            835.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          242.5,
+          892.5,
+          130.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-06": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 4,
+      "chord_m": 494.0648,
+      "chord_obstacles": 0,
+      "chord_fences": 32,
+      "chord_corridor": null,
+      "seed": 723465,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1244",
+        "crop": [
+          10,
+          265,
+          645,
+          1000
+        ],
+        "start": [
+          472.5,
+          837.5,
+          140.0
+        ],
+        "band": [
+          80,
+          140
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            265.0,
+            590.0,
+            375.0,
+            660.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          182.5,
+          437.5,
+          85.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-07": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 1,
+      "chord_m": 481.508,
+      "chord_obstacles": 0,
+      "chord_fences": 28,
+      "chord_corridor": null,
+      "seed": 723466,
+      "perturb": false,
+      "task": {
+        "tile": "2682-1244",
+        "crop": [
+          230,
+          155,
+          1000,
+          625
+        ],
+        "start": [
+          867.5,
+          452.5,
+          50.0
+        ],
+        "band": [
+          45,
+          105
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            590.0,
+            325.0,
+            650.0,
+            445.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          402.5,
+          327.5,
+          105.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-08": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 8,
+      "chord_m": 540.0231,
+      "chord_obstacles": 0,
+      "chord_fences": 32,
+      "chord_corridor": null,
+      "seed": 723467,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          675,
+          0,
+          1000,
+          825
+        ],
+        "start": [
+          852.5,
+          652.5,
+          140.0
+        ],
+        "band": [
+          80,
+          140
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            820.0,
+            330.0,
+            880.0,
+            400.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          847.5,
+          112.5,
+          85.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-09": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 1,
+      "chord_m": 564.8451,
+      "chord_obstacles": 3,
+      "chord_fences": 52,
+      "chord_corridor": null,
+      "seed": 723468,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          50,
+          110,
+          500,
+          1000
+        ],
+        "start": [
+          222.5,
+          282.5,
+          40.0
+        ],
+        "band": [
+          35,
+          95
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            250.0,
+            515.0,
+            310.0,
+            635.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          327.5,
+          837.5,
+          95.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-10": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 2,
+      "chord_m": 667.027,
+      "chord_obstacles": 0,
+      "chord_fences": 40,
+      "chord_corridor": null,
+      "seed": 723469,
+      "perturb": true,
+      "task": {
+        "tile": "2680-1246",
+        "crop": [
+          0,
+          0,
+          695,
+          815
+        ],
+        "start": [
+          522.5,
+          642.5,
+          165.0
+        ],
+        "band": [
+          105,
+          165
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            255.0,
+            315.0,
+            365.0,
+            405.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          117.5,
+          112.5,
+          110.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-11": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 5,
+      "chord_m": 499.925,
+      "chord_obstacles": 0,
+      "chord_fences": 28,
+      "chord_corridor": null,
+      "seed": 723470,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1244",
+        "crop": [
+          235,
+          0,
+          835,
+          710
+        ],
+        "start": [
+          662.5,
+          537.5,
+          25.0
+        ],
+        "band": [
+          20,
+          80
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            495.0,
+            280.0,
+            555.0,
+            340.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          407.5,
+          107.5,
+          80.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "relief-12": {
+      "group": "relief",
+      "criterion": "relief",
+      "draw": 14,
+      "chord_m": 470.6644,
+      "chord_obstacles": 0,
+      "chord_fences": 36,
+      "chord_corridor": null,
+      "seed": 723471,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          430,
+          0,
+          800,
+          785
+        ],
+        "start": [
+          602.5,
+          612.5,
+          160.0
+        ],
+        "band": [
+          100,
+          160
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [
+          [
+            560.0,
+            325.0,
+            670.0,
+            405.0
+          ]
+        ],
+        "rules": [
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          627.5,
+          142.5,
+          105.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-01": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 4,
+      "chord_m": 540.2083,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724460,
+      "perturb": false,
+      "task": {
+        "tile": "2677-1246",
+        "crop": [
+          35,
+          105,
+          920,
+          660
+        ],
+        "start": [
+          207.5,
+          357.5,
+          115.0
+        ],
+        "band": [
+          110,
+          135
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            382.5,
+            487.5,
+            115.0
+          ],
+          [
+            582.5,
+            277.5,
+            115.0
+          ]
+        ],
+        "goal": [
+          747.5,
+          372.5,
+          115.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-02": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 4,
+      "chord_m": 530.8719,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724461,
+      "perturb": true,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          80,
+          0,
+          885,
+          590
+        ],
+        "start": [
+          712.5,
+          152.5,
+          85.0
+        ],
+        "band": [
+          80,
+          105
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            622.5,
+            347.5,
+            85.0
+          ],
+          [
+            327.5,
+            217.5,
+            85.0
+          ]
+        ],
+        "goal": [
+          252.5,
+          417.5,
+          85.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-03": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 3,
+      "chord_m": 519.0857,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724462,
+      "perturb": false,
+      "task": {
+        "tile": "2685-1244",
+        "crop": [
+          225,
+          510,
+          1000,
+          1000
+        ],
+        "start": [
+          882.5,
+          867.5,
+          115.0
+        ],
+        "band": [
+          110,
+          135
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            772.5,
+            682.5,
+            115.0
+          ],
+          [
+            497.5,
+            872.5,
+            115.0
+          ]
+        ],
+        "goal": [
+          397.5,
+          682.5,
+          115.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-04": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 2,
+      "chord_m": 502.1952,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724463,
+      "perturb": true,
+      "task": {
+        "tile": "2682-1244",
+        "crop": [
+          415,
+          0,
+          920,
+          815
+        ],
+        "start": [
+          737.5,
+          642.5,
+          70.0
+        ],
+        "band": [
+          65,
+          90
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            587.5,
+            507.5,
+            70.0
+          ],
+          [
+            747.5,
+            282.5,
+            70.0
+          ]
+        ],
+        "goal": [
+          627.5,
+          152.5,
+          70.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-05": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 4,
+      "chord_m": 614.5934,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724464,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          5,
+          70,
+          960,
+          670
+        ],
+        "start": [
+          177.5,
+          392.5,
+          80.0
+        ],
+        "band": [
+          75,
+          100
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            397.5,
+            497.5,
+            80.0
+          ],
+          [
+            587.5,
+            242.5,
+            80.0
+          ]
+        ],
+        "goal": [
+          787.5,
+          317.5,
+          80.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-06": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 22,
+      "chord_m": 495.7066,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724465,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          395,
+          155,
+          985,
+          990
+        ],
+        "start": [
+          652.5,
+          327.5,
+          80.0
+        ],
+        "band": [
+          75,
+          100
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            812.5,
+            467.5,
+            80.0
+          ],
+          [
+            567.5,
+            687.5,
+            80.0
+          ]
+        ],
+        "goal": [
+          727.5,
+          817.5,
+          80.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-07": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 6,
+      "chord_m": 525.5949,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724466,
+      "perturb": false,
+      "task": {
+        "tile": "2680-1246",
+        "crop": [
+          30,
+          0,
+          840,
+          575
+        ],
+        "start": [
+          667.5,
+          117.5,
+          95.0
+        ],
+        "band": [
+          90,
+          115
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            457.5,
+            92.5,
+            95.0
+          ],
+          [
+            407.5,
+            402.5,
+            95.0
+          ]
+        ],
+        "goal": [
+          202.5,
+          362.5,
+          95.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-08": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 3,
+      "chord_m": 603.3656,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724467,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1244",
+        "crop": [
+          0,
+          225,
+          780,
+          920
+        ],
+        "start": [
+          607.5,
+          742.5,
+          45.0
+        ],
+        "band": [
+          40,
+          65
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            362.5,
+            747.5,
+            45.0
+          ],
+          [
+            337.5,
+            402.5,
+            45.0
+          ]
+        ],
+        "goal": [
+          112.5,
+          397.5,
+          45.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-09": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 7,
+      "chord_m": 569.3856,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724468,
+      "perturb": false,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          110,
+          355,
+          945,
+          990
+        ],
+        "start": [
+          772.5,
+          817.5,
+          155.0
+        ],
+        "band": [
+          150,
+          175
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            682.5,
+            602.5,
+            155.0
+          ],
+          [
+            367.5,
+            727.5,
+            155.0
+          ]
+        ],
+        "goal": [
+          282.5,
+          527.5,
+          155.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-10": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 3,
+      "chord_m": 619.1123,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724469,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1249",
+        "crop": [
+          140,
+          140,
+          1000,
+          805
+        ],
+        "start": [
+          312.5,
+          632.5,
+          125.0
+        ],
+        "band": [
+          120,
+          145
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            437.5,
+            447.5,
+            125.0
+          ],
+          [
+            712.5,
+            472.5,
+            125.0
+          ]
+        ],
+        "goal": [
+          842.5,
+          312.5,
+          125.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-11": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 12,
+      "chord_m": 495.0253,
+      "chord_obstacles": 2,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724470,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1251",
+        "crop": [
+          60,
+          70,
+          750,
+          770
+        ],
+        "start": [
+          232.5,
+          597.5,
+          85.0
+        ],
+        "band": [
+          80,
+          105
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            412.5,
+            542.5,
+            85.0
+          ],
+          [
+            372.5,
+            257.5,
+            85.0
+          ]
+        ],
+        "goal": [
+          577.5,
+          242.5,
+          85.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "checkpoints-12": {
+      "group": "checkpoints",
+      "criterion": "patrol",
+      "draw": 8,
+      "chord_m": 490.4335,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": null,
+      "seed": 724471,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1251",
+        "crop": [
+          240,
+          145,
+          855,
+          940
+        ],
+        "start": [
+          662.5,
+          317.5,
+          50.0
+        ],
+        "band": [
+          45,
+          70
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "tree",
+            "effect": "avoid",
+            "weight": 0.55,
+            "scale": 5.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [
+          [
+            682.5,
+            502.5,
+            50.0
+          ],
+          [
+            412.5,
+            577.5,
+            50.0
+          ]
+        ],
+        "goal": [
+          467.5,
+          767.5,
+          50.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-01": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 9,
+      "chord_m": 579.0078,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.60963,
+      "seed": 725460,
+      "perturb": false,
+      "task": {
+        "tile": "2682-1244",
+        "crop": [
+          230,
+          0,
+          920,
+          770
+        ],
+        "start": [
+          747.5,
+          132.5,
+          60.0
+        ],
+        "band": [
+          55,
+          75
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          402.5,
+          597.5,
+          60.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-02": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 3,
+      "chord_m": 545.2064,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.68493,
+      "seed": 725461,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          175,
+          450,
+          1000,
+          810
+        ],
+        "start": [
+          347.5,
+          622.5,
+          55.0
+        ],
+        "band": [
+          50,
+          70
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          892.5,
+          637.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-03": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 4,
+      "chord_m": 434.885,
+      "chord_obstacles": 9,
+      "chord_fences": 0,
+      "chord_corridor": 0.76048,
+      "seed": 725462,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          190,
+          330,
+          950,
+          805
+        ],
+        "start": [
+          362.5,
+          502.5,
+          50.0
+        ],
+        "band": [
+          45,
+          65
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          777.5,
+          632.5,
+          50.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-04": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 3,
+      "chord_m": 439.3177,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.7052,
+      "seed": 725463,
+      "perturb": true,
+      "task": {
+        "tile": "2680-1246",
+        "crop": [
+          330,
+          35,
+          765,
+          810
+        ],
+        "start": [
+          502.5,
+          207.5,
+          70.0
+        ],
+        "band": [
+          65,
+          85
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          592.5,
+          637.5,
+          70.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-05": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 28,
+      "chord_m": 461.1399,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.62842,
+      "seed": 735464,
+      "perturb": false,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          415,
+          20,
+          835,
+          820
+        ],
+        "start": [
+          662.5,
+          192.5,
+          110.0
+        ],
+        "band": [
+          105,
+          125
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          587.5,
+          647.5,
+          110.0
+        ]
+      },
+      "draw_group": 2
+    },
+    "road-06": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 37,
+      "chord_m": 425.0,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.67153,
+      "seed": 725465,
+      "perturb": true,
+      "task": {
+        "tile": "2685-1248",
+        "crop": [
+          0,
+          60,
+          625,
+          660
+        ],
+        "start": [
+          112.5,
+          487.5,
+          100.0
+        ],
+        "band": [
+          95,
+          115
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          452.5,
+          232.5,
+          100.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-07": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 2,
+      "chord_m": 397.0202,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.72956,
+      "seed": 725466,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1249",
+        "crop": [
+          155,
+          400,
+          895,
+          785
+        ],
+        "start": [
+          722.5,
+          612.5,
+          110.0
+        ],
+        "band": [
+          105,
+          125
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          327.5,
+          572.5,
+          110.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-08": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 2,
+      "chord_m": 554.2788,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.58525,
+      "seed": 725467,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1251",
+        "crop": [
+          160,
+          380,
+          1000,
+          850
+        ],
+        "start": [
+          872.5,
+          552.5,
+          75.0
+        ],
+        "band": [
+          70,
+          90
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          332.5,
+          677.5,
+          75.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-09": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 2,
+      "chord_m": 402.0572,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.63576,
+      "seed": 725468,
+      "perturb": false,
+      "task": {
+        "tile": "2684-1251",
+        "crop": [
+          100,
+          15,
+          590,
+          735
+        ],
+        "start": [
+          417.5,
+          187.5,
+          40.0
+        ],
+        "band": [
+          35,
+          55
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          272.5,
+          562.5,
+          40.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-10": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 4,
+      "chord_m": 514.4171,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.53552,
+      "seed": 725469,
+      "perturb": true,
+      "task": {
+        "tile": "2682-1251",
+        "crop": [
+          0,
+          185,
+          575,
+          985
+        ],
+        "start": [
+          162.5,
+          812.5,
+          55.0
+        ],
+        "band": [
+          50,
+          70
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          402.5,
+          357.5,
+          55.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "road-11": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 1,
+      "chord_m": 393.8591,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.66917,
+      "seed": 735470,
+      "perturb": false,
+      "task": {
+        "tile": "2686-1244",
+        "crop": [
+          0,
+          100,
+          470,
+          775
+        ],
+        "start": [
+          297.5,
+          272.5,
+          80.0
+        ],
+        "band": [
+          75,
+          95
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          82.5,
+          602.5,
+          80.0
+        ]
+      },
+      "draw_group": 2
+    },
+    "road-12": {
+      "group": "road",
+      "criterion": "road",
+      "draw": 4,
+      "chord_m": 486.2612,
+      "chord_obstacles": 7,
+      "chord_fences": 0,
+      "chord_corridor": 0.56923,
+      "seed": 725471,
+      "perturb": true,
+      "task": {
+        "tile": "2686-1244",
+        "crop": [
+          45,
+          425,
+          875,
+          805
+        ],
+        "start": [
+          217.5,
+          632.5,
+          80.0
+        ],
+        "band": [
+          75,
+          95
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "road",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          702.5,
+          597.5,
+          80.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "river-01": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 40,
+      "chord_m": 534.8131,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.66029,
+      "seed": 726460,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          280,
+          110,
+          750,
+          975
+        ],
+        "start": [
+          452.5,
+          802.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          577.5,
+          282.5,
+          35.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "river-02": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 400,
+      "chord_m": 375.0,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.74483,
+      "seed": 726461,
+      "perturb": true,
+      "task": {
+        "tile": "2682-1244",
+        "crop": [
+          660,
+          225,
+          1000,
+          930
+        ],
+        "start": [
+          832.5,
+          757.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          937.5,
+          397.5,
+          35.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "river-03": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 523,
+      "chord_m": 196.7867,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.74648,
+      "seed": 726462,
+      "perturb": false,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          195,
+          5,
+          630,
+          525
+        ],
+        "start": [
+          457.5,
+          352.5,
+          65.0
+        ],
+        "band": [
+          60,
+          80
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          367.5,
+          177.5,
+          65.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "river-04": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 876,
+      "chord_m": 581.9364,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.70852,
+      "seed": 726463,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          0,
+          0,
+          810,
+          480
+        ],
+        "start": [
+          82.5,
+          307.5,
+          50.0
+        ],
+        "band": [
+          45,
+          65
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          637.5,
+          132.5,
+          50.0
+        ]
+      },
+      "draw_group": 1
+    },
+    "river-05": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 26,
+      "chord_m": 522.0153,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.52239,
+      "seed": 736464,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          265,
+          170,
+          760,
+          1000
+        ],
+        "start": [
+          587.5,
+          342.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          437.5,
+          842.5,
+          35.0
+        ]
+      },
+      "draw_group": 2
+    },
+    "river-06": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 7097,
+      "chord_m": 181.7278,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.78082,
+      "seed": 746465,
+      "perturb": true,
+      "task": {
+        "tile": "2683-1250",
+        "crop": [
+          230,
+          10,
+          600,
+          535
+        ],
+        "start": [
+          402.5,
+          182.5,
+          65.0
+        ],
+        "band": [
+          60,
+          80
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          427.5,
+          362.5,
+          65.0
+        ]
+      },
+      "draw_group": 3
+    },
+    "river-07": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 42,
+      "chord_m": 632.6531,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.7572,
+      "seed": 756466,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          260,
+          0,
+          790,
+          860
+        ],
+        "start": [
+          617.5,
+          82.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          432.5,
+          687.5,
+          35.0
+        ]
+      },
+      "draw_group": 4
+    },
+    "river-08": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 21,
+      "chord_m": 476.3665,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.68156,
+      "seed": 746467,
+      "perturb": true,
+      "task": {
+        "tile": "2684-1245",
+        "crop": [
+          0,
+          0,
+          680,
+          495
+        ],
+        "start": [
+          507.5,
+          152.5,
+          50.0
+        ],
+        "band": [
+          45,
+          65
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          62.5,
+          322.5,
+          50.0
+        ]
+      },
+      "draw_group": 3
+    },
+    "river-09": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 144,
+      "chord_m": 396.5476,
+      "chord_obstacles": 3,
+      "chord_fences": 0,
+      "chord_corridor": 0.52201,
+      "seed": 766468,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          290,
+          320,
+          670,
+          1000
+        ],
+        "start": [
+          497.5,
+          492.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          462.5,
+          887.5,
+          35.0
+        ]
+      },
+      "draw_group": 5
+    },
+    "river-10": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 11,
+      "chord_m": 567.5385,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.55656,
+      "seed": 766469,
+      "perturb": true,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          285,
+          0,
+          770,
+          825
+        ],
+        "start": [
+          597.5,
+          102.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 12.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 0.0,
+          "speed_mps": 2.0,
+          "pitch_deg": 0.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          457.5,
+          652.5,
+          35.0
+        ]
+      },
+      "draw_group": 5
+    },
+    "river-11": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 22,
+      "chord_m": 375.0,
+      "chord_obstacles": 3,
+      "chord_fences": 0,
+      "chord_corridor": 0.6755,
+      "seed": 766470,
+      "perturb": false,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          295,
+          380,
+          640,
+          1000
+        ],
+        "start": [
+          467.5,
+          927.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 20.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": 12.0,
+          "speed_mps": 3.5,
+          "pitch_deg": -4.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          467.5,
+          552.5,
+          35.0
+        ]
+      },
+      "draw_group": 5
+    },
+    "river-12": {
+      "group": "river",
+      "criterion": "corridor",
+      "draw": 30,
+      "chord_m": 352.0298,
+      "chord_obstacles": 0,
+      "chord_fences": 0,
+      "chord_corridor": 0.76259,
+      "seed": 766471,
+      "perturb": true,
+      "task": {
+        "tile": "2681-1244",
+        "crop": [
+          260,
+          375,
+          675,
+          1000
+        ],
+        "start": [
+          432.5,
+          892.5,
+          35.0
+        ],
+        "band": [
+          30,
+          50
+        ],
+        "cruise_mps": 8.0,
+        "timeout_s": 240.0,
+        "launch": {
+          "yaw_offset_deg": -15.0,
+          "speed_mps": 0.0,
+          "pitch_deg": 2.0
+        },
+        "forbid_roofs": false,
+        "no_fly_boxes": [],
+        "rules": [
+          {
+            "kind": "water",
+            "effect": "follow",
+            "weight": 3.2,
+            "scale": 14.0,
+            "buffer": 10.0
+          },
+          {
+            "kind": "building",
+            "effect": "avoid",
+            "weight": 2.2,
+            "scale": 9.0,
+            "buffer": 0.0
+          }
+        ],
+        "via": [],
+        "goal": [
+          502.5,
+          547.5,
+          35.0
+        ]
+      },
+      "draw_group": 5
+    }
+  }
+}

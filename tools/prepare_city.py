@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -51,6 +52,15 @@ def get(raw, name, url):
                 if i == 3:
                     raise
                 time.sleep(2**i)
+    # Some mirrors ignore Accept-Encoding. Hash the uncompressed protobuf
+    # so a cached vector tile is identical across HTTP clients.
+    if name.endswith(".pbf"):
+        raw_tile = path.read_bytes()
+        if raw_tile.startswith(b"\x1f\x8b"):
+            decoded = gzip.decompress(raw_tile)
+            part = path.with_suffix(".decoded")
+            part.write_bytes(decoded)
+            part.replace(path)
     if name not in SOURCES:
         sha = hashlib.sha256()
         with path.open("rb") as fp:

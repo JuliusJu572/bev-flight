@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import cos, isfinite, radians, sin
 from pathlib import Path
 
@@ -61,6 +61,8 @@ class Scene:
     ortho: np.ndarray | None = None  # north-up uint8 RGB, covering the full grid
     photo: bytes | None = None  # same coverage as ortho, encoded JPEG for the viewer
     display_surface: np.ndarray | None = None  # viewer-only, 0.5 m units, y up
+
+    renderer: object | None = field(default=None, repr=False, compare=False)
 
     def __post_init__(self):
         if any(a.shape != self.grid.shape for a in (self.ground, self.top, self.semantic)):
@@ -137,7 +139,8 @@ def load_scene(name: str | Path) -> Scene:
         labels,
         state,
         tuple(data["goal"]),
-        Limits(**data.get("limits", {})),
+        # v0.1 regression fixtures retain their original vertical restriction.
+        Limits(**{"clearance": 5.0, **data.get("limits", {})}),
         data.get("sensor_range", 245.0 if "footprint" in data else 60.0),
         data.get("timeout", 120.0),
         Mission.parse(data.get("mission", {})),

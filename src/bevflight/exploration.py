@@ -42,15 +42,26 @@ class Search:
     """Accept only repeated, spatially consistent detections from distinct poses."""
 
     def __init__(
-        self, prompt: str, waypoints, *, radius=6.0, sightings=3, baseline=4.0, max_age=6.0
+        self,
+        prompt: str,
+        waypoints,
+        *,
+        radius=6.0,
+        sightings=3,
+        baseline=4.0,
+        max_age=6.0,
+        turn_lead=0.0,
     ):
         if (
             not waypoints
             or not prompt.strip()
+            or not np.isfinite(turn_lead)
+            or turn_lead < 0
             or sightings < 2
             or min(radius, baseline, max_age) <= 0
         ):
             raise ValueError("specify a prompt, scan legs and positive thresholds")
+        self.turn_lead = turn_lead
         self.prompt = prompt
         self.waypoints = tuple(waypoints)
         self.leg = 0
@@ -79,7 +90,14 @@ class Search:
                     self.goal = (float(x), float(y), self.waypoints[self.leg][2])
                     self.locked = True
                     reason = "target confirmed"
-            if not self.locked and reached:
+            # Survey corners may be rounded. The final goal and mandatory
+            # inspection points always use the full arrival/hover test.
+            turn = (
+                self.leg + 1 < len(self.waypoints)
+                and self.turn_lead > 0
+                and dist(state.position, self.goal) <= self.turn_lead
+            )
+            if not self.locked and (reached or turn):
                 if self.leg + 1 == len(self.waypoints):
                     reason = "search_exhausted"
                 else:

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2831">
+<title>在航线上寻找目标 · BEV Flight</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f6f2;--ink:#122f39;--dim:#4b656b;--teal:#007459;--line:#ccdad5;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--night:#0d2831;--mint:#6df4c6}
+body,h1,h2,h3,p,figure{margin:0}body{background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main,header,footer{width:min(1140px,93%);margin:auto}a{font-weight:650;color:var(--teal);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+header,nav,.line,.options,.stats,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:18px 0;font-size:.92rem}header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--dim);padding-bottom:36px}.brand{font-weight:800;color:var(--ink);font-size:1.06rem;display:flex;align-items:center;gap:9px}.brand i{font:21px/30px var(--mono);text-align:center;color:var(--mint);background:var(--ink);border-radius:8px;width:30px}
+.cover{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;padding:32px 0 24px}.cover small{display:block;font:700 .8rem var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:11px}
+h1{font:760 clamp(2rem,3.3vw,3rem)/1.12 system-ui,"PingFang SC",sans-serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p{font-size:.98rem;line-height:1.85;color:var(--dim)}
+.lab{background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:16px}.options{padding:13px 18px}
+label{display:flex;gap:9px;align-items:center;font-weight:650;font-size:.91rem}
+select,button,input{font:inherit;accent-color:var(--teal);cursor:pointer;color:var(--ink)}
+select,button{border:1px solid #b7cdca;border-radius:9px;background:white;padding:.55rem .82rem;min-height:42px}
+button:hover{background:#effaf4}:focus-visible{outline:3px solid #09ad80;outline-offset:3px}button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.stage{background:var(--night);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:24px;padding:20px;color:#fff}
+canvas{display:block;width:100%;height:auto;border-radius:8px;background:#1b3d47}
+figcaption{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#c4d4d9;font:13px/1.5 var(--mono);padding-top:10px;flex-wrap:wrap}
+.sub{font:650 .8rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#a2c7cc}
+#rank{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:710;line-height:1.32;margin:5px 0;color:var(--mint)}
+#bars{margin:15px 0 12px;display:grid;gap:10px}
+.score{display:grid;grid-template-columns:1fr 68px;gap:8px;font-size:.92rem}.score b{text-align:right;font:14px/1.5 var(--mono)}
+.score i{grid-column:1/-1;overflow:hidden;height:6px;margin-top:-4px;background:#264953;border-radius:9px}
+.score u{height:100%;background:#acc6cd;display:block}
+#boxes{margin-top:16px;padding-top:14px;border-top:1px solid #33535b}
+#boxLabel{font-weight:650;color:#ffdc97;margin-top:6px}.desc{color:#b6cdd2;font-size:.85rem;line-height:1.65;padding-top:6px}
+#progress{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;align-items:end;height:48px}
+#progress button{border:0;margin:0;background:#e8eeeb;position:relative;height:48px;min-height:0;padding:0;overflow:hidden;border-radius:5px}
+#progress i{display:block;width:100%;background:#079872;position:absolute;bottom:0}.axis{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--dim);margin-top:7px}
+#progress [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}#progress [aria-pressed=true] i{background:var(--ink)}
+.controls{padding:15px 20px}.controls .line{margin-bottom:13px}.controls button{font-size:.92rem}
+#hint{font-size:.85rem;color:var(--dim);max-width:74ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:28px 0}.grid h2{margin-bottom:5px}
+.stats{color:var(--dim);font-size:.85rem}#frame{font:600 .88rem var(--mono)}
+@media(max-width:860px){.cover{grid-template-columns:1fr;gap:15px}.stage{grid-template-columns:1.18fr 1fr;gap:16px;padding:14px}.score{font-size:.82rem}.controls .line{gap:8px}#hint{max-width:none}}
+@media(max-width:690px){.stage,.grid{grid-template-columns:1fr}.grid{gap:20px}.cover{padding:20px 0}.stage{padding:12px}.brand{font-size:.96rem}.brand i{display:none}nav{font-size:.84rem;gap:9px}.controls{padding:13px}.options{padding:10px}#progress{gap:2px}#rank{font-size:1.24rem}.desc{font-size:.82rem}.score{font-size:.88rem}.options label{font-size:.85rem;gap:6px}.options select{font-size:.82rem;padding:.44rem}#progress button{border-radius:3px}}
+</style></head>
+<body>
+<header><a id="home" class="brand" href="index.html"><i>↗</i>BEV Flight</a><nav><a id="article" href="index.html#control">博客</a><a id="collect" href="collect.html">反投影</a><a id="lang" href="?lang=en">English</a></nav></header>
+<main>
+<section class="cover"><div><small>ZÜRICH &nbsp; / &nbsp; TEXT &amp; VISION</small><h1 id="title">看到目标，就能定位吗？</h1></div>
+<p id="lead">沿着五条航线各取 20 个等距位置，比较两种模型怎样读同一张下视图。切换到没有目标的航线，看看一块绿地会让模型联想到什么。</p></section>
+<div class="lab">
+<div class="options"><label><span id="routeLabel">航段</span><select id="survey"></select></label>
+<label><input id="crop" type="checkbox" checked><span id="cropLabel">标出 CLIP 中心裁剪范围</span></label>
+<label><input id="draw" type="checkbox" checked><span id="drawLabel">显示检测框</span></label></div>
+<div class="stage">
+<figure><canvas id="image" width="768" height="512"></canvas><figcaption><span id="position">—</span><span>384 × 256 · ©swisstopo</span></figcaption></figure>
+<div id="readout"><span class="sub" id="which">CLIP · 图文排序</span>
+<div id="rank"></div><div id="bars"></div><p class="desc" id="relative">11 个短语之间的相对分数，模型只看到中间的正方形。最高分不能提供目标坐标。</p>
+<div id="boxes"><span class="sub">YOLO-WORLD M · v2</span><div id="boxLabel"></div>
+<p class="desc" id="threshold">在 12 个提示词下用 0.02 的低阈值查看原始候选。图上所有检测框均来自模型。</p></div>
+</div>
+</div>
+<div class="controls">
+<div class="line"><button id="play">播放</button><div id="hint"></div><span id="frame"></span></div>
+<div id="progress" role="group"></div><div class="axis"><span id="from">起点</span><span id="to">航段终点</span></div>
+</div></div>
+<div class="grid"><section><h2 id="scope">能把一张图排在前面，还不够</h2>
+<p id="detail">这 100 帧都是开发区的定点相机探针，没有人工逐像素或逐框真值。有些位置只能看见半座场馆。按航段统计候选数量，不能当成检测准确率或召回率。</p>
+<a id="raw" href="https://github.com/JuliusJu572/bev-flight/blob/v0.2.0/reports/probe-summary.json">查看逐航段记录 ↗</a></section>
+<section><h2 id="ground">飞行时怎样确认目标</h2><p id="explain">可选的搜索实验先做图文排序，再找红土场地或椭圆跑道的轮廓。通过稀疏深度反投影后，需要三个不同位置给出一致坐标。没有确认就结束搜索。正式评测单独使用几何检测器。</p><a id="replay" href="index.html?demo=stadium#lab">看主评测版回放 ↗</a></section></div>
+</main>
+<footer><span id="credit">开发区下视相机 · 仿真 · 地图与航片 ©swisstopo</span><a id="source" href="https://github.com/JuliusJu572/bev-flight/blob/v0.2.0/tools/probe_targets.py">生成脚本 ↗</a></footer>
+<script src="targets/views.js"></script><script src="targets.js"></script>
+</body></html>

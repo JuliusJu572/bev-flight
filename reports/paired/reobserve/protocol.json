@@ -1,0 +1,26 @@
+{
+  "utc": "2027-01-02T08:59:30.349436+00:00",
+  "recipe": {
+    "previous": "76a456afbd6f10ead091510ff289b3bd97233a776e1e678a9e539c4b3e2eda66",
+    "purpose": "An exploratory check after reviewing earlier camera failures. No change to primary runs. Do not add to the number of independent orders.",
+    "evidence": "Identical front and down RGB, boxes, depth and pose. A token cannot create a pixel, class, exposure, or return. Original camera class mass is recorded for every accepted ray.",
+    "patrol": "A previous autonomous RGB and range survey. No land-cover layer.",
+    "context": "A previous autonomous RGB and range survey with canton coverage fractions.",
+    "panels": {
+      "review": 144,
+      "transfer": 168
+    },
+    "water_pairs": {
+      "first": 72,
+      "next": 72,
+      "transfer": 72
+    },
+    "rules": "Broad and one-noun foil scoring with original criteria and additional independent 3D localization audits. Each family above 90%. Preserve absent targets and all safety failures.",
+    "files": {
+      "tools/reobserve_study.py": "8af90b838476b7a23bc447f530358f88c3ec77e0604bb62160f9c1165526d1ef",
+      "src/bevflight/vision/reobserve.py": "31037da729628526a7c5c5f5bb3d544af78744f24586dca7019758fc957b3d5a",
+      "examples/zurich/paired/square-pupil/head.onnx": "28a475e9f415a2aa02a5f2330739740dd45d0b1dd2af6ee0722c7f051ce0ad35",
+      "examples/zurich/paired/names-targeted/names.onnx": "aa4948e710e33bf166952bdffe3a3caf0b009e6d25a06fd8b97c6e30b5e34e9e"
+    }
+  }
+}

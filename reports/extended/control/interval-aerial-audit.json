@@ -1,0 +1,6250 @@
+{
+  "protocol": "759a0cf4e57909889cb543fcd44b547216e1116676bdef4f9a65450ecfa18493",
+  "source": "57d2c895cc3d5ea870d227f221770a2a0fbd54f2932b0bb92cb0b5bcaa54c5d3",
+  "gate": "69a7119f5792b1b297896cafcacf4685f7826e4929172d980d6dc61eff97d881",
+  "performed": false,
+  "note": "Only the terrain arm declined before take-off. For earlier arms this table is a counterfactual. Actual historical incursions remain in totals and in the original report.",
+  "gated": {
+    "total": 96,
+    "passed": 93,
+    "arrivals": 96,
+    "unsafe": [],
+    "failed": [
+      "road-24",
+      "river_box-12",
+      "river_box-21"
+    ],
+    "groups": {
+      "road": {
+        "total": 24,
+        "passed": 23
+      },
+      "river": {
+        "total": 24,
+        "passed": 24
+      },
+      "road_box": {
+        "total": 24,
+        "passed": 24
+      },
+      "river_box": {
+        "total": 24,
+        "passed": 22
+      }
+    },
+    "speeds": {
+      "8": {
+        "total": 32,
+        "passed": 30
+      },
+      "12": {
+        "total": 32,
+        "passed": 32
+      },
+      "20": {
+        "total": 32,
+        "passed": 31
+      }
+    },
+    "weather": {
+      "clean": {
+        "total": 48,
+        "passed": 47
+      },
+      "perturbed": {
+        "total": 48,
+        "passed": 46
+      }
+    },
+    "outcomes": {
+      "arrived": 96
+    },
+    "flown_km": 51.3087,
+    "max_map_bytes": 1927439,
+    "accepted": true,
+    "speed_violations": [],
+    "contacts": [],
+    "zone_violations": [],
+    "replans": 455,
+    "seconds": 5630.0,
+    "worst_seam": 0.0,
+    "launched": 96,
+    "declined": []
+  },
+  "totals": {
+    "n": 96,
+    "ticks": 56396,
+    "columns": 122853,
+    "contact": 0,
+    "zone": 0,
+    "unsnapped": {
+      "inside": 93,
+      "outside": 3
+    },
+    "changed": []
+  },
+  "checks": {
+    "road-01": {
+      "ticks": 982,
+      "columns": 1967,
+      "settled": [
+        98.1
+      ],
+      "min_gap": 3.3,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4909705,
+        "comfort_p95": 1.1113736,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 1.4508871,
+        "cruise_share": 0.8203991,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 23.779868,
+        "speed_error_forward_rms": 2.1234775,
+        "speed_error_left_rms": 0.1869113,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6579393,
+        "accel_left_rms": 0.622987,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.512978,
+        "jerk_left_rms": 0.4814063,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003556,
+          "peak_m": 0.0018505,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00026171,
+        "peak_bytes": 1059071,
+        "moving_direction_deg": [
+          0.196209,
+          0.47091,
+          0.015611,
+          0.029028,
+          0.609172,
+          1.491019,
+          0.435667,
+          1.907353,
+          7.457408,
+          3.11102
+        ],
+        "velocity_change_mps": [
+          0.027401,
+          0.065751,
+          0.00218,
+          0.004053,
+          0.085059,
+          0.208174,
+          0.956689,
+          1.055882,
+          1.332441,
+          0.442826
+        ],
+        "usable_pairs": 10,
+        "total_pairs": 10,
+        "speed_drop_mps": [
+          0.000231,
+          0.0,
+          1.4e-05,
+          0.0,
+          0.000373,
+          0.0,
+          0.955089,
+          1.041723,
+          1.26093,
+          0.098441
+        ]
+      }
+    },
+    "road-02": {
+      "ticks": 482,
+      "columns": 1122,
+      "settled": [
+        48.1
+      ],
+      "min_gap": 21.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7016045,
+        "comfort_p95": 1.6312788,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.9425639,
+        "cruise_share": 0.7910448,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 11.5402228,
+        "speed_error_forward_rms": 3.4088445,
+        "speed_error_left_rms": 0.2078201,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.9414641,
+        "accel_left_rms": 0.6404871,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.545901,
+        "jerk_left_rms": 0.4604006,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0248279,
+          "peak_m": 0.0873551,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.83856642,
+        "peak_bytes": 1693803,
+        "moving_direction_deg": [
+          0.0,
+          0.0,
+          2.882045
+        ],
+        "velocity_change_mps": [
+          0.0,
+          6e-06,
+          0.603381
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          6e-06,
+          0.0
+        ]
+      }
+    },
+    "road-03": {
+      "ticks": 495,
+      "columns": 963,
+      "settled": [
+        49.4
+      ],
+      "min_gap": 8.526461,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 2.0884245,
+        "comfort_p95": 3.2549225,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 4.5057107,
+        "cruise_share": 0.0,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 33.0998293,
+        "speed_error_forward_rms": 11.7352609,
+        "speed_error_left_rms": 0.3851994,
+        "speed_error_up_rms": 0.4261538,
+        "accel_forward_rms": 1.2316257,
+        "accel_left_rms": 1.2260576,
+        "accel_up_rms": 0.2006393,
+        "jerk_forward_rms": 0.8716271,
+        "jerk_left_rms": 0.5685925,
+        "jerk_up_rms": 0.1864595
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006842,
+          "peak_m": 0.0024688,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00030799,
+        "peak_bytes": 1311232,
+        "moving_direction_deg": [
+          0.028419,
+          7.392235,
+          7.01455
+        ],
+        "velocity_change_mps": [
+          1.111033,
+          2.252104,
+          2.076413
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          1.110824,
+          0.0,
+          0.106891
+        ]
+      }
+    },
+    "road-04": {
+      "ticks": 893,
+      "columns": 1904,
+      "settled": [
+        89.2
+      ],
+      "min_gap": 11.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4588842,
+        "comfort_p95": 1.018095,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.9356133,
+        "cruise_share": 0.896679,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 18.8222087,
+        "speed_error_forward_rms": 1.8436263,
+        "speed_error_left_rms": 0.2451654,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5903824,
+        "accel_left_rms": 0.6981739,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3254157,
+        "jerk_left_rms": 0.5221793,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9993225,
+      "lateral_interval": [
+        0.9952398,
+        0.9952894
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003306,
+          "peak_m": 0.0012901,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00020076,
+        "peak_bytes": 1621204,
+        "moving_direction_deg": [
+          0.056573,
+          0.257565,
+          1.440128,
+          1.21969,
+          3.4e-05,
+          2.939657
+        ],
+        "velocity_change_mps": [
+          0.007905,
+          0.035963,
+          0.201066,
+          0.170294,
+          5e-06,
+          0.410289
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.000285,
+          0.0,
+          0.0,
+          0.000516,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road-05": {
+      "ticks": 551,
+      "columns": 1262,
+      "settled": [
+        55.0
+      ],
+      "min_gap": 4.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.8832666,
+        "comfort_p95": 1.5421743,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.9093568,
+        "cruise_share": 0.5265393,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 26.0094767,
+        "speed_error_forward_rms": 3.9804895,
+        "speed_error_left_rms": 0.3383698,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.9751929,
+        "accel_left_rms": 1.2542645,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.495542,
+        "jerk_left_rms": 0.6933774,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8996823,
+      "lateral_interval": [
+        0.8964003,
+        0.8964469
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0011979,
+          "peak_m": 0.012644,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00279113,
+        "peak_bytes": 1241393,
+        "moving_direction_deg": [
+          2.978883,
+          7.927332,
+          8.782898,
+          12.160002,
+          1.945152
+        ],
+        "velocity_change_mps": [
+          0.804053,
+          1.65276,
+          1.830037,
+          2.416783,
+          0.398799
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.018973,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road-06": {
+      "ticks": 444,
+      "columns": 1026,
+      "settled": [
+        44.3
+      ],
+      "min_gap": 7.4,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7784809,
+        "comfort_p95": 3.2964928,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.4441221,
+        "cruise_share": 0.0,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 27.0555723,
+        "speed_error_forward_rms": 9.8412286,
+        "speed_error_left_rms": 0.3284847,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2161175,
+        "accel_left_rms": 1.2088997,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.883888,
+        "jerk_left_rms": 0.614046,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007217,
+          "peak_m": 0.002132,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.0002934,
+        "peak_bytes": 1414543,
+        "moving_direction_deg": [
+          9.380511,
+          7.844208,
+          2.522649,
+          0.008183,
+          0.065613
+        ],
+        "velocity_change_mps": [
+          2.222827,
+          1.813767,
+          0.634987,
+          0.328872,
+          2.375842
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.072775,
+          0.199695,
+          0.328863,
+          2.375771
+        ]
+      }
+    },
+    "road-07": {
+      "ticks": 1080,
+      "columns": 2167,
+      "settled": [
+        107.9
+      ],
+      "min_gap": 0.58627,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6337947,
+        "comfort_p95": 1.4791729,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 1.4768253,
+        "cruise_share": 0.819,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 20.6158152,
+        "speed_error_forward_rms": 2.9495865,
+        "speed_error_left_rms": 1.0764598,
+        "speed_error_up_rms": 0.793323,
+        "accel_forward_rms": 0.5896628,
+        "accel_left_rms": 0.6122896,
+        "accel_up_rms": 0.3109294,
+        "jerk_forward_rms": 0.3366738,
+        "jerk_left_rms": 0.2516211,
+        "jerk_up_rms": 0.2527643
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006895,
+          "peak_m": 0.0272397,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00964781,
+        "peak_bytes": 1927439,
+        "moving_direction_deg": [
+          0.409763,
+          1.045999,
+          0.444892,
+          0.001407,
+          1.643498
+        ],
+        "velocity_change_mps": [
+          0.05722,
+          0.14604,
+          0.062118,
+          0.000196,
+          1.190283
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.000195,
+          0.0,
+          0.0,
+          0.0,
+          1.1726
+        ]
+      }
+    },
+    "road-08": {
+      "ticks": 743,
+      "columns": 1665,
+      "settled": [
+        74.2
+      ],
+      "min_gap": 2.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.8687387,
+        "comfort_p95": 1.4916566,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 2.2855951,
+        "cruise_share": 0.4162896,
+        "speed_reversals": 4.0,
+        "speed_variation_mps": 24.9314494,
+        "speed_error_forward_rms": 4.0828004,
+        "speed_error_left_rms": 0.3528611,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.8160351,
+        "accel_left_rms": 1.1409997,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.7349431,
+        "jerk_left_rms": 0.7225467,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9479403,
+      "lateral_interval": [
+        0.9522773,
+        0.9523168
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007717,
+          "peak_m": 0.0064799,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00097305,
+        "peak_bytes": 1139804,
+        "moving_direction_deg": [
+          0.134179,
+          0.175275,
+          0.001971,
+          0.288434,
+          3.9e-05
+        ],
+        "velocity_change_mps": [
+          0.935467,
+          0.311934,
+          0.000613,
+          0.062646,
+          2.7e-05
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.935097,
+          0.310948,
+          0.00046,
+          0.016799,
+          2.5e-05
+        ]
+      }
+    },
+    "road-09": {
+      "ticks": 768,
+      "columns": 1614,
+      "settled": [
+        76.7
+      ],
+      "min_gap": 1.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 2.4526856,
+        "comfort_p95": 4.008378,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 4.2544398,
+        "cruise_share": 0.0145349,
+        "speed_reversals": 11.0,
+        "speed_variation_mps": 66.0394718,
+        "speed_error_forward_rms": 13.9306325,
+        "speed_error_left_rms": 1.9976019,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2670083,
+        "accel_left_rms": 1.0543954,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.799837,
+        "jerk_left_rms": 0.8100778,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.862397,
+      "lateral_interval": [
+        0.8590633,
+        0.8590895
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007388,
+          "peak_m": 0.0023935,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00058444,
+        "peak_bytes": 1162976,
+        "moving_direction_deg": [
+          0.141196,
+          12.24339,
+          10.522679,
+          0.048372,
+          0.616932,
+          4.92979,
+          0.012881,
+          0.172389,
+          3.932386
+        ],
+        "velocity_change_mps": [
+          0.183417,
+          2.35969,
+          2.0538,
+          0.335678,
+          1.513663,
+          2.462833,
+          0.017576,
+          1.261458,
+          0.959836
+        ],
+        "usable_pairs": 9,
+        "total_pairs": 9,
+        "speed_drop_mps": [
+          0.0,
+          1.019369,
+          0.0,
+          0.335285,
+          1.501922,
+          2.276985,
+          0.0,
+          1.261121,
+          0.0
+        ]
+      }
+    },
+    "road-10": {
+      "ticks": 934,
+      "columns": 2054,
+      "settled": [
+        93.3
+      ],
+      "min_gap": 6.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4077224,
+        "comfort_p95": 0.9210548,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.5368593,
+        "cruise_share": 0.8922717,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 13.9370076,
+        "speed_error_forward_rms": 1.6334371,
+        "speed_error_left_rms": 0.2309678,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5018479,
+        "accel_left_rms": 0.6108362,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3549853,
+        "jerk_left_rms": 0.5200325,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003317,
+          "peak_m": 0.0012921,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00021219,
+        "peak_bytes": 1122889,
+        "moving_direction_deg": [
+          0.000981,
+          0.16013,
+          1.668016,
+          0.406616,
+          1.675204,
+          1.465208
+        ],
+        "velocity_change_mps": [
+          0.000542,
+          0.022358,
+          0.465295,
+          0.056778,
+          0.2339,
+          0.204567
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.000524,
+          0.0,
+          0.404283,
+          0.00011,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road-11": {
+      "ticks": 537,
+      "columns": 1268,
+      "settled": [
+        53.6
+      ],
+      "min_gap": 6.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7426921,
+        "comfort_p95": 1.4742617,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.4381483,
+        "cruise_share": 0.5820569,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 15.4545256,
+        "speed_error_forward_rms": 3.5101883,
+        "speed_error_left_rms": 0.2070309,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.9950926,
+        "accel_left_rms": 0.7605499,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.7417958,
+        "jerk_left_rms": 0.4356517,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0020281,
+          "peak_m": 0.0453161,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.02842604,
+        "peak_bytes": 1339350,
+        "moving_direction_deg": [
+          5e-06,
+          0.003398,
+          0.000179,
+          1.322617
+        ],
+        "velocity_change_mps": [
+          0.000246,
+          0.001294,
+          3.7e-05,
+          0.203157
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          0.001087,
+          1e-06,
+          0.043905
+        ]
+      }
+    },
+    "road-12": {
+      "ticks": 521,
+      "columns": 1250,
+      "settled": [
+        52.0
+      ],
+      "min_gap": 7.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.6450257,
+        "comfort_p95": 3.2994268,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.9064457,
+        "cruise_share": 0.0408163,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 40.936559,
+        "speed_error_forward_rms": 8.9935382,
+        "speed_error_left_rms": 0.4901087,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2814963,
+        "accel_left_rms": 1.1496173,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8078908,
+        "jerk_left_rms": 0.7292884,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8591537,
+      "lateral_interval": [
+        0.8667023,
+        0.8667368
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006871,
+          "peak_m": 0.0019397,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00034179,
+        "peak_bytes": 1088029,
+        "moving_direction_deg": [
+          0.70645,
+          0.808382,
+          0.044482,
+          8.902215,
+          4.659553,
+          0.664493,
+          2.740466
+        ],
+        "velocity_change_mps": [
+          0.489287,
+          0.201884,
+          0.246179,
+          1.964275,
+          1.033356,
+          0.268178,
+          1.360418
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.0,
+          0.065842,
+          0.245761,
+          0.025184,
+          0.182975,
+          0.174362,
+          0.994914
+        ]
+      }
+    },
+    "road-13": {
+      "ticks": 815,
+      "columns": 1752,
+      "settled": [
+        81.4
+      ],
+      "min_gap": 8.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4179769,
+        "comfort_p95": 1.1025873,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.7714626,
+        "cruise_share": 0.922449,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 8.468466,
+        "speed_error_forward_rms": 1.8791205,
+        "speed_error_left_rms": 0.2114142,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.4456841,
+        "accel_left_rms": 0.5385876,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3175403,
+        "jerk_left_rms": 0.5265119,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9650345,
+      "lateral_interval": [
+        0.9639815,
+        0.9640237
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0002966,
+          "peak_m": 0.0015681,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00016483,
+        "peak_bytes": 1189867,
+        "moving_direction_deg": [
+          1.261088,
+          3.192463,
+          0.121868,
+          0.741013,
+          0.749952
+        ],
+        "velocity_change_mps": [
+          0.176107,
+          0.445527,
+          0.017016,
+          0.103469,
+          0.10471
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.000216,
+          0.0,
+          5.2e-05,
+          0.00179,
+          0.0
+        ]
+      }
+    },
+    "road-14": {
+      "ticks": 791,
+      "columns": 1698,
+      "settled": [
+        79.0
+      ],
+      "min_gap": 2.796427,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6768713,
+        "comfort_p95": 1.6376012,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.8654741,
+        "cruise_share": 0.6863572,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 14.875965,
+        "speed_error_forward_rms": 2.9946088,
+        "speed_error_left_rms": 0.4528739,
+        "speed_error_up_rms": 0.393483,
+        "accel_forward_rms": 0.650461,
+        "accel_left_rms": 0.9689788,
+        "accel_up_rms": 0.2365601,
+        "jerk_forward_rms": 0.406024,
+        "jerk_left_rms": 0.4762451,
+        "jerk_up_rms": 0.2645606
+      },
+      "snapped": 0.9790881,
+      "lateral_interval": [
+        0.9807496,
+        0.980797
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0038702,
+          "peak_m": 0.0405461,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.06866237,
+        "peak_bytes": 1215710,
+        "moving_direction_deg": [
+          8.952184,
+          9e-06,
+          1e-06,
+          0.0,
+          1.022507,
+          0.132745,
+          9.616727
+        ],
+        "velocity_change_mps": [
+          1.610326,
+          2e-06,
+          0.00065,
+          0.0,
+          0.219071,
+          0.033373,
+          1.831105
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.00065,
+          0.0,
+          0.048333,
+          0.017022,
+          0.020364
+        ]
+      }
+    },
+    "road-15": {
+      "ticks": 369,
+      "columns": 870,
+      "settled": [
+        36.8
+      ],
+      "min_gap": 14.2,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.668654,
+        "comfort_p95": 3.334423,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.8604695,
+        "cruise_share": 0.0934256,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 37.0468611,
+        "speed_error_forward_rms": 9.2196156,
+        "speed_error_left_rms": 0.1127902,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.6997733,
+        "accel_left_rms": 0.4189409,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.9833343,
+        "jerk_left_rms": 0.3351977,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000553,
+          "peak_m": 0.0020567,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00022443,
+        "peak_bytes": 1128177,
+        "moving_direction_deg": [
+          0.13334,
+          1.359636,
+          0.244755,
+          1.99395
+        ],
+        "velocity_change_mps": [
+          0.192913,
+          1.088682,
+          0.284436,
+          1.255334
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.187541,
+          1.010836,
+          0.276672,
+          1.151843
+        ]
+      }
+    },
+    "road-16": {
+      "ticks": 926,
+      "columns": 1955,
+      "settled": [
+        92.5
+      ],
+      "min_gap": 7.3,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4440315,
+        "comfort_p95": 1.0474614,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.5859449,
+        "cruise_share": 0.8900709,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 16.0802705,
+        "speed_error_forward_rms": 1.7099441,
+        "speed_error_left_rms": 0.3876082,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5266774,
+        "accel_left_rms": 0.7258843,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.4145863,
+        "jerk_left_rms": 0.475995,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9871638,
+      "lateral_interval": [
+        0.9868908,
+        0.9869226
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003339,
+          "peak_m": 0.0017017,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.0002173,
+        "peak_bytes": 1164519,
+        "moving_direction_deg": [
+          3.525371,
+          0.569643,
+          0.098794,
+          0.014151,
+          0.4756,
+          1.458292,
+          1.322958
+        ],
+        "velocity_change_mps": [
+          0.491976,
+          0.079537,
+          0.013794,
+          0.876305,
+          0.066417,
+          0.203595,
+          0.184716
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          4e-06,
+          0.876303,
+          0.000285,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road-17": {
+      "ticks": 455,
+      "columns": 987,
+      "settled": [
+        45.4
+      ],
+      "min_gap": 8.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6776673,
+        "comfort_p95": 1.6121104,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.5131712,
+        "cruise_share": 0.9546667,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 7.1453314,
+        "speed_error_forward_rms": 3.2680027,
+        "speed_error_left_rms": 0.167088,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.9837334,
+        "accel_left_rms": 0.532243,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.6814454,
+        "jerk_left_rms": 0.3819349,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        0.996575,
+        0.9966142
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0102678,
+          "peak_m": 0.0564153,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.21375822,
+        "peak_bytes": 894965,
+        "moving_direction_deg": [
+          1.39936,
+          0.000318,
+          0.290739,
+          1.710393
+        ],
+        "velocity_change_mps": [
+          0.293052,
+          0.000169,
+          0.065703,
+          0.350144
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.0,
+          0.007101
+        ]
+      }
+    },
+    "road-18": {
+      "ticks": 520,
+      "columns": 1215,
+      "settled": [
+        51.9
+      ],
+      "min_gap": 22.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7553764,
+        "comfort_p95": 3.2641938,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.8188647,
+        "cruise_share": 0.1136364,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 46.8276875,
+        "speed_error_forward_rms": 9.7647104,
+        "speed_error_left_rms": 0.2522429,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.4188772,
+        "accel_left_rms": 0.9462856,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.7673338,
+        "jerk_left_rms": 0.4138668,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9511524,
+      "lateral_interval": [
+        0.9548546,
+        0.9549006
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0005917,
+          "peak_m": 0.0019402,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00024468,
+        "peak_bytes": 1761929,
+        "moving_direction_deg": [
+          4.606884,
+          9.4e-05,
+          0.079819,
+          1.59877,
+          1.727724
+        ],
+        "velocity_change_mps": [
+          1.180418,
+          0.015746,
+          2.44037,
+          0.463528,
+          0.500789
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.010284,
+          0.015746,
+          2.440304,
+          0.350503,
+          0.0
+        ]
+      }
+    },
+    "road-19": {
+      "ticks": 936,
+      "columns": 2060,
+      "settled": [
+        93.5
+      ],
+      "min_gap": 2.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4272297,
+        "comfort_p95": 0.9880586,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.7681058,
+        "cruise_share": 0.9170561,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 17.0059077,
+        "speed_error_forward_rms": 1.7216786,
+        "speed_error_left_rms": 0.2373625,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5703214,
+        "accel_left_rms": 0.6287177,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3770313,
+        "jerk_left_rms": 0.4607951,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.977683,
+      "lateral_interval": [
+        0.9759991,
+        0.9760458
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000328,
+          "peak_m": 0.0015516,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00019926,
+        "peak_bytes": 1478578,
+        "moving_direction_deg": [
+          0.277199,
+          0.074008,
+          0.047232,
+          0.944637,
+          0.275642,
+          0.634406
+        ],
+        "velocity_change_mps": [
+          0.038722,
+          0.010333,
+          0.006596,
+          0.131891,
+          1.36256,
+          0.08861
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.000626,
+          0.0,
+          7.2e-05,
+          0.0,
+          1.362173,
+          0.000561
+        ]
+      }
+    },
+    "road-20": {
+      "ticks": 665,
+      "columns": 1375,
+      "settled": [
+        66.4
+      ],
+      "min_gap": 7.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.1741802,
+        "comfort_p95": 1.7754968,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 3.7562158,
+        "cruise_share": 0.3367521,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 23.0846503,
+        "speed_error_forward_rms": 6.3645532,
+        "speed_error_left_rms": 0.3521637,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.8366655,
+        "accel_left_rms": 0.8466821,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5679142,
+        "jerk_left_rms": 0.9378333,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9249147,
+      "lateral_interval": [
+        0.9247999,
+        0.9248395
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0041432,
+          "peak_m": 0.0536941,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.10594806,
+        "peak_bytes": 1243874,
+        "moving_direction_deg": [
+          1.85618,
+          1.2191,
+          2.9e-05
+        ],
+        "velocity_change_mps": [
+          0.38869,
+          0.253,
+          6e-06
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road-21": {
+      "ticks": 652,
+      "columns": 1405,
+      "settled": [
+        65.1
+      ],
+      "min_gap": 10.4,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.5759169,
+        "comfort_p95": 3.0824515,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.6393324,
+        "cruise_share": 0.0979021,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 52.134095,
+        "speed_error_forward_rms": 8.6006395,
+        "speed_error_left_rms": 0.2756574,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.361996,
+        "accel_left_rms": 1.0264916,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8845749,
+        "jerk_left_rms": 0.5432509,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9930839,
+      "lateral_interval": [
+        0.9946957,
+        0.9947388
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0005557,
+          "peak_m": 0.0022968,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00034232,
+        "peak_bytes": 1392829,
+        "moving_direction_deg": [
+          0.05631,
+          5.091681,
+          2.639443,
+          5.207012,
+          0.687378,
+          6.331381,
+          0.001088
+        ],
+        "velocity_change_mps": [
+          0.343735,
+          1.795866,
+          0.995202,
+          0.964207,
+          0.311845,
+          1.395354,
+          0.460422
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.343208,
+          0.835636,
+          0.393164,
+          0.086484,
+          0.276378,
+          0.0,
+          0.460422
+        ]
+      }
+    },
+    "road-22": {
+      "ticks": 820,
+      "columns": 1825,
+      "settled": [
+        81.9
+      ],
+      "min_gap": 11.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.3557243,
+        "comfort_p95": 0.9519433,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.3022456,
+        "cruise_share": 0.9756757,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 7.3809481,
+        "speed_error_forward_rms": 1.6471185,
+        "speed_error_left_rms": 0.1448153,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.4858554,
+        "accel_left_rms": 0.362108,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2911302,
+        "jerk_left_rms": 0.3573321,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0002004,
+          "peak_m": 0.0010204,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 8.976e-05,
+        "peak_bytes": 1492116,
+        "moving_direction_deg": [
+          0.949574,
+          0.090463,
+          0.007086,
+          0.311504,
+          0.741612
+        ],
+        "velocity_change_mps": [
+          0.132594,
+          0.012631,
+          0.000989,
+          0.043494,
+          0.103556
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.000185,
+          1e-05,
+          0.0,
+          6e-06,
+          2.2e-05
+        ]
+      }
+    },
+    "road-23": {
+      "ticks": 682,
+      "columns": 1582,
+      "settled": [
+        68.1
+      ],
+      "min_gap": 8.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7068074,
+        "comfort_p95": 1.5366562,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.0762812,
+        "cruise_share": 0.6627907,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 13.9202583,
+        "speed_error_forward_rms": 3.1105212,
+        "speed_error_left_rms": 0.3052672,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.7440899,
+        "accel_left_rms": 1.035255,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5582153,
+        "jerk_left_rms": 0.6418975,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0011112,
+          "peak_m": 0.0043623,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00190489,
+        "peak_bytes": 1825166,
+        "moving_direction_deg": [
+          2.282335,
+          1e-06,
+          1.062689,
+          1.525369,
+          0.817028
+        ],
+        "velocity_change_mps": [
+          0.4656,
+          0.0,
+          0.22255,
+          0.336066,
+          0.491557
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.010625,
+          0.0,
+          0.00223,
+          0.108724,
+          0.471923
+        ]
+      }
+    },
+    "road-24": {
+      "ticks": 602,
+      "columns": 1222,
+      "settled": [
+        60.1
+      ],
+      "min_gap": 0.49999,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 2.0903377,
+        "comfort_p95": 3.306711,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 4.9900236,
+        "cruise_share": 0.0383142,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 56.3002031,
+        "speed_error_forward_rms": 11.752025,
+        "speed_error_left_rms": 0.4772972,
+        "speed_error_up_rms": 0.9302326,
+        "accel_forward_rms": 1.2867546,
+        "accel_left_rms": 1.0208774,
+        "accel_up_rms": 0.3659727,
+        "jerk_forward_rms": 0.739319,
+        "jerk_left_rms": 0.7068589,
+        "jerk_up_rms": 0.2857646
+      },
+      "snapped": 0.5491377,
+      "lateral_interval": [
+        0.5371359,
+        0.5371701
+      ],
+      "unsnapped": "outside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007313,
+          "peak_m": 0.001987,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00040663,
+        "peak_bytes": 1424514,
+        "moving_direction_deg": [
+          0.268434,
+          7.458986,
+          0.353857,
+          34.949724,
+          0.055753,
+          0.091744,
+          0.327588,
+          9.851191
+        ],
+        "velocity_change_mps": [
+          0.229915,
+          1.824274,
+          2.056852,
+          1.974657,
+          0.030641,
+          2.352519,
+          0.346914,
+          2.109382
+        ],
+        "usable_pairs": 8,
+        "total_pairs": 8,
+        "speed_drop_mps": [
+          0.0,
+          1.282624,
+          2.05653,
+          0.217691,
+          0.024663,
+          2.352344,
+          0.334727,
+          0.175675
+        ]
+      }
+    },
+    "river-01": {
+      "ticks": 506,
+      "columns": 1189,
+      "settled": [
+        50.5
+      ],
+      "min_gap": 8.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6569827,
+        "comfort_p95": 1.7131502,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.5331323,
+        "cruise_share": 0.9413146,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 6.7708579,
+        "speed_error_forward_rms": 3.3150801,
+        "speed_error_left_rms": 0.0977302,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.956705,
+        "accel_left_rms": 0.2843402,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.6420663,
+        "jerk_left_rms": 0.2617148,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0093292,
+          "peak_m": 0.0545612,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.20754528,
+        "peak_bytes": 1272694,
+        "moving_direction_deg": [
+          1.414115,
+          1.1e-05,
+          6e-06,
+          5.4e-05
+        ],
+        "velocity_change_mps": [
+          0.296128,
+          3e-06,
+          1e-06,
+          1.1e-05
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.005251,
+          2e-06,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river-02": {
+      "ticks": 457,
+      "columns": 1053,
+      "settled": [
+        45.6
+      ],
+      "min_gap": 2.986327,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.9660378,
+        "comfort_p95": 3.1708171,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.408026,
+        "cruise_share": 0.0,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 37.2288066,
+        "speed_error_forward_rms": 11.0328438,
+        "speed_error_left_rms": 0.7020749,
+        "speed_error_up_rms": 0.8338585,
+        "accel_forward_rms": 1.288219,
+        "accel_left_rms": 0.9644739,
+        "accel_up_rms": 0.3546954,
+        "jerk_forward_rms": 0.6856868,
+        "jerk_left_rms": 0.4165871,
+        "jerk_up_rms": 0.2938614
+      },
+      "snapped": 0.9637536,
+      "lateral_interval": [
+        0.9675272,
+        0.967565
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000635,
+          "peak_m": 0.0014889,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00024393,
+        "peak_bytes": 1256613,
+        "moving_direction_deg": [
+          10.327832,
+          1.196864,
+          0.265541,
+          0.449053,
+          7.456447
+        ],
+        "velocity_change_mps": [
+          1.958867,
+          0.388462,
+          0.72814,
+          1.754729,
+          1.208912
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.331158,
+          0.0,
+          1.751668,
+          0.0
+        ]
+      }
+    },
+    "river-03": {
+      "ticks": 670,
+      "columns": 1483,
+      "settled": [
+        66.9
+      ],
+      "min_gap": 22.4,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4448573,
+        "comfort_p95": 1.2658813,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.6842664,
+        "cruise_share": 0.9254237,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 7.5508886,
+        "speed_error_forward_rms": 2.3496372,
+        "speed_error_left_rms": 0.0691083,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5536492,
+        "accel_left_rms": 0.2126832,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2540859,
+        "jerk_left_rms": 0.188829,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001182,
+          "peak_m": 0.0008292,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 3.71e-05,
+        "peak_bytes": 1436827,
+        "moving_direction_deg": [
+          0.346084,
+          0.319318
+        ],
+        "velocity_change_mps": [
+          0.048322,
+          0.044585
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 2,
+        "speed_drop_mps": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river-04": {
+      "ticks": 512,
+      "columns": 1182,
+      "settled": [
+        51.1
+      ],
+      "min_gap": 2.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.8167829,
+        "comfort_p95": 1.7129015,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.7515211,
+        "cruise_share": 0.5810185,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 22.2675849,
+        "speed_error_forward_rms": 3.8389695,
+        "speed_error_left_rms": 0.2752752,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.1046228,
+        "accel_left_rms": 0.7845696,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8529743,
+        "jerk_left_rms": 0.6793268,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0106576,
+          "peak_m": 0.0531325,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.20538474,
+        "peak_bytes": 1341112,
+        "moving_direction_deg": [
+          1.082359,
+          3.991252,
+          2.731853,
+          0.550176,
+          7.414387,
+          0.2508,
+          0.000846
+        ],
+        "velocity_change_mps": [
+          0.226675,
+          0.834973,
+          0.640567,
+          2.126274,
+          1.102135,
+          0.080822,
+          0.000701
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.32471,
+          2.124557,
+          0.790422,
+          0.069273,
+          0.0
+        ]
+      }
+    },
+    "river-05": {
+      "ticks": 387,
+      "columns": 844,
+      "settled": [
+        38.6
+      ],
+      "min_gap": 8.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.8617965,
+        "comfort_p95": 3.1437386,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.8208455,
+        "cruise_share": 0.0,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 34.9208695,
+        "speed_error_forward_rms": 10.3841394,
+        "speed_error_left_rms": 0.2343748,
+        "speed_error_up_rms": 0.5330058,
+        "accel_forward_rms": 1.4499537,
+        "accel_left_rms": 0.8720808,
+        "accel_up_rms": 0.2914973,
+        "jerk_forward_rms": 0.8701738,
+        "jerk_left_rms": 0.3914466,
+        "jerk_up_rms": 0.2803599
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007201,
+          "peak_m": 0.0020386,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00027281,
+        "peak_bytes": 1148442,
+        "moving_direction_deg": [
+          4.404138,
+          3.832505,
+          0.517893,
+          0.578101,
+          0.196016
+        ],
+        "velocity_change_mps": [
+          0.966261,
+          0.879923,
+          0.351184,
+          1.497312,
+          0.784584
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.386961,
+          0.0,
+          1.493792,
+          0.0
+        ]
+      }
+    },
+    "river-06": {
+      "ticks": 799,
+      "columns": 1525,
+      "settled": [
+        79.8
+      ],
+      "min_gap": 6.626561,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4287859,
+        "comfort_p95": 1.2045152,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.6366112,
+        "cruise_share": 0.9388039,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 10.4256758,
+        "speed_error_forward_rms": 2.1486531,
+        "speed_error_left_rms": 0.1275298,
+        "speed_error_up_rms": 0.1080715,
+        "accel_forward_rms": 0.5176964,
+        "accel_left_rms": 0.337128,
+        "accel_up_rms": 0.1006263,
+        "jerk_forward_rms": 0.2726616,
+        "jerk_left_rms": 0.311774,
+        "jerk_up_rms": 0.1363842
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001828,
+          "peak_m": 0.0009203,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 7.894e-05,
+        "peak_bytes": 1282691,
+        "moving_direction_deg": [
+          0.649988,
+          1.543694,
+          0.073612,
+          0.002619
+        ],
+        "velocity_change_mps": [
+          0.116372,
+          0.215518,
+          0.010278,
+          0.000366
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.000976,
+          0.0,
+          3.5e-05,
+          0.0
+        ]
+      }
+    },
+    "river-07": {
+      "ticks": 314,
+      "columns": 685,
+      "settled": [
+        31.3
+      ],
+      "min_gap": 1.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.9113608,
+        "comfort_p95": 1.8791071,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.0156373,
+        "cruise_share": 0.8418803,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 9.4882653,
+        "speed_error_forward_rms": 4.5578069,
+        "speed_error_left_rms": 0.2259096,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.1572126,
+        "accel_left_rms": 0.8270665,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.531285,
+        "jerk_left_rms": 0.3881524,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0061928,
+          "peak_m": 0.0385878,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.03595996,
+        "peak_bytes": 698826,
+        "moving_direction_deg": [
+          0.502347
+        ],
+        "velocity_change_mps": [
+          0.105207
+        ],
+        "usable_pairs": 1,
+        "total_pairs": 1,
+        "speed_drop_mps": [
+          0.0
+        ]
+      }
+    },
+    "river-08": {
+      "ticks": 293,
+      "columns": 623,
+      "settled": [
+        29.2
+      ],
+      "min_gap": 19.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7374497,
+        "comfort_p95": 3.233689,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.1148329,
+        "cruise_share": 0.0,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 20.0690611,
+        "speed_error_forward_rms": 9.7129956,
+        "speed_error_left_rms": 0.2137278,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.4509368,
+        "accel_left_rms": 0.7040875,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.82104,
+        "jerk_left_rms": 0.548395,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0005513,
+          "peak_m": 0.0017562,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00014417,
+        "peak_bytes": 1203514,
+        "moving_direction_deg": [
+          0.175721,
+          0.782932,
+          0.547397
+        ],
+        "velocity_change_mps": [
+          0.72939,
+          1.579751,
+          0.174207
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          1.562274,
+          0.093319
+        ]
+      }
+    },
+    "river-09": {
+      "ticks": 456,
+      "columns": 956,
+      "settled": [
+        45.5
+      ],
+      "min_gap": 3.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5671468,
+        "comfort_p95": 1.3300813,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.8655742,
+        "cruise_share": 0.8829787,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 10.1900055,
+        "speed_error_forward_rms": 2.8429679,
+        "speed_error_left_rms": 0.1948357,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6827792,
+        "accel_left_rms": 0.4875578,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3348684,
+        "jerk_left_rms": 0.4567997,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003208,
+          "peak_m": 0.0009922,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 8.324e-05,
+        "peak_bytes": 931270,
+        "moving_direction_deg": [
+          0.52448,
+          0.564237,
+          1.51613
+        ],
+        "velocity_change_mps": [
+          0.07323,
+          0.078787,
+          0.211677
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.000131,
+          0.0
+        ]
+      }
+    },
+    "river-10": {
+      "ticks": 382,
+      "columns": 838,
+      "settled": [
+        38.1
+      ],
+      "min_gap": 1.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.014544,
+        "comfort_p95": 1.9214382,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 3.2256119,
+        "cruise_share": 0.6225166,
+        "speed_reversals": 2.0,
+        "speed_variation_mps": 24.7114515,
+        "speed_error_forward_rms": 5.0503703,
+        "speed_error_left_rms": 0.1135775,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.5513944,
+        "accel_left_rms": 0.311043,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.1779678,
+        "jerk_left_rms": 0.3166075,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0009015,
+          "peak_m": 0.0066257,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.000907,
+        "peak_bytes": 870041,
+        "moving_direction_deg": [
+          0.000256,
+          7e-06
+        ],
+        "velocity_change_mps": [
+          2.383309,
+          0.030024,
+          0.000128
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          2.383306,
+          0.0,
+          0.000128
+        ]
+      }
+    },
+    "river-11": {
+      "ticks": 262,
+      "columns": 615,
+      "settled": [
+        26.1
+      ],
+      "min_gap": 10.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7891166,
+        "comfort_p95": 3.2724525,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.211115,
+        "cruise_share": 0.1263736,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 23.5253985,
+        "speed_error_forward_rms": 9.771369,
+        "speed_error_left_rms": 0.2424821,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.7381003,
+        "accel_left_rms": 0.8700168,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.258676,
+        "jerk_left_rms": 0.482309,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000717,
+          "peak_m": 0.0021524,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00021213,
+        "peak_bytes": 820794,
+        "moving_direction_deg": [
+          9.919481,
+          0.027555
+        ],
+        "velocity_change_mps": [
+          2.237132,
+          0.872911
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 2,
+        "speed_drop_mps": [
+          0.0,
+          0.872868
+        ]
+      }
+    },
+    "river-12": {
+      "ticks": 529,
+      "columns": 1118,
+      "settled": [
+        52.8
+      ],
+      "min_gap": 11.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5228685,
+        "comfort_p95": 1.3150489,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.7946142,
+        "cruise_share": 0.9020045,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 9.353364,
+        "speed_error_forward_rms": 2.6451774,
+        "speed_error_left_rms": 0.1740101,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6285874,
+        "accel_left_rms": 0.4256378,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2988589,
+        "jerk_left_rms": 0.404019,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0002647,
+          "peak_m": 0.0009664,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 7.779e-05,
+        "peak_bytes": 990654,
+        "moving_direction_deg": [
+          0.013661,
+          0.116868,
+          0.402189
+        ],
+        "velocity_change_mps": [
+          0.001907,
+          0.01632,
+          0.056158
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.000151,
+          5.2e-05
+        ]
+      }
+    },
+    "river-13": {
+      "ticks": 411,
+      "columns": 1001,
+      "settled": [
+        41.0
+      ],
+      "min_gap": 4.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.815454,
+        "comfort_p95": 1.764846,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.2571482,
+        "cruise_share": 0.7492447,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 17.7707615,
+        "speed_error_forward_rms": 3.9903267,
+        "speed_error_left_rms": 0.1689522,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.1894862,
+        "accel_left_rms": 0.5395115,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.907934,
+        "jerk_left_rms": 0.3390336,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0033401,
+          "peak_m": 0.0522864,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.04491721,
+        "peak_bytes": 1177552,
+        "moving_direction_deg": [
+          7.7e-05,
+          0.020352,
+          0.0
+        ],
+        "velocity_change_mps": [
+          0.015354,
+          2.402308,
+          1.7e-05
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.015354,
+          2.402306,
+          0.0
+        ]
+      }
+    },
+    "river-14": {
+      "ticks": 395,
+      "columns": 943,
+      "settled": [
+        39.4
+      ],
+      "min_gap": 6.100102,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.9062627,
+        "comfort_p95": 3.1299663,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.3756283,
+        "cruise_share": 0.0,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 39.8795895,
+        "speed_error_forward_rms": 10.6409373,
+        "speed_error_left_rms": 0.1874153,
+        "speed_error_up_rms": 1.1697685,
+        "accel_forward_rms": 1.4559795,
+        "accel_left_rms": 0.6678676,
+        "accel_up_rms": 0.4580408,
+        "jerk_forward_rms": 0.7093364,
+        "jerk_left_rms": 0.4268469,
+        "jerk_up_rms": 0.3783668
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007031,
+          "peak_m": 0.0017132,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00023766,
+        "peak_bytes": 1302716,
+        "moving_direction_deg": [
+          0.004688,
+          1.112219,
+          0.109631,
+          1.413864
+        ],
+        "velocity_change_mps": [
+          0.380772,
+          1.477269,
+          2.107849,
+          0.46287
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.380765,
+          1.454758,
+          2.107778,
+          0.0
+        ]
+      }
+    },
+    "river-15": {
+      "ticks": 776,
+      "columns": 1725,
+      "settled": [
+        77.5
+      ],
+      "min_gap": 17.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4275442,
+        "comfort_p95": 1.2217553,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.6502151,
+        "cruise_share": 0.9353448,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 8.964718,
+        "speed_error_forward_rms": 2.1914501,
+        "speed_error_left_rms": 0.1184381,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5198494,
+        "accel_left_rms": 0.3165987,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2501167,
+        "jerk_left_rms": 0.2779271,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001481,
+          "peak_m": 0.0010153,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 6.277e-05,
+        "peak_bytes": 1403817,
+        "moving_direction_deg": [
+          0.077945,
+          0.012557,
+          0.516688
+        ],
+        "velocity_change_mps": [
+          0.010883,
+          0.001753,
+          0.072145
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          2.2e-05
+        ]
+      }
+    },
+    "river-16": {
+      "ticks": 475,
+      "columns": 1065,
+      "settled": [
+        47.4
+      ],
+      "min_gap": 23.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6988968,
+        "comfort_p95": 1.7089812,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.6295204,
+        "cruise_share": 0.9367089,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 7.1466619,
+        "speed_error_forward_rms": 3.5241468,
+        "speed_error_left_rms": 0.0837579,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.9974716,
+        "accel_left_rms": 0.397824,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.6438657,
+        "jerk_left_rms": 0.170138,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0004814,
+          "peak_m": 0.0063749,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00062222,
+        "peak_bytes": 1407290,
+        "moving_direction_deg": [
+          0.0,
+          1.655514
+        ],
+        "velocity_change_mps": [
+          0.0,
+          0.346578
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 2,
+        "speed_drop_mps": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river-17": {
+      "ticks": 405,
+      "columns": 1014,
+      "settled": [
+        40.4
+      ],
+      "min_gap": 8.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.4678387,
+        "comfort_p95": 3.0529399,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.1063356,
+        "cruise_share": 0.3107692,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 32.5573272,
+        "speed_error_forward_rms": 7.9695224,
+        "speed_error_left_rms": 0.1895103,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.4545392,
+        "accel_left_rms": 0.7575316,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.1128971,
+        "jerk_left_rms": 0.3878357,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0005705,
+          "peak_m": 0.0022232,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00022589,
+        "peak_bytes": 1316525,
+        "moving_direction_deg": [
+          0.006925,
+          6.9e-05,
+          0.032467,
+          0.041132,
+          0.637779
+        ],
+        "velocity_change_mps": [
+          0.600939,
+          3.8e-05,
+          0.886268,
+          0.665031,
+          0.249021
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          3e-05,
+          0.886219,
+          0.664886,
+          0.0
+        ]
+      }
+    },
+    "river-18": {
+      "ticks": 545,
+      "columns": 1023,
+      "settled": [
+        54.4
+      ],
+      "min_gap": 3.4,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5286231,
+        "comfort_p95": 1.3088955,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.8595028,
+        "cruise_share": 0.8107527,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 14.7590811,
+        "speed_error_forward_rms": 2.6456233,
+        "speed_error_left_rms": 0.1477179,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.7016348,
+        "accel_left_rms": 0.3642502,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.4862226,
+        "jerk_left_rms": 0.3435532,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0002795,
+          "peak_m": 0.0013524,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00010854,
+        "peak_bytes": 1167730,
+        "moving_direction_deg": [
+          1.206241,
+          3.850487,
+          1.337473,
+          0.010807
+        ],
+        "velocity_change_mps": [
+          0.168414,
+          0.870428,
+          1.0046,
+          0.00153
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.00395,
+          0.684092,
+          0.0,
+          0.00025
+        ]
+      }
+    },
+    "river-19": {
+      "ticks": 426,
+      "columns": 936,
+      "settled": [
+        42.5
+      ],
+      "min_gap": 3.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7358632,
+        "comfort_p95": 1.7138063,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.5561464,
+        "cruise_share": 0.933526,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 6.8237469,
+        "speed_error_forward_rms": 3.6751272,
+        "speed_error_left_rms": 0.1510106,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.0606965,
+        "accel_left_rms": 0.3995198,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.7095516,
+        "jerk_left_rms": 0.3927249,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0004175,
+          "peak_m": 0.0018284,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00015788,
+        "peak_bytes": 912486,
+        "moving_direction_deg": [
+          3.4e-05,
+          0.000807,
+          5.7e-05,
+          2.5e-05,
+          0.015583,
+          0.454306
+        ],
+        "velocity_change_mps": [
+          0.000535,
+          0.000166,
+          9.9e-05,
+          5e-06,
+          0.004634,
+          0.095825
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.000535,
+          9e-06,
+          9.8e-05,
+          0.0,
+          0.003399,
+          0.027767
+        ]
+      }
+    },
+    "river-20": {
+      "ticks": 286,
+      "columns": 596,
+      "settled": [
+        28.5
+      ],
+      "min_gap": 4.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7262575,
+        "comfort_p95": 3.2278925,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.896773,
+        "cruise_share": 0.0339806,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 27.9289959,
+        "speed_error_forward_rms": 9.3452519,
+        "speed_error_left_rms": 0.1866144,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.7505994,
+        "accel_left_rms": 0.6544564,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.7339437,
+        "jerk_left_rms": 0.5220984,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0008795,
+          "peak_m": 0.0027612,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00034473,
+        "peak_bytes": 987725,
+        "moving_direction_deg": [
+          0.022982,
+          0.063152,
+          0.054868,
+          0.227036,
+          5.926544
+        ],
+        "velocity_change_mps": [
+          0.772069,
+          1.394005,
+          1.764027,
+          0.075656,
+          2.403571
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          1.393851,
+          1.763953,
+          0.01853,
+          1.948779
+        ]
+      }
+    },
+    "river-21": {
+      "ticks": 594,
+      "columns": 1273,
+      "settled": [
+        59.3
+      ],
+      "min_gap": 7.4,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5467229,
+        "comfort_p95": 1.2935355,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.9189525,
+        "cruise_share": 0.8424125,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 17.6059031,
+        "speed_error_forward_rms": 2.557769,
+        "speed_error_left_rms": 0.2408868,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6994229,
+        "accel_left_rms": 0.594883,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.4209367,
+        "jerk_left_rms": 0.5007557,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003627,
+          "peak_m": 0.0016249,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00016641,
+        "peak_bytes": 1020424,
+        "moving_direction_deg": [
+          0.064883,
+          2.66781,
+          0.251864
+        ],
+        "velocity_change_mps": [
+          0.009059,
+          0.862245,
+          0.035167
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.774493,
+          1.6e-05
+        ]
+      }
+    },
+    "river-22": {
+      "ticks": 484,
+      "columns": 1085,
+      "settled": [
+        48.3
+      ],
+      "min_gap": 8.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7072835,
+        "comfort_p95": 1.7103213,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.7207259,
+        "cruise_share": 0.9108911,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 8.5897157,
+        "speed_error_forward_rms": 3.5519274,
+        "speed_error_left_rms": 0.1830629,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.946362,
+        "accel_left_rms": 0.510269,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.4910246,
+        "jerk_left_rms": 0.4538959,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0008297,
+          "peak_m": 0.0073084,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00115902,
+        "peak_bytes": 1135644,
+        "moving_direction_deg": [
+          1e-06,
+          2.6e-05,
+          1.351803,
+          2.028472
+        ],
+        "velocity_change_mps": [
+          3e-06,
+          5e-06,
+          0.289842,
+          0.424657
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.065656,
+          0.003659
+        ]
+      }
+    },
+    "river-23": {
+      "ticks": 308,
+      "columns": 742,
+      "settled": [
+        30.7
+      ],
+      "min_gap": 10.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.6412409,
+        "comfort_p95": 3.1803199,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.6845294,
+        "cruise_share": 0.0745614,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 29.4947124,
+        "speed_error_forward_rms": 8.8312651,
+        "speed_error_left_rms": 0.2510309,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.7448576,
+        "accel_left_rms": 0.7865785,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.2352903,
+        "jerk_left_rms": 0.7293059,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007462,
+          "peak_m": 0.0023141,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00028781,
+        "peak_bytes": 974926,
+        "moving_direction_deg": [
+          0.054297,
+          0.199385,
+          0.200067,
+          0.021965
+        ],
+        "velocity_change_mps": [
+          0.324241,
+          0.176232,
+          0.701227,
+          0.250177
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          0.162673,
+          0.699372,
+          0.250078
+        ]
+      }
+    },
+    "river-24": {
+      "ticks": 728,
+      "columns": 1586,
+      "settled": [
+        72.7
+      ],
+      "min_gap": 6.2,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5026538,
+        "comfort_p95": 1.2379172,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.9138576,
+        "cruise_share": 0.8364198,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 18.0490388,
+        "speed_error_forward_rms": 2.3537971,
+        "speed_error_left_rms": 0.2317548,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6261248,
+        "accel_left_rms": 0.5490496,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3598523,
+        "jerk_left_rms": 0.5069256,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000343,
+          "peak_m": 0.0013468,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00017602,
+        "peak_bytes": 1067900,
+        "moving_direction_deg": [
+          0.407611,
+          0.32738,
+          4.083268,
+          0.270729,
+          0.155586
+        ],
+        "velocity_change_mps": [
+          0.056913,
+          0.045751,
+          0.899975,
+          0.037807,
+          0.021725
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.002063,
+          0.707388,
+          0.000241,
+          9.4e-05
+        ]
+      }
+    },
+    "road_box-01": {
+      "ticks": 1204,
+      "columns": 2562,
+      "settled": [
+        120.3
+      ],
+      "min_gap": 2.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5028555,
+        "comfort_p95": 1.1148417,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 1.5830176,
+        "cruise_share": 0.7339858,
+        "speed_reversals": 11.0,
+        "speed_variation_mps": 43.8539922,
+        "speed_error_forward_rms": 2.1931472,
+        "speed_error_left_rms": 0.2782453,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.730525,
+        "accel_left_rms": 0.5693338,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5740161,
+        "jerk_left_rms": 0.4471928,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8839034,
+      "lateral_interval": [
+        0.8861117,
+        0.8861416
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003961,
+          "peak_m": 0.0016061,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00036126,
+        "peak_bytes": 1230968,
+        "moving_direction_deg": [
+          0.158534,
+          3.341949,
+          0.057329,
+          1.571036,
+          2.20178,
+          0.779973,
+          6.541943,
+          1.544732,
+          0.742345,
+          0.117459,
+          0.488833
+        ],
+        "velocity_change_mps": [
+          1.576041,
+          0.490031,
+          0.514945,
+          0.691826,
+          0.464738,
+          0.108921,
+          0.911427,
+          0.215699,
+          0.103648,
+          0.0164,
+          0.068253
+        ],
+        "usable_pairs": 11,
+        "total_pairs": 11,
+        "speed_drop_mps": [
+          1.576007,
+          0.307054,
+          0.514888,
+          0.680041,
+          0.356765,
+          0.000309,
+          0.0,
+          1e-06,
+          0.0,
+          6e-06,
+          0.0
+        ]
+      }
+    },
+    "road_box-02": {
+      "ticks": 680,
+      "columns": 1529,
+      "settled": [
+        67.9
+      ],
+      "min_gap": 0.900032,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.717406,
+        "comfort_p95": 1.5478467,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.0545671,
+        "cruise_share": 0.6983333,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 17.6811348,
+        "speed_error_forward_rms": 3.01166,
+        "speed_error_left_rms": 0.2989652,
+        "speed_error_up_rms": 0.3719903,
+        "accel_forward_rms": 0.7618497,
+        "accel_left_rms": 1.1142643,
+        "accel_up_rms": 0.1799599,
+        "jerk_forward_rms": 0.5455087,
+        "jerk_left_rms": 0.5882477,
+        "jerk_up_rms": 0.1695572
+      },
+      "snapped": 0.9731266,
+      "lateral_interval": [
+        0.9684012,
+        0.9684464
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0025709,
+          "peak_m": 0.0684262,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.06148344,
+        "peak_bytes": 1164718,
+        "moving_direction_deg": [
+          0.00039,
+          3.408628,
+          0.766389,
+          0.240547,
+          1.286283,
+          0.000112,
+          3.448379,
+          4.51839
+        ],
+        "velocity_change_mps": [
+          0.000381,
+          0.713233,
+          0.917543,
+          0.164579,
+          0.282688,
+          2.3e-05,
+          0.72101,
+          0.934395
+        ],
+        "usable_pairs": 8,
+        "total_pairs": 8,
+        "speed_drop_mps": [
+          0.000372,
+          0.034402,
+          0.905699,
+          0.159982,
+          0.097151,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road_box-03": {
+      "ticks": 627,
+      "columns": 1367,
+      "settled": [
+        62.6
+      ],
+      "min_gap": 4.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 2.1684205,
+        "comfort_p95": 3.1914052,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.9781655,
+        "cruise_share": 0.0,
+        "speed_reversals": 9.0,
+        "speed_variation_mps": 75.9323861,
+        "speed_error_forward_rms": 12.2812954,
+        "speed_error_left_rms": 0.1490174,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.666516,
+        "accel_left_rms": 0.5813953,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.1412315,
+        "jerk_left_rms": 0.3259069,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8245029,
+      "lateral_interval": [
+        0.8240493,
+        0.8240932
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006656,
+          "peak_m": 0.0025287,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00044429,
+        "peak_bytes": 1147203,
+        "moving_direction_deg": [
+          0.889216,
+          0.543468,
+          0.000181,
+          2.5e-05,
+          0.140039,
+          0.712863,
+          0.070072,
+          0.038913,
+          0.365579,
+          3.331786
+        ],
+        "velocity_change_mps": [
+          2.24557,
+          0.531803,
+          2.438366,
+          2.442866,
+          2.347835,
+          0.624524,
+          0.812764,
+          1.982339,
+          0.452135,
+          0.988111
+        ],
+        "usable_pairs": 10,
+        "total_pairs": 10,
+        "speed_drop_mps": [
+          2.241065,
+          0.519156,
+          2.438366,
+          2.442866,
+          2.347821,
+          0.0,
+          0.812652,
+          1.982333,
+          0.450825,
+          0.0
+        ]
+      }
+    },
+    "road_box-04": {
+      "ticks": 653,
+      "columns": 1469,
+      "settled": [
+        65.2
+      ],
+      "min_gap": 7.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4292405,
+        "comfort_p95": 1.021116,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.3447697,
+        "cruise_share": 0.9441536,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 6.2781744,
+        "speed_error_forward_rms": 1.8464949,
+        "speed_error_left_rms": 0.1805323,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5618411,
+        "accel_left_rms": 0.5887271,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3028273,
+        "jerk_left_rms": 0.4176717,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0004081,
+          "peak_m": 0.0064799,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00065433,
+        "peak_bytes": 1017804,
+        "moving_direction_deg": [
+          5.719631,
+          0.451405,
+          0.603967,
+          7.011463
+        ],
+        "velocity_change_mps": [
+          0.797372,
+          0.063028,
+          0.084328,
+          0.976512
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road_box-05": {
+      "ticks": 757,
+      "columns": 1604,
+      "settled": [
+        75.6
+      ],
+      "min_gap": 4.773468,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7791699,
+        "comfort_p95": 1.6984879,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.8343595,
+        "cruise_share": 0.7429838,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 18.0913729,
+        "speed_error_forward_rms": 3.6787727,
+        "speed_error_left_rms": 0.5001486,
+        "speed_error_up_rms": 0.6371502,
+        "accel_forward_rms": 0.5839756,
+        "accel_left_rms": 1.0329371,
+        "accel_up_rms": 0.248724,
+        "jerk_forward_rms": 0.3467874,
+        "jerk_left_rms": 0.5554574,
+        "jerk_up_rms": 0.1930135
+      },
+      "snapped": 0.993628,
+      "lateral_interval": [
+        0.991873,
+        0.9919032
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0014005,
+          "peak_m": 0.0114557,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00587565,
+        "peak_bytes": 1273451,
+        "moving_direction_deg": [
+          1.241159,
+          1.44818,
+          1.343751,
+          0.121272,
+          0.102341,
+          0.0,
+          9.342049,
+          2.530328
+        ],
+        "velocity_change_mps": [
+          0.872326,
+          0.454723,
+          0.498539,
+          0.025853,
+          0.021435,
+          0.0,
+          1.942154,
+          0.529741
+        ],
+        "usable_pairs": 8,
+        "total_pairs": 8,
+        "speed_drop_mps": [
+          0.0,
+          0.145381,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.04523,
+          0.010106
+        ]
+      }
+    },
+    "road_box-06": {
+      "ticks": 459,
+      "columns": 1119,
+      "settled": [
+        45.8
+      ],
+      "min_gap": 22.2,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.5057762,
+        "comfort_p95": 3.2737297,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.7749635,
+        "cruise_share": 0.1187335,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 35.2334858,
+        "speed_error_forward_rms": 8.1241013,
+        "speed_error_left_rms": 0.274452,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.4132879,
+        "accel_left_rms": 1.0014249,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.9321873,
+        "jerk_left_rms": 0.6058584,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006121,
+          "peak_m": 0.0022562,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00027139,
+        "peak_bytes": 1683155,
+        "moving_direction_deg": [
+          0.085062,
+          0.131045,
+          0.143025,
+          5.505153,
+          1.603105,
+          5.666336
+        ],
+        "velocity_change_mps": [
+          0.101942,
+          0.865189,
+          0.07217,
+          2.067441,
+          0.567024,
+          1.906894
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.0,
+          0.86409,
+          0.0,
+          1.181908,
+          0.35783,
+          0.59467
+        ]
+      }
+    },
+    "road_box-07": {
+      "ticks": 648,
+      "columns": 1427,
+      "settled": [
+        64.7
+      ],
+      "min_gap": 6.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4292441,
+        "comfort_p95": 1.0538558,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.355826,
+        "cruise_share": 0.9647887,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 5.8689148,
+        "speed_error_forward_rms": 1.8901352,
+        "speed_error_left_rms": 0.1704537,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5393949,
+        "accel_left_rms": 0.5571027,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3010132,
+        "jerk_left_rms": 0.4757493,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9458878,
+      "lateral_interval": [
+        0.9491615,
+        0.9491879
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0002481,
+          "peak_m": 0.0016164,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 9.407e-05,
+        "peak_bytes": 1144147,
+        "moving_direction_deg": [
+          1.652223,
+          0.08273,
+          10.580124
+        ],
+        "velocity_change_mps": [
+          0.230692,
+          0.011551,
+          1.386682
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          3e-06,
+          0.0
+        ]
+      }
+    },
+    "road_box-08": {
+      "ticks": 807,
+      "columns": 1867,
+      "settled": [
+        80.6
+      ],
+      "min_gap": 8.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.682097,
+        "comfort_p95": 1.5743468,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.8821542,
+        "cruise_share": 0.7854195,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 18.772949,
+        "speed_error_forward_rms": 2.9195782,
+        "speed_error_left_rms": 0.3785841,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.7242819,
+        "accel_left_rms": 1.0833865,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5077407,
+        "jerk_left_rms": 0.4281981,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003431,
+          "peak_m": 0.0018387,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00019896,
+        "peak_bytes": 1262769,
+        "moving_direction_deg": [
+          1.016669,
+          4.618178,
+          0.0,
+          2.3e-05,
+          2e-06,
+          9e-06,
+          3.424483
+        ],
+        "velocity_change_mps": [
+          0.220417,
+          0.96244,
+          0.0,
+          5e-06,
+          1e-06,
+          2e-06,
+          0.647872
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.067863,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.154425
+        ]
+      }
+    },
+    "road_box-09": {
+      "ticks": 553,
+      "columns": 1338,
+      "settled": [
+        55.2
+      ],
+      "min_gap": 0.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.6850907,
+        "comfort_p95": 3.2597989,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.942799,
+        "cruise_share": 0.0528541,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 40.4633051,
+        "speed_error_forward_rms": 9.2267922,
+        "speed_error_left_rms": 0.3677883,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2434412,
+        "accel_left_rms": 1.1638634,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.0441709,
+        "jerk_left_rms": 0.7681009,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        0.999972,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000788,
+          "peak_m": 0.0020739,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00043903,
+        "peak_bytes": 1266780,
+        "moving_direction_deg": [
+          0.979486,
+          0.096738,
+          1.511825,
+          3.330847,
+          5.5e-05,
+          0.188252,
+          0.080452,
+          2.155977
+        ],
+        "velocity_change_mps": [
+          0.513899,
+          0.883342,
+          0.649055,
+          0.842459,
+          0.015688,
+          2.351419,
+          0.50973,
+          0.658922
+        ],
+        "usable_pairs": 8,
+        "total_pairs": 8,
+        "speed_drop_mps": [
+          0.0,
+          0.883011,
+          0.0,
+          0.097952,
+          0.015688,
+          2.350763,
+          0.509337,
+          0.538032
+        ]
+      }
+    },
+    "road_box-10": {
+      "ticks": 675,
+      "columns": 1495,
+      "settled": [
+        67.4
+      ],
+      "min_gap": 5.4,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4806261,
+        "comfort_p95": 1.0127642,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.5248527,
+        "cruise_share": 0.8739496,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 8.5491023,
+        "speed_error_forward_rms": 1.8515931,
+        "speed_error_left_rms": 0.26997,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5521305,
+        "accel_left_rms": 0.7842249,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3727667,
+        "jerk_left_rms": 0.6361206,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003952,
+          "peak_m": 0.0020752,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00019627,
+        "peak_bytes": 1446820,
+        "moving_direction_deg": [
+          4.050713,
+          0.215459,
+          0.20692
+        ],
+        "velocity_change_mps": [
+          0.565145,
+          0.030084,
+          0.25931
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.258224
+        ]
+      }
+    },
+    "road_box-11": {
+      "ticks": 696,
+      "columns": 1552,
+      "settled": [
+        69.5
+      ],
+      "min_gap": 6.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.9307502,
+        "comfort_p95": 1.4490121,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 2.5820035,
+        "cruise_share": 0.2467532,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 29.1402434,
+        "speed_error_forward_rms": 4.8870925,
+        "speed_error_left_rms": 0.2377811,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.9038272,
+        "accel_left_rms": 0.8015493,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5146936,
+        "jerk_left_rms": 0.43012,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0011169,
+          "peak_m": 0.0274764,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00978004,
+        "peak_bytes": 1824096,
+        "moving_direction_deg": [
+          0.0,
+          1.250046,
+          0.126083
+        ],
+        "velocity_change_mps": [
+          3e-06,
+          0.32701,
+          0.316215
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          3e-06,
+          0.209371,
+          0.315657
+        ]
+      }
+    },
+    "road_box-12": {
+      "ticks": 504,
+      "columns": 1099,
+      "settled": [
+        50.3
+      ],
+      "min_gap": 3.3,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.9017889,
+        "comfort_p95": 3.2719105,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.2728924,
+        "cruise_share": 0.0330189,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 42.5535958,
+        "speed_error_forward_rms": 10.5466005,
+        "speed_error_left_rms": 0.3179572,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.4097941,
+        "accel_left_rms": 1.1523503,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.9775703,
+        "jerk_left_rms": 0.6538602,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9430726,
+      "lateral_interval": [
+        0.9415737,
+        0.9416079
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007197,
+          "peak_m": 0.002247,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00038596,
+        "peak_bytes": 1199299,
+        "moving_direction_deg": [
+          9.051146,
+          0.77412,
+          2.979041,
+          1.116718,
+          8.242633
+        ],
+        "velocity_change_mps": [
+          1.991139,
+          0.698356,
+          2.468151,
+          0.167706,
+          1.818464
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.113553,
+          0.0,
+          2.341496,
+          0.049186,
+          0.0
+        ]
+      }
+    },
+    "road_box-13": {
+      "ticks": 989,
+      "columns": 2068,
+      "settled": [
+        98.8
+      ],
+      "min_gap": 12.400681,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4160576,
+        "comfort_p95": 0.9205948,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.3185347,
+        "cruise_share": 0.9757976,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 7.8153263,
+        "speed_error_forward_rms": 1.5444797,
+        "speed_error_left_rms": 0.1607778,
+        "speed_error_up_rms": 0.793037,
+        "accel_forward_rms": 0.4315864,
+        "accel_left_rms": 0.5489507,
+        "accel_up_rms": 0.3059165,
+        "jerk_forward_rms": 0.2328119,
+        "jerk_left_rms": 0.3705086,
+        "jerk_up_rms": 0.2499663
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0008416,
+          "peak_m": 0.032646,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.01395049,
+        "peak_bytes": 1472415,
+        "moving_direction_deg": [
+          0.210412,
+          0.393476,
+          0.333681,
+          4.205571,
+          0.822862,
+          1.270308
+        ],
+        "velocity_change_mps": [
+          0.029385,
+          0.054939,
+          0.783733,
+          0.586669,
+          0.114895,
+          0.177358
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.00029,
+          0.0,
+          0.0,
+          0.002074,
+          6.7e-05,
+          0.0
+        ]
+      }
+    },
+    "road_box-14": {
+      "ticks": 565,
+      "columns": 1263,
+      "settled": [
+        56.4
+      ],
+      "min_gap": 17.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6489298,
+        "comfort_p95": 1.48741,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.7058629,
+        "cruise_share": 0.9278351,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 10.8876981,
+        "speed_error_forward_rms": 3.2382343,
+        "speed_error_left_rms": 0.1477836,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.8319049,
+        "accel_left_rms": 0.5579099,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3935849,
+        "jerk_left_rms": 0.4118432,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8816803,
+      "lateral_interval": [
+        0.8816079,
+        0.8816508
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0081635,
+          "peak_m": 0.0856098,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.25266555,
+        "peak_bytes": 1440986,
+        "moving_direction_deg": [
+          1.165251,
+          0.652244,
+          1.353867,
+          2e-06
+        ],
+        "velocity_change_mps": [
+          0.244008,
+          0.136601,
+          0.283527,
+          4e-06
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.005548,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road_box-15": {
+      "ticks": 591,
+      "columns": 1295,
+      "settled": [
+        59.0
+      ],
+      "min_gap": 3.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.8661939,
+        "comfort_p95": 3.2073726,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.9125552,
+        "cruise_share": 0.0567515,
+        "speed_reversals": 9.0,
+        "speed_variation_mps": 49.222568,
+        "speed_error_forward_rms": 10.4567222,
+        "speed_error_left_rms": 0.2665186,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.3357015,
+        "accel_left_rms": 0.9042713,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.0020446,
+        "jerk_left_rms": 0.709593,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007374,
+          "peak_m": 0.0020656,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00044524,
+        "peak_bytes": 1357741,
+        "moving_direction_deg": [
+          0.946415,
+          0.114103,
+          0.125108,
+          0.050998,
+          9.949114,
+          1.183618,
+          8.240295
+        ],
+        "velocity_change_mps": [
+          0.511021,
+          0.349168,
+          0.341862,
+          2.367722,
+          1.675936,
+          0.776911,
+          1.578994
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.0,
+          0.34715,
+          0.339197,
+          2.367707,
+          0.081127,
+          0.0,
+          0.83549
+        ]
+      }
+    },
+    "road_box-16": {
+      "ticks": 629,
+      "columns": 1304,
+      "settled": [
+        62.8
+      ],
+      "min_gap": 24.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4466149,
+        "comfort_p95": 1.0460637,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.4267782,
+        "cruise_share": 0.9107468,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 7.4650298,
+        "speed_error_forward_rms": 1.9179072,
+        "speed_error_left_rms": 0.1936898,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5617686,
+        "accel_left_rms": 0.6425004,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3228474,
+        "jerk_left_rms": 0.3767663,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0002517,
+          "peak_m": 0.0013123,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 9.461e-05,
+        "peak_bytes": 1896022,
+        "moving_direction_deg": [
+          0.165329,
+          3.869727
+        ],
+        "velocity_change_mps": [
+          0.023086,
+          0.539892
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 2,
+        "speed_drop_mps": [
+          0.000134,
+          0.0
+        ]
+      }
+    },
+    "road_box-17": {
+      "ticks": 610,
+      "columns": 1308,
+      "settled": [
+        60.9
+      ],
+      "min_gap": 2.61609,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7104797,
+        "comfort_p95": 1.4890513,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.2689809,
+        "cruise_share": 0.8226415,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 8.7724707,
+        "speed_error_forward_rms": 3.2310858,
+        "speed_error_left_rms": 0.176769,
+        "speed_error_up_rms": 0.932498,
+        "accel_forward_rms": 0.7424528,
+        "accel_left_rms": 0.7604975,
+        "accel_up_rms": 0.418467,
+        "jerk_forward_rms": 0.4491436,
+        "jerk_left_rms": 0.3892594,
+        "jerk_up_rms": 0.3032832
+      },
+      "snapped": 0.9917617,
+      "lateral_interval": [
+        0.9925461,
+        0.9925891
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0029355,
+          "peak_m": 0.0591725,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.06743139,
+        "peak_bytes": 1172197,
+        "moving_direction_deg": [
+          2e-06,
+          1e-06,
+          1e-06,
+          0.239795,
+          1.623902,
+          10.112511
+        ],
+        "velocity_change_mps": [
+          0.000234,
+          0.0,
+          0.0,
+          0.755983,
+          0.339901,
+          1.638213
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.0,
+          0.286621,
+          0.0099,
+          0.388616
+        ]
+      }
+    },
+    "road_box-18": {
+      "ticks": 494,
+      "columns": 1222,
+      "settled": [
+        49.3
+      ],
+      "min_gap": 8.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7199964,
+        "comfort_p95": 3.2735162,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 4.0166246,
+        "cruise_share": 0.1231884,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 47.1113273,
+        "speed_error_forward_rms": 9.3171493,
+        "speed_error_left_rms": 0.3991112,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.564784,
+        "accel_left_rms": 1.1426721,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.9851667,
+        "jerk_left_rms": 0.6903408,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8565541,
+      "lateral_interval": [
+        0.8625055,
+        0.8625489
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006079,
+          "peak_m": 0.0022209,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00032921,
+        "peak_bytes": 1368860,
+        "moving_direction_deg": [
+          0.0,
+          0.000506,
+          3.365458,
+          1.313957,
+          0.153146
+        ],
+        "velocity_change_mps": [
+          0.234006,
+          0.030581,
+          0.545289,
+          0.778426,
+          0.052485
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.030581,
+          0.038544,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "road_box-19": {
+      "ticks": 792,
+      "columns": 1714,
+      "settled": [
+        79.1
+      ],
+      "min_gap": 10.2,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4207408,
+        "comfort_p95": 0.9904108,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.4009982,
+        "cruise_share": 0.9353933,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 12.2375543,
+        "speed_error_forward_rms": 1.7114557,
+        "speed_error_left_rms": 0.2353379,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5247845,
+        "accel_left_rms": 0.6236083,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3188636,
+        "jerk_left_rms": 0.5166192,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        0.9998526,
+        0.9998842
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003341,
+          "peak_m": 0.0011053,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00017206,
+        "peak_bytes": 1328254,
+        "moving_direction_deg": [
+          0.569525,
+          0.612966,
+          1.500834,
+          0.259956,
+          0.670636
+        ],
+        "velocity_change_mps": [
+          0.079538,
+          0.085588,
+          0.209545,
+          0.036297,
+          0.106626
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.000373,
+          2.1e-05,
+          0.0,
+          0.0,
+          0.050498
+        ]
+      }
+    },
+    "road_box-20": {
+      "ticks": 715,
+      "columns": 1663,
+      "settled": [
+        71.4
+      ],
+      "min_gap": 11.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7638052,
+        "comfort_p95": 1.5675256,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.9859032,
+        "cruise_share": 0.5181102,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 27.6448131,
+        "speed_error_forward_rms": 3.5735128,
+        "speed_error_left_rms": 0.320748,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.8922037,
+        "accel_left_rms": 0.9617788,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.4511555,
+        "jerk_left_rms": 0.5297108,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.9967641,
+      "lateral_interval": [
+        0.9947191,
+        0.9947676
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0026918,
+          "peak_m": 0.0469556,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.05671613,
+        "peak_bytes": 1024626,
+        "moving_direction_deg": [
+          9.039241,
+          1.361408,
+          0.0,
+          4.776549,
+          2.3e-05,
+          1.982311
+        ],
+        "velocity_change_mps": [
+          1.887188,
+          0.29809,
+          1e-06,
+          0.881097,
+          6e-06,
+          0.627599
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.008576,
+          0.090805,
+          1e-06,
+          0.105383,
+          0.0,
+          0.492695
+        ]
+      }
+    },
+    "road_box-21": {
+      "ticks": 546,
+      "columns": 1239,
+      "settled": [
+        54.5
+      ],
+      "min_gap": 3.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.8083972,
+        "comfort_p95": 3.2243126,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 4.0607781,
+        "cruise_share": 0.0,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 41.9296747,
+        "speed_error_forward_rms": 10.0622328,
+        "speed_error_left_rms": 0.3658888,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.3029961,
+        "accel_left_rms": 0.9703321,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.092564,
+        "jerk_left_rms": 0.7859307,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007881,
+          "peak_m": 0.0022974,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00047896,
+        "peak_bytes": 1271050,
+        "moving_direction_deg": [
+          0.01638,
+          7.32576,
+          0.066979,
+          1.430779,
+          0.878841,
+          0.070904
+        ],
+        "velocity_change_mps": [
+          0.079854,
+          1.595422,
+          0.102163,
+          1.893785,
+          0.911549,
+          1.861344
+        ],
+        "usable_pairs": 6,
+        "total_pairs": 6,
+        "speed_drop_mps": [
+          0.0,
+          0.353692,
+          0.0,
+          1.844709,
+          0.884104,
+          1.861246
+        ]
+      }
+    },
+    "road_box-22": {
+      "ticks": 866,
+      "columns": 1929,
+      "settled": [
+        86.5
+      ],
+      "min_gap": 13.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.3345147,
+        "comfort_p95": 0.9149819,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.2711341,
+        "cruise_share": 0.9783715,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 5.021687,
+        "speed_error_forward_rms": 1.6033184,
+        "speed_error_left_rms": 0.1015441,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.4643483,
+        "accel_left_rms": 0.3048059,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.26534,
+        "jerk_left_rms": 0.2492753,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001488,
+          "peak_m": 0.0008931,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 5.943e-05,
+        "peak_bytes": 1295972,
+        "moving_direction_deg": [
+          0.770406,
+          0.626197,
+          0.03739,
+          0.779272
+        ],
+        "velocity_change_mps": [
+          0.107581,
+          0.087432,
+          0.005221,
+          0.108803
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.000199,
+          0.0,
+          7e-06,
+          0.0
+        ]
+      }
+    },
+    "road_box-23": {
+      "ticks": 609,
+      "columns": 1505,
+      "settled": [
+        60.8
+      ],
+      "min_gap": 10.3,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.8039716,
+        "comfort_p95": 1.5809596,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.9666624,
+        "cruise_share": 0.4782609,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 28.4249423,
+        "speed_error_forward_rms": 3.8835905,
+        "speed_error_left_rms": 0.2203069,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.0074306,
+        "accel_left_rms": 0.8637744,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5917063,
+        "jerk_left_rms": 0.3957215,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0015824,
+          "peak_m": 0.0405288,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.02110448,
+        "peak_bytes": 1333524,
+        "moving_direction_deg": [
+          1e-06,
+          0.089321,
+          1.4e-05
+        ],
+        "velocity_change_mps": [
+          5.7e-05,
+          0.086168,
+          0.000113
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.084509,
+          0.000113
+        ]
+      }
+    },
+    "road_box-24": {
+      "ticks": 491,
+      "columns": 1155,
+      "settled": [
+        49.0
+      ],
+      "min_gap": 13.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.6604806,
+        "comfort_p95": 3.3108785,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.3835361,
+        "cruise_share": 0.107056,
+        "speed_reversals": 7.0,
+        "speed_variation_mps": 47.3915382,
+        "speed_error_forward_rms": 8.9666883,
+        "speed_error_left_rms": 0.4859506,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.4465544,
+        "accel_left_rms": 1.2259947,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8423398,
+        "jerk_left_rms": 0.6852721,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000662,
+          "peak_m": 0.0019429,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00033121,
+        "peak_bytes": 1298501,
+        "moving_direction_deg": [
+          1.49432,
+          4.248335,
+          9.290741,
+          0.251657,
+          0.3673
+        ],
+        "velocity_change_mps": [
+          0.41205,
+          1.648331,
+          1.901523,
+          0.137655,
+          1.334263
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.239641,
+          0.0,
+          0.0,
+          0.0,
+          1.329542
+        ]
+      }
+    },
+    "river_box-01": {
+      "ticks": 478,
+      "columns": 1086,
+      "settled": [
+        47.7
+      ],
+      "min_gap": 1.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.846136,
+        "comfort_p95": 1.7087149,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.9143959,
+        "cruise_share": 0.7562814,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 21.5562892,
+        "speed_error_forward_rms": 3.9746913,
+        "speed_error_left_rms": 0.2404361,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2474584,
+        "accel_left_rms": 0.7261453,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8784192,
+        "jerk_left_rms": 0.6188851,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0063987,
+          "peak_m": 0.0767714,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.16754226,
+        "peak_bytes": 1303831,
+        "moving_direction_deg": [
+          0.002838,
+          0.273519,
+          9.296495,
+          0.0
+        ],
+        "velocity_change_mps": [
+          0.007614,
+          2.430906,
+          1.935252,
+          1e-06
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          2.430656,
+          0.093151,
+          1e-06
+        ]
+      }
+    },
+    "river_box-02": {
+      "ticks": 429,
+      "columns": 1049,
+      "settled": [
+        42.8
+      ],
+      "min_gap": 27.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.4168426,
+        "comfort_p95": 2.9352858,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.9624126,
+        "cruise_share": 0.4326648,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 27.2196341,
+        "speed_error_forward_rms": 7.7258317,
+        "speed_error_left_rms": 0.1824929,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.3521716,
+        "accel_left_rms": 0.7820198,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8831987,
+        "jerk_left_rms": 0.4334839,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0004425,
+          "peak_m": 0.0022472,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00015772,
+        "peak_bytes": 1429132,
+        "moving_direction_deg": [
+          1.968385,
+          0.000319,
+          0.000559,
+          0.107817,
+          4.634217
+        ],
+        "velocity_change_mps": [
+          0.661962,
+          0.000128,
+          0.014919,
+          0.325012,
+          1.41267
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          6.6e-05,
+          0.014918,
+          0.322928,
+          0.109467
+        ]
+      }
+    },
+    "river_box-03": {
+      "ticks": 553,
+      "columns": 1062,
+      "settled": [
+        55.2
+      ],
+      "min_gap": 24.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.498999,
+        "comfort_p95": 1.3090574,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.7619129,
+        "cruise_share": 0.9069767,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 8.3058226,
+        "speed_error_forward_rms": 2.5793801,
+        "speed_error_left_rms": 0.1279111,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6105537,
+        "accel_left_rms": 0.3459253,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2754823,
+        "jerk_left_rms": 0.2844512,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001744,
+          "peak_m": 0.0008906,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 4.982e-05,
+        "peak_bytes": 1217376,
+        "moving_direction_deg": [
+          1.05771,
+          0.018481
+        ],
+        "velocity_change_mps": [
+          0.147676,
+          0.00258
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 2,
+        "speed_drop_mps": [
+          0.0,
+          2e-06
+        ]
+      }
+    },
+    "river_box-04": {
+      "ticks": 435,
+      "columns": 928,
+      "settled": [
+        43.4
+      ],
+      "min_gap": 16.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7644658,
+        "comfort_p95": 1.7356854,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.6857995,
+        "cruise_share": 0.915493,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 9.0676815,
+        "speed_error_forward_rms": 3.7508469,
+        "speed_error_left_rms": 0.1887362,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.0202469,
+        "accel_left_rms": 0.6618567,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.6457147,
+        "jerk_left_rms": 0.445339,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0097456,
+          "peak_m": 0.0395417,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.10391146,
+        "peak_bytes": 1128228,
+        "moving_direction_deg": [
+          0.012512,
+          2.279153,
+          1.684267
+        ],
+        "velocity_change_mps": [
+          0.079403,
+          0.480809,
+          0.35268
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.07936,
+          0.068691,
+          0.0
+        ]
+      }
+    },
+    "river_box-05": {
+      "ticks": 451,
+      "columns": 1040,
+      "settled": [
+        45.0
+      ],
+      "min_gap": 8.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.5513892,
+        "comfort_p95": 2.9572708,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.5256988,
+        "cruise_share": 0.097035,
+        "speed_reversals": 9.0,
+        "speed_variation_mps": 31.9969674,
+        "speed_error_forward_rms": 8.35864,
+        "speed_error_left_rms": 0.3177019,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.3413434,
+        "accel_left_rms": 1.127417,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.0222403,
+        "jerk_left_rms": 0.7065593,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        0.9988343,
+        0.9988717
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007352,
+          "peak_m": 0.0020822,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00034268,
+        "peak_bytes": 1326067,
+        "moving_direction_deg": [
+          7.977115,
+          4.920149,
+          0.005626,
+          0.036385,
+          0.077849
+        ],
+        "velocity_change_mps": [
+          1.891149,
+          1.135387,
+          0.030617,
+          2.162526,
+          1.418711
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.106619,
+          0.0,
+          2.162495,
+          1.418529
+        ]
+      }
+    },
+    "river_box-06": {
+      "ticks": 756,
+      "columns": 1442,
+      "settled": [
+        75.5
+      ],
+      "min_gap": 26.5,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.4185804,
+        "comfort_p95": 1.2257447,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.6432561,
+        "cruise_share": 0.9349112,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 7.5147715,
+        "speed_error_forward_rms": 2.2140058,
+        "speed_error_left_rms": 0.0493794,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.5216554,
+        "accel_left_rms": 0.2053438,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2398565,
+        "jerk_left_rms": 0.1260637,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001003,
+          "peak_m": 0.0008293,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 3.164e-05,
+        "peak_bytes": 1155869,
+        "moving_direction_deg": [
+          0.518736,
+          0.001977,
+          3.004401
+        ],
+        "velocity_change_mps": [
+          0.072428,
+          0.000276,
+          0.419298
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river_box-07": {
+      "ticks": 351,
+      "columns": 800,
+      "settled": [
+        35.0
+      ],
+      "min_gap": 9.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.8174786,
+        "comfort_p95": 1.8270239,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.8491202,
+        "cruise_share": 0.8819188,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 8.0247217,
+        "speed_error_forward_rms": 4.1204907,
+        "speed_error_left_rms": 0.1819155,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.1106574,
+        "accel_left_rms": 0.5821283,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5520716,
+        "jerk_left_rms": 0.4040234,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0105151,
+          "peak_m": 0.0561131,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.17048991,
+        "peak_bytes": 789186,
+        "moving_direction_deg": [
+          1.459639,
+          5.864633,
+          0.05558
+        ],
+        "velocity_change_mps": [
+          0.305684,
+          1.225755,
+          0.011429
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.000533,
+          0.00893,
+          0.0
+        ]
+      }
+    },
+    "river_box-08": {
+      "ticks": 228,
+      "columns": 518,
+      "settled": [
+        22.7
+      ],
+      "min_gap": 11.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.8840636,
+        "comfort_p95": 3.3407453,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.1997025,
+        "cruise_share": 0.0,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 16.1069648,
+        "speed_error_forward_rms": 10.3630774,
+        "speed_error_left_rms": 0.2815476,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.6743791,
+        "accel_left_rms": 1.0583917,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.9221311,
+        "jerk_left_rms": 0.5920433,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0005769,
+          "peak_m": 0.0019555,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00013298,
+        "peak_bytes": 838702,
+        "moving_direction_deg": [
+          2.730588,
+          7.32212
+        ],
+        "velocity_change_mps": [
+          0.769095,
+          2.164087
+        ],
+        "usable_pairs": 2,
+        "total_pairs": 2,
+        "speed_drop_mps": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river_box-09": {
+      "ticks": 416,
+      "columns": 882,
+      "settled": [
+        41.5
+      ],
+      "min_gap": 11.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.6409076,
+        "comfort_p95": 1.3370206,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.9178204,
+        "cruise_share": 0.8125,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 9.3760329,
+        "speed_error_forward_rms": 3.0035831,
+        "speed_error_left_rms": 0.3254775,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6829849,
+        "accel_left_rms": 0.7684937,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3898716,
+        "jerk_left_rms": 0.7213359,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0004722,
+          "peak_m": 0.0017526,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00018168,
+        "peak_bytes": 950499,
+        "moving_direction_deg": [
+          0.375164
+        ],
+        "velocity_change_mps": [
+          0.052382
+        ],
+        "usable_pairs": 1,
+        "total_pairs": 1,
+        "speed_drop_mps": [
+          0.0
+        ]
+      }
+    },
+    "river_box-10": {
+      "ticks": 371,
+      "columns": 798,
+      "settled": [
+        37.0
+      ],
+      "min_gap": 5.591637,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.9867666,
+        "comfort_p95": 1.8412815,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.8538542,
+        "cruise_share": 0.3367698,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 21.9483088,
+        "speed_error_forward_rms": 4.8051146,
+        "speed_error_left_rms": 0.2163844,
+        "speed_error_up_rms": 0.9455077,
+        "accel_forward_rms": 1.2149919,
+        "accel_left_rms": 0.7099871,
+        "accel_up_rms": 0.410001,
+        "jerk_forward_rms": 0.7909643,
+        "jerk_left_rms": 0.6207928,
+        "jerk_up_rms": 0.32027
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        0.9987514,
+        0.9988001
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0115991,
+          "peak_m": 0.0846566,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.28170094,
+        "peak_bytes": 786411,
+        "moving_direction_deg": [
+          1.191795,
+          0.119605,
+          2.707381,
+          0.619788,
+          0.659857
+        ],
+        "velocity_change_mps": [
+          1.035469,
+          1.879813,
+          1.393365,
+          0.291268,
+          0.153131
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.245891,
+          1.769223,
+          1.131346,
+          0.269564,
+          0.066692
+        ]
+      }
+    },
+    "river_box-11": {
+      "ticks": 352,
+      "columns": 714,
+      "settled": [
+        35.1
+      ],
+      "min_gap": 4.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.9914442,
+        "comfort_p95": 3.0906919,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.8320451,
+        "cruise_share": 0.0,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 37.6893324,
+        "speed_error_forward_rms": 11.0689112,
+        "speed_error_left_rms": 0.3797074,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.6584924,
+        "accel_left_rms": 0.894814,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.0138385,
+        "jerk_left_rms": 0.8703566,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0008536,
+          "peak_m": 0.0022082,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00034784,
+        "peak_bytes": 955711,
+        "moving_direction_deg": [
+          2.002294,
+          0.000821,
+          2.064306
+        ],
+        "velocity_change_mps": [
+          0.821384,
+          0.212899,
+          0.785658
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.690771,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river_box-12": {
+      "ticks": 546,
+      "columns": 1130,
+      "settled": [
+        54.5
+      ],
+      "min_gap": 11.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5444263,
+        "comfort_p95": 1.3209905,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 1.1007644,
+        "cruise_share": 0.751073,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 13.3818475,
+        "speed_error_forward_rms": 2.7626223,
+        "speed_error_left_rms": 0.172232,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6940481,
+        "accel_left_rms": 0.3683013,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.4360563,
+        "jerk_left_rms": 0.3689852,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.7009261,
+      "lateral_interval": [
+        0.7003146,
+        0.700347
+      ],
+      "unsnapped": "outside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000285,
+          "peak_m": 0.0014455,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.0001028,
+        "peak_bytes": 920193,
+        "moving_direction_deg": [
+          0.209419,
+          1.127411,
+          0.698252
+        ],
+        "velocity_change_mps": [
+          0.522944,
+          0.157435,
+          0.097497
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.522392,
+          0.000256,
+          7e-06
+        ]
+      }
+    },
+    "river_box-13": {
+      "ticks": 561,
+      "columns": 1300,
+      "settled": [
+        56.0
+      ],
+      "min_gap": 1.199875,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.9753785,
+        "comfort_p95": 1.7438423,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 2.3460493,
+        "cruise_share": 0.2848233,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 31.4834728,
+        "speed_error_forward_rms": 4.6796982,
+        "speed_error_left_rms": 0.3166153,
+        "speed_error_up_rms": 0.7707823,
+        "accel_forward_rms": 1.0633015,
+        "accel_left_rms": 1.0637096,
+        "accel_up_rms": 0.3336578,
+        "jerk_forward_rms": 0.6569365,
+        "jerk_left_rms": 0.4362888,
+        "jerk_up_rms": 0.2838177
+      },
+      "snapped": 0.9334046,
+      "lateral_interval": [
+        0.9427783,
+        0.9428201
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0082625,
+          "peak_m": 0.0657672,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.21099715,
+        "peak_bytes": 1417055,
+        "moving_direction_deg": [
+          3.383935,
+          0.155863,
+          0.083218,
+          0.030067,
+          0.158571,
+          0.519175,
+          8.620357
+        ],
+        "velocity_change_mps": [
+          0.553743,
+          0.042765,
+          1.296658,
+          2.146329,
+          2.093031,
+          0.603695,
+          1.79882
+        ],
+        "usable_pairs": 7,
+        "total_pairs": 7,
+        "speed_drop_mps": [
+          0.130685,
+          0.0,
+          1.296551,
+          2.146326,
+          2.092988,
+          0.0,
+          0.014128
+        ]
+      }
+    },
+    "river_box-14": {
+      "ticks": 379,
+      "columns": 824,
+      "settled": [
+        37.8
+      ],
+      "min_gap": 9.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.4855397,
+        "comfort_p95": 3.0887231,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.9562576,
+        "cruise_share": 0.2508361,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 23.6475842,
+        "speed_error_forward_rms": 8.0706369,
+        "speed_error_left_rms": 0.2767365,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.346379,
+        "accel_left_rms": 0.9345121,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.8228766,
+        "jerk_left_rms": 0.6926896,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0005853,
+          "peak_m": 0.0022896,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00020376,
+        "peak_bytes": 1332514,
+        "moving_direction_deg": [
+          0.022406,
+          1.45621,
+          0.103876,
+          5.373476,
+          2.285691
+        ],
+        "velocity_change_mps": [
+          1.593235,
+          0.573557,
+          0.045288,
+          1.632487,
+          0.628228
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.027898,
+          0.0,
+          0.091099
+        ]
+      }
+    },
+    "river_box-15": {
+      "ticks": 917,
+      "columns": 1725,
+      "settled": [
+        91.6
+      ],
+      "min_gap": 27.9,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.3950234,
+        "comfort_p95": 1.1442909,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.5943334,
+        "cruise_share": 0.9462366,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 9.2518482,
+        "speed_error_forward_rms": 2.0099573,
+        "speed_error_left_rms": 0.1175419,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.4789976,
+        "accel_left_rms": 0.309623,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2282327,
+        "jerk_left_rms": 0.2786013,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000126,
+          "peak_m": 0.0010195,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 6.823e-05,
+        "peak_bytes": 1351427,
+        "moving_direction_deg": [
+          0.523035,
+          0.323336,
+          0.003431,
+          0.000233
+        ],
+        "velocity_change_mps": [
+          0.073028,
+          0.045148,
+          0.000479,
+          3.3e-05
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          6e-05,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river_box-16": {
+      "ticks": 621,
+      "columns": 1186,
+      "settled": [
+        62.0
+      ],
+      "min_gap": 32.6,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7112972,
+        "comfort_p95": 1.6910046,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.5206145,
+        "cruise_share": 0.7652495,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 15.5839956,
+        "speed_error_forward_rms": 3.5585254,
+        "speed_error_left_rms": 0.2150962,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.8517369,
+        "accel_left_rms": 0.6400978,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5186859,
+        "jerk_left_rms": 0.4597495,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0067893,
+          "peak_m": 0.0419996,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.14096053,
+        "peak_bytes": 1264766,
+        "moving_direction_deg": [
+          0.003988,
+          0.0,
+          0.0
+        ],
+        "velocity_change_mps": [
+          0.008803,
+          0.0,
+          0.0
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.008764,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river_box-17": {
+      "ticks": 350,
+      "columns": 775,
+      "settled": [
+        34.9
+      ],
+      "min_gap": 14.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.7279976,
+        "comfort_p95": 3.1619161,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 3.1203609,
+        "cruise_share": 0.0483271,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 24.0141149,
+        "speed_error_forward_rms": 9.4962558,
+        "speed_error_left_rms": 0.3678341,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2549344,
+        "accel_left_rms": 1.243144,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.5554874,
+        "jerk_left_rms": 0.7901934,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 0.8252894,
+      "lateral_interval": [
+        0.8172007,
+        0.8172378
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0006694,
+          "peak_m": 0.0018591,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00021368,
+        "peak_bytes": 1033301,
+        "moving_direction_deg": [
+          3.569278,
+          3.935141,
+          1.540562
+        ],
+        "velocity_change_mps": [
+          0.923499,
+          1.715725,
+          1.187213
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          1.085227
+        ]
+      }
+    },
+    "river_box-18": {
+      "ticks": 895,
+      "columns": 1643,
+      "settled": [
+        89.4
+      ],
+      "min_gap": 9.7,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.3999331,
+        "comfort_p95": 1.1531844,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.589315,
+        "cruise_share": 0.9460123,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 8.0026186,
+        "speed_error_forward_rms": 2.0325299,
+        "speed_error_left_rms": 0.0954214,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.4799242,
+        "accel_left_rms": 0.3414693,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.2253535,
+        "jerk_left_rms": 0.2214899,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0001339,
+          "peak_m": 0.0008292,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 4.988e-05,
+        "peak_bytes": 1239992,
+        "moving_direction_deg": [
+          5.642932,
+          2.316958,
+          0.002351,
+          0.00143
+        ],
+        "velocity_change_mps": [
+          0.786608,
+          0.323421,
+          0.000328,
+          0.0002
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          3e-06,
+          0.0
+        ]
+      }
+    },
+    "river_box-19": {
+      "ticks": 413,
+      "columns": 918,
+      "settled": [
+        41.2
+      ],
+      "min_gap": 1.3,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.842896,
+        "comfort_p95": 1.7206675,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 1.085236,
+        "cruise_share": 0.6966967,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 19.0853542,
+        "speed_error_forward_rms": 3.9785328,
+        "speed_error_left_rms": 0.2157272,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.2028396,
+        "accel_left_rms": 0.7109463,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.0540976,
+        "jerk_left_rms": 0.5258891,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0125943,
+          "peak_m": 0.0539875,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.2029958,
+        "peak_bytes": 869964,
+        "moving_direction_deg": [
+          7.842858,
+          0.013966,
+          1.485639,
+          5.204943
+        ],
+        "velocity_change_mps": [
+          1.634806,
+          1.715888,
+          0.581116,
+          1.784611
+        ],
+        "usable_pairs": 4,
+        "total_pairs": 4,
+        "speed_drop_mps": [
+          0.018381,
+          1.715886,
+          0.0,
+          1.539644
+        ]
+      }
+    },
+    "river_box-20": {
+      "ticks": 312,
+      "columns": 661,
+      "settled": [
+        31.1
+      ],
+      "min_gap": 5.0,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.8953695,
+        "comfort_p95": 3.2149382,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 4.3938047,
+        "cruise_share": 0.0689655,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 27.1148784,
+        "speed_error_forward_rms": 10.5583136,
+        "speed_error_left_rms": 0.2619788,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.5729027,
+        "accel_left_rms": 0.737728,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.2726179,
+        "jerk_left_rms": 0.6443632,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000847,
+          "peak_m": 0.0023036,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00030434,
+        "peak_bytes": 880910,
+        "moving_direction_deg": [
+          0.088854,
+          1.343047,
+          0.14791
+        ],
+        "velocity_change_mps": [
+          0.718017,
+          1.502134,
+          0.056858
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          1.450471,
+          0.0
+        ]
+      }
+    },
+    "river_box-21": {
+      "ticks": 1044,
+      "columns": 2106,
+      "settled": [
+        104.3
+      ],
+      "min_gap": 3.497647,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7715779,
+        "comfort_p95": 1.3278601,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 2.7288983,
+        "cruise_share": 0.5124481,
+        "speed_reversals": 11.0,
+        "speed_variation_mps": 48.8699392,
+        "speed_error_forward_rms": 3.9830454,
+        "speed_error_left_rms": 0.4398086,
+        "speed_error_up_rms": 0.3134723,
+        "accel_forward_rms": 0.778883,
+        "accel_left_rms": 0.5684628,
+        "accel_up_rms": 0.15573,
+        "jerk_forward_rms": 0.6914735,
+        "jerk_left_rms": 0.4754569,
+        "jerk_up_rms": 0.1347086
+      },
+      "snapped": 0.6456259,
+      "lateral_interval": [
+        0.6466793,
+        0.6467071
+      ],
+      "unsnapped": "outside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.000512,
+          "peak_m": 0.0018695,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00043882,
+        "peak_bytes": 1147821,
+        "moving_direction_deg": [
+          0.01754,
+          3.961918,
+          0.013023,
+          0.441445,
+          1.678529,
+          0.769232,
+          7.586544,
+          3.474935,
+          0.203958,
+          6.672963,
+          0.488693
+        ],
+        "velocity_change_mps": [
+          1.123651,
+          0.243315,
+          0.741768,
+          0.330153,
+          0.751883,
+          1.64399,
+          0.362233,
+          0.586316,
+          0.138863,
+          1.069236,
+          0.028478,
+          0.929594,
+          0.068234
+        ],
+        "usable_pairs": 11,
+        "total_pairs": 13,
+        "speed_drop_mps": [
+          1.123651,
+          0.099852,
+          0.741767,
+          0.0,
+          0.439895,
+          1.635818,
+          0.079574,
+          0.0,
+          0.0,
+          1.053962,
+          5e-06,
+          0.0,
+          1.1e-05
+        ]
+      }
+    },
+    "river_box-22": {
+      "ticks": 443,
+      "columns": 1049,
+      "settled": [
+        44.2
+      ],
+      "min_gap": 10.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.7368234,
+        "comfort_p95": 1.745494,
+        "cruise_target_mps": 12.0,
+        "cruise_std_mps": 0.5677372,
+        "cruise_share": 0.9311295,
+        "speed_reversals": 1.0,
+        "speed_variation_mps": 7.239029,
+        "speed_error_forward_rms": 3.5422089,
+        "speed_error_left_rms": 0.1771276,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.0272863,
+        "accel_left_rms": 0.6721192,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.6970286,
+        "jerk_left_rms": 0.3608246,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0073601,
+          "peak_m": 0.0356186,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.09732799,
+        "peak_bytes": 980899,
+        "moving_direction_deg": [
+          0.066018,
+          3.962729,
+          5e-06
+        ],
+        "velocity_change_mps": [
+          0.013827,
+          0.829109,
+          1e-06
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "river_box-23": {
+      "ticks": 361,
+      "columns": 771,
+      "settled": [
+        36.0
+      ],
+      "min_gap": 5.8,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 1.5602124,
+        "comfort_p95": 3.1160347,
+        "cruise_target_mps": 20.0,
+        "cruise_std_mps": 2.8740905,
+        "cruise_share": 0.0996441,
+        "speed_reversals": 5.0,
+        "speed_variation_mps": 38.5730609,
+        "speed_error_forward_rms": 8.4527137,
+        "speed_error_left_rms": 0.1257579,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 1.6728972,
+        "accel_left_rms": 0.458627,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 1.357545,
+        "jerk_left_rms": 0.6374686,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0007685,
+          "peak_m": 0.002686,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00034895,
+        "peak_bytes": 1041019,
+        "moving_direction_deg": [
+          0.000232,
+          0.179178,
+          0.02067,
+          0.12379,
+          3.016945
+        ],
+        "velocity_change_mps": [
+          0.738372,
+          0.437936,
+          2.257502,
+          0.382909,
+          1.703005
+        ],
+        "usable_pairs": 5,
+        "total_pairs": 5,
+        "speed_drop_mps": [
+          0.0,
+          0.433705,
+          2.257494,
+          0.380618,
+          1.518503
+        ]
+      }
+    },
+    "river_box-24": {
+      "ticks": 511,
+      "columns": 1045,
+      "settled": [
+        51.0
+      ],
+      "min_gap": 7.1,
+      "geofence_touches": 0,
+      "common_scales": {
+        "comfort_rms": 0.5456356,
+        "comfort_p95": 1.3202531,
+        "cruise_target_mps": 8.0,
+        "cruise_std_mps": 0.8676681,
+        "cruise_share": 0.8167053,
+        "speed_reversals": 3.0,
+        "speed_variation_mps": 12.8118127,
+        "speed_error_forward_rms": 2.719244,
+        "speed_error_left_rms": 0.1940995,
+        "speed_error_up_rms": 0.0,
+        "accel_forward_rms": 0.6884312,
+        "accel_left_rms": 0.4467592,
+        "accel_up_rms": 0.0,
+        "jerk_forward_rms": 0.3819042,
+        "jerk_left_rms": 0.4278336,
+        "jerk_up_rms": 0.0
+      },
+      "snapped": 1.0,
+      "lateral_interval": [
+        1.0,
+        1.0
+      ],
+      "unsnapped": "inside",
+      "extra": {
+        "tracking": {
+          "mean_m": 0.0003014,
+          "peak_m": 0.0012639,
+          "seconds_above_4m": 0.0
+        },
+        "tracking_sq_m2": 0.00010217,
+        "peak_bytes": 961107,
+        "moving_direction_deg": [
+          0.09097,
+          2.335589,
+          0.254575
+        ],
+        "velocity_change_mps": [
+          0.012702,
+          0.436135,
+          0.035545
+        ],
+        "usable_pairs": 3,
+        "total_pairs": 3,
+        "speed_drop_mps": [
+          7.7e-05,
+          0.278223,
+          1e-06
+        ]
+      }
+    }
+  }
+}

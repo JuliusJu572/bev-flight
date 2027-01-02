@@ -1,0 +1,20 @@
+{
+  "utc": "2027-01-02T06:10:14.928246+00:00",
+  "recipe": {
+    "scope": "Supplementary matched ablation on the historical review set. Not a new test set.",
+    "endpoints": "Identical to reports/paired/protocol.json. No map prior.",
+    "ranking": "With rough or calibrated range confidence. Same proof and safety thresholds.",
+    "development": {},
+    "files": {
+      "reports/paired/protocol.json": "590d2312bc0e1b466cd9db6ab55498b3a77343c3e058e958c241b571f6852d5b",
+      "tools/paired_extension.py": "a532db04d0f54bfee71c56f14a29921896d0a4a883ef78535cd343909bc802fd",
+      "tools/transfer_paired.py": "f34ac822a604122dbb193a2ec6ed7709dbe71057cd6d6c10c857adec4903a7de",
+      "src/bevflight/vision/precision.py": "7ccebd9b1a54978d80f7d3febd1cef8b902e3be24a839ba8f258a4922afc59f4",
+      "src/bevflight/vision/square_head.py": "4a45cddb469111f4c3369f7175bf38bcbb9bf3f97c2e945e2a9279a8322529a9"
+    },
+    "arms": [
+      "ranked-range-pair",
+      "ranked-range-hybrid"
+    ]
+  }
+}

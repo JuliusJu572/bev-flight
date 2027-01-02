@@ -1,0 +1,868 @@
+{
+  "flights": {
+    "large": {
+      "accepted": false,
+      "missions": 96,
+      "successes": 96,
+      "failed": [],
+      "contacts": [],
+      "soft_band": {
+        "metres": 5,
+        "entries": 40,
+        "completed_inside": 40,
+        "fraction_of_distance": 0.06361461049876045
+      },
+      "unsafe": [
+        "bend-1-level",
+        "bend-3-glare",
+        "bend-3-rest",
+        "bend-4-level",
+        "bend-4-rest",
+        "closures-1-glare",
+        "closures-1-rest",
+        "fixed-4-glare",
+        "patrol-2-glare",
+        "patrol-2-level"
+      ],
+      "groups": {
+        "bend": {
+          "passed": 12,
+          "total": 12
+        },
+        "closures": {
+          "passed": 12,
+          "total": 12
+        },
+        "corridor": {
+          "passed": 12,
+          "total": 12
+        },
+        "fixed": {
+          "passed": 12,
+          "total": 12
+        },
+        "patrol": {
+          "passed": 12,
+          "total": 12
+        },
+        "relief": {
+          "passed": 12,
+          "total": 12
+        },
+        "roofs": {
+          "passed": 12,
+          "total": 12
+        },
+        "search": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "launches": {
+        "glare": {
+          "passed": 32,
+          "total": 32
+        },
+        "level": {
+          "passed": 32,
+          "total": 32
+        },
+        "rest": {
+          "passed": 32,
+          "total": 32
+        }
+      },
+      "controls": {
+        "passed": 15,
+        "total": 15
+      },
+      "original_including_disconnected": {
+        "arrivals": 81,
+        "total": 84,
+        "rate": 0.9642857142857143
+      },
+      "paired_corridor": {
+        "rules": {
+          "total": 12,
+          "passed": 12,
+          "failed": [],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 1.0,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 0.0
+        },
+        "plain": {
+          "total": 12,
+          "passed": 10,
+          "failed": [
+            "bend-1-level",
+            "bend-1-glare"
+          ],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 0.9037816666666667,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 12.2
+        },
+        "accepted": true
+      },
+      "measured": {
+        "time_s": {
+          "min": 44.8,
+          "median": 94.05000000000001,
+          "max": 152.4,
+          "mean": 93.53125
+        },
+        "distance_m": {
+          "min": 320.463462,
+          "median": 681.8098055,
+          "max": 1056.386047,
+          "mean": 663.5485091770832
+        },
+        "time_in_band_s": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 66.9,
+          "mean": 6.453125
+        },
+        "distance_in_band_m": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 453.420138,
+          "mean": 42.21137995833333
+        },
+        "share_in_band": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.788221,
+          "mean": 0.07006746875
+        },
+        "seam_max_jump": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "horizontal_peak_mps": {
+          "min": 8.004225,
+          "median": 8.2163675,
+          "max": 9.566686,
+          "mean": 8.405112447916666
+        },
+        "climb_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 3.479667,
+          "mean": 0.45866072916666667
+        },
+        "descent_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 2.499936,
+          "mean": 0.60376134375
+        },
+        "peak_jerk_mps3": {
+          "min": 1.166159,
+          "median": 2.7429725,
+          "max": 3.5,
+          "mean": 2.7561852291666664
+        },
+        "peak_accel_mps2": {
+          "min": 1.596308,
+          "median": 2.2886185,
+          "max": 2.5,
+          "mean": 2.1485153645833335
+        },
+        "cruise_target_mps": {
+          "min": 8.0,
+          "median": 8.0,
+          "max": 8.0,
+          "mean": 8.0
+        },
+        "cruise_std_mps": {
+          "min": 0.239872,
+          "median": 0.8749905,
+          "max": 2.425105,
+          "mean": 1.1039864166666666
+        },
+        "cruise_share": {
+          "min": 0.559524,
+          "median": 0.856868,
+          "max": 0.984375,
+          "mean": 0.8461804791666667
+        },
+        "comfort_rms": {
+          "min": 0.295346,
+          "median": 0.48429449999999996,
+          "max": 0.663585,
+          "mean": 0.48333729166666667
+        },
+        "comfort_p95": {
+          "min": 0.802445,
+          "median": 1.1328770000000001,
+          "max": 1.519243,
+          "mean": 1.1243615416666668
+        },
+        "speed_reversals": {
+          "min": 0.0,
+          "median": 3.0,
+          "max": 9.0,
+          "mean": 3.5833333333333335
+        },
+        "replans": {
+          "min": 1.0,
+          "median": 5.0,
+          "max": 10.0,
+          "mean": 4.770833333333333
+        },
+        "observations": {
+          "min": 45.0,
+          "median": 94.5,
+          "max": 153.0,
+          "mean": 94.0
+        },
+        "map_bytes": {
+          "min": 373346.0,
+          "median": 734393.0,
+          "max": 1285949.0,
+          "mean": 773376.90625
+        }
+      },
+      "device": [
+        "mps"
+      ],
+      "max_sampled_main_mib": 2166
+    },
+    "portable": {
+      "accepted": false,
+      "missions": 96,
+      "successes": 96,
+      "failed": [],
+      "contacts": [],
+      "soft_band": {
+        "metres": 5,
+        "entries": 42,
+        "completed_inside": 42,
+        "fraction_of_distance": 0.06280427641466096
+      },
+      "unsafe": [
+        "bend-3-level",
+        "bend-4-level",
+        "bend-4-rest",
+        "closures-1-glare",
+        "closures-1-rest",
+        "patrol-2-glare",
+        "patrol-2-level",
+        "roofs-2-glare"
+      ],
+      "groups": {
+        "bend": {
+          "passed": 12,
+          "total": 12
+        },
+        "closures": {
+          "passed": 12,
+          "total": 12
+        },
+        "corridor": {
+          "passed": 12,
+          "total": 12
+        },
+        "fixed": {
+          "passed": 12,
+          "total": 12
+        },
+        "patrol": {
+          "passed": 12,
+          "total": 12
+        },
+        "relief": {
+          "passed": 12,
+          "total": 12
+        },
+        "roofs": {
+          "passed": 12,
+          "total": 12
+        },
+        "search": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "launches": {
+        "glare": {
+          "passed": 32,
+          "total": 32
+        },
+        "level": {
+          "passed": 32,
+          "total": 32
+        },
+        "rest": {
+          "passed": 32,
+          "total": 32
+        }
+      },
+      "controls": {
+        "passed": 15,
+        "total": 15
+      },
+      "original_including_disconnected": {
+        "arrivals": 81,
+        "total": 84,
+        "rate": 0.9642857142857143
+      },
+      "paired_corridor": {
+        "rules": {
+          "total": 12,
+          "passed": 12,
+          "failed": [],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 0.9845840833333334,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 1.7
+        },
+        "plain": {
+          "total": 12,
+          "passed": 11,
+          "failed": [
+            "bend-1-glare"
+          ],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 0.9569435000000001,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 2.7
+        },
+        "accepted": true
+      },
+      "measured": {
+        "time_s": {
+          "min": 44.8,
+          "median": 94.05000000000001,
+          "max": 152.2,
+          "mean": 93.53020833333335
+        },
+        "distance_m": {
+          "min": 320.463462,
+          "median": 680.0325475,
+          "max": 1056.386047,
+          "mean": 663.7628714791666
+        },
+        "time_in_band_s": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 64.3,
+          "mean": 6.3625
+        },
+        "distance_in_band_m": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 419.052149,
+          "mean": 41.68714685416666
+        },
+        "share_in_band": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.80483,
+          "mean": 0.06946175
+        },
+        "seam_max_jump": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "horizontal_peak_mps": {
+          "min": 8.004225,
+          "median": 8.231866499999999,
+          "max": 9.566686,
+          "mean": 8.382679208333334
+        },
+        "climb_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 3.479667,
+          "mean": 0.45634134374999996
+        },
+        "descent_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 2.499936,
+          "mean": 0.6153125104166667
+        },
+        "peak_jerk_mps3": {
+          "min": 1.166159,
+          "median": 2.7647155,
+          "max": 3.5,
+          "mean": 2.75141634375
+        },
+        "peak_accel_mps2": {
+          "min": 1.596158,
+          "median": 2.229579,
+          "max": 2.5,
+          "mean": 2.130546927083333
+        },
+        "cruise_target_mps": {
+          "min": 8.0,
+          "median": 8.0,
+          "max": 8.0,
+          "mean": 8.0
+        },
+        "cruise_std_mps": {
+          "min": 0.239872,
+          "median": 0.839102,
+          "max": 2.425105,
+          "mean": 1.0899551145833335
+        },
+        "cruise_share": {
+          "min": 0.559524,
+          "median": 0.875,
+          "max": 0.984375,
+          "mean": 0.8482518958333333
+        },
+        "comfort_rms": {
+          "min": 0.295346,
+          "median": 0.4722345,
+          "max": 0.663585,
+          "mean": 0.4808658333333333
+        },
+        "comfort_p95": {
+          "min": 0.802445,
+          "median": 1.133973,
+          "max": 1.519243,
+          "mean": 1.1215518125
+        },
+        "speed_reversals": {
+          "min": 0.0,
+          "median": 3.0,
+          "max": 9.0,
+          "mean": 3.5520833333333335
+        },
+        "replans": {
+          "min": 1.0,
+          "median": 5.0,
+          "max": 9.0,
+          "mean": 4.75
+        },
+        "observations": {
+          "min": 45.0,
+          "median": 94.5,
+          "max": 153.0,
+          "mean": 93.98958333333333
+        },
+        "map_bytes": {
+          "min": 373346.0,
+          "median": 732067.0,
+          "max": 1285949.0,
+          "mean": 773724.15625
+        }
+      },
+      "device": [
+        "onnx"
+      ],
+      "max_sampled_main_mib": 0
+    },
+    "lite": {
+      "accepted": false,
+      "missions": 96,
+      "successes": 96,
+      "failed": [],
+      "contacts": [],
+      "soft_band": {
+        "metres": 5,
+        "entries": 39,
+        "completed_inside": 39,
+        "fraction_of_distance": 0.06021198392141623
+      },
+      "unsafe": [
+        "bend-1-glare",
+        "bend-4-glare",
+        "closures-1-glare",
+        "closures-1-rest",
+        "patrol-2-glare",
+        "patrol-2-level"
+      ],
+      "groups": {
+        "bend": {
+          "passed": 12,
+          "total": 12
+        },
+        "closures": {
+          "passed": 12,
+          "total": 12
+        },
+        "corridor": {
+          "passed": 12,
+          "total": 12
+        },
+        "fixed": {
+          "passed": 12,
+          "total": 12
+        },
+        "patrol": {
+          "passed": 12,
+          "total": 12
+        },
+        "relief": {
+          "passed": 12,
+          "total": 12
+        },
+        "roofs": {
+          "passed": 12,
+          "total": 12
+        },
+        "search": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "launches": {
+        "glare": {
+          "passed": 32,
+          "total": 32
+        },
+        "level": {
+          "passed": 32,
+          "total": 32
+        },
+        "rest": {
+          "passed": 32,
+          "total": 32
+        }
+      },
+      "controls": {
+        "passed": 15,
+        "total": 15
+      },
+      "original_including_disconnected": {
+        "arrivals": 81,
+        "total": 84,
+        "rate": 0.9642857142857143
+      },
+      "paired_corridor": {
+        "rules": {
+          "total": 12,
+          "passed": 12,
+          "failed": [],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 0.99698575,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 0.0
+        },
+        "plain": {
+          "total": 12,
+          "passed": 11,
+          "failed": [
+            "bend-1-glare"
+          ],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 0.942112,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 7.0
+        },
+        "accepted": true
+      },
+      "measured": {
+        "time_s": {
+          "min": 44.8,
+          "median": 93.7,
+          "max": 151.9,
+          "mean": 93.29062500000002
+        },
+        "distance_m": {
+          "min": 320.463462,
+          "median": 677.7339715,
+          "max": 1056.386047,
+          "mean": 662.0991174895834
+        },
+        "time_in_band_s": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 58.7,
+          "mean": 6.041666666666667
+        },
+        "distance_in_band_m": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 407.759432,
+          "mean": 39.866301416666666
+        },
+        "share_in_band": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.751271,
+          "mean": 0.06644809374999999
+        },
+        "seam_max_jump": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "horizontal_peak_mps": {
+          "min": 8.004225,
+          "median": 8.279757499999999,
+          "max": 9.566686,
+          "mean": 8.386903729166667
+        },
+        "climb_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 3.479667,
+          "mean": 0.45750731250000004
+        },
+        "descent_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 2.499936,
+          "mean": 0.6327072187499999
+        },
+        "peak_jerk_mps3": {
+          "min": 1.166159,
+          "median": 2.7645035,
+          "max": 3.5,
+          "mean": 2.7671565208333333
+        },
+        "peak_accel_mps2": {
+          "min": 1.596158,
+          "median": 2.3276905,
+          "max": 2.5,
+          "mean": 2.136615020833333
+        },
+        "cruise_target_mps": {
+          "min": 8.0,
+          "median": 8.0,
+          "max": 8.0,
+          "mean": 8.0
+        },
+        "cruise_std_mps": {
+          "min": 0.237732,
+          "median": 0.9219900000000001,
+          "max": 2.425105,
+          "mean": 1.0871190520833334
+        },
+        "cruise_share": {
+          "min": 0.559524,
+          "median": 0.8696189999999999,
+          "max": 0.984375,
+          "mean": 0.8489360937499999
+        },
+        "comfort_rms": {
+          "min": 0.294742,
+          "median": 0.485379,
+          "max": 0.663585,
+          "mean": 0.4819319166666667
+        },
+        "comfort_p95": {
+          "min": 0.800736,
+          "median": 1.1308745,
+          "max": 1.519243,
+          "mean": 1.1237623229166667
+        },
+        "speed_reversals": {
+          "min": 0.0,
+          "median": 3.0,
+          "max": 9.0,
+          "mean": 3.6354166666666665
+        },
+        "replans": {
+          "min": 1.0,
+          "median": 5.0,
+          "max": 9.0,
+          "mean": 4.770833333333333
+        },
+        "observations": {
+          "min": 45.0,
+          "median": 94.0,
+          "max": 152.0,
+          "mean": 93.72916666666667
+        },
+        "map_bytes": {
+          "min": 376951.0,
+          "median": 734107.0,
+          "max": 1285949.0,
+          "mean": 771376.7083333334
+        }
+      },
+      "device": [
+        "onnx"
+      ],
+      "max_sampled_main_mib": 0
+    }
+  },
+  "paired": {
+    "lite_minus_large": {
+      "completed_in_both": 96,
+      "differences": {
+        "time_s": {
+          "median": 0.0,
+          "mean": -0.240625,
+          "higher": 16,
+          "lower": 22,
+          "equal": 58
+        },
+        "distance_m": {
+          "median": 0.0,
+          "mean": -1.449392,
+          "higher": 22,
+          "lower": 28,
+          "equal": 46
+        },
+        "replans": {
+          "median": 0.0,
+          "mean": 0.0,
+          "higher": 6,
+          "lower": 5,
+          "equal": 85
+        },
+        "cruise_std_mps": {
+          "median": 0.0,
+          "mean": -0.016867,
+          "higher": 21,
+          "lower": 29,
+          "equal": 46
+        },
+        "comfort_rms": {
+          "median": 0.0,
+          "mean": -0.001405,
+          "higher": 22,
+          "lower": 28,
+          "equal": 46
+        },
+        "speed_reversals": {
+          "median": 0.0,
+          "mean": 0.052083,
+          "higher": 9,
+          "lower": 10,
+          "equal": 77
+        }
+      }
+    },
+    "portable_minus_large": {
+      "completed_in_both": 96,
+      "differences": {
+        "time_s": {
+          "median": 0.0,
+          "mean": -0.001042,
+          "higher": 16,
+          "lower": 15,
+          "equal": 65
+        },
+        "distance_m": {
+          "median": 0.0,
+          "mean": 0.214362,
+          "higher": 19,
+          "lower": 18,
+          "equal": 59
+        },
+        "replans": {
+          "median": 0.0,
+          "mean": -0.020833,
+          "higher": 4,
+          "lower": 5,
+          "equal": 87
+        },
+        "cruise_std_mps": {
+          "median": 0.0,
+          "mean": -0.014031,
+          "higher": 18,
+          "lower": 19,
+          "equal": 59
+        },
+        "comfort_rms": {
+          "median": 0.0,
+          "mean": -0.002471,
+          "higher": 21,
+          "lower": 16,
+          "equal": 59
+        },
+        "speed_reversals": {
+          "median": 0.0,
+          "mean": -0.03125,
+          "higher": 7,
+          "lower": 8,
+          "equal": 81
+        }
+      }
+    }
+  },
+  "timing": {
+    "lite-onnx": {
+      "cameras": 2,
+      "updates": 75,
+      "trainable": 133568,
+      "frozen_encoder_elements": 0,
+      "model_files_bytes": 565598,
+      "median_ms": 19.608,
+      "p95_ms": 20.707,
+      "median_inference_ms": 13.652,
+      "sampled_driver_mib": null,
+      "process_peak_rss_kib": 414144
+    },
+    "portable-onnx": {
+      "cameras": 5,
+      "updates": 75,
+      "trainable": 437889,
+      "frozen_encoder_elements": 0,
+      "model_files_bytes": 2114348,
+      "median_ms": 129.241,
+      "p95_ms": 132.711,
+      "median_inference_ms": 117.913,
+      "sampled_driver_mib": null,
+      "process_peak_rss_kib": 499904
+    },
+    "portable-mps": {
+      "cameras": 5,
+      "updates": 75,
+      "trainable": 437889,
+      "frozen_encoder_elements": 0,
+      "model_files_bytes": 1787028,
+      "median_ms": 45.768,
+      "p95_ms": 60.911,
+      "median_inference_ms": 37.761,
+      "sampled_driver_mib": 1195,
+      "process_peak_rss_kib": 729088
+    },
+    "small-mps": {
+      "cameras": 5,
+      "updates": 75,
+      "trainable": 541161,
+      "frozen_encoder_elements": 21567366,
+      "model_files_bytes": 101379560,
+      "median_ms": 57.792,
+      "p95_ms": 74.194,
+      "median_inference_ms": 50.162,
+      "sampled_driver_mib": 1308,
+      "process_peak_rss_kib": 740560
+    },
+    "base-mps": {
+      "cameras": 5,
+      "updates": 75,
+      "trainable": 602601,
+      "frozen_encoder_elements": 85602054,
+      "model_files_bytes": 392368640,
+      "median_ms": 84.212,
+      "p95_ms": 88.833,
+      "median_inference_ms": 76.535,
+      "sampled_driver_mib": 1548,
+      "process_peak_rss_kib": 829072
+    },
+    "large-mps": {
+      "cameras": 5,
+      "updates": 75,
+      "trainable": 643561,
+      "frozen_encoder_elements": 303064070,
+      "model_files_bytes": 1343938384,
+      "median_ms": 175.758,
+      "p95_ms": 178.294,
+      "median_inference_ms": 167.977,
+      "sampled_driver_mib": 2158,
+      "process_peak_rss_kib": 969232
+    }
+  }
+}

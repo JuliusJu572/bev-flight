@@ -97,12 +97,34 @@ PALETTE = (
 )
 
 
-def render(scene: Scene, camera: Camera) -> Image:
-    """First intersections with column tops AND side walls, without marching gaps."""
-    g = scene.grid
-    origin = camera.origin
-    rays = camera.rays().reshape(-1, 3)
+try:
+    import _bevflight_rays as _native
+except ImportError:
+    _native = None
+
+
+def intersect(g, origin, rays, top, span, *, native=True):
+    """The optional C kernel implements the same DDA as the NumPy fallback."""
     n = len(rays)
+    if native and _native is not None:
+        depth, ids, side = _native.cast(
+            np.asarray(rays, np.float64).tobytes(),
+            np.asarray(top, np.float64).tobytes(),
+            g.width,
+            g.height,
+            *g.index(*origin[:2]),
+            g.x0,
+            g.y0,
+            g.cell,
+            *origin,
+            span,
+            EPS,
+        )
+        return (
+            np.frombuffer(depth, np.float32),
+            np.frombuffer(ids, np.int32),
+            np.frombuffer(side, bool),
+        )
     dx, dy, dz = rays.T
     ix, iy = g.index(*origin[:2])
     x = np.full(n, ix, dtype=int)
@@ -117,7 +139,7 @@ def render(scene: Scene, camera: Camera) -> Image:
     t_x, t_y = tx
     step_x, step_y = ty
     sx, sy = np.sign(dx).astype(int), np.sign(dy).astype(int)
-    max_t = scene.sensor_range / np.linalg.norm(rays, axis=1)
+    max_t = span / np.linalg.norm(rays, axis=1)
     entry = np.zeros(n)
     depth = np.zeros(n, dtype=np.float32)
     ids = np.full(n, -1, dtype=int)
@@ -127,7 +149,7 @@ def render(scene: Scene, camera: Camera) -> Image:
         i = active.nonzero()[0]
         if len(i) == 0:
             break
-        z = scene.top[y[i], x[i]]
+        z = top[y[i], x[i]]
         exit_t = np.minimum(np.minimum(t_x[i], t_y[i]), max_t[i])
         wall = origin[2] + entry[i] * dz[i] <= z + EPS
         roof = np.divide(z - origin[2], dz[i], out=np.full(len(i), np.inf), where=dz[i] < -EPS)
@@ -147,6 +169,18 @@ def render(scene: Scene, camera: Camera) -> Image:
         y[v] += sy[v]
         t_x[u] += step_x[u]
         t_y[v] += step_y[v]
+    return depth, ids, side
+
+
+def render(scene: Scene, camera: Camera) -> Image:
+    """First intersections with column tops AND side walls, without marching gaps."""
+    if (renderer := getattr(scene, "renderer", None)) is not None:
+        return renderer(scene, camera)
+    g = scene.grid
+    origin = camera.origin
+    rays = camera.rays().reshape(-1, 3)
+    n = len(rays)
+    depth, ids, side = intersect(g, origin, rays, scene.top, scene.sensor_range)
     h, w = camera.height, camera.width
     labels = np.full(n, int(Land.OTHER), dtype=np.int64)
     labels[ids >= 0] = scene.semantic.ravel()[ids[ids >= 0]]

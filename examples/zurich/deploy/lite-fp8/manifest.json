@@ -1,0 +1,42 @@
+{
+  "profile": "lite",
+  "precision": "fp8",
+  "rotations": 1,
+  "files": {
+    "view": {
+      "source_sha256": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+      "sha256": "4034b4fda47d09cac99e36f65d0eb280a72d6a30729dda6f547f4f010c5f6e33",
+      "bytes": 85148,
+      "input": [
+        2,
+        9,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.4452319,
+        0.2634583
+      ],
+      "fp8_tensors": 24
+    },
+    "columns": {
+      "source_sha256": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc",
+      "sha256": "6c222ba5219c706949f29349c10154aab811356f183c703516c40b030a400319",
+      "bytes": 102004,
+      "input": [
+        1,
+        22,
+        96,
+        96
+      ],
+      "smoke_max_abs": [
+        0.2036791,
+        0.033823,
+        0.2264442
+      ],
+      "fp8_tensors": 23
+    }
+  },
+  "bytes": 187152,
+  "arithmetic": "E4M3FN conv weights expanded to float32"
+}

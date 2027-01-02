@@ -1,0 +1,40 @@
+{
+  "utc": "2027-01-02T06:42:38.551426+00:00",
+  "recipe": {
+    "scope": "Supplementary matched ablation on the historical review set. Not a new test set.",
+    "endpoints": "Identical to reports/paired/protocol.json. No map prior.",
+    "ranking": "With rough or calibrated range confidence. Same proof and safety thresholds.",
+    "development": {
+      "square-pupil": 0.5078988158696255,
+      "square-native": 0.5067717782594261
+    },
+    "files": {
+      "reports/paired/protocol.json": "590d2312bc0e1b466cd9db6ab55498b3a77343c3e058e958c241b571f6852d5b",
+      "tools/paired_extension.py": "a532db04d0f54bfee71c56f14a29921896d0a4a883ef78535cd343909bc802fd",
+      "tools/transfer_paired.py": "f34ac822a604122dbb193a2ec6ed7709dbe71057cd6d6c10c857adec4903a7de",
+      "src/bevflight/vision/precision.py": "7ccebd9b1a54978d80f7d3febd1cef8b902e3be24a839ba8f258a4922afc59f4",
+      "src/bevflight/vision/square_head.py": "4a45cddb469111f4c3369f7175bf38bcbb9bf3f97c2e945e2a9279a8322529a9",
+      "reports/paired/square/pupil.json": "081f71ade1f898dedf8f3041f574bf871f276c689b5fabf93a378288d8eb0d4e",
+      "examples/zurich/paired/square-pupil/head.onnx": "28a475e9f415a2aa02a5f2330739740dd45d0b1dd2af6ee0722c7f051ce0ad35",
+      "examples/zurich/paired/square-pupil/model.json": "b4402c419140febd880b91ef734f960d61f86c285628d78ee31279959368b258",
+      "reports/paired/square/native.json": "c82f0672b7810e880161bf00d2fd51462502ae79700d545b388633be3a910bd8",
+      "examples/zurich/paired/square-native/head.onnx": "887970b049ab18eb2874911e06580bd0d8fec1cef04c4f8631cf829259ab5879",
+      "examples/zurich/paired/square-native/model.json": "96d245a4b2003f31481e95074a74340c38106afbc9fb814d941c4cfa125ae4d3",
+      "reports/paired/square/small.json": "14266c880d9e41469bb91d1e2fe9b831e1e0557f9a6969d86a61dd93e2af3a9b",
+      "examples/zurich/paired/square-small/head.onnx": "316c0e8d8c1ac2ce1b98f4fab2ac8e0679b8fb247972bcbf787bfacf8605d6d4",
+      "examples/zurich/paired/square-small/model.json": "5d141bb1947da2d01ebdf462023ef96c8a2f8c3c5e4333c88ca20c80c9545fa4",
+      "tools/square_teacher.py": "355cd7eaec590cdd8c627dd9d337993b1a54bbfb2a9d105cea74a96439c816f1",
+      "tools/square_model.py": "29c8086561cc0b056ba2fa691fb12d20109337c5101a3ce9503a173f9da7eda8",
+      "tools/fit_square.py": "5d0d9d8701d470aaf5b23cbf19ec9976e54c284398c9969cc0aa76717ac1e100"
+    },
+    "arms": [
+      "square-pupil-pair",
+      "square-pupil-hybrid",
+      "ranked-square-pupil-pair",
+      "ranked-square-pupil-hybrid",
+      "ranked-square-pupil-front",
+      "ranked-square-pupil-down",
+      "ranked-square-pupil-dense"
+    ]
+  }
+}

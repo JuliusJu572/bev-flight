@@ -1,0 +1,38 @@
+{
+  "utc": "2027-01-02T07:44:28.692363+00:00",
+  "recipe": {
+    "baseline": "573452be01c7e8cb5d91cf3f2b8eb270b1ecb09aabfb2d29655b2aefce303446",
+    "optical": "square-pupil",
+    "rules": "No chart. Keep the original five-frame controller, camera head and pose votes in every arm. One versus five compares only the learned local cue map. Adaptive adds partial surface reconciliation and confidence gating.",
+    "arms": [
+      "one-hybrid",
+      "five-hybrid",
+      "adaptive-hybrid",
+      "adaptive-pair",
+      "adaptive-dense"
+    ],
+    "split": "Historical review 144, geographic transfer 168. No repeated launch counts as a new task.",
+    "files": {
+      "tools/paired_columns.py": "f9c611ef4a75b6877ee4a39465cd1deb6d1c6f3c7cf5e528e61154dfcc5dde8f",
+      "reports/paired/columns/dataset.json": "7efc969c1406f1caa4c43ca98e75038fc5869331b3e52c3abd6bf07027d4054f",
+      "reports/paired/columns/one.json": "38f2e67664c4bbfbf529fd877a85ae34e72d887787433d0e51d60dfd91aab10b",
+      "examples/zurich/paired/columns-one/columns.onnx": "f3d13beb849d14485eae9c13f7727e3a14feb6e5bc0e3f7ea866855a0673270c",
+      "examples/zurich/paired/columns-one/model.json": "be55f0e4148568a75d6a88e6ba7681174379e00b07a8123b63087a571dd6f062",
+      "examples/zurich/paired/columns-one/weights.safetensors": "2a4cdfbda1633d785d5a4b8c9ae7f1a2b9ec7d3981d6dcb9cc3cb908d4e0a486",
+      "reports/paired/columns/five.json": "397e393b201df7b317ff6c2146a8ff7d87d14c700eeed6a7c2ca184cc694b62a",
+      "examples/zurich/paired/columns-five/columns.onnx": "4d97bb209aa6ea6a41f0efae4040a9aa50ca50dc1f79cbe46aa5a30e8a8e3cdf",
+      "examples/zurich/paired/columns-five/model.json": "ba8cb0a9a23819f9c3187d237a7f821956beb7aad13d94b9496940ac03b0ee91",
+      "examples/zurich/paired/columns-five/weights.safetensors": "e48e690770137c3f73ecbbd9c6a3b5d1fa1f62cd4eafe1b1f357badeae23358b",
+      "src/bevflight/vision/rig_columns.py": "2068c376e498dfe32e002f66b4ee095a0b60e804ee9cf40d9c840c5032bf063a",
+      "src/bevflight/vision/rig_fusion.py": "540841e64650d87d91284ef540b7c91ca613baf2bd3e520f4cbdfcae56774463",
+      "src/bevflight/vision/fusion.py": "8023cad2fd97def66151ee99dcb2072a725472b8b229904b6a2be9bd89ba57e5",
+      "src/bevflight/vision/urban.py": "48b065d4a6d4eab67141792b96d7a52d8d8eb94d8091928756f8fd7b1bc2a573",
+      "src/bevflight/vision/fusion_model.py": "5d077f5d8ad5efe9a7b4ea30fefa95ad396dc211424b78885bae2ddc7bb90f5b",
+      "tools/column_dataset.py": "83feb16dcafa8ebb1d85bef027751673854495545dc4221ff7e973d03e691f0a",
+      "tools/train_columns.py": "cea523930ca9d622b0645fa7c2dbd943338cf8d844aeefd5c6c4bdfd5b2aaef5",
+      "tools/column_model.py": "eb457b2f424dcd6b4c5acde8eb601ace7b72f9b957e46fb27a2bb5424942c72d",
+      "tools/train_fusion.py": "0180db6fe1ac0b97faa6a40fb2d4a9f4c101682a33e9b7733e0c926507b2bd29",
+      "tools/reflight_cache.py": "ae9d188969e13d0be4c72a6e2e0245aeb1ebb8ae6d6006008484283517f1c05f"
+    }
+  }
+}

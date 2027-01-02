@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bevflight-rays"
+version = "0.2.0"
+description = "Optional CPU visibility, distance field, A* and projected texture accelerators for BEV Flight"
+requires-python = ">=3.10"
+license = "LicenseRef-BEVFlight-NC-1.0"
+license-files = ["LICENSE"]
+
+[tool.setuptools]
+py-modules = []
+ext-modules = [
+    {name="_bevflight_rays", sources=["rays.c"]},
+    {name="_bevflight_texture", sources=["texture.c"]},
+    {name="_bevflight_astar", sources=["search.cpp"],language="c++"},
+    {name="_bevflight_course", sources=["course.cpp"],language="c++"}
+]

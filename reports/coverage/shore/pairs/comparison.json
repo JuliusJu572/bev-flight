@@ -1,0 +1,1159 @@
+{
+  "inputs": {
+    "first": {
+      "joint": "b8e79def1535a3b05439a7a16f3b977168c6605de7954f788aa252b51b775e00",
+      "canton": "a801fcbde7a5a3f411257308841d8fc35b2c0cfc99e6c66e77471f3cd0493c1b",
+      "specialist": "07541c38eb28de0b4b4497c8c75b66d4f13cd306ab4b9dbd9f4b0fdc508193b8",
+      "unspread": "ec37b7e57661cd2a6236334009ab4d7e11859fc91eb913bbecc66bc8db22fee4",
+      "ensemble": "011138821cbe00a6ed45b1fabd6327742e0b2affee3d319ef529a86fe9aafa4a"
+    },
+    "next": {
+      "joint": "f85b5775d43d7dd7d5d592491606bf090b12ad94fa0af9eb647a7f70e3beb5bb",
+      "canton": "701995cd715283241eb06c11c638bff20316aa048cce892210295c8ef390761e",
+      "specialist": "f11e03b75282506c08aa28892722f3816f1f130c20f1b5457fade4d9d52f8d71",
+      "unspread": "e80eb9aa49cbb541215015fb2580d2f39e42b8370f7ba073ac513b97d67f89de",
+      "ensemble": "45bbb52f15bdc61e3a37490e17d3515f943b3bd355019bf4648acaba3903fe3f"
+    }
+  },
+  "strict_pairs": 144,
+  "confidence": "Resample 1 km tiles with replacement 4000 times, keep both nouns and all paired policies together. Descriptive interval, repeated study area.",
+  "panels": {
+    "first": {
+      "joint": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 21,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "false_turn": 3,
+              "pass": 21
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 12,
+            "asked": {
+              "pass": 19,
+              "unconfirmed": 4,
+              "wrong_cell": 1
+            },
+            "foil": {
+              "false_turn": 8,
+              "pass": 16
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 13,
+            "asked": {
+              "pass": 21,
+              "unconfirmed": 3
+            },
+            "foil": {
+              "pass": 16,
+              "false_turn": 8
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 20,
+          "lake": 14,
+          "pool": 19
+        },
+        "overall": {
+          "n": 72,
+          "both": 46,
+          "asked": {
+            "pass": 64,
+            "unconfirmed": 7,
+            "wrong_cell": 1
+          },
+          "foil": {
+            "false_turn": 19,
+            "pass": 53
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 47.7992,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "canton": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 17,
+            "asked": {
+              "pass": 19,
+              "wrong_cell": 3,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 22,
+              "false_turn": 2
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 20,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 4
+            },
+            "foil": {
+              "pass": 24
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 23,
+          "lake": 24,
+          "pool": 23
+        },
+        "overall": {
+          "n": 72,
+          "both": 61,
+          "asked": {
+            "pass": 63,
+            "wrong_cell": 3,
+            "unconfirmed": 6
+          },
+          "foil": {
+            "pass": 70,
+            "false_turn": 2
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.0333,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "specialist": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 18,
+            "asked": {
+              "pass": 19,
+              "wrong_cell": 3,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 16,
+            "asked": {
+              "pass": 19,
+              "unconfirmed": 4,
+              "wrong_cell": 1
+            },
+            "foil": {
+              "pass": 21,
+              "false_turn": 3
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 20,
+          "lake": 24,
+          "pool": 24
+        },
+        "overall": {
+          "n": 72,
+          "both": 58,
+          "asked": {
+            "pass": 62,
+            "wrong_cell": 4,
+            "unconfirmed": 6
+          },
+          "foil": {
+            "pass": 68,
+            "false_turn": 4
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.3433,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "unspread": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 18,
+            "asked": {
+              "pass": 19,
+              "wrong_cell": 3,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 19,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 4
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 22,
+          "lake": 24,
+          "pool": 24
+        },
+        "overall": {
+          "n": 72,
+          "both": 61,
+          "asked": {
+            "pass": 63,
+            "wrong_cell": 3,
+            "unconfirmed": 6
+          },
+          "foil": {
+            "pass": 70,
+            "false_turn": 2
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.3026,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "ensemble": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 22,
+            "asked": {
+              "pass": 22,
+              "wrong_cell": 1,
+              "unconfirmed": 1
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 20,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 4
+            },
+            "foil": {
+              "pass": 24
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 24,
+          "lake": 24,
+          "pool": 23
+        },
+        "overall": {
+          "n": 72,
+          "both": 66,
+          "asked": {
+            "pass": 66,
+            "wrong_cell": 1,
+            "unconfirmed": 5
+          },
+          "foil": {
+            "pass": 71,
+            "false_turn": 1
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.0588,
+        "both_above_target": false,
+        "words_above_target": false
+      }
+    },
+    "next": {
+      "joint": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 15,
+            "asked": {
+              "pass": 21,
+              "wrong_cell": 2,
+              "unconfirmed": 1
+            },
+            "foil": {
+              "pass": 17,
+              "false_turn": 7
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 13,
+            "asked": {
+              "unconfirmed": 4,
+              "pass": 19,
+              "wrong_cell": 1
+            },
+            "foil": {
+              "pass": 18,
+              "false_turn": 6
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 16,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 4
+            },
+            "foil": {
+              "pass": 19,
+              "false_turn": 5
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 23,
+          "lake": 14,
+          "pool": 17
+        },
+        "overall": {
+          "n": 72,
+          "both": 44,
+          "asked": {
+            "pass": 60,
+            "wrong_cell": 3,
+            "unconfirmed": 9
+          },
+          "foil": {
+            "pass": 54,
+            "false_turn": 18
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 46.5356,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "canton": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 20,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 2,
+              "wrong_cell": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 22,
+            "asked": {
+              "pass": 22,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 24
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 24,
+          "lake": 24,
+          "pool": 23
+        },
+        "overall": {
+          "n": 72,
+          "both": 66,
+          "asked": {
+            "pass": 66,
+            "unconfirmed": 4,
+            "wrong_cell": 2
+          },
+          "foil": {
+            "pass": 71,
+            "false_turn": 1
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.039,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "specialist": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 20,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 2,
+              "wrong_cell": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 21,
+            "asked": {
+              "pass": 22,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 23,
+          "lake": 24,
+          "pool": 23
+        },
+        "overall": {
+          "n": 72,
+          "both": 65,
+          "asked": {
+            "pass": 66,
+            "unconfirmed": 4,
+            "wrong_cell": 2
+          },
+          "foil": {
+            "pass": 70,
+            "false_turn": 2
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.3066,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "unspread": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 24,
+            "asked": {
+              "pass": 24
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 20,
+            "asked": {
+              "pass": 20,
+              "unconfirmed": 2,
+              "wrong_cell": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 21,
+            "asked": {
+              "pass": 22,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 23,
+              "false_turn": 1
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 23,
+          "lake": 24,
+          "pool": 23
+        },
+        "overall": {
+          "n": 72,
+          "both": 65,
+          "asked": {
+            "pass": 66,
+            "unconfirmed": 4,
+            "wrong_cell": 2
+          },
+          "foil": {
+            "pass": 70,
+            "false_turn": 2
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.4819,
+        "both_above_target": false,
+        "words_above_target": false
+      },
+      "ensemble": {
+        "by_scene": {
+          "river": {
+            "n": 24,
+            "both": 23,
+            "asked": {
+              "pass": 23,
+              "wrong_cell": 1
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "lake": {
+            "n": 24,
+            "both": 22,
+            "asked": {
+              "pass": 22,
+              "unconfirmed": 1,
+              "wrong_cell": 1
+            },
+            "foil": {
+              "pass": 24
+            }
+          },
+          "pool": {
+            "n": 24,
+            "both": 22,
+            "asked": {
+              "pass": 22,
+              "unconfirmed": 2
+            },
+            "foil": {
+              "pass": 24
+            }
+          }
+        },
+        "withheld_by_word": {
+          "river": 24,
+          "lake": 24,
+          "pool": 24
+        },
+        "overall": {
+          "n": 72,
+          "both": 67,
+          "asked": {
+            "pass": 67,
+            "wrong_cell": 2,
+            "unconfirmed": 3
+          },
+          "foil": {
+            "pass": 72
+          }
+        },
+        "safe": 144,
+        "contacts": 0,
+        "unsafe": [],
+        "flight_km": 44.0157,
+        "both_above_target": true,
+        "words_above_target": true
+      }
+    }
+  },
+  "combined": {
+    "joint": {
+      "by_scene": {
+        "river": {
+          "n": 48,
+          "both": 36,
+          "asked": {
+            "pass": 45,
+            "wrong_cell": 2,
+            "unconfirmed": 1
+          },
+          "foil": {
+            "false_turn": 10,
+            "pass": 38
+          }
+        },
+        "lake": {
+          "n": 48,
+          "both": 25,
+          "asked": {
+            "pass": 38,
+            "unconfirmed": 8,
+            "wrong_cell": 2
+          },
+          "foil": {
+            "false_turn": 14,
+            "pass": 34
+          }
+        },
+        "pool": {
+          "n": 48,
+          "both": 29,
+          "asked": {
+            "pass": 41,
+            "unconfirmed": 7
+          },
+          "foil": {
+            "pass": 35,
+            "false_turn": 13
+          }
+        }
+      },
+      "withheld_by_word": {
+        "river": 43,
+        "lake": 28,
+        "pool": 36
+      },
+      "overall": {
+        "n": 144,
+        "both": 90,
+        "asked": {
+          "pass": 124,
+          "unconfirmed": 16,
+          "wrong_cell": 4
+        },
+        "foil": {
+          "false_turn": 37,
+          "pass": 107
+        }
+      },
+      "safe": 288,
+      "contacts": 0,
+      "unsafe": [],
+      "flight_km": 94.3348,
+      "both_above_target": false,
+      "words_above_target": false
+    },
+    "canton": {
+      "by_scene": {
+        "river": {
+          "n": 48,
+          "both": 48,
+          "asked": {
+            "pass": 48
+          },
+          "foil": {
+            "pass": 48
+          }
+        },
+        "lake": {
+          "n": 48,
+          "both": 37,
+          "asked": {
+            "pass": 39,
+            "wrong_cell": 5,
+            "unconfirmed": 4
+          },
+          "foil": {
+            "pass": 45,
+            "false_turn": 3
+          }
+        },
+        "pool": {
+          "n": 48,
+          "both": 42,
+          "asked": {
+            "pass": 42,
+            "unconfirmed": 6
+          },
+          "foil": {
+            "pass": 48
+          }
+        }
+      },
+      "withheld_by_word": {
+        "river": 47,
+        "lake": 48,
+        "pool": 46
+      },
+      "overall": {
+        "n": 144,
+        "both": 127,
+        "asked": {
+          "pass": 129,
+          "wrong_cell": 5,
+          "unconfirmed": 10
+        },
+        "foil": {
+          "pass": 141,
+          "false_turn": 3
+        }
+      },
+      "safe": 288,
+      "contacts": 0,
+      "unsafe": [],
+      "flight_km": 88.0722,
+      "both_above_target": false,
+      "words_above_target": false
+    },
+    "specialist": {
+      "by_scene": {
+        "river": {
+          "n": 48,
+          "both": 48,
+          "asked": {
+            "pass": 48
+          },
+          "foil": {
+            "pass": 48
+          }
+        },
+        "lake": {
+          "n": 48,
+          "both": 38,
+          "asked": {
+            "pass": 39,
+            "wrong_cell": 5,
+            "unconfirmed": 4
+          },
+          "foil": {
+            "pass": 46,
+            "false_turn": 2
+          }
+        },
+        "pool": {
+          "n": 48,
+          "both": 37,
+          "asked": {
+            "pass": 41,
+            "unconfirmed": 6,
+            "wrong_cell": 1
+          },
+          "foil": {
+            "pass": 44,
+            "false_turn": 4
+          }
+        }
+      },
+      "withheld_by_word": {
+        "river": 43,
+        "lake": 48,
+        "pool": 47
+      },
+      "overall": {
+        "n": 144,
+        "both": 123,
+        "asked": {
+          "pass": 128,
+          "wrong_cell": 6,
+          "unconfirmed": 10
+        },
+        "foil": {
+          "pass": 138,
+          "false_turn": 6
+        }
+      },
+      "safe": 288,
+      "contacts": 0,
+      "unsafe": [],
+      "flight_km": 88.6499,
+      "both_above_target": false,
+      "words_above_target": false
+    },
+    "unspread": {
+      "by_scene": {
+        "river": {
+          "n": 48,
+          "both": 48,
+          "asked": {
+            "pass": 48
+          },
+          "foil": {
+            "pass": 48
+          }
+        },
+        "lake": {
+          "n": 48,
+          "both": 38,
+          "asked": {
+            "pass": 39,
+            "wrong_cell": 5,
+            "unconfirmed": 4
+          },
+          "foil": {
+            "pass": 46,
+            "false_turn": 2
+          }
+        },
+        "pool": {
+          "n": 48,
+          "both": 40,
+          "asked": {
+            "pass": 42,
+            "unconfirmed": 6
+          },
+          "foil": {
+            "pass": 46,
+            "false_turn": 2
+          }
+        }
+      },
+      "withheld_by_word": {
+        "river": 45,
+        "lake": 48,
+        "pool": 47
+      },
+      "overall": {
+        "n": 144,
+        "both": 126,
+        "asked": {
+          "pass": 129,
+          "wrong_cell": 5,
+          "unconfirmed": 10
+        },
+        "foil": {
+          "pass": 140,
+          "false_turn": 4
+        }
+      },
+      "safe": 288,
+      "contacts": 0,
+      "unsafe": [],
+      "flight_km": 88.7844,
+      "both_above_target": false,
+      "words_above_target": false
+    },
+    "ensemble": {
+      "by_scene": {
+        "river": {
+          "n": 48,
+          "both": 47,
+          "asked": {
+            "pass": 47,
+            "wrong_cell": 1
+          },
+          "foil": {
+            "pass": 48
+          }
+        },
+        "lake": {
+          "n": 48,
+          "both": 44,
+          "asked": {
+            "pass": 44,
+            "wrong_cell": 2,
+            "unconfirmed": 2
+          },
+          "foil": {
+            "pass": 47,
+            "false_turn": 1
+          }
+        },
+        "pool": {
+          "n": 48,
+          "both": 42,
+          "asked": {
+            "pass": 42,
+            "unconfirmed": 6
+          },
+          "foil": {
+            "pass": 48
+          }
+        }
+      },
+      "withheld_by_word": {
+        "river": 48,
+        "lake": 48,
+        "pool": 47
+      },
+      "overall": {
+        "n": 144,
+        "both": 133,
+        "asked": {
+          "pass": 133,
+          "wrong_cell": 3,
+          "unconfirmed": 8
+        },
+        "foil": {
+          "pass": 143,
+          "false_turn": 1
+        }
+      },
+      "safe": 288,
+      "contacts": 0,
+      "unsafe": [],
+      "flight_km": 88.0745,
+      "both_above_target": false,
+      "words_above_target": false
+    }
+  },
+  "change": {
+    "joint_to_canton": {
+      "tiles": 37,
+      "gained": [
+        "lake-01-first",
+        "lake-01-next",
+        "lake-02-first",
+        "lake-07-next",
+        "lake-09-first",
+        "lake-11-next",
+        "lake-12-first",
+        "lake-13-next",
+        "lake-14-first",
+        "lake-14-next",
+        "lake-15-next",
+        "lake-16-first",
+        "lake-20-next",
+        "lake-23-first",
+        "lake-23-next",
+        "pool-03-next",
+        "pool-04-first",
+        "pool-05-next",
+        "pool-08-first",
+        "pool-10-first",
+        "pool-11-next",
+        "pool-12-first",
+        "pool-14-first",
+        "pool-19-next",
+        "pool-20-first",
+        "pool-20-next",
+        "pool-22-first",
+        "pool-23-next",
+        "pool-24-first",
+        "river-01-first",
+        "river-02-first",
+        "river-04-next",
+        "river-05-next",
+        "river-08-next",
+        "river-11-first",
+        "river-12-next",
+        "river-14-next",
+        "river-16-next",
+        "river-17-next",
+        "river-20-next",
+        "river-21-next"
+      ],
+      "lost": [
+        "lake-10-first",
+        "lake-16-next",
+        "lake-21-first",
+        "pool-02-first"
+      ],
+      "unchanged": 99,
+      "delta_pairs": 37,
+      "tile_bootstrap_95": [
+        0.14481,
+        0.36667
+      ]
+    },
+    "joint_to_specialist": {
+      "tiles": 37,
+      "gained": [
+        "lake-01-first",
+        "lake-01-next",
+        "lake-02-first",
+        "lake-07-next",
+        "lake-09-first",
+        "lake-11-next",
+        "lake-12-first",
+        "lake-13-next",
+        "lake-14-first",
+        "lake-14-next",
+        "lake-15-next",
+        "lake-16-first",
+        "lake-20-next",
+        "lake-23-first",
+        "lake-23-next",
+        "pool-03-next",
+        "pool-04-first",
+        "pool-05-next",
+        "pool-08-first",
+        "pool-10-first",
+        "pool-11-next",
+        "pool-12-first",
+        "pool-14-first",
+        "pool-19-next",
+        "pool-20-first",
+        "pool-20-next",
+        "pool-22-first",
+        "pool-23-next",
+        "pool-24-first",
+        "river-01-first",
+        "river-02-first",
+        "river-04-next",
+        "river-05-next",
+        "river-08-next",
+        "river-11-first",
+        "river-12-next",
+        "river-14-next",
+        "river-16-next",
+        "river-17-next",
+        "river-20-next",
+        "river-21-next"
+      ],
+      "lost": [
+        "lake-16-next",
+        "lake-21-first",
+        "pool-02-first",
+        "pool-03-first",
+        "pool-11-first",
+        "pool-19-first",
+        "pool-22-next",
+        "pool-23-first"
+      ],
+      "unchanged": 95,
+      "delta_pairs": 33,
+      "tile_bootstrap_95": [
+        0.09938,
+        0.35584
+      ]
+    },
+    "specialist_to_unspread": {
+      "tiles": 37,
+      "gained": [
+        "pool-03-first",
+        "pool-19-first",
+        "pool-23-first"
+      ],
+      "lost": [],
+      "unchanged": 141,
+      "delta_pairs": 3,
+      "tile_bootstrap_95": [
+        0.0,
+        0.05263
+      ]
+    },
+    "specialist_to_ensemble": {
+      "tiles": 37,
+      "gained": [
+        "lake-03-first",
+        "lake-09-next",
+        "lake-16-next",
+        "lake-18-first",
+        "lake-19-first",
+        "lake-21-first",
+        "pool-03-first",
+        "pool-11-first",
+        "pool-19-first",
+        "pool-22-next",
+        "pool-23-first"
+      ],
+      "lost": [
+        "river-05-next"
+      ],
+      "unchanged": 132,
+      "delta_pairs": 10,
+      "tile_bootstrap_95": [
+        0.00735,
+        0.14379
+      ]
+    },
+    "canton_to_ensemble": {
+      "tiles": 37,
+      "gained": [
+        "lake-03-first",
+        "lake-09-next",
+        "lake-10-first",
+        "lake-16-next",
+        "lake-18-first",
+        "lake-19-first",
+        "lake-21-first"
+      ],
+      "lost": [
+        "river-05-next"
+      ],
+      "unchanged": 136,
+      "delta_pairs": 6,
+      "tile_bootstrap_95": [
+        0.0,
+        0.09524
+      ]
+    }
+  }
+}

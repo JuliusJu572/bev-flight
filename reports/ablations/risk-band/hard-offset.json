@@ -1,0 +1,123 @@
+{
+  "accepted": false,
+  "arrivals": 82,
+  "denominator": 84,
+  "rate": 0.9761904761904762,
+  "by_type": {
+    "fixed": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "corridor": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "roofs": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "enclosed": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1.0
+    },
+    "closures": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "relief": {
+      "passed": 10,
+      "total": 12,
+      "rate": 0.8333333333333334
+    },
+    "patrol": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "search": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "absent": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1.0
+    }
+  },
+  "positive_passes_by_launch": {
+    "level": 27,
+    "rest": 28,
+    "glare": 27
+  },
+  "controls_perfect": true,
+  "failed": [
+    "relief-1-glare",
+    "relief-2-level"
+  ],
+  "unsafe": [
+    "relief-2-level"
+  ],
+  "original_including_disconnected": {
+    "arrivals": 79,
+    "total": 84,
+    "rate": 0.9404761904761905
+  },
+  "clearance_m": {
+    "min": 4.900777,
+    "median": 10.65,
+    "max": 127.2
+  },
+  "time_s": {
+    "min": 58.8,
+    "median": 135.14999999999998,
+    "max": 212.8
+  },
+  "replans": {
+    "min": 6.0,
+    "median": 40.0,
+    "max": 111.0
+  },
+  "search_error_m": {
+    "min": 0.442981,
+    "median": 0.8007955,
+    "max": 1.154985
+  },
+  "river_share": {
+    "min": 0.964859,
+    "median": 1.0,
+    "max": 1.0
+  },
+  "peak_jerk_mps3": {
+    "min": 1.278688,
+    "median": 4.0,
+    "max": 4.0
+  },
+  "peak_accel_mps2": {
+    "min": 1.620713,
+    "median": 2.871949,
+    "max": 3.0
+  },
+  "maximum_seam_jump": 0.0,
+  "perception": {
+    "clean": {
+      "image_miou": true,
+      "depth": true,
+      "bev_miou": true,
+      "top": true,
+      "ceiling": true
+    },
+    "perturbed": {
+      "image_miou": true,
+      "depth": true,
+      "bev_miou": true,
+      "top": true,
+      "ceiling": true
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "manifest_sha": "7c268a42c3ce0f562c57ae366d5b20831135834995c39742b70f3c5d55511b06",
+  "settings": {
+    "profile": "lite",
+    "device": "onnx",
+    "half": false,
+    "pack": null,
+    "coreml": false,
+    "ort_threads": 1
+  },
+  "cases": {
+    "across-01": {
+      "case": "across-01",
+      "group": "transit",
+      "tile": "2678-1248+2",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 96.2,
+      "goal_error_m": 0.028969,
+      "distance_m": 1517.470021,
+      "min_gap_m": 22.9,
+      "min_z_m": 70.0,
+      "peak_z_m": 70.0,
+      "final_speed_mps": 0.020533,
+      "peak_accel_mps2": 2.5,
+      "peak_jerk_mps3": 3.5,
+      "replans": 14,
+      "proposals": 16,
+      "retained_joins": 14,
+      "frontier_renewals": 14,
+      "risk_updates": 0,
+      "yaw_travel_deg": 139.362485,
+      "yaw_rate_p95_dps": 7.264643,
+      "yaw_rate_peak_dps": 9.640748,
+      "yaw_reversals_10deg": 3,
+      "course_travel_deg": 145.82782,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 2.311561,
+      "tilt_peak_deg": 14.301735,
+      "switch_speed_step_mps": 0.224144,
+      "switch_velocity_step_mps": 0.224144,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.151954,
+      "switch_course_samples": 28,
+      "switch_accel_step_mps2": 0.15258,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.241859,
+      "horizontal_peak_mps": 20.294201,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.725297,
+      "comfort_p95": 1.486172,
+      "cruise_std_mps": 3.007318,
+      "cruise_share": 0.267271,
+      "speed_reversals": 13,
+      "expanded": 864,
+      "observations": 97,
+      "map_bytes": 859445,
+      "detail": "",
+      "task_sha": "a0dfc66d88aed3712a3dfdb0ea5a163495ae732da7b15725561c8589624834b1",
+      "settings_sha": "d430c986b9813141d92588bd94add1e8a651fe38931f60f4b4e123d206640d32",
+      "wall_s": 25.064,
+      "legs": null,
+      "end": [
+        627.5026562754318,
+        502.5288473676543,
+        69.99999999999996
+      ]
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "arrivals": 1,
+    "unsafe": [],
+    "failed": [],
+    "groups": {
+      "across": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "speeds": {
+      "20": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "weather": {
+      "clean": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "outcomes": {
+      "arrived": 1
+    },
+    "flown_km": 1.5175,
+    "max_map_bytes": 859445,
+    "accepted": true
+  }
+}

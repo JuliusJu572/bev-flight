@@ -69,6 +69,7 @@ class Trajectory:
     velocity: np.ndarray
     acceleration: np.ndarray
     method: str
+    integrate_velocity: bool = False
     _hulls: np.ndarray = field(init=False, repr=False)
     _coefficients: np.ndarray = field(init=False, repr=False)
 
@@ -141,7 +142,43 @@ def _resample(path: np.ndarray) -> np.ndarray:
     return np.array(out)
 
 
-def preview_path(path: np.ndarray, env: Envelope, width: float = 8.0) -> np.ndarray | None:
+def fair_curve(path: np.ndarray, initial_velocity, span: float = 22.0, drift: float = 12.0):
+    """Penalised least squares over equal arclength knots with a soft incoming tangent.
+
+    Only the horizontal coordinates are fairing variables. Keep both endpoints
+    exactly, and decline shortcuts that would leave the route's tolerance.
+    The caller must check the swept path and all timed spans after fitting.
+    """
+    d = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    if d[-1] < 20.0:
+        return None
+    n = 1 + int(ceil(d[-1] / 5.0))
+    s = np.linspace(0, d[-1], n)
+    q = np.stack([np.interp(s, d, col) for col in path.T], axis=1)
+    ds = s[1]
+    eye = np.eye(n)
+    first = np.diff(eye, axis=0)
+    second = np.diff(first, axis=0)
+    H = eye + (span / ds) ** 4 * (second.T @ second) + (span / ds) ** 2 * (first.T @ first)
+    rhs = q[:, :2].copy()
+    v = np.asarray(initial_velocity)[:2]
+    speed = np.linalg.norm(v)
+    if speed > 0.35:
+        # The reference begins on the incoming tangent when feasible.
+        strength = 19 * (span / ds) ** 2 * min(1.0, speed / 4)
+        H[1, 1] += strength
+        rhs[1] += strength * (q[0, :2] + ds * v / speed)
+    rhs[1:-1] -= H[1:-1, [0, -1]] @ q[[0, -1], :2]
+    fit = np.linalg.solve(H[1:-1, 1:-1], rhs[1:-1])
+    if np.linalg.norm(fit - q[1:-1, :2], axis=1).max() > drift:
+        return None
+    q[1:-1, :2] = fit
+    return q
+
+
+def preview_path(
+    path: np.ndarray, env: Envelope, width: float = 8.0, *, drift: float = 4.0
+) -> np.ndarray | None:
     """Spread turns and height changes along arclength without changing endpoints.
 
     The fixed-radius kernel uses odd reflection to preserve the first and last
@@ -174,8 +211,8 @@ def preview_path(path: np.ndarray, env: Envelope, width: float = 8.0) -> np.ndar
     )
     distance = np.linalg.norm(curved[:, :2] - base[:, :2], axis=1).max()
     # Limit deviations from the semantic route, even with no hard exclusion.
-    if distance > 4:
-        curved[:, :2] = base[:, :2] + (4 / distance) * (curved[:, :2] - base[:, :2])
+    if distance > drift:
+        curved[:, :2] = base[:, :2] + (drift / distance) * (curved[:, :2] - base[:, :2])
     curved[0], curved[-1] = path[0], path[-1]
     if np.any(np.linalg.norm(np.diff(curved, axis=0), axis=1) < 1.0e-5):
         return None
@@ -215,6 +252,7 @@ def _timed_polyline(
     dt: float,
     steady: bool = True,
     dense: bool = False,
+    peak_window_scale: float = 1.0,
 ) -> np.ndarray:
     """Pass 1: directional and curvature limits. Pass 2: brake, then accelerate."""
     x = path if dense else _resample(path)
@@ -246,18 +284,27 @@ def _timed_polyline(
     speed[-1] = 0.0
     forward = min(1.3, 0.55 * lim.accel) if steady else 0.78 * lim.accel
     backward = min(1.6, 0.63 * lim.accel) if steady else 0.78 * lim.accel
+    if steady and lim.target > 9:
+        forward = min(2.4, 0.80 * lim.accel)
+        backward = min(2.65, 0.90 * lim.accel)
     for i in range(len(ds) - 1, -1, -1):
         speed[i] = min(speed[i], sqrt(speed[i + 1] ** 2 + 2 * backward * ds[i]))
     for i, length in enumerate(ds):
         speed[i + 1] = min(speed[i + 1], sqrt(speed[i] ** 2 + 2 * forward * length))
     if steady:
-        speed = _flatten_peaks(speed, ds, min(speed.max() * 1.35, ds.sum() * 0.14))
+        speed = _flatten_peaks(
+            speed, ds, peak_window_scale * min(speed.max() * 1.35, ds.sum() * 0.14)
+        )
     duration = 2 * ds / (speed[:-1] + speed[1:])
     times = np.r_[0.0, np.cumsum(duration)]
     # Convolve the motion with a symmetric finite support kernel. This rounds
     # acceleration steps into S-shaped velocity transitions. Endpoint extension
     # uses the incoming tangent and a stationary final point.
-    half = max(3, ceil(lim.accel / lim.jerk / dt), ceil(1.22 / dt) if steady else 0)
+    half = max(
+        3,
+        ceil(lim.accel / lim.jerk / dt),
+        ceil((1.35 if lim.target > 9 else 1.22) / dt) if steady else 0,
+    )
     left = 0 if speed[0] > EPS else half
     t = np.arange(-left - half, ceil(times[-1] / dt) + 2 * half + 1) * dt
     ix = np.clip(np.searchsorted(times, t, side="right") - 1, 0, len(ds) - 1)
@@ -339,10 +386,14 @@ def make_trajectory(
     dt: float = 0.1,
     *,
     steady: bool = True,
+    peak_window_scale: float = 1.0,
+    flowing: bool = False,
 ) -> Trajectory:
     """Return reference samples; a fresh plan always starts at the measured pose."""
     if not np.isfinite(dt) or dt <= 0:
         raise ValueError("dt must be positive")
+    if not np.isfinite(peak_window_scale) or peak_window_scale <= 0:
+        raise ValueError("speed window scale must be positive")
     raw = np.asarray(points, dtype=float)
     if raw.ndim != 2 or raw.shape[1] != 3 or not len(raw) or not np.all(np.isfinite(raw)):
         raise ValueError("expected a nonempty finite [N,3] path")
@@ -352,20 +403,41 @@ def make_trajectory(
     if len(raw) == 1:
         zero = np.zeros_like(raw)
         return Trajectory(dt, raw, zero, zero, "hold")
-    reduced = simplify(raw, env, tolerance=2.25 if steady else 1.5)
+    reduced = simplify(raw, env, tolerance=(5.0 if flowing else 2.25) if steady else 1.5)
     arc = fillets(reduced, env, radius=23.0 if steady else 14.0)
     lim = env.limits
     if steady:
-        for width in (9.0, 5.0, 2.0):
-            relaxed = preview_path(reduced, env, width)
+        widths = (20.0, 13.0, 9.0, 5.0, 2.0) if flowing else (9.0, 5.0, 2.0)
+        proposals = []
+        if flowing:
+            for span, drift in ((48.0, 18.0), (32.0, 14.0), (18.0, 10.0), (12.0, 7.0)):
+                candidate = fair_curve(raw, initial_velocity, span, drift)
+                if candidate is not None:
+                    proposals.append((candidate, 8.0))
+        proposals.extend((reduced, width) for width in widths)
+        for basis, width in proposals:
+            relaxed = preview_path(basis, env, width, drift=9.0 if flowing else 4.0)
             if relaxed is not None:
                 p = _timed_polyline(
-                    relaxed, lim, np.asarray(initial_velocity), dt, steady=True, dense=True
+                    relaxed,
+                    lim,
+                    np.asarray(initial_velocity),
+                    dt,
+                    steady=True,
+                    dense=True,
+                    peak_window_scale=peak_window_scale,
                 )
                 candidate = _scale(p, lim, dt, "preview + S")
                 if candidate.clear(env):
                     return candidate
-    p = _timed_polyline(arc, lim, np.asarray(initial_velocity), dt, steady=steady)
+    p = _timed_polyline(
+        arc,
+        lim,
+        np.asarray(initial_velocity),
+        dt,
+        steady=steady,
+        peak_window_scale=peak_window_scale,
+    )
     candidate = _scale(p, lim, dt, "fillet + S")
     if candidate.clear(env):
         return candidate

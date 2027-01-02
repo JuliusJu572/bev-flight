@@ -1,0 +1,27 @@
+{
+  "utc": "2027-01-02T10:22:21.831738+00:00",
+  "recipe": {
+    "parent": "49ca67fd53638ce4848cc6943460363d5d86c7dd8183e533fd4d6755b1338b89",
+    "panels": {
+      "review": 288,
+      "transfer": 360
+    },
+    "origin": "After seeing transfer/low-16. Both panels are development replays. Preserve all previous results.",
+    "method": "A new constrained fit after a failed smooth survey curve. A distant veto can be rechecked for three intervals while the full local braking path remains valid.",
+    "eligible": "All launches with a rejected fit, a distant or close risk veto or no proposals, plus the three parity controls. Other flights use the checked parent traces.",
+    "controls": [
+      "low-01",
+      "roofs-01",
+      "canopy-01"
+    ],
+    "ablation": "For the development example only, replay the tighter unconstrained fit with the same short release rule.",
+    "files": {
+      "tools/elastic_study.py": "f54c49bdd7f9942baa6cad751fd501a0ac52f40c3e85a7eafb05169f5698b04f",
+      "reports/extended/control/detour-protocol.json": "49ca67fd53638ce4848cc6943460363d5d86c7dd8183e533fd4d6755b1338b89",
+      "tools/detour_study.py": "960d3be0e6bc50965bfb7151520c6906779e2fe02b5d8be6f50e70a6d203b645",
+      "src/bevflight/vision/elastic.py": "631db105b80e234f57c9378b2d5a6577ecdc05fb51e5dbcb775012676073bd01",
+      "src/bevflight/vision/renewal.py": "eeaa29d1ceeb988bc37f4d175ed1d72b745f03663fb6d000490fc34b93bd53a2",
+      "src/bevflight/vision/line_guard.py": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d"
+    }
+  }
+}

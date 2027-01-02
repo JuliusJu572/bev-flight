@@ -1,0 +1,1259 @@
+{
+  "model": {
+    "mode": "large",
+    "seed": 702783,
+    "fit": [
+      "2677-1250",
+      "2678-1250",
+      "2679-1248",
+      "2686-1251",
+      "2680-1250",
+      "2681-1248",
+      "2683-1246",
+      "2681-1247",
+      "2683-1252",
+      "2677-1249",
+      "2678-1249",
+      "2680-1249",
+      "2681-1249",
+      "2682-1245",
+      "2683-1245",
+      "2684-1252"
+    ],
+    "dev": [
+      "2682-1248",
+      "2684-1248",
+      "2685-1252"
+    ],
+    "views": [
+      "clean",
+      "dim",
+      "bright"
+    ],
+    "inputs": "275fe910986bf4e5ac14d1d7f5d4ca886623d4af34a4705c49e419337db3809b",
+    "init": "3f987ad348e7729b8c737a6464d5aca069fcadebc6a935a60c7a7231ae4b0cf0",
+    "teacher": null,
+    "teacher_size": null,
+    "counts": [
+      151664,
+      189721,
+      149068,
+      76301,
+      51369,
+      4926
+    ],
+    "epoch": 14,
+    "epochs": 18,
+    "calibration": {
+      "temperature": 1.2879508618764222,
+      "nll": 0.3086363971233368,
+      "raw": 0.32220521569252014
+    },
+    "dev_scores": {
+      "clean": {
+        "confusion": [
+          [
+            23076,
+            271,
+            1203,
+            56,
+            1472,
+            106
+          ],
+          [
+            728,
+            33176,
+            2014,
+            10,
+            347,
+            0
+          ],
+          [
+            1075,
+            1273,
+            29051,
+            175,
+            256,
+            0
+          ],
+          [
+            204,
+            91,
+            131,
+            2522,
+            2,
+            0
+          ],
+          [
+            1122,
+            7,
+            320,
+            31,
+            6256,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            0,
+            374
+          ]
+        ],
+        "support": [
+          26184,
+          36275,
+          31830,
+          2950,
+          7736,
+          385
+        ],
+        "iou": [
+          0.7869322057018142,
+          0.8749637365825356,
+          0.8183841343174263,
+          0.7827436374922409,
+          0.6375216549475186,
+          0.7617107942973523
+        ],
+        "miou": 0.7770426938898146,
+        "accuracy": 0.896497722095672
+      },
+      "dim": {
+        "confusion": [
+          [
+            22853,
+            322,
+            1311,
+            59,
+            1545,
+            94
+          ],
+          [
+            716,
+            33216,
+            2038,
+            10,
+            295,
+            0
+          ],
+          [
+            1049,
+            1365,
+            28958,
+            164,
+            294,
+            0
+          ],
+          [
+            220,
+            113,
+            135,
+            2480,
+            2,
+            0
+          ],
+          [
+            1052,
+            11,
+            335,
+            28,
+            6310,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            0,
+            374
+          ]
+        ],
+        "support": [
+          26184,
+          36275,
+          31830,
+          2950,
+          7736,
+          385
+        ],
+        "iou": [
+          0.781780240831965,
+          0.8721314918867825,
+          0.8123089006704255,
+          0.7723450638430396,
+          0.6391815235008104,
+          0.7807933194154488
+        ],
+        "miou": 0.7764234233580787,
+        "accuracy": 0.893992027334852
+      },
+      "bright": {
+        "confusion": [
+          [
+            23164,
+            236,
+            1289,
+            58,
+            1348,
+            89
+          ],
+          [
+            811,
+            33106,
+            1998,
+            9,
+            351,
+            0
+          ],
+          [
+            1102,
+            1306,
+            29001,
+            166,
+            255,
+            0
+          ],
+          [
+            219,
+            72,
+            136,
+            2521,
+            2,
+            0
+          ],
+          [
+            1199,
+            8,
+            326,
+            27,
+            6176,
+            0
+          ],
+          [
+            15,
+            0,
+            0,
+            0,
+            0,
+            370
+          ]
+        ],
+        "support": [
+          26184,
+          36275,
+          31830,
+          2950,
+          7736,
+          385
+        ],
+        "iou": [
+          0.7844226210633254,
+          0.8735783835132068,
+          0.8151156581129317,
+          0.7853582554517134,
+          0.6372265786215435,
+          0.7805907172995781
+        ],
+        "miou": 0.7793820356770498,
+        "accuracy": 0.8953872437357631
+      }
+    },
+    "dev_mean": 0.7776160509749811,
+    "weights_sha256": "2a40021c88181195b434c74189213c7c32f5895bf25cac2b9943582a2d44cf8c",
+    "parameters": 168968,
+    "schedule": {
+      "batch": 6,
+      "crop": 36,
+      "steps": 36,
+      "flips": true,
+      "rotate": true
+    },
+    "selection": "Mean six-class mIoU over clean, dim and bright development captures. Calibrate temperature on the clean development split only.",
+    "branch": "The teacher reads four frozen Depth Anything V2 taps and the 44 regular survey channels. The student does not need any teacher features at inference.",
+    "descriptors": {
+      "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+      "model": "large",
+      "device": "mps",
+      "layers": [
+        5,
+        12,
+        18,
+        24
+      ],
+      "dims": 4096,
+      "fp16": true,
+      "batch": 1,
+      "views": [
+        "clean",
+        "dim",
+        "bright"
+      ],
+      "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+    }
+  },
+  "device": "mps",
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5636188983917236,
+      "mean": 0.7418118899307564,
+      "miou": {
+        "clean": 0.7378400542958558,
+        "dim": 0.7409988582644659,
+        "bright": 0.7465967572319477
+      },
+      "road": 0.6102912993484093,
+      "field": 0.7009174311926606,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5010851621627808,
+      "mean": 0.7169384364395919,
+      "miou": {
+        "clean": 0.7209624456500213,
+        "dim": 0.6971822524865637,
+        "bright": 0.7326706111821907
+      },
+      "road": 0.6095174772036475,
+      "field": 0.6284779050736498,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5154716372489929,
+      "mean": 0.7119596851012663,
+      "miou": {
+        "clean": 0.6856288990295559,
+        "dim": 0.7319599670661522,
+        "bright": 0.7182901892080911
+      },
+      "road": 0.6135424492862509,
+      "field": 0.35787511649580617,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4776610732078552,
+      "mean": 0.7520355546873564,
+      "miou": {
+        "clean": 0.751053338412048,
+        "dim": 0.7525400139937511,
+        "bright": 0.7525133116562702
+      },
+      "road": 0.6304728546409807,
+      "field": 0.767590618336887,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 5,
+      "loss": 0.44431936740875244,
+      "mean": 0.7557049540321154,
+      "miou": {
+        "clean": 0.7603415761547202,
+        "dim": 0.7450038035608865,
+        "bright": 0.7617694823807396
+      },
+      "road": 0.618629509448368,
+      "field": 0.7755102040816326,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 6,
+      "loss": 0.42080843448638916,
+      "mean": 0.7597562024900086,
+      "miou": {
+        "clean": 0.7616267429946647,
+        "dim": 0.7600492001208261,
+        "bright": 0.7575926643545353
+      },
+      "road": 0.6071198007931384,
+      "field": 0.7849462365591398,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 7,
+      "loss": 0.42324942350387573,
+      "mean": 0.770491731708579,
+      "miou": {
+        "clean": 0.7718982653885776,
+        "dim": 0.7692722977079822,
+        "bright": 0.7703046320291773
+      },
+      "road": 0.6292834890965732,
+      "field": 0.7914893617021277,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 8,
+      "loss": 0.42214128375053406,
+      "mean": 0.7690510160392305,
+      "miou": {
+        "clean": 0.7690896604656263,
+        "dim": 0.7706888760197758,
+        "bright": 0.7673745116322898
+      },
+      "road": 0.6281308217760299,
+      "field": 0.7836134453781513,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 9,
+      "loss": 0.38072580099105835,
+      "mean": 0.7643127760724652,
+      "miou": {
+        "clean": 0.7744567588337401,
+        "dim": 0.7458530537338978,
+        "bright": 0.7726285156497578
+      },
+      "road": 0.6279523716572321,
+      "field": 0.8017429193899782,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 10,
+      "loss": 0.4315478205680847,
+      "mean": 0.7589975235970018,
+      "miou": {
+        "clean": 0.7587947411460875,
+        "dim": 0.7585312005411587,
+        "bright": 0.7596666291037592
+      },
+      "road": 0.6231165548750851,
+      "field": 0.7177570093457943,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 11,
+      "loss": 0.37975528836250305,
+      "mean": 0.7719315795120676,
+      "miou": {
+        "clean": 0.7717458921091827,
+        "dim": 0.7705389427797454,
+        "bright": 0.7735099036472747
+      },
+      "road": 0.635408245755861,
+      "field": 0.758893280632411,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 12,
+      "loss": 0.37995168566703796,
+      "mean": 0.7746879368159426,
+      "miou": {
+        "clean": 0.7746878994504471,
+        "dim": 0.774169649504711,
+        "bright": 0.7752062614926697
+      },
+      "road": 0.6398416886543535,
+      "field": 0.7843551797040169,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 13,
+      "loss": 0.36433207988739014,
+      "mean": 0.7717162752118777,
+      "miou": {
+        "clean": 0.7724735105271078,
+        "dim": 0.7705538870106485,
+        "bright": 0.7721214280978766
+      },
+      "road": 0.6359683794466403,
+      "field": 0.7648261758691206,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 14,
+      "loss": 0.3463146388530731,
+      "mean": 0.7776160509749811,
+      "miou": {
+        "clean": 0.7770426938898146,
+        "dim": 0.7764234233580787,
+        "bright": 0.7793820356770498
+      },
+      "road": 0.6375216549475186,
+      "field": 0.7617107942973523,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 15,
+      "loss": 0.3439158797264099,
+      "mean": 0.7762336297054596,
+      "miou": {
+        "clean": 0.7794568218309946,
+        "dim": 0.7746625761284319,
+        "bright": 0.7745814911569521
+      },
+      "road": 0.6392749244712991,
+      "field": 0.7815126050420168,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 16,
+      "loss": 0.373191237449646,
+      "mean": 0.7743041444546428,
+      "miou": {
+        "clean": 0.7768975785378073,
+        "dim": 0.7736769299054324,
+        "bright": 0.7723379249206889
+      },
+      "road": 0.6333234392005541,
+      "field": 0.7692307692307693,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 17,
+      "loss": 0.3356721103191376,
+      "mean": 0.7755034035174475,
+      "miou": {
+        "clean": 0.7785129820208603,
+        "dim": 0.7736335757814782,
+        "bright": 0.7743636527500041
+      },
+      "road": 0.6342817487855655,
+      "field": 0.7752100840336135,
+      "driver_mib": 1124
+    },
+    {
+      "epoch": 18,
+      "loss": 0.3421282172203064,
+      "mean": 0.7738091232078275,
+      "miou": {
+        "clean": 0.7766628605220736,
+        "dim": 0.7732580059378277,
+        "bright": 0.7715065031635809
+      },
+      "road": 0.6342042755344418,
+      "field": 0.7758985200845666,
+      "driver_mib": 1124
+    }
+  ],
+  "seconds": 253.5335,
+  "descriptors": {
+    "2677-1250": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "4413960ff7123a206cd5816af1acfa7f60760d966f6ce99b64232057785de1b0",
+      "files": {
+        "clean": "bc420eda842be6b3bc5b518ac37229fe48e9d78232503fda348f0ad7fa4d4fdd",
+        "dim": "f569277903690128887401b2205d005695e74089d3f9ec2ff4c84ebf13e1e813",
+        "bright": "78f433a4fca788f46a7e30b907420373aee2cb6cc4d6bcea2c5123428bc7a379"
+      },
+      "seconds": {
+        "clean": 27.67,
+        "dim": 27.9319,
+        "bright": 27.9297
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2678-1250": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "3cbf83356960a46f5c78d760cb29737b65b56c243a82cd70d61adb2605dda6f0",
+      "files": {
+        "clean": "66b14e76dbe211300ac2167e59698046f28f9fe595922211546e5eac9281c546",
+        "dim": "47e4ad5352336ced6d9abb6a98ba5d493b03f446b095dbab68b224356d153371",
+        "bright": "1c6dbd5de56d9197801dfc2b31ac36012fa430a2d714fd9907d788e8a18da732"
+      },
+      "seconds": {
+        "clean": 27.5734,
+        "dim": 28.25,
+        "bright": 27.8855
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2679-1248": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "e09ba7094532ea287bd18a42595f54d5d7b54ed2da64cd4d2989a729fc4cdef6",
+      "files": {
+        "clean": "d271af1fc10efe5daf4232af4e333f08313fd1e1f1ac5f38dcf9c496f915bccf",
+        "dim": "8b38ddc3003d6b76c0acc30c42a2f48363526cd75ccc1b315442f603f2b384f7",
+        "bright": "4e076f09f427d3b9269e0bdecf092f082ca33462dc7161c06afe38ff51c805d1"
+      },
+      "seconds": {
+        "clean": 27.7925,
+        "dim": 27.5353,
+        "bright": 27.9156
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2685-1252": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "c025b173fc7c5167fa524cf1388f2f1c089f759d4e97aca73f7f7573b42db9e9",
+      "files": {
+        "clean": "42c348c26855d6ff0e3e7751fb4c3dd1770da1bc99187b3192ddb535b1c04602",
+        "dim": "19f0dee4406a96a39fc209a4f6f450c6f138b8bf82347e8410e8d7e1404c3770",
+        "bright": "5944240db0c722e41771f53c1206dfc6f04cb77527600f116362833c56d0cd5e"
+      },
+      "seconds": {
+        "clean": 34.6288,
+        "dim": 35.0991,
+        "bright": 35.7532
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2686-1251": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "6b219808d82f93a3ccefebbf279845aac1550bd74fe06e75555a247abc5679cb",
+      "files": {
+        "clean": "d7493f026771d75f7da3f08812fc8241e1dd53f190703c499472a080372e8868",
+        "dim": "a4559a354a7357208693a0b0e0a0b0bbb54473f506d9f065e1332de89ac8ca44",
+        "bright": "7db9c820f6fefd620aa77d7282fac55ae55b7cd5d6aafa11101b8b65922e2368"
+      },
+      "seconds": {
+        "clean": 35.3622,
+        "dim": 34.7307,
+        "bright": 34.8459
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2682-1248": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "ad6194edd055818b7ff9e4640dcbf96aaa598ad1c651ce12ae96d6bad0baa958",
+      "files": {
+        "clean": "f1823087e6cdda85873aa0ebca038b7afefc913027ab660add0041c4dcf05677",
+        "dim": "0f4fe5553cac28f8561456f79c4519986a395f57772dc2398cfef8e360f177cc",
+        "bright": "0da2378fda55297ff57d3c6e93559a5a2ba414d2e36c44e3cb0c3b2fdf3c6666"
+      },
+      "seconds": {
+        "clean": 29.1252,
+        "dim": 29.5496,
+        "bright": 29.8894
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2680-1250": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "3ec440b22f6e1776745e97f9a6813e3d1c9779ed13cdc6f19514e22055edf6bc",
+      "files": {
+        "clean": "ed732d9fe972bc2b26cf8b813166a4e510fd58a381587b58cd1bfcd9d5168049",
+        "dim": "b179ed9cde41cfa888497548b0bcc437b4946a60ee4c38d397d7c6b3a856eaf6",
+        "bright": "e32e01d44635cd8d7893d91886a39bd312bc8bf4a28ff90ee146a5cc08548d59"
+      },
+      "seconds": {
+        "clean": 27.4087,
+        "dim": 27.7014,
+        "bright": 27.6067
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2681-1248": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "1fdac9aec0828e15f998a77ca302669c2a452ecc3c114c278efdcd48abb93604",
+      "files": {
+        "clean": "54e141506463cc7017ecd40a5c7574e46808e482f6b91bc6696eec5dd059f10f",
+        "dim": "aa1f6c123efdeeea1b7751b7abc2975c77ec88729e5a43e16077098cf7cdf4aa",
+        "bright": "749baee85a2551b316a08387fa78c94b7ce391eb2e112ce41ece711968152838"
+      },
+      "seconds": {
+        "clean": 29.0699,
+        "dim": 29.6701,
+        "bright": 30.4549
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2683-1246": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "43b0657bf278c75c1c5da41aa8145aa189ec7a0dea040c7cc667aa5147e2fc42",
+      "files": {
+        "clean": "7b75831ca270b4f988d95ba132f7f719af9b907676b50e55ccbe8f0bd820380f",
+        "dim": "227c2be40ce2c4c6b3e3b264d3374e6e03e4c4151a560d53bf7afc60e2fa3bf6",
+        "bright": "1eea091e6af75bcb13f29e95fab699a2a038c0cb9f3e5faba723ae2020a20881"
+      },
+      "seconds": {
+        "clean": 29.3797,
+        "dim": 29.813,
+        "bright": 29.5213
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2681-1247": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "079a378e457c727694d88a26e4c11910368877f3b91af55d460121cd66f62170",
+      "files": {
+        "clean": "0316978d2aaa6fd239901f7124337b182524068f92da113faa98388fc2100918",
+        "dim": "dce16985899a226b51e6ff90565ba96cc0c4ba9c0035533e39f9938ea7895985",
+        "bright": "738b04034dddac034e5e601dc622c9367d9cb331119ca337a4b3c1c5ba581be5"
+      },
+      "seconds": {
+        "clean": 29.0512,
+        "dim": 28.8746,
+        "bright": 28.9101
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2683-1252": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "d098dcad147d907eb0d367ac9aa9d81c830b022d6935f3c32e1fd7183b80991f",
+      "files": {
+        "clean": "01d959f376957d569e9fe2332d3c60b43819aa91a6c40f557519f915ce866092",
+        "dim": "b80e65d7da86fea0ef07918c694f498f3bf8dbd301ffc6e0a10ed32b5f9058bb",
+        "bright": "3da080b3095549c8401db866fb4df5b94b8b1ad825ae9547ca7376c2e0d9b1de"
+      },
+      "seconds": {
+        "clean": 29.0831,
+        "dim": 29.2446,
+        "bright": 33.0987
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2677-1249": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "5ee1dc45d2141052cb184c5d1c866640fbc96f968c72b604597df2dd259b60de",
+      "files": {
+        "clean": "19589bc3e0dd7f8866444573dbe8300006caef5bd96d866ca020a7a70e9c8c43",
+        "dim": "79bc483fd27506bed25f6edad1d26faf0fb7913eb83f37c6665f904faec39179",
+        "bright": "9cf35d92512dbdec02ff2dacebdcef3bf1447dfa34d6b0335a5f1a86e4dbbfa8"
+      },
+      "seconds": {
+        "clean": 35.5829,
+        "dim": 28.7239,
+        "bright": 28.0791
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2678-1249": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "c5b8bcc45384ac355fc72d2795701cc2fc8fd21ecf1b00a9c479264af682d92a",
+      "files": {
+        "clean": "5bdf92a99cc0f5022ee95f12f78c43812f4119d188a4e4b4b36466468fcaf2fc",
+        "dim": "077d73c9e8584817315cad70157b769a645e138445091f8d5a2abc2c889231c7",
+        "bright": "41ffe01825897410fae8d7c30e8e79f9857c4470eb160e0b87f51affe67373ce"
+      },
+      "seconds": {
+        "clean": 27.5605,
+        "dim": 27.9241,
+        "bright": 28.0569
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2680-1249": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "4554e3c312b25fd2ab3c7d1c96ef913fd8b9179b2c85fe7fd3d8ad2c95f83192",
+      "files": {
+        "clean": "e9d9d03364636ae3b48be49590d86d24496cd7c76f36140c696522c05e85a689",
+        "dim": "ede1e5c1f3a08a316390174ea0820ee9deec01f167e9ca6abdcd8c3d03850204",
+        "bright": "06a6caf701251fb1880c32d87cf456d79af5eb28a3908e47047a770234ba2809"
+      },
+      "seconds": {
+        "clean": 27.1618,
+        "dim": 27.6525,
+        "bright": 27.9967
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2681-1249": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "66bc7ebe3eabc3554f49d9e90653e7d694f3b2e7cad3e23a1b522baae767eedf",
+      "files": {
+        "clean": "2f4f861f0cf1a646610070decc906031e5f12d315d345cd401eaa00feef7ebcc",
+        "dim": "e25a2603b30088f540ceac1f6fce3af347eabacdc38b179fb27d58e9586d5e48",
+        "bright": "e36a1fd90d1addaa8c27b615e6e92a8bd23cc08d89f2a77e3794be8c27ead570"
+      },
+      "seconds": {
+        "clean": 32.2517,
+        "dim": 29.2236,
+        "bright": 29.527
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2682-1245": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "d768256816ccdeec3f883172d3d1efe740cbf4edc1b0b9a5e416929ddd90eedc",
+      "files": {
+        "clean": "d260089b71c34347d85c939dcf3c46e26011173e81be6084d81dbb9b9e0afe65",
+        "dim": "0a7f6e74b42fe7d64359805d8bceff3c18fb0497cea4ba5bd3d9c527fc58d9a4",
+        "bright": "2141398b9708729cd110188ffa36fea0ee95bb01e561b0f3404a79b74b0fd8f9"
+      },
+      "seconds": {
+        "clean": 29.3317,
+        "dim": 29.7123,
+        "bright": 29.43
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2683-1245": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "646c72f53c3f295c6ca9177b7b1ad55b3733172e07620acf7ac145e3d23fd8fa",
+      "files": {
+        "clean": "f5ac18a3bcd404b47506bc088b1bc581e5966d647726ff151d0282373d3d5a7c",
+        "dim": "94f3b18fd57c774088673fb270887626ee0384a59a0cb922ba6b90f96b5c762d",
+        "bright": "e2bf145e3641da53b9bb3cb435fa606a0025ab350e217d0cff6e7fe994ed7391"
+      },
+      "seconds": {
+        "clean": 29.2835,
+        "dim": 29.3586,
+        "bright": 29.1632
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2684-1248": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "7c3fda8cba21ec34cc81057e2fbd0d42c520f2b30bb17ac08bfb80f3d407d1ec",
+      "files": {
+        "clean": "19d478ec284759d87fb3ce50a6c8ecea0d77c421830c11c5fe1afa009ae20f6c",
+        "dim": "4bfa11012453be46590a37dc788198acd08f99c2c8b55611ec7fdd6b33f08391",
+        "bright": "f2a57dfd64c6770100d5601fa73e9f19d4b4240bf05895204395d4e33a5d11bc"
+      },
+      "seconds": {
+        "clean": 34.5378,
+        "dim": 35.8789,
+        "bright": 34.3839
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    },
+    "2684-1252": {
+      "spec": {
+        "upstream": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+        "model": "large",
+        "device": "mps",
+        "layers": [
+          5,
+          12,
+          18,
+          24
+        ],
+        "dims": 4096,
+        "fp16": true,
+        "batch": 1,
+        "views": [
+          "clean",
+          "dim",
+          "bright"
+        ],
+        "note": "Depth Anything V2 descriptors from RGB-only survey mosaic. Four taps, grid aligned. Temporary local cache."
+      },
+      "rgb": "a959cfbb15d26895f7de703a548b4ecdc282b504f5f8bc5a37783e6de880fcea",
+      "files": {
+        "clean": "6da24f9894d43b78724a4651333cc895cecab7f3940c69b2e81a21b75246b502",
+        "dim": "48797aba9fcbf0d3cdd1a4174c56989fab5ca398efcbe6a6b366dd83c657cfca",
+        "bright": "795b7ae627d93f7d2c16b06999333314e7ccdb20fcd4e10139fcf425d48327ac"
+      },
+      "seconds": {
+        "clean": 34.0763,
+        "dim": 35.325,
+        "bright": 34.8438
+      },
+      "memory_mib": {
+        "clean": 651,
+        "dim": 651,
+        "bright": 651
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "survey": {
+    "seed": 1170137,
+    "prompts": 144,
+    "launches_by_tile": {
+      "2673-1250": 18,
+      "2673-1251": 18,
+      "2674-1250": 18,
+      "2674-1251": 18,
+      "2675-1250": 18,
+      "2675-1251": 18,
+      "2676-1250": 15,
+      "2676-1251": 21
+    },
+    "speeds": {
+      "8": 72,
+      "12": 54,
+      "20": 18
+    },
+    "exposure_and_noise": 72,
+    "nearest_m": 55.227
+  },
+  "arms": [
+    "aerial",
+    "survey"
+  ],
+  "batches": [
+    "a",
+    "b",
+    "c"
+  ],
+  "rule": "Exceed 90% in each group over 24 trials, with no physical violations.",
+  "negatives": "No mapped water along the scan. Stop without executing any turn.",
+  "comparison": "Either prior may share sources with the reference. This is a geographic transfer test, not sensor-only flight.",
+  "sha256": {
+    "tools/valley_study.py": "3edc602fe7867aea4aa68e38df4ec0eb4ad09bb95e444a9fa0d45e306fb426f3",
+    "tools/geography.py": "cab2b6616356e11f9af695d0d44a44b0b80f8cb808c108fb7576b7e0869d56ab",
+    "tools/verify_tiles.py": "113468070c86a25de3dd4d06b8f8b0791f70a20b765965e4e03e25b59463a410",
+    "src/bevflight/simulation.py": "425141fdbabcd74c9eb30a5237dd8a35b708c5e2ca1c343ed1e78d63e0e6abd2",
+    "reports/outer-lock.json": "0597a7979d828556dc0cef1e5b7e3dc4911f78bd247f6df06e3f639e43a3af03",
+    "reports/canton/protocol.json": "e21e41ab065d23217c9ab12b2e612af9b6d5ef52b636436c0a6975322e0a3743",
+    "reports/valley-tiles.json": "e8ce42732264386014a3804126da0d8931ddf807fd6b903d7b796079f3136e26",
+    "reports/valley/requests.json": "cb6aba6747096ff3686eae3fac0062d89730482877fc9791995a5ef3dcbb1b4b",
+    "examples/zurich/valley/tiles.json": "b74d5a51a33ab188475d045e4f6e98ec0b5ea6fbf5710b0eefe0ca85a92cd69a",
+    "examples/zurich/valley-cover/tiles.json": "22065730a73436ee8e3502899476af417b5f9f8d8189b84c093fe76edae6e26d"
+  }
+}

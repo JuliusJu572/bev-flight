@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-offline="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d38"><link rel="icon" href="data:,">
+<title>自动补采 · BEV Flight</title>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="sorties.css">
+</head>
+<body>
+<header><a class="brand" id="home" href="index.html"><i>↗</i>BEV Flight</a><nav>
+<a id="story" href="index.html">博客</a><a id="lab" href="collect.html">逐像素标注</a><a id="compare" href="trials.html">模型对飞</a><button id="lang" type="button">EN</button></nav></header>
+<main>
+<section class="headline row">
+<div><div class="kicker">ZÜRICH  /  06 × 02 &nbsp; • &nbsp; DATA COLLECTION</div>
+<h1 id="heading"></h1>
+<p id="intro"></p></div><div class="topstats" id="result"></div>
+</section>
+<section class="toolbar"><div class="picks"><label for="region" id="site"></label><button id="prev" aria-label="Previous">←</button><select id="region"></select><button id="next" aria-label="Next">→</button></div>
+<div class="picks" id="modes"></div>
+<div class="picks"><label for="framing" id="view"></label><select id="framing"></select></div></section>
+<section id="flight" aria-label="Flight recordings">
+<div class="cards"></div>
+<div class="legend" id="legend"></div>
+<div class="playbar"><button id="play"></button><div id="slider"><input type="range" min="0" max="14" value="5" step="1" id="sample" aria-label="Sample"><div class="cuts" id="cuts"></div></div>
+<output id="stamp" for="sample"></output></div>
+</section>
+<div id="how"></div>
+<section id="distribution"><div class="pair"><div><div class="kicker" id="label1"></div><h2 id="exposure"></h2><p id="scope"></p></div><div id="facts"></div></div>
+<div class="sheet"><table><thead id="thead"></thead><tbody id="breakdown"></tbody></table></div>
+</section>
+<section id="test" hidden><div class="kicker" id="label2"></div><h2 id="results"></h2>
+<p id="held"></p>
+<div class="row"><div class="picks" id="conditions"></div><label class="picks"><span id="target"></span><select id="score"></select></label></div>
+<div class="bars" id="bars"></div><p id="insight"></p></section>
+<details id="method"><summary id="title"></summary><div id="explain"></div></details>
+<div class="resources" id="links"></div>
+</main>
+<footer><span id="credit"></span><a id="code" href="https://github.com/JuliusJu572/bev-flight/tree/v0.2.0"></a></footer>
+<script src="sorties-data.js"></script>
+<script src="sorties.js"></script>
+</body>
+</html>

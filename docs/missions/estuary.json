@@ -1,0 +1,49 @@
+{
+  "tile": "2682-1247",
+  "crop": [
+    165,
+    0,
+    875,
+    785
+  ],
+  "start": [
+    352.5,
+    82.5,
+    45.0
+  ],
+  "band": [
+    35,
+    65
+  ],
+  "cruise_mps": 8.0,
+  "timeout_s": 300.0,
+  "launch": {
+    "yaw_offset_deg": 0.0,
+    "speed_mps": 2.0,
+    "pitch_deg": 0.0
+  },
+  "forbid_roofs": true,
+  "no_fly_boxes": [],
+  "rules": [
+    {
+      "kind": "water",
+      "effect": "follow",
+      "weight": 3.2,
+      "scale": 14.0,
+      "buffer": 10.0
+    },
+    {
+      "kind": "building",
+      "effect": "avoid",
+      "weight": 2.2,
+      "scale": 9.0,
+      "buffer": 0.0
+    }
+  ],
+  "via": [],
+  "goal": [
+    652.5,
+    602.5,
+    45.0
+  ]
+}

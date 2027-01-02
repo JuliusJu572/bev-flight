@@ -1,0 +1,65 @@
+{
+  "files": {
+    "fp32.onnx": {
+      "source_sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "bytes": 464229,
+      "input": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "smoke_max_abs": [
+        0.0
+      ],
+      "fp8_tensors": 0
+    },
+    "fp16.onnx": {
+      "source_sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "sha256": "ad2e701c4bed147c75a7958bd5339a81df9e6b5e1ce0092d688936e46a249b8d",
+      "bytes": 264716,
+      "input": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "smoke_max_abs": [
+        0.0020813
+      ],
+      "fp8_tensors": 0
+    },
+    "fp8.onnx": {
+      "source_sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "sha256": "6b760d784b52d056284a24c0bbc5fe43be74566a18b06e7b3e15a375b09396c7",
+      "bytes": 175658,
+      "input": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "smoke_max_abs": [
+        0.275053
+      ],
+      "fp8_tensors": 33
+    },
+    "fp8fit.onnx": {
+      "source_sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "sha256": "e17b33076e84bc37e7a9a7ad8395c36c96711b0b37ee98cbf219664bf4862bb5",
+      "bytes": 175658,
+      "input": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "smoke_max_abs": [
+        0.1627712
+      ],
+      "fp8_tensors": 33
+    }
+  },
+  "precision_note": "FP8 uses E4M3FN convolution weights, per output channel, cast to float32 before convolution."
+}

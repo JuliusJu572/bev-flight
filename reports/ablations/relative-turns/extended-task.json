@@ -1,0 +1,118 @@
+{
+  "request": {
+    "tile": "2680-1248",
+    "start": [
+      307.5,
+      557.5,
+      65.0
+    ],
+    "yaw_deg": 0.0,
+    "scan_m": 245.0,
+    "prompt": "\u770b\u5230\u5efa\u7b51\u540e\u53f3\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c160\u7c73",
+    "speed": 8.0,
+    "boxes": [],
+    "seed": 7,
+    "perturb": false
+  },
+  "order": {
+    "cue": "building",
+    "legs": [
+      {
+        "turn": "right",
+        "metres": 150.0
+      },
+      {
+        "turn": "left",
+        "metres": 160.0
+      }
+    ],
+    "prefer": null
+  },
+  "status": "arrived",
+  "recognized": true,
+  "reference_distance_m": 0.0,
+  "box_frames": 0,
+  "cells_reweighted": 0,
+  "legs": [
+    {
+      "time": 5.0,
+      "turn": "right",
+      "origin": [
+        332.84588651918796,
+        557.5000000008274,
+        65.0
+      ],
+      "incoming_rad": 3.337481650474123e-11,
+      "command_rad": -1.5707963267948966,
+      "metres": 150.0,
+      "goal": [
+        368.84588651918796,
+        407.5000000008274,
+        65.0
+      ],
+      "velocity": [
+        7.895413123832183,
+        2.685398184261533e-10,
+        0.0
+      ],
+      "landmark": {
+        "point": [
+          352.5,
+          562.5,
+          27.80739517211914
+        ],
+        "score": 0.9846001267433167,
+        "base": 0.9846001267433167,
+        "support": 0.9644761681556702,
+        "box": 0.0,
+        "peak_box": 0.0,
+        "source": "BEV",
+        "cue": "building"
+      },
+      "end": [
+        368.6891848805383,
+        418.6071229080511,
+        65.0
+      ],
+      "along_m": 138.8928770927763,
+      "cross_m": 35.843298361350314,
+      "error_deg": 14.470284524119156,
+      "aligned_s": 14.9,
+      "valid": true
+    },
+    {
+      "time": 25.0,
+      "turn": "left",
+      "origin": [
+        368.6891848805383,
+        418.6071229080511,
+        65.0
+      ],
+      "incoming_rad": -1.5567107256599624,
+      "command_rad": 0.0,
+      "metres": 160.0,
+      "goal": [
+        528.6891848805383,
+        397.7174110202455,
+        65.0
+      ],
+      "velocity": [
+        0.08239862817578492,
+        -5.857009600936171,
+        0.0
+      ],
+      "landmark": null,
+      "end": [
+        528.6656744971076,
+        397.7172590979743,
+        65.0
+      ],
+      "along_m": 159.97648961656932,
+      "cross_m": 20.889863810076804,
+      "error_deg": 7.439636090280237,
+      "aligned_s": 20.3,
+      "valid": true
+    }
+  ],
+  "followed": true
+}

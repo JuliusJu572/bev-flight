@@ -1,0 +1,4701 @@
+{
+  "design": {
+    "profile": "large",
+    "task_sha256": "60a49d334d47e4df1835dcfe6bc384a21fdf021a3ce03a05dce72f47dcaead9d",
+    "cap_mps": 9.0,
+    "target": 8.0
+  },
+  "probes": {
+    "fixed-4-glare": {
+      "case": "fixed-4-glare",
+      "group": "fixed",
+      "tile": "2680-1248",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 66.9,
+      "distance_in_band_m": 453.420138,
+      "share_in_band": 0.740138,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 87.3,
+      "goal_error_m": 0.023056,
+      "distance_m": 612.615799,
+      "min_gap_m": 0.5,
+      "min_z_m": 29.0,
+      "peak_z_m": 29.0,
+      "final_speed_mps": 0.018499,
+      "peak_accel_mps2": 2.39957,
+      "peak_jerk_mps3": 2.686153,
+      "replans": 10,
+      "proposals": 12,
+      "retained_joins": 6,
+      "frontier_renewals": 6,
+      "risk_updates": 4,
+      "yaw_travel_deg": 260.972572,
+      "yaw_rate_p95_dps": 15.785238,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 3,
+      "course_travel_deg": 244.370527,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 2.397959,
+      "tilt_peak_deg": 13.749435,
+      "switch_speed_step_mps": 0.156652,
+      "switch_velocity_step_mps": 0.187194,
+      "switch_yaw_step_deg": 0.975309,
+      "switch_course_step_deg": 1.350225,
+      "switch_course_samples": 20,
+      "switch_accel_step_mps2": 0.112307,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.170268,
+      "horizontal_peak_mps": 9.475037,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 8.0,
+      "comfort_rms": 0.52073,
+      "comfort_p95": 1.231079,
+      "cruise_std_mps": 1.716882,
+      "cruise_share": 0.775819,
+      "speed_reversals": 5,
+      "expanded": 687,
+      "observations": 88,
+      "map_bytes": 387287,
+      "detail": "",
+      "device": "mps",
+      "speed_cap_mps": 12.0,
+      "sampled_driver_mib": 2103,
+      "heads": "large",
+      "cameras": 5,
+      "range_heads": 1,
+      "context": 1,
+      "mesh": 1,
+      "temporal_residual": 0,
+      "horizon_penalty": 140.0
+    },
+    "bend-1-level": {
+      "case": "bend-1-level",
+      "group": "corridor",
+      "tile": "2679-1250",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": 1.0,
+      "within_20m_road": null,
+      "within_10m_corridor": 0.975898,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 91.2,
+      "goal_error_m": 0.024456,
+      "distance_m": 695.197015,
+      "min_gap_m": 10.4,
+      "min_z_m": 40.0,
+      "peak_z_m": 40.0,
+      "final_speed_mps": 0.021904,
+      "peak_accel_mps2": 2.484763,
+      "peak_jerk_mps3": 2.930994,
+      "replans": 5,
+      "proposals": 6,
+      "retained_joins": 5,
+      "frontier_renewals": 5,
+      "risk_updates": 0,
+      "yaw_travel_deg": 238.525594,
+      "yaw_rate_p95_dps": 8.709657,
+      "yaw_rate_peak_dps": 14.4,
+      "yaw_reversals_10deg": 5,
+      "course_travel_deg": 290.181696,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 2.453206,
+      "tilt_peak_deg": 14.218113,
+      "switch_speed_step_mps": 0.013124,
+      "switch_velocity_step_mps": 0.081587,
+      "switch_yaw_step_deg": 0.690189,
+      "switch_course_step_deg": 0.58486,
+      "switch_course_samples": 10,
+      "switch_accel_step_mps2": 0.108399,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.083268,
+      "horizontal_peak_mps": 9.547756,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 8.0,
+      "comfort_rms": 0.409245,
+      "comfort_p95": 0.901991,
+      "cruise_std_mps": 0.391325,
+      "cruise_share": 0.938776,
+      "speed_reversals": 3,
+      "expanded": 336,
+      "observations": 92,
+      "map_bytes": 740888,
+      "detail": "",
+      "device": "mps",
+      "speed_cap_mps": 12.0,
+      "variant": "rules",
+      "chord_share": 0.524,
+      "profile": "large"
+    },
+    "search-1-level": {
+      "case": "search-1-level",
+      "group": "search",
+      "tile": "2681-1245",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": 0.432052,
+      "seam_max_jump": 0.0,
+      "time_s": 51.9,
+      "goal_error_m": 0.015809,
+      "distance_m": 345.39127,
+      "min_gap_m": 71.9,
+      "min_z_m": 125.0,
+      "peak_z_m": 125.0,
+      "final_speed_mps": 0.00297,
+      "peak_accel_mps2": 2.424931,
+      "peak_jerk_mps3": 3.5,
+      "replans": 4,
+      "proposals": 5,
+      "retained_joins": 2,
+      "frontier_renewals": 2,
+      "risk_updates": 0,
+      "yaw_travel_deg": 86.4,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 0,
+      "course_travel_deg": 0.03352,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.007969,
+      "tilt_peak_deg": 13.889159,
+      "switch_speed_step_mps": 0.017316,
+      "switch_velocity_step_mps": 0.017491,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 6,
+      "switch_accel_step_mps2": 0.346241,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.08658,
+      "horizontal_peak_mps": 8.062103,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 8.0,
+      "comfort_rms": 0.624445,
+      "comfort_p95": 1.495869,
+      "cruise_std_mps": 1.974319,
+      "cruise_share": 0.875,
+      "speed_reversals": 2,
+      "expanded": 110,
+      "observations": 52,
+      "map_bytes": 694117,
+      "detail": "",
+      "device": "mps",
+      "speed_cap_mps": 12.0,
+      "sampled_driver_mib": 2134,
+      "heads": "large",
+      "cameras": 5,
+      "range_heads": 1,
+      "context": 1,
+      "mesh": 1,
+      "temporal_residual": 0,
+      "horizon_penalty": 140.0
+    },
+    "patrol-2-level": {
+      "case": "patrol-2-level",
+      "group": "patrol",
+      "tile": "2683-1247",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 104.6,
+      "goal_error_m": 0.022841,
+      "distance_m": 690.823909,
+      "min_gap_m": 9.500316,
+      "min_z_m": 50.0,
+      "peak_z_m": 55.034199,
+      "final_speed_mps": 0.011698,
+      "peak_accel_mps2": 2.392124,
+      "peak_jerk_mps3": 2.822139,
+      "replans": 5,
+      "proposals": 6,
+      "retained_joins": 3,
+      "frontier_renewals": 3,
+      "risk_updates": 0,
+      "yaw_travel_deg": 329.782739,
+      "yaw_rate_p95_dps": 9.521795,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 3,
+      "course_travel_deg": 318.731126,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 2.356046,
+      "tilt_peak_deg": 13.706542,
+      "switch_speed_step_mps": 0.007248,
+      "switch_velocity_step_mps": 0.102273,
+      "switch_yaw_step_deg": 0.926515,
+      "switch_course_step_deg": 0.733929,
+      "switch_course_samples": 6,
+      "switch_accel_step_mps2": 0.05537,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.097418,
+      "horizontal_peak_mps": 9.566686,
+      "climb_peak_mps": 1.338506,
+      "descent_peak_mps": 1.481596,
+      "cruise_target_mps": 8.0,
+      "comfort_rms": 0.61817,
+      "comfort_p95": 1.326295,
+      "cruise_std_mps": 2.358296,
+      "cruise_share": 0.694933,
+      "speed_reversals": 5,
+      "expanded": 419,
+      "observations": 105,
+      "map_bytes": 796404,
+      "detail": "",
+      "device": "mps",
+      "speed_cap_mps": 12.0,
+      "sampled_driver_mib": 2150,
+      "heads": "large",
+      "cameras": 5,
+      "range_heads": 1,
+      "context": 1,
+      "mesh": 1,
+      "temporal_residual": 0,
+      "horizon_penalty": 140.0
+    }
+  },
+  "report": {
+    "cap_mps": 9.0,
+    "paired": 96,
+    "controls": 15,
+    "no_follow": 12,
+    "standard_flagged": [
+      "fixed-4-glare",
+      "closures-1-rest",
+      "closures-1-glare",
+      "patrol-2-level",
+      "patrol-2-glare",
+      "bend-1-level",
+      "bend-3-rest",
+      "bend-3-glare",
+      "bend-4-level",
+      "bend-4-rest"
+    ],
+    "governed_flagged": [],
+    "changed_distances": [
+      "fixed-4-rest",
+      "fixed-4-glare",
+      "closures-1-rest",
+      "closures-1-glare",
+      "patrol-2-level",
+      "patrol-2-glare",
+      "bend-1-level",
+      "bend-3-rest",
+      "bend-3-glare",
+      "bend-4-level",
+      "bend-4-rest"
+    ],
+    "exceeded_airframe": [],
+    "stats": {
+      "horizontal_peak_mps": {
+        "before_mean": 8.405112447916666,
+        "after_mean": 8.34901121875,
+        "before_max": 9.566686,
+        "after_max": 8.970126,
+        "reduced": 11,
+        "equal": 85,
+        "increased": 0,
+        "median_delta": 0.0
+      },
+      "time_s": {
+        "before_mean": 93.53125,
+        "after_mean": 93.51875,
+        "before_max": 152.4,
+        "after_max": 152.4,
+        "reduced": 2,
+        "equal": 87,
+        "increased": 7,
+        "median_delta": 0.0
+      },
+      "distance_m": {
+        "before_mean": 663.5485091770832,
+        "after_mean": 663.2327517499999,
+        "before_max": 1056.386047,
+        "after_max": 1056.386047,
+        "reduced": 7,
+        "equal": 85,
+        "increased": 4,
+        "median_delta": 0.0
+      },
+      "replans": {
+        "before_mean": 4.770833333333333,
+        "after_mean": 4.770833333333333,
+        "before_max": 10.0,
+        "after_max": 9.0,
+        "reduced": 1,
+        "equal": 94,
+        "increased": 1,
+        "median_delta": 0.0
+      },
+      "speed_reversals": {
+        "before_mean": 3.5833333333333335,
+        "after_mean": 3.6875,
+        "before_max": 9.0,
+        "after_max": 9.0,
+        "reduced": 0,
+        "equal": 91,
+        "increased": 5,
+        "median_delta": 0.0
+      },
+      "comfort_rms": {
+        "before_mean": 0.48333729166666667,
+        "after_mean": 0.4830550104166666,
+        "before_max": 0.663585,
+        "after_max": 0.663585,
+        "reduced": 9,
+        "equal": 85,
+        "increased": 2,
+        "median_delta": 0.0
+      },
+      "peak_jerk_mps3": {
+        "before_mean": 2.7561852291666664,
+        "after_mean": 2.7666737395833336,
+        "before_max": 3.5,
+        "after_max": 3.5,
+        "reduced": 4,
+        "equal": 88,
+        "increased": 4,
+        "median_delta": 0.0
+      },
+      "yaw_reversals_10deg": {
+        "before_mean": 2.6875,
+        "after_mean": 2.65625,
+        "before_max": 9.0,
+        "after_max": 8.0,
+        "reduced": 2,
+        "equal": 94,
+        "increased": 0,
+        "median_delta": 0.0
+      },
+      "cruise_std_mps": {
+        "before_mean": 1.1039864166666666,
+        "after_mean": 1.09594971875,
+        "before_max": 2.425105,
+        "after_max": 2.41093,
+        "reduced": 11,
+        "equal": 85,
+        "increased": 0,
+        "median_delta": 0.0
+      },
+      "cruise_share": {
+        "before_mean": 0.8461804791666667,
+        "after_mean": 0.8502768854166666,
+        "before_max": 0.984375,
+        "after_max": 0.984375,
+        "reduced": 1,
+        "equal": 85,
+        "increased": 10,
+        "median_delta": 0.0
+      }
+    },
+    "governed": {
+      "accepted": true,
+      "missions": 96,
+      "successes": 96,
+      "failed": [],
+      "contacts": [],
+      "soft_band": {
+        "metres": 5,
+        "entries": 40,
+        "completed_inside": 40,
+        "fraction_of_distance": 0.06364016219715182
+      },
+      "unsafe": [],
+      "groups": {
+        "bend": {
+          "passed": 12,
+          "total": 12
+        },
+        "closures": {
+          "passed": 12,
+          "total": 12
+        },
+        "corridor": {
+          "passed": 12,
+          "total": 12
+        },
+        "fixed": {
+          "passed": 12,
+          "total": 12
+        },
+        "patrol": {
+          "passed": 12,
+          "total": 12
+        },
+        "relief": {
+          "passed": 12,
+          "total": 12
+        },
+        "roofs": {
+          "passed": 12,
+          "total": 12
+        },
+        "search": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "launches": {
+        "glare": {
+          "passed": 32,
+          "total": 32
+        },
+        "level": {
+          "passed": 32,
+          "total": 32
+        },
+        "rest": {
+          "passed": 32,
+          "total": 32
+        }
+      },
+      "controls": {
+        "passed": 15,
+        "total": 15
+      },
+      "original_including_disconnected": {
+        "arrivals": 81,
+        "total": 84,
+        "rate": 0.9642857142857143
+      },
+      "paired_corridor": {
+        "rules": {
+          "total": 12,
+          "passed": 12,
+          "failed": [],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 1.0,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 0.0
+        },
+        "plain": {
+          "total": 12,
+          "passed": 10,
+          "failed": [
+            "bend-1-level",
+            "bend-1-glare"
+          ],
+          "unsafe": [],
+          "arrivals": 12,
+          "mean_share": 0.9041804166666667,
+          "mean_chord": 0.5619999999999999,
+          "total_band_s": 12.2
+        },
+        "accepted": true
+      },
+      "measured": {
+        "time_s": {
+          "min": 44.8,
+          "median": 94.25,
+          "max": 152.4,
+          "mean": 93.51875
+        },
+        "distance_m": {
+          "min": 320.463462,
+          "median": 681.69094,
+          "max": 1056.386047,
+          "mean": 663.2327517499999
+        },
+        "time_in_band_s": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 66.6,
+          "mean": 6.442708333333333
+        },
+        "distance_in_band_m": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 457.005775,
+          "mean": 42.20823989583334
+        },
+        "share_in_band": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.788221,
+          "mean": 0.07008461458333333
+        },
+        "seam_max_jump": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "horizontal_peak_mps": {
+          "min": 8.004225,
+          "median": 8.2163675,
+          "max": 8.970126,
+          "mean": 8.34901121875
+        },
+        "climb_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 3.479667,
+          "mean": 0.4585841770833334
+        },
+        "descent_peak_mps": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 2.499936,
+          "mean": 0.6161214895833333
+        },
+        "peak_jerk_mps3": {
+          "min": 1.166159,
+          "median": 2.7620945,
+          "max": 3.5,
+          "mean": 2.7666737395833336
+        },
+        "peak_accel_mps2": {
+          "min": 1.596308,
+          "median": 2.2711315,
+          "max": 2.5,
+          "mean": 2.1476477291666667
+        },
+        "cruise_target_mps": {
+          "min": 8.0,
+          "median": 8.0,
+          "max": 8.0,
+          "mean": 8.0
+        },
+        "cruise_std_mps": {
+          "min": 0.239872,
+          "median": 0.826818,
+          "max": 2.41093,
+          "mean": 1.09594971875
+        },
+        "cruise_share": {
+          "min": 0.559524,
+          "median": 0.8696189999999999,
+          "max": 0.984375,
+          "mean": 0.8502768854166666
+        },
+        "comfort_rms": {
+          "min": 0.295346,
+          "median": 0.48429449999999996,
+          "max": 0.663585,
+          "mean": 0.4830550104166666
+        },
+        "comfort_p95": {
+          "min": 0.802445,
+          "median": 1.1328770000000001,
+          "max": 1.519243,
+          "mean": 1.1256925312500001
+        },
+        "speed_reversals": {
+          "min": 0.0,
+          "median": 3.0,
+          "max": 9.0,
+          "mean": 3.6875
+        },
+        "replans": {
+          "min": 1.0,
+          "median": 5.0,
+          "max": 9.0,
+          "mean": 4.770833333333333
+        },
+        "observations": {
+          "min": 45.0,
+          "median": 94.5,
+          "max": 153.0,
+          "mean": 93.97916666666667
+        },
+        "map_bytes": {
+          "min": 373346.0,
+          "median": 727515.5,
+          "max": 1285949.0,
+          "mean": 772748.84375
+        }
+      },
+      "device": [
+        "mps"
+      ],
+      "max_sampled_main_mib": 2166
+    },
+    "delta_cases": {
+      "fixed-1-level": {
+        "horizontal_peak_mps": [
+          8.036018,
+          8.036018
+        ],
+        "time_s": [
+          78.6,
+          78.6
+        ],
+        "distance_m": [
+          542.768098,
+          542.768098
+        ],
+        "replans": [
+          7.0,
+          7.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.500192,
+          0.500192
+        ],
+        "peak_jerk_mps3": [
+          2.964034,
+          2.964034
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          1.214272,
+          1.214272
+        ],
+        "cruise_share": [
+          0.752475,
+          0.752475
+        ]
+      },
+      "fixed-1-rest": {
+        "horizontal_peak_mps": [
+          8.208839,
+          8.208839
+        ],
+        "time_s": [
+          75.6,
+          75.6
+        ],
+        "distance_m": [
+          516.369446,
+          516.369446
+        ],
+        "replans": [
+          8.0,
+          8.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.545441,
+          0.545441
+        ],
+        "peak_jerk_mps3": [
+          3.104273,
+          3.104273
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          1.256865,
+          1.256865
+        ],
+        "cruise_share": [
+          0.83161,
+          0.83161
+        ]
+      },
+      "fixed-1-glare": {
+        "horizontal_peak_mps": [
+          8.791917,
+          8.791917
+        ],
+        "time_s": [
+          78.0,
+          78.0
+        ],
+        "distance_m": [
+          553.218348,
+          553.218348
+        ],
+        "replans": [
+          7.0,
+          7.0
+        ],
+        "speed_reversals": [
+          7.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.532756,
+          0.532756
+        ],
+        "peak_jerk_mps3": [
+          2.90132,
+          2.90132
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          1.108435,
+          1.108435
+        ],
+        "cruise_share": [
+          0.774608,
+          0.774608
+        ]
+      },
+      "fixed-2-level": {
+        "horizontal_peak_mps": [
+          8.71052,
+          8.71052
+        ],
+        "time_s": [
+          73.0,
+          73.0
+        ],
+        "distance_m": [
+          518.160069,
+          518.160069
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.488443,
+          0.488443
+        ],
+        "peak_jerk_mps3": [
+          3.5,
+          3.5
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.943107,
+          0.943107
+        ],
+        "cruise_share": [
+          0.798771,
+          0.798771
+        ]
+      },
+      "fixed-2-rest": {
+        "horizontal_peak_mps": [
+          8.658042,
+          8.658042
+        ],
+        "time_s": [
+          102.3,
+          102.3
+        ],
+        "distance_m": [
+          716.844268,
+          716.844268
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.550487,
+          0.550487
+        ],
+        "peak_jerk_mps3": [
+          2.698221,
+          2.698221
+        ],
+        "yaw_reversals_10deg": [
+          6.0,
+          6.0
+        ],
+        "cruise_std_mps": [
+          1.295323,
+          1.295323
+        ],
+        "cruise_share": [
+          0.794492,
+          0.794492
+        ]
+      },
+      "fixed-2-glare": {
+        "horizontal_peak_mps": [
+          8.198406,
+          8.198406
+        ],
+        "time_s": [
+          97.4,
+          97.4
+        ],
+        "distance_m": [
+          659.645031,
+          659.645031
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          6.0,
+          6.0
+        ],
+        "comfort_rms": [
+          0.633256,
+          0.633256
+        ],
+        "peak_jerk_mps3": [
+          3.222409,
+          3.222409
+        ],
+        "yaw_reversals_10deg": [
+          8.0,
+          8.0
+        ],
+        "cruise_std_mps": [
+          1.630942,
+          1.630942
+        ],
+        "cruise_share": [
+          0.724022,
+          0.724022
+        ]
+      },
+      "fixed-3-level": {
+        "horizontal_peak_mps": [
+          8.078733,
+          8.078733
+        ],
+        "time_s": [
+          50.4,
+          50.4
+        ],
+        "distance_m": [
+          361.913808,
+          361.913808
+        ],
+        "replans": [
+          2.0,
+          2.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.417978,
+          0.417978
+        ],
+        "peak_jerk_mps3": [
+          2.377091,
+          2.377091
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.319646,
+          0.319646
+        ],
+        "cruise_share": [
+          0.96,
+          0.96
+        ]
+      },
+      "fixed-3-rest": {
+        "horizontal_peak_mps": [
+          8.022057,
+          8.022057
+        ],
+        "time_s": [
+          52.8,
+          52.8
+        ],
+        "distance_m": [
+          361.244176,
+          361.244176
+        ],
+        "replans": [
+          1.0,
+          1.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.493073,
+          0.493073
+        ],
+        "peak_jerk_mps3": [
+          1.166159,
+          1.166159
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.774791,
+          0.774791
+        ],
+        "cruise_share": [
+          0.902004,
+          0.902004
+        ]
+      },
+      "fixed-3-glare": {
+        "horizontal_peak_mps": [
+          8.019177,
+          8.019177
+        ],
+        "time_s": [
+          49.9,
+          49.9
+        ],
+        "distance_m": [
+          361.421433,
+          361.421433
+        ],
+        "replans": [
+          1.0,
+          1.0
+        ],
+        "speed_reversals": [
+          0.0,
+          0.0
+        ],
+        "comfort_rms": [
+          0.396759,
+          0.396759
+        ],
+        "peak_jerk_mps3": [
+          2.441205,
+          2.441205
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.360998,
+          0.360998
+        ],
+        "cruise_share": [
+          0.964286,
+          0.964286
+        ]
+      },
+      "fixed-4-level": {
+        "horizontal_peak_mps": [
+          8.13742,
+          8.13742
+        ],
+        "time_s": [
+          78.0,
+          78.0
+        ],
+        "distance_m": [
+          577.905186,
+          577.905186
+        ],
+        "replans": [
+          8.0,
+          8.0
+        ],
+        "speed_reversals": [
+          2.0,
+          2.0
+        ],
+        "comfort_rms": [
+          0.400809,
+          0.400809
+        ],
+        "peak_jerk_mps3": [
+          2.82087,
+          2.82087
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.372677,
+          0.372677
+        ],
+        "cruise_share": [
+          0.940086,
+          0.940086
+        ]
+      },
+      "fixed-4-rest": {
+        "horizontal_peak_mps": [
+          8.991988,
+          8.970126
+        ],
+        "time_s": [
+          82.2,
+          82.2
+        ],
+        "distance_m": [
+          542.618312,
+          542.618316
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          7.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.633754,
+          0.633747
+        ],
+        "peak_jerk_mps3": [
+          2.850607,
+          2.850607
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          1.975291,
+          1.975213
+        ],
+        "cruise_share": [
+          0.745626,
+          0.74428
+        ]
+      },
+      "fixed-4-glare": {
+        "horizontal_peak_mps": [
+          9.475037,
+          8.812671
+        ],
+        "time_s": [
+          87.3,
+          87.4
+        ],
+        "distance_m": [
+          612.615799,
+          616.172478
+        ],
+        "replans": [
+          10.0,
+          9.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.52073,
+          0.554649
+        ],
+        "peak_jerk_mps3": [
+          2.686153,
+          3.413229
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.716882,
+          1.682236
+        ],
+        "cruise_share": [
+          0.775819,
+          0.847799
+        ]
+      },
+      "corridor-1-level": {
+        "horizontal_peak_mps": [
+          8.098631,
+          8.098631
+        ],
+        "time_s": [
+          94.8,
+          94.8
+        ],
+        "distance_m": [
+          717.250928,
+          717.250928
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.313962,
+          0.313962
+        ],
+        "peak_jerk_mps3": [
+          2.768395,
+          2.768395
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.252599,
+          0.252599
+        ],
+        "cruise_share": [
+          0.980437,
+          0.980437
+        ]
+      },
+      "corridor-1-rest": {
+        "horizontal_peak_mps": [
+          8.116778,
+          8.116778
+        ],
+        "time_s": [
+          97.6,
+          97.6
+        ],
+        "distance_m": [
+          719.528456,
+          719.528456
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.371796,
+          0.371796
+        ],
+        "peak_jerk_mps3": [
+          1.736336,
+          1.736336
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.564975,
+          0.564975
+        ],
+        "cruise_share": [
+          0.949833,
+          0.949833
+        ]
+      },
+      "corridor-1-glare": {
+        "horizontal_peak_mps": [
+          8.072824,
+          8.072824
+        ],
+        "time_s": [
+          94.9,
+          94.9
+        ],
+        "distance_m": [
+          722.03052,
+          722.03052
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          0.0,
+          0.0
+        ],
+        "comfort_rms": [
+          0.30726,
+          0.30726
+        ],
+        "peak_jerk_mps3": [
+          2.501919,
+          2.501919
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.240638,
+          0.240638
+        ],
+        "cruise_share": [
+          0.983908,
+          0.983908
+        ]
+      },
+      "corridor-2-level": {
+        "horizontal_peak_mps": [
+          8.263185,
+          8.263185
+        ],
+        "time_s": [
+          83.5,
+          83.5
+        ],
+        "distance_m": [
+          627.731789,
+          627.731789
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.353271,
+          0.353271
+        ],
+        "peak_jerk_mps3": [
+          2.473382,
+          2.473382
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.291114,
+          0.291114
+        ],
+        "cruise_share": [
+          0.97619,
+          0.97619
+        ]
+      },
+      "corridor-2-rest": {
+        "horizontal_peak_mps": [
+          8.5715,
+          8.5715
+        ],
+        "time_s": [
+          87.0,
+          87.0
+        ],
+        "distance_m": [
+          637.79729,
+          637.79729
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.430023,
+          0.430023
+        ],
+        "peak_jerk_mps3": [
+          2.647986,
+          2.647986
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.618494,
+          0.618494
+        ],
+        "cruise_share": [
+          0.94311,
+          0.94311
+        ]
+      },
+      "corridor-2-glare": {
+        "horizontal_peak_mps": [
+          8.220011,
+          8.220011
+        ],
+        "time_s": [
+          82.9,
+          82.9
+        ],
+        "distance_m": [
+          627.017507,
+          627.017507
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          0.0,
+          0.0
+        ],
+        "comfort_rms": [
+          0.341264,
+          0.341264
+        ],
+        "peak_jerk_mps3": [
+          2.56658,
+          2.56658
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.255607,
+          0.255607
+        ],
+        "cruise_share": [
+          0.978667,
+          0.978667
+        ]
+      },
+      "corridor-3-level": {
+        "horizontal_peak_mps": [
+          8.07047,
+          8.07047
+        ],
+        "time_s": [
+          80.1,
+          80.1
+        ],
+        "distance_m": [
+          598.464497,
+          598.464497
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.343355,
+          0.343355
+        ],
+        "peak_jerk_mps3": [
+          2.39644,
+          2.39644
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.294738,
+          0.294738
+        ],
+        "cruise_share": [
+          0.970914,
+          0.970914
+        ]
+      },
+      "corridor-3-rest": {
+        "horizontal_peak_mps": [
+          8.113677,
+          8.113677
+        ],
+        "time_s": [
+          82.2,
+          82.2
+        ],
+        "distance_m": [
+          596.871124,
+          596.871124
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.404136,
+          0.404136
+        ],
+        "peak_jerk_mps3": [
+          1.902628,
+          1.902628
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.613832,
+          0.613832
+        ],
+        "cruise_share": [
+          0.940781,
+          0.940781
+        ]
+      },
+      "corridor-3-glare": {
+        "horizontal_peak_mps": [
+          8.114711,
+          8.114711
+        ],
+        "time_s": [
+          79.3,
+          79.3
+        ],
+        "distance_m": [
+          596.997223,
+          596.997223
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          0.0,
+          0.0
+        ],
+        "comfort_rms": [
+          0.326028,
+          0.326028
+        ],
+        "peak_jerk_mps3": [
+          2.441413,
+          2.441413
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.277673,
+          0.277673
+        ],
+        "cruise_share": [
+          0.980392,
+          0.980392
+        ]
+      },
+      "corridor-4-level": {
+        "horizontal_peak_mps": [
+          8.247818,
+          8.247818
+        ],
+        "time_s": [
+          98.0,
+          98.0
+        ],
+        "distance_m": [
+          743.201504,
+          743.201504
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.309074,
+          0.309074
+        ],
+        "peak_jerk_mps3": [
+          2.375164,
+          2.375164
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.249259,
+          0.249259
+        ],
+        "cruise_share": [
+          0.981132,
+          0.981132
+        ]
+      },
+      "corridor-4-rest": {
+        "horizontal_peak_mps": [
+          8.150892,
+          8.150892
+        ],
+        "time_s": [
+          100.5,
+          100.5
+        ],
+        "distance_m": [
+          743.078413,
+          743.078413
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.370645,
+          0.370645
+        ],
+        "peak_jerk_mps3": [
+          1.956528,
+          1.956528
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.557465,
+          0.557465
+        ],
+        "cruise_share": [
+          0.951404,
+          0.951404
+        ]
+      },
+      "corridor-4-glare": {
+        "horizontal_peak_mps": [
+          8.131111,
+          8.131111
+        ],
+        "time_s": [
+          97.5,
+          97.5
+        ],
+        "distance_m": [
+          743.209257,
+          743.209257
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          0.0,
+          0.0
+        ],
+        "comfort_rms": [
+          0.295346,
+          0.295346
+        ],
+        "peak_jerk_mps3": [
+          2.502459,
+          2.502459
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.239872,
+          0.239872
+        ],
+        "cruise_share": [
+          0.984375,
+          0.984375
+        ]
+      },
+      "roofs-1-level": {
+        "horizontal_peak_mps": [
+          8.428502,
+          8.428502
+        ],
+        "time_s": [
+          84.5,
+          84.5
+        ],
+        "distance_m": [
+          565.760156,
+          565.760156
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.540452,
+          0.540452
+        ],
+        "peak_jerk_mps3": [
+          3.187878,
+          3.187878
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          1.354003,
+          1.354003
+        ],
+        "cruise_share": [
+          0.668407,
+          0.668407
+        ]
+      },
+      "roofs-1-rest": {
+        "horizontal_peak_mps": [
+          8.494994,
+          8.494994
+        ],
+        "time_s": [
+          84.2,
+          84.2
+        ],
+        "distance_m": [
+          563.284683,
+          563.284683
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.568994,
+          0.568994
+        ],
+        "peak_jerk_mps3": [
+          3.094213,
+          3.094213
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          1.255888,
+          1.255888
+        ],
+        "cruise_share": [
+          0.689384,
+          0.689384
+        ]
+      },
+      "roofs-1-glare": {
+        "horizontal_peak_mps": [
+          8.459784,
+          8.459784
+        ],
+        "time_s": [
+          79.8,
+          79.8
+        ],
+        "distance_m": [
+          563.324704,
+          563.324704
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.531239,
+          0.531239
+        ],
+        "peak_jerk_mps3": [
+          3.111455,
+          3.111455
+        ],
+        "yaw_reversals_10deg": [
+          6.0,
+          6.0
+        ],
+        "cruise_std_mps": [
+          1.081865,
+          1.081865
+        ],
+        "cruise_share": [
+          0.781641,
+          0.781641
+        ]
+      },
+      "roofs-2-level": {
+        "horizontal_peak_mps": [
+          8.682795,
+          8.682795
+        ],
+        "time_s": [
+          81.7,
+          81.7
+        ],
+        "distance_m": [
+          613.910742,
+          613.910742
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.383343,
+          0.383343
+        ],
+        "peak_jerk_mps3": [
+          2.818338,
+          2.818338
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          0.345921,
+          0.345921
+        ],
+        "cruise_share": [
+          0.96748,
+          0.96748
+        ]
+      },
+      "roofs-2-rest": {
+        "horizontal_peak_mps": [
+          8.633736,
+          8.633736
+        ],
+        "time_s": [
+          84.2,
+          84.2
+        ],
+        "distance_m": [
+          615.647181,
+          615.647181
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.440165,
+          0.440165
+        ],
+        "peak_jerk_mps3": [
+          2.645145,
+          2.645145
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.623788,
+          0.623788
+        ],
+        "cruise_share": [
+          0.942333,
+          0.942333
+        ]
+      },
+      "roofs-2-glare": {
+        "horizontal_peak_mps": [
+          8.319341,
+          8.319341
+        ],
+        "time_s": [
+          80.6,
+          80.6
+        ],
+        "distance_m": [
+          609.05232,
+          609.05232
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.353218,
+          0.353218
+        ],
+        "peak_jerk_mps3": [
+          2.608218,
+          2.608218
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.270952,
+          0.270952
+        ],
+        "cruise_share": [
+          0.980743,
+          0.980743
+        ]
+      },
+      "roofs-3-level": {
+        "horizontal_peak_mps": [
+          8.199265,
+          8.199265
+        ],
+        "time_s": [
+          78.5,
+          78.5
+        ],
+        "distance_m": [
+          535.35468,
+          535.35468
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.476722,
+          0.476722
+        ],
+        "peak_jerk_mps3": [
+          3.358878,
+          3.358878
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          1.152527,
+          1.152527
+        ],
+        "cruise_share": [
+          0.672805,
+          0.672805
+        ]
+      },
+      "roofs-3-rest": {
+        "horizontal_peak_mps": [
+          8.386761,
+          8.386761
+        ],
+        "time_s": [
+          74.4,
+          74.4
+        ],
+        "distance_m": [
+          534.281763,
+          534.281763
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.486274,
+          0.486274
+        ],
+        "peak_jerk_mps3": [
+          2.6627,
+          2.6627
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.654244,
+          0.654244
+        ],
+        "cruise_share": [
+          0.932331,
+          0.932331
+        ]
+      },
+      "roofs-3-glare": {
+        "horizontal_peak_mps": [
+          8.071507,
+          8.071507
+        ],
+        "time_s": [
+          77.7,
+          77.7
+        ],
+        "distance_m": [
+          530.434862,
+          530.434862
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.471615,
+          0.471615
+        ],
+        "peak_jerk_mps3": [
+          2.531645,
+          2.531645
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.144483,
+          1.144483
+        ],
+        "cruise_share": [
+          0.690544,
+          0.690544
+        ]
+      },
+      "roofs-5-level": {
+        "horizontal_peak_mps": [
+          8.1049,
+          8.1049
+        ],
+        "time_s": [
+          139.0,
+          139.0
+        ],
+        "distance_m": [
+          976.61006,
+          976.61006
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          7.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.574245,
+          0.574245
+        ],
+        "peak_jerk_mps3": [
+          3.002054,
+          3.002054
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          1.638859,
+          1.638859
+        ],
+        "cruise_share": [
+          0.781083,
+          0.781083
+        ]
+      },
+      "roofs-5-rest": {
+        "horizontal_peak_mps": [
+          8.091951,
+          8.091951
+        ],
+        "time_s": [
+          152.4,
+          152.4
+        ],
+        "distance_m": [
+          983.424836,
+          983.424836
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          9.0,
+          9.0
+        ],
+        "comfort_rms": [
+          0.624435,
+          0.624435
+        ],
+        "peak_jerk_mps3": [
+          3.207542,
+          3.207542
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          1.849844,
+          1.849844
+        ],
+        "cruise_share": [
+          0.633218,
+          0.633218
+        ]
+      },
+      "roofs-5-glare": {
+        "horizontal_peak_mps": [
+          8.115376,
+          8.115376
+        ],
+        "time_s": [
+          87.6,
+          87.6
+        ],
+        "distance_m": [
+          630.300367,
+          630.300367
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.414669,
+          0.414669
+        ],
+        "peak_jerk_mps3": [
+          2.620802,
+          2.620802
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.833968,
+          0.833968
+        ],
+        "cruise_share": [
+          0.803011,
+          0.803011
+        ]
+      },
+      "closures-1-level": {
+        "horizontal_peak_mps": [
+          8.937387,
+          8.937387
+        ],
+        "time_s": [
+          83.8,
+          83.8
+        ],
+        "distance_m": [
+          618.92181,
+          618.92181
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.446281,
+          0.446281
+        ],
+        "peak_jerk_mps3": [
+          2.639413,
+          2.639413
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.674396,
+          0.674396
+        ],
+        "cruise_share": [
+          0.890646,
+          0.890646
+        ]
+      },
+      "closures-1-rest": {
+        "horizontal_peak_mps": [
+          9.16508,
+          8.724462
+        ],
+        "time_s": [
+          90.7,
+          87.5
+        ],
+        "distance_m": [
+          655.118238,
+          625.295818
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.495827,
+          0.504008
+        ],
+        "peak_jerk_mps3": [
+          2.419547,
+          2.759929
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.849108,
+          0.814447
+        ],
+        "cruise_share": [
+          0.830918,
+          0.883166
+        ]
+      },
+      "closures-1-glare": {
+        "horizontal_peak_mps": [
+          9.432217,
+          8.724558
+        ],
+        "time_s": [
+          84.3,
+          84.5
+        ],
+        "distance_m": [
+          620.605417,
+          625.150134
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.464899,
+          0.449264
+        ],
+        "peak_jerk_mps3": [
+          2.82299,
+          2.763153
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.105623,
+          0.651595
+        ],
+        "cruise_share": [
+          0.807592,
+          0.917755
+        ]
+      },
+      "closures-2-level": {
+        "horizontal_peak_mps": [
+          8.054132,
+          8.054132
+        ],
+        "time_s": [
+          65.0,
+          65.0
+        ],
+        "distance_m": [
+          465.016642,
+          465.016642
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          7.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.508334,
+          0.508334
+        ],
+        "peak_jerk_mps3": [
+          2.52622,
+          2.52622
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.567393,
+          0.567393
+        ],
+        "cruise_share": [
+          0.84063,
+          0.84063
+        ]
+      },
+      "closures-2-rest": {
+        "horizontal_peak_mps": [
+          8.06389,
+          8.06389
+        ],
+        "time_s": [
+          72.2,
+          72.2
+        ],
+        "distance_m": [
+          469.540232,
+          469.540232
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          7.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.580422,
+          0.580422
+        ],
+        "peak_jerk_mps3": [
+          1.781889,
+          1.781889
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.259254,
+          1.259254
+        ],
+        "cruise_share": [
+          0.611198,
+          0.611198
+        ]
+      },
+      "closures-2-glare": {
+        "horizontal_peak_mps": [
+          8.022271,
+          8.022271
+        ],
+        "time_s": [
+          83.5,
+          83.5
+        ],
+        "distance_m": [
+          532.358598,
+          532.358598
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          8.0,
+          8.0
+        ],
+        "comfort_rms": [
+          0.583739,
+          0.583739
+        ],
+        "peak_jerk_mps3": [
+          2.505417,
+          2.505417
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          1.583546,
+          1.583546
+        ],
+        "cruise_share": [
+          0.559524,
+          0.559524
+        ]
+      },
+      "closures-3-level": {
+        "horizontal_peak_mps": [
+          8.145106,
+          8.145106
+        ],
+        "time_s": [
+          110.1,
+          110.1
+        ],
+        "distance_m": [
+          775.225261,
+          775.225261
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          9.0,
+          9.0
+        ],
+        "comfort_rms": [
+          0.472043,
+          0.472043
+        ],
+        "peak_jerk_mps3": [
+          2.752897,
+          2.752897
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.317208,
+          1.317208
+        ],
+        "cruise_share": [
+          0.771037,
+          0.771037
+        ]
+      },
+      "closures-3-rest": {
+        "horizontal_peak_mps": [
+          8.119773,
+          8.119773
+        ],
+        "time_s": [
+          112.3,
+          112.3
+        ],
+        "distance_m": [
+          774.639051,
+          774.639051
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          9.0,
+          9.0
+        ],
+        "comfort_rms": [
+          0.513584,
+          0.513584
+        ],
+        "peak_jerk_mps3": [
+          2.542083,
+          2.542083
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.357202,
+          1.357202
+        ],
+        "cruise_share": [
+          0.755747,
+          0.755747
+        ]
+      },
+      "closures-3-glare": {
+        "horizontal_peak_mps": [
+          8.136788,
+          8.136788
+        ],
+        "time_s": [
+          111.9,
+          111.9
+        ],
+        "distance_m": [
+          781.810692,
+          781.810692
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          8.0,
+          8.0
+        ],
+        "comfort_rms": [
+          0.482315,
+          0.482315
+        ],
+        "peak_jerk_mps3": [
+          2.607632,
+          2.607632
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          1.459531,
+          1.459531
+        ],
+        "cruise_share": [
+          0.763462,
+          0.763462
+        ]
+      },
+      "closures-4-level": {
+        "horizontal_peak_mps": [
+          8.047552,
+          8.047552
+        ],
+        "time_s": [
+          97.1,
+          97.1
+        ],
+        "distance_m": [
+          725.564445,
+          725.564445
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.410103,
+          0.410103
+        ],
+        "peak_jerk_mps3": [
+          2.712337,
+          2.712337
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.395483,
+          0.395483
+        ],
+        "cruise_share": [
+          0.900224,
+          0.900224
+        ]
+      },
+      "closures-4-rest": {
+        "horizontal_peak_mps": [
+          8.871019,
+          8.871019
+        ],
+        "time_s": [
+          105.3,
+          105.3
+        ],
+        "distance_m": [
+          743.876539,
+          743.876539
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.499775,
+          0.499775
+        ],
+        "peak_jerk_mps3": [
+          2.761036,
+          2.761036
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          1.204514,
+          1.204514
+        ],
+        "cruise_share": [
+          0.785421,
+          0.785421
+        ]
+      },
+      "closures-4-glare": {
+        "horizontal_peak_mps": [
+          8.613719,
+          8.613719
+        ],
+        "time_s": [
+          98.5,
+          98.5
+        ],
+        "distance_m": [
+          735.116319,
+          735.116319
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          6.0,
+          6.0
+        ],
+        "comfort_rms": [
+          0.418385,
+          0.418385
+        ],
+        "peak_jerk_mps3": [
+          2.529013,
+          2.529013
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.52054,
+          0.52054
+        ],
+        "cruise_share": [
+          0.864238,
+          0.864238
+        ]
+      },
+      "relief-1-level": {
+        "horizontal_peak_mps": [
+          8.344443,
+          8.344443
+        ],
+        "time_s": [
+          108.5,
+          108.5
+        ],
+        "distance_m": [
+          749.11855,
+          749.11855
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.566222,
+          0.566222
+        ],
+        "peak_jerk_mps3": [
+          2.99308,
+          2.99308
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          2.015384,
+          2.015384
+        ],
+        "cruise_share": [
+          0.795229,
+          0.795229
+        ]
+      },
+      "relief-1-rest": {
+        "horizontal_peak_mps": [
+          8.149576,
+          8.149576
+        ],
+        "time_s": [
+          116.9,
+          116.9
+        ],
+        "distance_m": [
+          772.78186,
+          772.78186
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.592184,
+          0.592184
+        ],
+        "peak_jerk_mps3": [
+          2.996021,
+          2.996021
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          2.144543,
+          2.144543
+        ],
+        "cruise_share": [
+          0.737615,
+          0.737615
+        ]
+      },
+      "relief-1-glare": {
+        "horizontal_peak_mps": [
+          8.655299,
+          8.655299
+        ],
+        "time_s": [
+          111.7,
+          111.7
+        ],
+        "distance_m": [
+          764.987058,
+          764.987058
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.557686,
+          0.557686
+        ],
+        "peak_jerk_mps3": [
+          3.069117,
+          3.069117
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          2.156458,
+          2.156458
+        ],
+        "cruise_share": [
+          0.783237,
+          0.783237
+        ]
+      },
+      "relief-2-level": {
+        "horizontal_peak_mps": [
+          8.473729,
+          8.473729
+        ],
+        "time_s": [
+          107.1,
+          107.1
+        ],
+        "distance_m": [
+          813.927257,
+          813.927257
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.445546,
+          0.445546
+        ],
+        "peak_jerk_mps3": [
+          2.697656,
+          2.697656
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.447747,
+          0.447747
+        ],
+        "cruise_share": [
+          0.93246,
+          0.93246
+        ]
+      },
+      "relief-2-rest": {
+        "horizontal_peak_mps": [
+          8.4486,
+          8.4486
+        ],
+        "time_s": [
+          108.8,
+          108.8
+        ],
+        "distance_m": [
+          808.951854,
+          808.951854
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.460769,
+          0.460769
+        ],
+        "peak_jerk_mps3": [
+          2.247396,
+          2.247396
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.710328,
+          0.710328
+        ],
+        "cruise_share": [
+          0.91774,
+          0.91774
+        ]
+      },
+      "relief-2-glare": {
+        "horizontal_peak_mps": [
+          8.53106,
+          8.53106
+        ],
+        "time_s": [
+          105.5,
+          105.5
+        ],
+        "distance_m": [
+          814.352962,
+          814.352962
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          4.0,
+          4.0
+        ],
+        "comfort_rms": [
+          0.44073,
+          0.44073
+        ],
+        "peak_jerk_mps3": [
+          2.437766,
+          2.437766
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.29879,
+          0.29879
+        ],
+        "cruise_share": [
+          0.97541,
+          0.97541
+        ]
+      },
+      "relief-3-level": {
+        "horizontal_peak_mps": [
+          8.280719,
+          8.280719
+        ],
+        "time_s": [
+          93.9,
+          93.9
+        ],
+        "distance_m": [
+          709.993849,
+          709.993849
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.49067,
+          0.49067
+        ],
+        "peak_jerk_mps3": [
+          3.202859,
+          3.202859
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.35062,
+          0.35062
+        ],
+        "cruise_share": [
+          0.965116,
+          0.965116
+        ]
+      },
+      "relief-3-rest": {
+        "horizontal_peak_mps": [
+          8.212724,
+          8.212724
+        ],
+        "time_s": [
+          93.5,
+          93.5
+        ],
+        "distance_m": [
+          678.621057,
+          678.621057
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.508424,
+          0.508424
+        ],
+        "peak_jerk_mps3": [
+          2.231267,
+          2.231267
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          1.108286,
+          1.108286
+        ],
+        "cruise_share": [
+          0.875,
+          0.875
+        ]
+      },
+      "relief-3-glare": {
+        "horizontal_peak_mps": [
+          8.659088,
+          8.659088
+        ],
+        "time_s": [
+          93.5,
+          93.5
+        ],
+        "distance_m": [
+          716.471548,
+          716.471548
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.537527,
+          0.537527
+        ],
+        "peak_jerk_mps3": [
+          3.187614,
+          3.187614
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.330764,
+          0.330764
+        ],
+        "cruise_share": [
+          0.970794,
+          0.970794
+        ]
+      },
+      "relief-4-level": {
+        "horizontal_peak_mps": [
+          8.012644,
+          8.012644
+        ],
+        "time_s": [
+          100.5,
+          100.5
+        ],
+        "distance_m": [
+          668.600175,
+          668.600175
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.58281,
+          0.58281
+        ],
+        "peak_jerk_mps3": [
+          2.95188,
+          2.95188
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          2.319994,
+          2.319994
+        ],
+        "cruise_share": [
+          0.761339,
+          0.761339
+        ]
+      },
+      "relief-4-rest": {
+        "horizontal_peak_mps": [
+          8.026916,
+          8.026916
+        ],
+        "time_s": [
+          98.5,
+          98.5
+        ],
+        "distance_m": [
+          659.198357,
+          659.198357
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.576671,
+          0.576671
+        ],
+        "peak_jerk_mps3": [
+          2.987901,
+          2.987901
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          1.885825,
+          1.885825
+        ],
+        "cruise_share": [
+          0.750552,
+          0.750552
+        ]
+      },
+      "relief-4-glare": {
+        "horizontal_peak_mps": [
+          8.127817,
+          8.127817
+        ],
+        "time_s": [
+          96.8,
+          96.8
+        ],
+        "distance_m": [
+          659.410097,
+          659.410097
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          2.0,
+          2.0
+        ],
+        "comfort_rms": [
+          0.56596,
+          0.56596
+        ],
+        "peak_jerk_mps3": [
+          2.989669,
+          2.989669
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          2.095816,
+          2.095816
+        ],
+        "cruise_share": [
+          0.769404,
+          0.769404
+        ]
+      },
+      "patrol-1-level": {
+        "horizontal_peak_mps": [
+          8.450614,
+          8.450614
+        ],
+        "time_s": [
+          105.2,
+          105.2
+        ],
+        "distance_m": [
+          685.066283,
+          685.066283
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.593761,
+          0.593761
+        ],
+        "peak_jerk_mps3": [
+          2.675115,
+          2.675115
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          2.367115,
+          2.367115
+        ],
+        "cruise_share": [
+          0.734841,
+          0.734841
+        ]
+      },
+      "patrol-1-rest": {
+        "horizontal_peak_mps": [
+          8.447855,
+          8.447855
+        ],
+        "time_s": [
+          111.2,
+          111.2
+        ],
+        "distance_m": [
+          690.69046,
+          690.69046
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          7.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.658436,
+          0.658436
+        ],
+        "peak_jerk_mps3": [
+          2.98133,
+          2.98133
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          2.41093,
+          2.41093
+        ],
+        "cruise_share": [
+          0.645692,
+          0.645692
+        ]
+      },
+      "patrol-1-glare": {
+        "horizontal_peak_mps": [
+          8.027394,
+          8.027394
+        ],
+        "time_s": [
+          103.1,
+          103.1
+        ],
+        "distance_m": [
+          673.727304,
+          673.727304
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          4.0,
+          4.0
+        ],
+        "comfort_rms": [
+          0.580585,
+          0.580585
+        ],
+        "peak_jerk_mps3": [
+          2.685193,
+          2.685193
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          2.353634,
+          2.353634
+        ],
+        "cruise_share": [
+          0.735294,
+          0.735294
+        ]
+      },
+      "patrol-2-level": {
+        "horizontal_peak_mps": [
+          9.566686,
+          8.906421
+        ],
+        "time_s": [
+          104.6,
+          105.0
+        ],
+        "distance_m": [
+          690.823909,
+          690.873692
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          7.0
+        ],
+        "comfort_rms": [
+          0.61817,
+          0.614604
+        ],
+        "peak_jerk_mps3": [
+          2.822139,
+          2.822139
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          2.358296,
+          2.332034
+        ],
+        "cruise_share": [
+          0.694933,
+          0.701339
+        ]
+      },
+      "patrol-2-rest": {
+        "horizontal_peak_mps": [
+          8.869655,
+          8.869655
+        ],
+        "time_s": [
+          108.6,
+          108.6
+        ],
+        "distance_m": [
+          700.15919,
+          700.15919
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.628944,
+          0.628944
+        ],
+        "peak_jerk_mps3": [
+          2.864159,
+          2.864159
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          2.330781,
+          2.330781
+        ],
+        "cruise_share": [
+          0.708044,
+          0.708044
+        ]
+      },
+      "patrol-2-glare": {
+        "horizontal_peak_mps": [
+          9.0464,
+          8.968161
+        ],
+        "time_s": [
+          103.6,
+          103.6
+        ],
+        "distance_m": [
+          680.689345,
+          680.451614
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.636859,
+          0.634035
+        ],
+        "peak_jerk_mps3": [
+          2.733048,
+          3.066946
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          2.425105,
+          2.377739
+        ],
+        "cruise_share": [
+          0.693835,
+          0.719958
+        ]
+      },
+      "patrol-3-level": {
+        "horizontal_peak_mps": [
+          8.126737,
+          8.126737
+        ],
+        "time_s": [
+          105.2,
+          105.2
+        ],
+        "distance_m": [
+          682.930266,
+          682.930266
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.580628,
+          0.580628
+        ],
+        "peak_jerk_mps3": [
+          2.625383,
+          2.625383
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          2.358573,
+          2.358573
+        ],
+        "cruise_share": [
+          0.729702,
+          0.729702
+        ]
+      },
+      "patrol-3-rest": {
+        "horizontal_peak_mps": [
+          8.127804,
+          8.127804
+        ],
+        "time_s": [
+          108.2,
+          108.2
+        ],
+        "distance_m": [
+          683.966804,
+          683.966804
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.609216,
+          0.609216
+        ],
+        "peak_jerk_mps3": [
+          2.645277,
+          2.645277
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          2.383168,
+          2.383168
+        ],
+        "cruise_share": [
+          0.706879,
+          0.706879
+        ]
+      },
+      "patrol-3-glare": {
+        "horizontal_peak_mps": [
+          8.127962,
+          8.127962
+        ],
+        "time_s": [
+          105.2,
+          105.2
+        ],
+        "distance_m": [
+          683.199804,
+          683.199804
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          4.0,
+          4.0
+        ],
+        "comfort_rms": [
+          0.581555,
+          0.581555
+        ],
+        "peak_jerk_mps3": [
+          2.688628,
+          2.688628
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          2.407298,
+          2.407298
+        ],
+        "cruise_share": [
+          0.727646,
+          0.727646
+        ]
+      },
+      "patrol-4-level": {
+        "horizontal_peak_mps": [
+          8.135435,
+          8.135435
+        ],
+        "time_s": [
+          120.1,
+          120.1
+        ],
+        "distance_m": [
+          801.052854,
+          801.052854
+        ],
+        "replans": [
+          3.0,
+          3.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.593765,
+          0.593765
+        ],
+        "peak_jerk_mps3": [
+          2.864982,
+          2.864982
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          2.266429,
+          2.266429
+        ],
+        "cruise_share": [
+          0.762923,
+          0.762923
+        ]
+      },
+      "patrol-4-rest": {
+        "horizontal_peak_mps": [
+          8.278796,
+          8.278796
+        ],
+        "time_s": [
+          140.4,
+          140.4
+        ],
+        "distance_m": [
+          945.944656,
+          945.944656
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.578302,
+          0.578302
+        ],
+        "peak_jerk_mps3": [
+          2.622175,
+          2.622175
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          2.129029,
+          2.129029
+        ],
+        "cruise_share": [
+          0.781132,
+          0.781132
+        ]
+      },
+      "patrol-4-glare": {
+        "horizontal_peak_mps": [
+          8.514268,
+          8.514268
+        ],
+        "time_s": [
+          123.2,
+          123.2
+        ],
+        "distance_m": [
+          816.505056,
+          816.505056
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          8.0,
+          8.0
+        ],
+        "comfort_rms": [
+          0.613927,
+          0.613927
+        ],
+        "peak_jerk_mps3": [
+          3.5,
+          3.5
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          2.225914,
+          2.225914
+        ],
+        "cruise_share": [
+          0.708586,
+          0.708586
+        ]
+      },
+      "search-1-level": {
+        "horizontal_peak_mps": [
+          8.062103,
+          8.062103
+        ],
+        "time_s": [
+          51.9,
+          51.9
+        ],
+        "distance_m": [
+          345.39127,
+          345.39127
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          2.0,
+          2.0
+        ],
+        "comfort_rms": [
+          0.624445,
+          0.624445
+        ],
+        "peak_jerk_mps3": [
+          3.5,
+          3.5
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          1.974319,
+          1.974319
+        ],
+        "cruise_share": [
+          0.875,
+          0.875
+        ]
+      },
+      "search-1-rest": {
+        "horizontal_peak_mps": [
+          8.004309,
+          8.004309
+        ],
+        "time_s": [
+          53.1,
+          53.1
+        ],
+        "distance_m": [
+          338.560317,
+          338.560317
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          2.0,
+          2.0
+        ],
+        "comfort_rms": [
+          0.63991,
+          0.63991
+        ],
+        "peak_jerk_mps3": [
+          3.157569,
+          3.157569
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          1.879974,
+          1.879974
+        ],
+        "cruise_share": [
+          0.834071,
+          0.834071
+        ]
+      },
+      "search-1-glare": {
+        "horizontal_peak_mps": [
+          8.00427,
+          8.00427
+        ],
+        "time_s": [
+          54.5,
+          54.5
+        ],
+        "distance_m": [
+          357.400879,
+          357.400879
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.663585,
+          0.663585
+        ],
+        "peak_jerk_mps3": [
+          2.506968,
+          2.506968
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          2.251988,
+          2.251988
+        ],
+        "cruise_share": [
+          0.83691,
+          0.83691
+        ]
+      },
+      "search-2-level": {
+        "horizontal_peak_mps": [
+          8.180515,
+          8.180515
+        ],
+        "time_s": [
+          128.0,
+          128.0
+        ],
+        "distance_m": [
+          921.377648,
+          921.377648
+        ],
+        "replans": [
+          9.0,
+          9.0
+        ],
+        "speed_reversals": [
+          6.0,
+          6.0
+        ],
+        "comfort_rms": [
+          0.466213,
+          0.466213
+        ],
+        "peak_jerk_mps3": [
+          3.5,
+          3.5
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          1.552393,
+          1.552393
+        ],
+        "cruise_share": [
+          0.856786,
+          0.856786
+        ]
+      },
+      "search-2-rest": {
+        "horizontal_peak_mps": [
+          8.116398,
+          8.116398
+        ],
+        "time_s": [
+          131.0,
+          131.0
+        ],
+        "distance_m": [
+          922.05409,
+          922.05409
+        ],
+        "replans": [
+          9.0,
+          9.0
+        ],
+        "speed_reversals": [
+          6.0,
+          6.0
+        ],
+        "comfort_rms": [
+          0.501101,
+          0.501101
+        ],
+        "peak_jerk_mps3": [
+          2.851828,
+          2.851828
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          1.602629,
+          1.602629
+        ],
+        "cruise_share": [
+          0.834281,
+          0.834281
+        ]
+      },
+      "search-2-glare": {
+        "horizontal_peak_mps": [
+          8.082759,
+          8.082759
+        ],
+        "time_s": [
+          129.9,
+          129.9
+        ],
+        "distance_m": [
+          925.758897,
+          925.758897
+        ],
+        "replans": [
+          9.0,
+          9.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.468895,
+          0.468895
+        ],
+        "peak_jerk_mps3": [
+          2.851127,
+          2.851127
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          1.628423,
+          1.628423
+        ],
+        "cruise_share": [
+          0.830328,
+          0.830328
+        ]
+      },
+      "search-3-level": {
+        "horizontal_peak_mps": [
+          8.014646,
+          8.014646
+        ],
+        "time_s": [
+          45.1,
+          45.1
+        ],
+        "distance_m": [
+          320.504668,
+          320.504668
+        ],
+        "replans": [
+          2.0,
+          2.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.428997,
+          0.428997
+        ],
+        "peak_jerk_mps3": [
+          3.5,
+          3.5
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.361317,
+          0.361317
+        ],
+        "cruise_share": [
+          0.956989,
+          0.956989
+        ]
+      },
+      "search-3-rest": {
+        "horizontal_peak_mps": [
+          8.039,
+          8.039
+        ],
+        "time_s": [
+          47.7,
+          47.7
+        ],
+        "distance_m": [
+          320.463462,
+          320.463462
+        ],
+        "replans": [
+          2.0,
+          2.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.518759,
+          0.518759
+        ],
+        "peak_jerk_mps3": [
+          1.4524,
+          1.4524
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.817639,
+          0.817639
+        ],
+        "cruise_share": [
+          0.889447,
+          0.889447
+        ]
+      },
+      "search-3-glare": {
+        "horizontal_peak_mps": [
+          8.004225,
+          8.004225
+        ],
+        "time_s": [
+          44.8,
+          44.8
+        ],
+        "distance_m": [
+          320.925798,
+          320.925798
+        ],
+        "replans": [
+          2.0,
+          2.0
+        ],
+        "speed_reversals": [
+          0.0,
+          0.0
+        ],
+        "comfort_rms": [
+          0.415037,
+          0.415037
+        ],
+        "peak_jerk_mps3": [
+          2.504352,
+          2.504352
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.373799,
+          0.373799
+        ],
+        "cruise_share": [
+          0.96206,
+          0.96206
+        ]
+      },
+      "search-4-level": {
+        "horizontal_peak_mps": [
+          8.16941,
+          8.16941
+        ],
+        "time_s": [
+          136.4,
+          136.4
+        ],
+        "distance_m": [
+          1019.381091,
+          1019.381091
+        ],
+        "replans": [
+          8.0,
+          8.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.365158,
+          0.365158
+        ],
+        "peak_jerk_mps3": [
+          3.5,
+          3.5
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.776158,
+          0.776158
+        ],
+        "cruise_share": [
+          0.890272,
+          0.890272
+        ]
+      },
+      "search-4-rest": {
+        "horizontal_peak_mps": [
+          8.242951,
+          8.242951
+        ],
+        "time_s": [
+          143.6,
+          143.6
+        ],
+        "distance_m": [
+          1056.257599,
+          1056.257599
+        ],
+        "replans": [
+          9.0,
+          9.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.41014,
+          0.41014
+        ],
+        "peak_jerk_mps3": [
+          3.147842,
+          3.147842
+        ],
+        "yaw_reversals_10deg": [
+          0.0,
+          0.0
+        ],
+        "cruise_std_mps": [
+          0.900873,
+          0.900873
+        ],
+        "cruise_share": [
+          0.887251,
+          0.887251
+        ]
+      },
+      "search-4-glare": {
+        "horizontal_peak_mps": [
+          8.176659,
+          8.176659
+        ],
+        "time_s": [
+          140.6,
+          140.6
+        ],
+        "distance_m": [
+          1056.386047,
+          1056.386047
+        ],
+        "replans": [
+          9.0,
+          9.0
+        ],
+        "speed_reversals": [
+          4.0,
+          4.0
+        ],
+        "comfort_rms": [
+          0.368481,
+          0.368481
+        ],
+        "peak_jerk_mps3": [
+          3.01317,
+          3.01317
+        ],
+        "yaw_reversals_10deg": [
+          1.0,
+          1.0
+        ],
+        "cruise_std_mps": [
+          0.819668,
+          0.819668
+        ],
+        "cruise_share": [
+          0.908063,
+          0.908063
+        ]
+      },
+      "bend-1-level": {
+        "horizontal_peak_mps": [
+          9.547756,
+          8.899307
+        ],
+        "time_s": [
+          91.2,
+          91.6
+        ],
+        "distance_m": [
+          695.197015,
+          691.249168
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.409245,
+          0.395875
+        ],
+        "peak_jerk_mps3": [
+          2.930994,
+          3.063813
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.391325,
+          0.332985
+        ],
+        "cruise_share": [
+          0.938776,
+          0.959379
+        ]
+      },
+      "bend-1-rest": {
+        "horizontal_peak_mps": [
+          8.586014,
+          8.586014
+        ],
+        "time_s": [
+          93.1,
+          93.1
+        ],
+        "distance_m": [
+          685.707032,
+          685.707032
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          1.0,
+          1.0
+        ],
+        "comfort_rms": [
+          0.405947,
+          0.405947
+        ],
+        "peak_jerk_mps3": [
+          2.653168,
+          2.653168
+        ],
+        "yaw_reversals_10deg": [
+          2.0,
+          2.0
+        ],
+        "cruise_std_mps": [
+          0.586979,
+          0.586979
+        ],
+        "cruise_share": [
+          0.948357,
+          0.948357
+        ]
+      },
+      "bend-1-glare": {
+        "horizontal_peak_mps": [
+          8.836089,
+          8.836089
+        ],
+        "time_s": [
+          90.4,
+          90.4
+        ],
+        "distance_m": [
+          686.762312,
+          686.762312
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.351447,
+          0.351447
+        ],
+        "peak_jerk_mps3": [
+          2.652472,
+          2.652472
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.299151,
+          0.299151
+        ],
+        "cruise_share": [
+          0.968485,
+          0.968485
+        ]
+      },
+      "bend-2-level": {
+        "horizontal_peak_mps": [
+          8.898295,
+          8.898295
+        ],
+        "time_s": [
+          77.3,
+          77.3
+        ],
+        "distance_m": [
+          580.042237,
+          580.042237
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.424242,
+          0.424242
+        ],
+        "peak_jerk_mps3": [
+          3.084602,
+          3.084602
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.342804,
+          0.342804
+        ],
+        "cruise_share": [
+          0.95389,
+          0.95389
+        ]
+      },
+      "bend-2-rest": {
+        "horizontal_peak_mps": [
+          8.685158,
+          8.685158
+        ],
+        "time_s": [
+          82.0,
+          82.0
+        ],
+        "distance_m": [
+          588.161632,
+          588.161632
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          5.0,
+          5.0
+        ],
+        "comfort_rms": [
+          0.510335,
+          0.510335
+        ],
+        "peak_jerk_mps3": [
+          2.89016,
+          2.89016
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.730633,
+          0.730633
+        ],
+        "cruise_share": [
+          0.85695,
+          0.85695
+        ]
+      },
+      "bend-2-glare": {
+        "horizontal_peak_mps": [
+          8.801766,
+          8.801766
+        ],
+        "time_s": [
+          77.6,
+          77.6
+        ],
+        "distance_m": [
+          580.690304,
+          580.690304
+        ],
+        "replans": [
+          4.0,
+          4.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.415704,
+          0.415704
+        ],
+        "peak_jerk_mps3": [
+          3.375175,
+          3.375175
+        ],
+        "yaw_reversals_10deg": [
+          4.0,
+          4.0
+        ],
+        "cruise_std_mps": [
+          0.447708,
+          0.447708
+        ],
+        "cruise_share": [
+          0.925395,
+          0.925395
+        ]
+      },
+      "bend-3-level": {
+        "horizontal_peak_mps": [
+          8.733042,
+          8.733042
+        ],
+        "time_s": [
+          98.6,
+          98.6
+        ],
+        "distance_m": [
+          750.657652,
+          750.657652
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.380317,
+          0.380317
+        ],
+        "peak_jerk_mps3": [
+          2.793827,
+          2.793827
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.305782,
+          0.305782
+        ],
+        "cruise_share": [
+          0.979052,
+          0.979052
+        ]
+      },
+      "bend-3-rest": {
+        "horizontal_peak_mps": [
+          9.152832,
+          8.479368
+        ],
+        "time_s": [
+          101.7,
+          101.4
+        ],
+        "distance_m": [
+          755.314935,
+          751.603828
+        ],
+        "replans": [
+          5.0,
+          6.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.444892,
+          0.42966
+        ],
+        "peak_jerk_mps3": [
+          3.110676,
+          2.970853
+        ],
+        "yaw_reversals_10deg": [
+          9.0,
+          7.0
+        ],
+        "cruise_std_mps": [
+          0.590347,
+          0.567929
+        ],
+        "cruise_share": [
+          0.927505,
+          0.952941
+        ]
+      },
+      "bend-3-glare": {
+        "horizontal_peak_mps": [
+          9.083029,
+          8.856423
+        ],
+        "time_s": [
+          99.0,
+          99.4
+        ],
+        "distance_m": [
+          758.962242,
+          758.2968
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.414239,
+          0.399612
+        ],
+        "peak_jerk_mps3": [
+          3.467462,
+          3.151158
+        ],
+        "yaw_reversals_10deg": [
+          8.0,
+          8.0
+        ],
+        "cruise_std_mps": [
+          0.329118,
+          0.304617
+        ],
+        "cruise_share": [
+          0.947311,
+          0.969399
+        ]
+      },
+      "bend-4-level": {
+        "horizontal_peak_mps": [
+          9.133659,
+          8.492201
+        ],
+        "time_s": [
+          94.2,
+          94.6
+        ],
+        "distance_m": [
+          715.929005,
+          715.925345
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          1.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.370892,
+          0.369832
+        ],
+        "peak_jerk_mps3": [
+          2.799886,
+          2.799886
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.32719,
+          0.287919
+        ],
+        "cruise_share": [
+          0.950174,
+          0.979239
+        ]
+      },
+      "bend-4-rest": {
+        "horizontal_peak_mps": [
+          9.222488,
+          8.597756
+        ],
+        "time_s": [
+          97.1,
+          97.5
+        ],
+        "distance_m": [
+          720.957116,
+          720.881427
+        ],
+        "replans": [
+          5.0,
+          5.0
+        ],
+        "speed_reversals": [
+          3.0,
+          3.0
+        ],
+        "comfort_rms": [
+          0.438446,
+          0.435568
+        ],
+        "peak_jerk_mps3": [
+          2.644124,
+          2.63281
+        ],
+        "yaw_reversals_10deg": [
+          3.0,
+          3.0
+        ],
+        "cruise_std_mps": [
+          0.615219,
+          0.585267
+        ],
+        "cruise_share": [
+          0.920404,
+          0.950893
+        ]
+      },
+      "bend-4-glare": {
+        "horizontal_peak_mps": [
+          8.373593,
+          8.373593
+        ],
+        "time_s": [
+          93.3,
+          93.3
+        ],
+        "distance_m": [
+          709.560998,
+          709.560998
+        ],
+        "replans": [
+          6.0,
+          6.0
+        ],
+        "speed_reversals": [
+          2.0,
+          2.0
+        ],
+        "comfort_rms": [
+          0.34369,
+          0.34369
+        ],
+        "peak_jerk_mps3": [
+          2.555411,
+          2.555411
+        ],
+        "yaw_reversals_10deg": [
+          5.0,
+          5.0
+        ],
+        "cruise_std_mps": [
+          0.270798,
+          0.270798
+        ],
+        "cruise_share": [
+          0.983607,
+          0.983607
+        ]
+      }
+    }
+  }
+}

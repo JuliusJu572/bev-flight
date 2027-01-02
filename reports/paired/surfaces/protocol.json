@@ -1,0 +1,58 @@
+{
+  "utc": "2027-01-02T12:11:11.931676+00:00",
+  "recipe": {
+    "previous": "76a456afbd6f10ead091510ff289b3bd97233a776e1e678a9e539c4b3e2eda66",
+    "selection": {
+      "pupil": "pupil-frames",
+      "small": "small"
+    },
+    "purpose": "Exploratory matched study after earlier flights. The original primary and every earlier result stand. Each launch counts once.",
+    "training": "Only the train tiles are sampled. Choose the epoch and then the normalization using the same development-tile objective. The Small arm requires external RGB features. The pupil uses no external image tokens.",
+    "evidence": "Identical front and down RGB, boxes, depth and pose. Three poses within five seconds. Rays within 2.5 m of a current pixel. A survey cannot supply a vote, alter camera geometry or enter the controller.",
+    "live": "No historical map or previous flight in the predictor.",
+    "patrol": "An earlier autonomous RGB and range patrol.",
+    "context": "An earlier autonomous patrol and canton coverage fractions.",
+    "panels": {
+      "review": 144,
+      "transfer": 168
+    },
+    "water_pairs": {
+      "first": 72,
+      "next": 72,
+      "transfer": 72
+    },
+    "rules": "Retain the original tests for commands, correct first-hit class and 3-D location, negatives, turn execution, contacts and exclusions. Over 90% per family. Count every query, both members of a noun pair must pass.",
+    "designs": {
+      "broad": [
+        "pupil-live-hybrid",
+        "pupil-patrol-hybrid",
+        "pupil-context-hybrid",
+        "small-live-hybrid",
+        "small-patrol-hybrid",
+        "small-context-hybrid"
+      ],
+      "water": [
+        "pupil-live-hybrid",
+        "pupil-context-hybrid"
+      ],
+      "controls": [
+        "pupil-live-pair",
+        "pupil-live-dense"
+      ]
+    },
+    "files": {
+      "tools/fix_study.py": "2b1d43eb62dabe5f1399ff67f51c4ba4ab1af7d2f574e01b42f24d12b09dc11e",
+      "src/bevflight/vision/surface_fix.py": "5a0d475be1ac5c6a492e5ca2774eba51345f1e3b2b9d6e06b6ef9ab956b82da3",
+      "tools/surface_camera.py": "05f34b0726eb3ea808bfbd451f4b4d75608f1d4ecc3630924656dccedb83849a",
+      "tools/fit_surface_camera.py": "ae0c2306d8228b15629f8d3e1d438fd3c113b718f91d003931115211ef00f3ff",
+      "tools/calibrate_surface.py": "f40e370a31e0d26b206ec56de772cbb12576f3592efa573ef7f936ab0a1856c7",
+      "reports/paired/surfaces/pupil-frames.json": "cb4c56ab81e5097b0bae697129817142afec4f98324d6a11227bf68201c70aca",
+      "reports/paired/surfaces/small-frames.json": "372422d72269ab7a227c8fb9e5cb07c2a15c3e866b2a201f14ed87c886e9affb",
+      "tools/reobserve_study.py": "8af90b838476b7a23bc447f530358f88c3ec77e0604bb62160f9c1165526d1ef",
+      "examples/zurich/surfaces/pupil-frames/head.onnx": "7663ca499940ea197380412c04198e32fcdfff86d0e293fdbccfbb9e4ad6a4e9",
+      "examples/zurich/surfaces/small/head.onnx": "c2cef3535ea3e4318c18fcb9d62dc03ec1ba694a1e5e89e5631c91149dfa4dfd",
+      "reports/paired/surfaces/pupil.json": "96aaa24a5407e9b2b35e558a923c75834aebad7b7ea7ea00d333529d2fd71e6b",
+      "reports/paired/surfaces/small.json": "e7de08f3461c36fe0f239811cade9b7a0e2346c08c881af9f9f7e8bf3159326e"
+    }
+  }
+}

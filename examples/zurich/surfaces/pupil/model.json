@@ -1,0 +1,65 @@
+{
+  "variant": "pupil",
+  "source": {
+    "focused.json": "3f5e1b8a4183d26e492733399c840cb39a8acfe7834932b7d3954ba8064c6e58",
+    "training.json": "45fa5a345f8083d833727ca90d7c2d6f50b7972ba7e9a73de7153c643506f637",
+    "rgb.json": "cdf4e2796ca33feed3db605997db5a6b777b30062a8cc8ae9c32d5f1f842aea2",
+    "training-source.json": "01112238dae8e40786b65952aa963ca9ee2979c3fce64e4e4b29765afb2a95ec",
+    "initial": "081f71ade1f898dedf8f3041f574bf871f276c689b5fabf93a378288d8eb0d4e",
+    "targeted": "580b9b46a276c47a79c13d8588ee5b2e8b9d7389be829fb11b99c09c4e8190b9",
+    "natural": "07e4ae7a0b5686c42dc3482bd0043d6c5435a6aab2226c5c2d70de37fc517d63",
+    "teacher": "e7de08f3461c36fe0f239811cade9b7a0e2346c08c881af9f9f7e8bf3159326e"
+  },
+  "fit": [
+    "2677-1250",
+    "2678-1250",
+    "2679-1248",
+    "2686-1251",
+    "2680-1250",
+    "2681-1248",
+    "2683-1246",
+    "2681-1247",
+    "2683-1252",
+    "2677-1249",
+    "2678-1249",
+    "2680-1249",
+    "2681-1249",
+    "2682-1245",
+    "2683-1245",
+    "2684-1252"
+  ],
+  "development": [
+    "2682-1248",
+    "2684-1248",
+    "2685-1252"
+  ],
+  "seed": 1237419,
+  "external_image_encoder": false,
+  "parameters": 401515,
+  "trainable": 401515,
+  "epochs": 12,
+  "steps": 256,
+  "batch": 4,
+  "device": "mps",
+  "torch": "2.16.0",
+  "limit_gib": 2.1,
+  "draws": 12288,
+  "chosen": 9,
+  "choice": "0.55 general + 0.45 targeted six-class mIoU - 2 AbsRel + 0.20 subtype mIoU + 0.10 (road + water IoU) on three development tiles",
+  "weights": "d4e371d3b67793036487ebc27312ed30e294d55121d32f38be732a0bf92536e1",
+  "export": {
+    "bytes": 2020028,
+    "sha256": "bf53d9d07c354fe1e89f811a9e54078e5396001c7252b7fab7538c012febef78",
+    "pixels": 774144,
+    "classes": 0,
+    "names": 0,
+    "max_abs": [
+      4.76837158203125e-05,
+      0.00012969970703125,
+      0.00018310546875,
+      1.0013580322265625e-05,
+      2.193450927734375e-05,
+      3.814697265625e-06
+    ]
+  }
+}

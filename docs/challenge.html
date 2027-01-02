@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d38">
+<title>苏黎世航线对照 · BEV Flight</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="challenge.css">
+</head>
+<body>
+<header><a id="home" class="brand"><i>↗</i>BEV Flight</a><nav><a id="story"></a><a id="maps"></a><a id="archive"></a><button id="lang" type="button"></button></nav></header>
+<main>
+<section class="row headline">
+<div><p class="kicker">ZÜRICH &nbsp; / &nbsp; ROUTE CHALLENGE</p><h1 id="title">同一起点，两条航迹</h1><p id="intro"></p></div><div id="total"></div>
+</section>
+<div id="experiment" hidden></div>
+<section id="dashboard">
+<div id="controls">
+ <div class="selectors">
+ <select id="family"></select><button type="button" id="prev">‹</button><select id="case"></select><button type="button" id="next">›</button>
+ </div>
+ <select id="pair"></select>
+</div>
+<div class="columns">
+ <div id="stage">
+  <canvas id="map"></canvas><div id="layer"><select id="style"></select></div>
+  <span id="north">↑ N</span><span id="distance"></span><span id="stamp">© swisstopo</span>
+  <div id="busy" role="status"></div>
+ </div>
+ <div id="info">
+  <div><div id="place"></div><h2 id="name"></h2><p id="objective"></p></div>
+  <div id="flights"></div><table id="metrics"></table>
+  <p id="comment"></p>
+  <div id="visit"><button type="button" id="event"></button><div id="change"></div></div>
+ </div>
+</div>
+<div id="plots">
+ <div class="row"><div id="signals"></div><div id="readouts"></div></div>
+ <canvas id="plot"></canvas>
+</div>
+<div id="playback"><button type="button" id="play"></button><output id="clock"></output><input id="cursor" type="range" min="0" max="1" step="1" value="0"><select id="rate"><option value="1">1×</option><option value="2">2×</option><option value="5" selected>5×</option><option value="10">10×</option></select><button type="button" id="finish">↦</button></div>
+<div id="legend"></div>
+</section>
+<section class="atlas"><div class="row"><h2 id="matrixTitle"></h2><div id="viewby"></div></div><p id="matrixIntro"></p><div id="matrix"></div><div id="matrixFoot"></div></section>
+<section class="notes"><h2 id="noteTitle"></h2><div id="notes"></div></section>
+</main>
+<footer><span>© swisstopo · BEV Flight</span><span id="foot"></span><a id="source"></a></footer>
+<script src="challenge-data.js"></script>
+<script src="challenge.js"></script>
+</body>
+</html>

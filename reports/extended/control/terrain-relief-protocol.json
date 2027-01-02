@@ -1,0 +1,33 @@
+{
+  "utc": "2027-01-02T03:58:48.811253+00:00",
+  "recipe": {
+    "controller": "terrain",
+    "version": "relief",
+    "purpose": "Paired development reflight on previously viewed routes. These are not additional independent tests.",
+    "changes": "Initial momentum check, earlier range survey as soft heading prior, 18 cm tracking uncertainty for reference generation only in declared closures. The live observation mask and evaluated vehicle are unchanged.",
+    "panel": "All 288",
+    "initial_runs": [
+      "canopy-08",
+      "low-18",
+      "roofs-22",
+      "river_box-12",
+      "road-24",
+      "river_box-21",
+      "double-03",
+      "road_box-12",
+      "low-01"
+    ],
+    "files": {
+      "reports/extended/control/admission.json": "69a7119f5792b1b297896cafcacf4685f7826e4929172d980d6dc61eff97d881",
+      "reports/extended/control/glide-protocol.json": "6b774fbd7f2f17412d4e7557f8e0527892824fc34ce13d5ac91fbbd6a7da8a50",
+      "reports/extended/east-patrol.json": "1be27ba25faa38f9f88add60728af0aba53d7102dd412b76dc82bb7145df62ca",
+      "reports/extended/protocol.json": "f294043ab7b772a051e46965a301399f7a6f23ed94159b655a0d0a085ee43e83",
+      "reports/extended/valley-patrol.json": "2056e124988a8eabd08afdfd28ac361cdea2e952b7d27d03e50ac245424476c9",
+      "src/bevflight/departure.py": "e6cc39424803901e7d447da8347ab4220824d0fa09efe6457b982586944a9b11",
+      "src/bevflight/vision/terrain_route.py": "68b98e5483429400132e86123e85d637268e7db1db2b411392b103815cf0f19b",
+      "tools/admit_routes.py": "e1437c5238e24b98d8acad39a054efe92c12b72ce1fe1b1cc6e117d3a5c05d21",
+      "tools/course_scores.py": "fc366389f907060a27f85eaa16a603d2fd9328679af98e1861605ff11917023e",
+      "tools/terrain_trial.py": "57282c7ac1d7ceb65f87a1fe0442c0249fbed23eee3486595c38cd8af7e13fa7"
+    }
+  }
+}

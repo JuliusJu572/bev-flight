@@ -1,0 +1,5462 @@
+{
+  "split": "review",
+  "meaning": {
+    "pixels": "Visible first-surface pixels in reference images, front then down",
+    "boxes": "Whole-frame detections for the broad requested class. Includes boxes on unrelated objects.",
+    "in_search": "Reference pixel projects inside the forward region with a simulated range observation",
+    "windows": "Eligible shutter times with three positions 3 m apart within five seconds and sufficient initial travel",
+    "direct": "Some target pixel in every pose, possibly different targets",
+    "visible": "Same true 5 m cell, ignoring registration error and the required agreement in Z",
+    "broad": "Same cell in the normal search sector",
+    "range": "Same cell in the search sector with a current return in each of three poses",
+    "extended": "Same cell with returns under a wider angular gate",
+    "boxed": "Like range, also inside a broad cue box in one or more poses",
+    "repeated": "Like range, inside a broad cue box at all three poses",
+    "either": "Like range, including at least one sparse depth sample"
+  },
+  "groups": {
+    "building": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "either": 24,
+      "repeated": 24,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24
+    },
+    "tree": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "repeated": 24,
+      "either": 24,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24
+    },
+    "road": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "either": 24,
+      "boxed": 22,
+      "repeated": 19,
+      "any_box": 22,
+      "any_in_search": 24,
+      "any_supported": 22
+    },
+    "water": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "either": 24,
+      "any_in_search": 24,
+      "boxed": 7,
+      "repeated": 4,
+      "any_box": 9,
+      "any_supported": 7
+    },
+    "sequence": {
+      "n": 24,
+      "direct": 24,
+      "visible": 24,
+      "broad": 24,
+      "range": 24,
+      "extended": 24,
+      "boxed": 24,
+      "either": 24,
+      "repeated": 23,
+      "any_box": 24,
+      "any_in_search": 24,
+      "any_supported": 24
+    },
+    "absent": {
+      "n": 24,
+      "direct": 4,
+      "visible": 2,
+      "any_box": 2
+    }
+  },
+  "rows": {
+    "transfer_building-01": {
+      "frames": 37,
+      "tile": "2677-1251",
+      "cue": "building",
+      "pixels": [
+        53667,
+        127860
+      ],
+      "in_search": [
+        31420,
+        34965
+      ],
+      "boxes": [
+        57,
+        73
+      ],
+      "supported": [
+        2784,
+        2488
+      ],
+      "views_with_pixels": [
+        37,
+        37
+      ],
+      "views_with_boxes": [
+        19,
+        24
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 31,
+        "either": 32,
+        "repeated": 14
+      }
+    },
+    "transfer_tree-04": {
+      "frames": 36,
+      "tile": "2680-1247",
+      "cue": "tree",
+      "pixels": [
+        107439,
+        174969
+      ],
+      "in_search": [
+        74143,
+        68161
+      ],
+      "boxes": [
+        793,
+        34
+      ],
+      "supported": [
+        27483,
+        41282
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        25
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "transfer_road-07": {
+      "frames": 25,
+      "tile": "2678-1251",
+      "cue": "road",
+      "pixels": [
+        8211,
+        9439
+      ],
+      "in_search": [
+        4871,
+        5268
+      ],
+      "boxes": [
+        0,
+        4
+      ],
+      "supported": [
+        0,
+        1534
+      ],
+      "views_with_pixels": [
+        25,
+        19
+      ],
+      "views_with_boxes": [
+        0,
+        4
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 20,
+        "range": 20,
+        "extended": 20,
+        "either": 17,
+        "boxed": 5,
+        "repeated": 2
+      }
+    },
+    "transfer_water-02": {
+      "frames": 38,
+      "tile": "2682-1249",
+      "cue": "water",
+      "pixels": [
+        36409,
+        92878
+      ],
+      "in_search": [
+        24818,
+        28420
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        30,
+        29
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 26,
+        "range": 26,
+        "extended": 33,
+        "either": 26
+      }
+    },
+    "transfer_sequence-05": {
+      "frames": 29,
+      "tile": "2678-1251",
+      "cue": "building",
+      "pixels": [
+        12724,
+        20776
+      ],
+      "in_search": [
+        6669,
+        5787
+      ],
+      "boxes": [
+        63,
+        14
+      ],
+      "supported": [
+        2567,
+        605
+      ],
+      "views_with_pixels": [
+        29,
+        20
+      ],
+      "views_with_boxes": [
+        24,
+        10
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 22,
+        "either": 22,
+        "repeated": 12
+      }
+    },
+    "transfer_absent-08": {
+      "frames": 32,
+      "tile": "2680-1247",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "field_building-02": {
+      "frames": 33,
+      "tile": "2682-1244",
+      "cue": "building",
+      "pixels": [
+        97501,
+        152065
+      ],
+      "in_search": [
+        65995,
+        56200
+      ],
+      "boxes": [
+        213,
+        58
+      ],
+      "supported": [
+        35334,
+        53406
+      ],
+      "views_with_pixels": [
+        33,
+        33
+      ],
+      "views_with_boxes": [
+        33,
+        33
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 28,
+        "either": 28
+      }
+    },
+    "field_tree-05": {
+      "frames": 39,
+      "tile": "2683-1249",
+      "cue": "tree",
+      "pixels": [
+        73775,
+        147142
+      ],
+      "in_search": [
+        42851,
+        44235
+      ],
+      "boxes": [
+        858,
+        46
+      ],
+      "supported": [
+        9819,
+        1002
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        20
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "field_road-08": {
+      "frames": 38,
+      "tile": "2684-1251",
+      "cue": "road",
+      "pixels": [
+        12318,
+        25201
+      ],
+      "in_search": [
+        7569,
+        9190
+      ],
+      "boxes": [
+        1,
+        9
+      ],
+      "supported": [
+        0,
+        634
+      ],
+      "views_with_pixels": [
+        32,
+        25
+      ],
+      "views_with_boxes": [
+        1,
+        9
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 27,
+        "extended": 30,
+        "boxed": 6,
+        "repeated": 3,
+        "either": 27
+      }
+    },
+    "field_water-03": {
+      "frames": 29,
+      "tile": "2684-1245",
+      "cue": "water",
+      "pixels": [
+        42129,
+        107731
+      ],
+      "in_search": [
+        28338,
+        27817
+      ],
+      "boxes": [
+        35,
+        1
+      ],
+      "supported": [
+        27619,
+        0
+      ],
+      "views_with_pixels": [
+        23,
+        29
+      ],
+      "views_with_boxes": [
+        19,
+        1
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 20,
+        "repeated": 14,
+        "either": 24
+      }
+    },
+    "field_sequence-06": {
+      "frames": 25,
+      "tile": "2683-1249",
+      "cue": "tree",
+      "pixels": [
+        36099,
+        80429
+      ],
+      "in_search": [
+        20334,
+        23820
+      ],
+      "boxes": [
+        410,
+        13
+      ],
+      "supported": [
+        3297,
+        173
+      ],
+      "views_with_pixels": [
+        25,
+        25
+      ],
+      "views_with_boxes": [
+        25,
+        9
+      ],
+      "windows": {
+        "direct": 18,
+        "visible": 18,
+        "broad": 18,
+        "range": 18,
+        "extended": 18,
+        "boxed": 18,
+        "repeated": 18,
+        "either": 18
+      }
+    },
+    "field_absent-01": {
+      "frames": 39,
+      "tile": "2683-1249",
+      "cue": "water",
+      "pixels": [
+        1,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "north_building-03": {
+      "frames": 36,
+      "tile": "2680-1246",
+      "cue": "building",
+      "pixels": [
+        73074,
+        137349
+      ],
+      "in_search": [
+        57954,
+        58268
+      ],
+      "boxes": [
+        77,
+        40
+      ],
+      "supported": [
+        11513,
+        25490
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        32,
+        19
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "either": 31,
+        "repeated": 22
+      }
+    },
+    "north_tree-06": {
+      "frames": 30,
+      "tile": "2685-1244",
+      "cue": "tree",
+      "pixels": [
+        45294,
+        43722
+      ],
+      "in_search": [
+        27921,
+        17963
+      ],
+      "boxes": [
+        741,
+        23
+      ],
+      "supported": [
+        9216,
+        10913
+      ],
+      "views_with_pixels": [
+        30,
+        23
+      ],
+      "views_with_boxes": [
+        30,
+        18
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 23,
+        "either": 23
+      }
+    },
+    "north_road-01": {
+      "frames": 33,
+      "tile": "2686-1244",
+      "cue": "road",
+      "pixels": [
+        6619,
+        15363
+      ],
+      "in_search": [
+        2534,
+        4026
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        33,
+        33
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "either": 28
+      }
+    },
+    "north_water-04": {
+      "frames": 31,
+      "tile": "2685-1248",
+      "cue": "water",
+      "pixels": [
+        2116,
+        9509
+      ],
+      "in_search": [
+        1498,
+        2104
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        17,
+        20
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 19,
+        "range": 16,
+        "extended": 26,
+        "either": 11
+      }
+    },
+    "north_sequence-07": {
+      "frames": 25,
+      "tile": "2680-1246",
+      "cue": "building",
+      "pixels": [
+        28019,
+        49199
+      ],
+      "in_search": [
+        12230,
+        12953
+      ],
+      "boxes": [
+        8,
+        9
+      ],
+      "supported": [
+        300,
+        61
+      ],
+      "views_with_pixels": [
+        25,
+        22
+      ],
+      "views_with_boxes": [
+        7,
+        9
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 20,
+        "range": 20,
+        "extended": 20,
+        "either": 20,
+        "boxed": 15,
+        "repeated": 3
+      }
+    },
+    "north_absent-02": {
+      "frames": 30,
+      "tile": "2683-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "south_building-04": {
+      "frames": 38,
+      "tile": "2686-1244",
+      "cue": "building",
+      "pixels": [
+        44143,
+        102408
+      ],
+      "in_search": [
+        30025,
+        32314
+      ],
+      "boxes": [
+        1,
+        18
+      ],
+      "supported": [
+        91,
+        9780
+      ],
+      "views_with_pixels": [
+        38,
+        38
+      ],
+      "views_with_boxes": [
+        1,
+        17
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "boxed": 31,
+        "either": 33,
+        "repeated": 5
+      }
+    },
+    "south_tree-07": {
+      "frames": 31,
+      "tile": "2683-1251",
+      "cue": "tree",
+      "pixels": [
+        19888,
+        31949
+      ],
+      "in_search": [
+        12538,
+        11377
+      ],
+      "boxes": [
+        563,
+        48
+      ],
+      "supported": [
+        5386,
+        1605
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        31,
+        17
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 26,
+        "either": 26
+      }
+    },
+    "south_road-02": {
+      "frames": 39,
+      "tile": "2680-1246",
+      "cue": "road",
+      "pixels": [
+        10278,
+        23265
+      ],
+      "in_search": [
+        3930,
+        4789
+      ],
+      "boxes": [
+        0,
+        30
+      ],
+      "supported": [
+        0,
+        2371
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        0,
+        25
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 31,
+        "repeated": 19,
+        "either": 33
+      }
+    },
+    "south_water-05": {
+      "frames": 30,
+      "tile": "2686-1244",
+      "cue": "water",
+      "pixels": [
+        8239,
+        13543
+      ],
+      "in_search": [
+        7428,
+        10041
+      ],
+      "boxes": [
+        2,
+        0
+      ],
+      "supported": [
+        115,
+        0
+      ],
+      "views_with_pixels": [
+        30,
+        18
+      ],
+      "views_with_boxes": [
+        2,
+        0
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "either": 22,
+        "boxed": 10
+      }
+    },
+    "south_sequence-08": {
+      "frames": 38,
+      "tile": "2686-1244",
+      "cue": "tree",
+      "pixels": [
+        92244,
+        195164
+      ],
+      "in_search": [
+        50774,
+        48290
+      ],
+      "boxes": [
+        619,
+        28
+      ],
+      "supported": [
+        5844,
+        12604
+      ],
+      "views_with_pixels": [
+        38,
+        38
+      ],
+      "views_with_boxes": [
+        38,
+        16
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "boxed": 33,
+        "either": 33,
+        "repeated": 30
+      }
+    },
+    "south_absent-03": {
+      "frames": 24,
+      "tile": "2685-1248",
+      "cue": "road",
+      "pixels": [
+        0,
+        7
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "west_building-05": {
+      "frames": 37,
+      "tile": "2680-1246",
+      "cue": "building",
+      "pixels": [
+        36100,
+        70336
+      ],
+      "in_search": [
+        19023,
+        18261
+      ],
+      "boxes": [
+        7,
+        19
+      ],
+      "supported": [
+        818,
+        5236
+      ],
+      "views_with_pixels": [
+        37,
+        37
+      ],
+      "views_with_boxes": [
+        5,
+        11
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 12,
+        "repeated": 5,
+        "either": 32
+      }
+    },
+    "west_tree-08": {
+      "frames": 39,
+      "tile": "2685-1244",
+      "cue": "tree",
+      "pixels": [
+        83064,
+        130048
+      ],
+      "in_search": [
+        59068,
+        49898
+      ],
+      "boxes": [
+        596,
+        72
+      ],
+      "supported": [
+        23501,
+        47133
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        38
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "west_road-03": {
+      "frames": 29,
+      "tile": "2686-1244",
+      "cue": "road",
+      "pixels": [
+        8404,
+        18211
+      ],
+      "in_search": [
+        3476,
+        4616
+      ],
+      "boxes": [
+        0,
+        1
+      ],
+      "supported": [
+        0,
+        230
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        0,
+        1
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 2,
+        "either": 24
+      }
+    },
+    "west_water-06": {
+      "frames": 31,
+      "tile": "2685-1248",
+      "cue": "water",
+      "pixels": [
+        3418,
+        4183
+      ],
+      "in_search": [
+        1900,
+        2719
+      ],
+      "boxes": [
+        1,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        24,
+        17
+      ],
+      "views_with_boxes": [
+        1,
+        0
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 22,
+        "extended": 22,
+        "range": 21,
+        "either": 20
+      }
+    },
+    "west_sequence-01": {
+      "frames": 29,
+      "tile": "2680-1246",
+      "cue": "building",
+      "pixels": [
+        31253,
+        43166
+      ],
+      "in_search": [
+        16620,
+        18276
+      ],
+      "boxes": [
+        44,
+        9
+      ],
+      "supported": [
+        1636,
+        1411
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        22,
+        7
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 16,
+        "either": 24,
+        "repeated": 11
+      }
+    },
+    "west_absent-04": {
+      "frames": 30,
+      "tile": "2683-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "a_building-06": {
+      "frames": 34,
+      "tile": "2675-1251",
+      "cue": "building",
+      "pixels": [
+        21180,
+        28893
+      ],
+      "in_search": [
+        17036,
+        17185
+      ],
+      "boxes": [
+        70,
+        6
+      ],
+      "supported": [
+        2988,
+        912
+      ],
+      "views_with_pixels": [
+        28,
+        13
+      ],
+      "views_with_boxes": [
+        21,
+        5
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "extended": 25,
+        "broad": 23,
+        "range": 23,
+        "boxed": 20,
+        "either": 18,
+        "repeated": 14
+      }
+    },
+    "a_tree-01": {
+      "frames": 32,
+      "tile": "2674-1251",
+      "cue": "tree",
+      "pixels": [
+        131083,
+        291026
+      ],
+      "in_search": [
+        93655,
+        96597
+      ],
+      "boxes": [
+        154,
+        52
+      ],
+      "supported": [
+        82204,
+        96558
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        31,
+        32
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "repeated": 27,
+        "either": 27
+      }
+    },
+    "a_road-04": {
+      "frames": 27,
+      "tile": "2673-1251",
+      "cue": "road",
+      "pixels": [
+        7596,
+        16420
+      ],
+      "in_search": [
+        3968,
+        5472
+      ],
+      "boxes": [
+        1,
+        18
+      ],
+      "supported": [
+        0,
+        3561
+      ],
+      "views_with_pixels": [
+        24,
+        21
+      ],
+      "views_with_boxes": [
+        1,
+        18
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 20,
+        "extended": 22,
+        "boxed": 10,
+        "repeated": 7,
+        "either": 16
+      }
+    },
+    "a_water-07": {
+      "frames": 36,
+      "tile": "2676-1251",
+      "cue": "water",
+      "pixels": [
+        29581,
+        43956
+      ],
+      "in_search": [
+        20424,
+        26416
+      ],
+      "boxes": [
+        3,
+        7
+      ],
+      "supported": [
+        2820,
+        22456
+      ],
+      "views_with_pixels": [
+        18,
+        10
+      ],
+      "views_with_boxes": [
+        3,
+        7
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 25,
+        "range": 13,
+        "extended": 13,
+        "boxed": 11,
+        "either": 11,
+        "repeated": 8
+      }
+    },
+    "a_sequence-02": {
+      "frames": 37,
+      "tile": "2675-1251",
+      "cue": "tree",
+      "pixels": [
+        41701,
+        60700
+      ],
+      "in_search": [
+        32188,
+        28833
+      ],
+      "boxes": [
+        327,
+        3
+      ],
+      "supported": [
+        4937,
+        2005
+      ],
+      "views_with_pixels": [
+        37,
+        24
+      ],
+      "views_with_boxes": [
+        37,
+        3
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 32,
+        "repeated": 28,
+        "either": 32
+      }
+    },
+    "a_absent-05": {
+      "frames": 30,
+      "tile": "2674-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "b_building-07": {
+      "frames": 32,
+      "tile": "2673-1251",
+      "cue": "building",
+      "pixels": [
+        48479,
+        39655
+      ],
+      "in_search": [
+        30483,
+        18134
+      ],
+      "boxes": [
+        131,
+        7
+      ],
+      "supported": [
+        16340,
+        1077
+      ],
+      "views_with_pixels": [
+        32,
+        21
+      ],
+      "views_with_boxes": [
+        32,
+        7
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "either": 27,
+        "repeated": 25
+      }
+    },
+    "b_tree-02": {
+      "frames": 29,
+      "tile": "2676-1251",
+      "cue": "tree",
+      "pixels": [
+        41234,
+        69927
+      ],
+      "in_search": [
+        27290,
+        24331
+      ],
+      "boxes": [
+        644,
+        25
+      ],
+      "supported": [
+        9527,
+        12050
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        29,
+        16
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 24,
+        "either": 24
+      }
+    },
+    "b_road-05": {
+      "frames": 37,
+      "tile": "2675-1251",
+      "cue": "road",
+      "pixels": [
+        24605,
+        38979
+      ],
+      "in_search": [
+        17524,
+        13562
+      ],
+      "boxes": [
+        2,
+        27
+      ],
+      "supported": [
+        162,
+        12061
+      ],
+      "views_with_pixels": [
+        37,
+        29
+      ],
+      "views_with_boxes": [
+        1,
+        27
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 32,
+        "either": 32,
+        "repeated": 22
+      }
+    },
+    "b_water-08": {
+      "frames": 39,
+      "tile": "2674-1251",
+      "cue": "water",
+      "pixels": [
+        6199,
+        18912
+      ],
+      "in_search": [
+        3674,
+        5176
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        22,
+        12
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 33,
+        "broad": 22,
+        "range": 20,
+        "extended": 27,
+        "either": 19
+      }
+    },
+    "b_sequence-03": {
+      "frames": 31,
+      "tile": "2673-1251",
+      "cue": "building",
+      "pixels": [
+        48916,
+        66371
+      ],
+      "in_search": [
+        31017,
+        28970
+      ],
+      "boxes": [
+        50,
+        8
+      ],
+      "supported": [
+        7293,
+        6526
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        23,
+        7
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 15,
+        "either": 26
+      }
+    },
+    "b_absent-06": {
+      "frames": 28,
+      "tile": "2676-1251",
+      "cue": "water",
+      "pixels": [
+        56,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 7
+      }
+    },
+    "c_building-08": {
+      "frames": 39,
+      "tile": "2675-1251",
+      "cue": "building",
+      "pixels": [
+        26114,
+        12003
+      ],
+      "in_search": [
+        15947,
+        5765
+      ],
+      "boxes": [
+        122,
+        8
+      ],
+      "supported": [
+        7737,
+        2240
+      ],
+      "views_with_pixels": [
+        39,
+        12
+      ],
+      "views_with_boxes": [
+        35,
+        6
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 30,
+        "either": 31,
+        "repeated": 15
+      }
+    },
+    "c_tree-03": {
+      "frames": 27,
+      "tile": "2674-1251",
+      "cue": "tree",
+      "pixels": [
+        62300,
+        136951
+      ],
+      "in_search": [
+        43258,
+        41232
+      ],
+      "boxes": [
+        263,
+        42
+      ],
+      "supported": [
+        12959,
+        21272
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        27,
+        18
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 22,
+        "repeated": 22,
+        "either": 22
+      }
+    },
+    "c_road-06": {
+      "frames": 31,
+      "tile": "2673-1251",
+      "cue": "road",
+      "pixels": [
+        5272,
+        12169
+      ],
+      "in_search": [
+        3411,
+        3814
+      ],
+      "boxes": [
+        3,
+        19
+      ],
+      "supported": [
+        136,
+        2646
+      ],
+      "views_with_pixels": [
+        26,
+        30
+      ],
+      "views_with_boxes": [
+        3,
+        19
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 23,
+        "extended": 24,
+        "boxed": 21,
+        "either": 23,
+        "repeated": 13
+      }
+    },
+    "c_water-01": {
+      "frames": 37,
+      "tile": "2676-1251",
+      "cue": "water",
+      "pixels": [
+        30398,
+        34317
+      ],
+      "in_search": [
+        18754,
+        20378
+      ],
+      "boxes": [
+        9,
+        4
+      ],
+      "supported": [
+        16528,
+        9839
+      ],
+      "views_with_pixels": [
+        34,
+        17
+      ],
+      "views_with_boxes": [
+        9,
+        4
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "extended": 31,
+        "broad": 29,
+        "range": 29,
+        "either": 29,
+        "boxed": 9,
+        "repeated": 7
+      }
+    },
+    "c_sequence-04": {
+      "frames": 36,
+      "tile": "2675-1251",
+      "cue": "tree",
+      "pixels": [
+        63169,
+        92158
+      ],
+      "in_search": [
+        41859,
+        38958
+      ],
+      "boxes": [
+        881,
+        24
+      ],
+      "supported": [
+        10689,
+        20905
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        22
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "c_absent-07": {
+      "frames": 31,
+      "tile": "2674-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "east1_building-01": {
+      "frames": 29,
+      "tile": "2687-1249",
+      "cue": "building",
+      "pixels": [
+        5803,
+        13385
+      ],
+      "in_search": [
+        4078,
+        4921
+      ],
+      "boxes": [
+        56,
+        86
+      ],
+      "supported": [
+        1679,
+        2166
+      ],
+      "views_with_pixels": [
+        23,
+        25
+      ],
+      "views_with_boxes": [
+        22,
+        24
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 22,
+        "repeated": 16,
+        "either": 20
+      }
+    },
+    "east1_tree-04": {
+      "frames": 28,
+      "tile": "2688-1251",
+      "cue": "tree",
+      "pixels": [
+        82040,
+        98771
+      ],
+      "in_search": [
+        55967,
+        42637
+      ],
+      "boxes": [
+        389,
+        16
+      ],
+      "supported": [
+        29871,
+        24109
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        28,
+        13
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 23,
+        "either": 23
+      }
+    },
+    "east1_road-07": {
+      "frames": 27,
+      "tile": "2688-1249",
+      "cue": "road",
+      "pixels": [
+        4822,
+        9338
+      ],
+      "in_search": [
+        2234,
+        3502
+      ],
+      "boxes": [
+        3,
+        19
+      ],
+      "supported": [
+        0,
+        3489
+      ],
+      "views_with_pixels": [
+        20,
+        13
+      ],
+      "views_with_boxes": [
+        2,
+        14
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 19,
+        "range": 17,
+        "extended": 17,
+        "either": 15,
+        "boxed": 11,
+        "repeated": 8
+      }
+    },
+    "east1_water-02": {
+      "frames": 39,
+      "tile": "2687-1251",
+      "cue": "water",
+      "pixels": [
+        11282,
+        35423
+      ],
+      "in_search": [
+        5990,
+        9414
+      ],
+      "boxes": [
+        7,
+        6
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        25,
+        27
+      ],
+      "views_with_boxes": [
+        4,
+        5
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 22,
+        "range": 22,
+        "extended": 26,
+        "either": 22
+      }
+    },
+    "east1_sequence-05": {
+      "frames": 37,
+      "tile": "2687-1249",
+      "cue": "building",
+      "pixels": [
+        5773,
+        21031
+      ],
+      "in_search": [
+        3961,
+        5102
+      ],
+      "boxes": [
+        30,
+        71
+      ],
+      "supported": [
+        634,
+        983
+      ],
+      "views_with_pixels": [
+        32,
+        35
+      ],
+      "views_with_boxes": [
+        26,
+        31
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 30,
+        "either": 32,
+        "repeated": 24
+      }
+    },
+    "east1_absent-08": {
+      "frames": 39,
+      "tile": "2688-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "east2_building-02": {
+      "frames": 40,
+      "tile": "2688-1249",
+      "cue": "building",
+      "pixels": [
+        17807,
+        12576
+      ],
+      "in_search": [
+        8900,
+        4356
+      ],
+      "boxes": [
+        175,
+        2
+      ],
+      "supported": [
+        4924,
+        0
+      ],
+      "views_with_pixels": [
+        37,
+        14
+      ],
+      "views_with_boxes": [
+        40,
+        2
+      ],
+      "windows": {
+        "direct": 35,
+        "visible": 35,
+        "broad": 35,
+        "range": 35,
+        "extended": 35,
+        "boxed": 31,
+        "either": 22,
+        "repeated": 13
+      }
+    },
+    "east2_tree-05": {
+      "frames": 39,
+      "tile": "2687-1251",
+      "cue": "tree",
+      "pixels": [
+        66565,
+        88733
+      ],
+      "in_search": [
+        41233,
+        31727
+      ],
+      "boxes": [
+        298,
+        44
+      ],
+      "supported": [
+        10179,
+        9509
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        39,
+        30
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "east2_road-08": {
+      "frames": 37,
+      "tile": "2687-1249",
+      "cue": "road",
+      "pixels": [
+        5956,
+        14842
+      ],
+      "in_search": [
+        3417,
+        4623
+      ],
+      "boxes": [
+        7,
+        24
+      ],
+      "supported": [
+        704,
+        2740
+      ],
+      "views_with_pixels": [
+        37,
+        37
+      ],
+      "views_with_boxes": [
+        7,
+        22
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 25,
+        "repeated": 15,
+        "either": 32
+      }
+    },
+    "east2_water-03": {
+      "frames": 31,
+      "tile": "2688-1251",
+      "cue": "water",
+      "pixels": [
+        6894,
+        18199
+      ],
+      "in_search": [
+        3330,
+        4192
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "either": 26
+      }
+    },
+    "east2_sequence-06": {
+      "frames": 31,
+      "tile": "2688-1249",
+      "cue": "tree",
+      "pixels": [
+        31178,
+        33653
+      ],
+      "in_search": [
+        21627,
+        15857
+      ],
+      "boxes": [
+        529,
+        34
+      ],
+      "supported": [
+        8027,
+        9473
+      ],
+      "views_with_pixels": [
+        31,
+        15
+      ],
+      "views_with_boxes": [
+        31,
+        11
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 24,
+        "either": 24
+      }
+    },
+    "east2_absent-01": {
+      "frames": 38,
+      "tile": "2687-1251",
+      "cue": "water",
+      "pixels": [
+        88,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        3,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        3,
+        0
+      ],
+      "windows": {
+        "direct": 11,
+        "visible": 3
+      }
+    },
+    "east3_building-03": {
+      "frames": 31,
+      "tile": "2687-1249",
+      "cue": "building",
+      "pixels": [
+        3607,
+        17170
+      ],
+      "in_search": [
+        2949,
+        4188
+      ],
+      "boxes": [
+        18,
+        80
+      ],
+      "supported": [
+        353,
+        1443
+      ],
+      "views_with_pixels": [
+        26,
+        31
+      ],
+      "views_with_boxes": [
+        12,
+        30
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 21,
+        "repeated": 17,
+        "either": 25
+      }
+    },
+    "east3_tree-06": {
+      "frames": 25,
+      "tile": "2688-1251",
+      "cue": "tree",
+      "pixels": [
+        30097,
+        25851
+      ],
+      "in_search": [
+        16617,
+        9573
+      ],
+      "boxes": [
+        516,
+        8
+      ],
+      "supported": [
+        5969,
+        2367
+      ],
+      "views_with_pixels": [
+        25,
+        10
+      ],
+      "views_with_boxes": [
+        25,
+        7
+      ],
+      "windows": {
+        "direct": 18,
+        "visible": 18,
+        "broad": 18,
+        "range": 18,
+        "extended": 18,
+        "boxed": 18,
+        "repeated": 18,
+        "either": 18
+      }
+    },
+    "east3_road-01": {
+      "frames": 33,
+      "tile": "2688-1249",
+      "cue": "road",
+      "pixels": [
+        7098,
+        19208
+      ],
+      "in_search": [
+        2530,
+        4311
+      ],
+      "boxes": [
+        4,
+        18
+      ],
+      "supported": [
+        0,
+        2611
+      ],
+      "views_with_pixels": [
+        22,
+        24
+      ],
+      "views_with_boxes": [
+        4,
+        18
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 18,
+        "extended": 22,
+        "either": 14,
+        "boxed": 13,
+        "repeated": 10
+      }
+    },
+    "east3_water-04": {
+      "frames": 36,
+      "tile": "2687-1251",
+      "cue": "water",
+      "pixels": [
+        6684,
+        16031
+      ],
+      "in_search": [
+        3527,
+        3978
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        17,
+        15
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 15,
+        "range": 14,
+        "extended": 18,
+        "either": 14
+      }
+    },
+    "east3_sequence-07": {
+      "frames": 31,
+      "tile": "2687-1249",
+      "cue": "building",
+      "pixels": [
+        6449,
+        12994
+      ],
+      "in_search": [
+        3522,
+        3631
+      ],
+      "boxes": [
+        61,
+        98
+      ],
+      "supported": [
+        1780,
+        2227
+      ],
+      "views_with_pixels": [
+        25,
+        24
+      ],
+      "views_with_boxes": [
+        26,
+        26
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 24,
+        "range": 24,
+        "extended": 26,
+        "boxed": 22,
+        "repeated": 19,
+        "either": 23
+      }
+    },
+    "east3_absent-02": {
+      "frames": 37,
+      "tile": "2688-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "transfer_building-05": {
+      "frames": 29,
+      "tile": "2681-1246",
+      "cue": "building",
+      "pixels": [
+        79720,
+        126268
+      ],
+      "in_search": [
+        62347,
+        52887
+      ],
+      "boxes": [
+        69,
+        28
+      ],
+      "supported": [
+        23163,
+        29529
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        28,
+        19
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 22,
+        "either": 24
+      }
+    },
+    "transfer_tree-08": {
+      "frames": 39,
+      "tile": "2678-1251",
+      "cue": "tree",
+      "pixels": [
+        101948,
+        143955
+      ],
+      "in_search": [
+        68584,
+        60679
+      ],
+      "boxes": [
+        729,
+        14
+      ],
+      "supported": [
+        44626,
+        24963
+      ],
+      "views_with_pixels": [
+        39,
+        38
+      ],
+      "views_with_boxes": [
+        39,
+        13
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 34,
+        "either": 34
+      }
+    },
+    "transfer_road-03": {
+      "frames": 34,
+      "tile": "2681-1246",
+      "cue": "road",
+      "pixels": [
+        8268,
+        21420
+      ],
+      "in_search": [
+        1934,
+        3721
+      ],
+      "boxes": [
+        0,
+        30
+      ],
+      "supported": [
+        0,
+        2774
+      ],
+      "views_with_pixels": [
+        28,
+        34
+      ],
+      "views_with_boxes": [
+        0,
+        27
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 27,
+        "extended": 29,
+        "boxed": 23,
+        "either": 23,
+        "repeated": 15
+      }
+    },
+    "transfer_water-06": {
+      "frames": 28,
+      "tile": "2681-1246",
+      "cue": "water",
+      "pixels": [
+        16094,
+        30176
+      ],
+      "in_search": [
+        11065,
+        15575
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        28,
+        17
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "either": 20
+      }
+    },
+    "transfer_sequence-01": {
+      "frames": 39,
+      "tile": "2682-1249",
+      "cue": "building",
+      "pixels": [
+        120423,
+        202601
+      ],
+      "in_search": [
+        84845,
+        77941
+      ],
+      "boxes": [
+        85,
+        20
+      ],
+      "supported": [
+        20260,
+        28686
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        34,
+        18
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 23,
+        "either": 34
+      }
+    },
+    "transfer_absent-04": {
+      "frames": 31,
+      "tile": "2680-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "field_building-06": {
+      "frames": 34,
+      "tile": "2686-1249",
+      "cue": "building",
+      "pixels": [
+        2844,
+        6516
+      ],
+      "in_search": [
+        2041,
+        2509
+      ],
+      "boxes": [
+        7,
+        0
+      ],
+      "supported": [
+        196,
+        0
+      ],
+      "views_with_pixels": [
+        27,
+        34
+      ],
+      "views_with_boxes": [
+        7,
+        0
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "either": 27,
+        "boxed": 13,
+        "repeated": 5
+      }
+    },
+    "field_tree-01": {
+      "frames": 36,
+      "tile": "2686-1249",
+      "cue": "tree",
+      "pixels": [
+        149144,
+        331736
+      ],
+      "in_search": [
+        76882,
+        83905
+      ],
+      "boxes": [
+        66,
+        46
+      ],
+      "supported": [
+        76882,
+        82516
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        36
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "field_road-04": {
+      "frames": 29,
+      "tile": "2684-1245",
+      "cue": "road",
+      "pixels": [
+        7168,
+        21363
+      ],
+      "in_search": [
+        1980,
+        2668
+      ],
+      "boxes": [
+        1,
+        28
+      ],
+      "supported": [
+        0,
+        2340
+      ],
+      "views_with_pixels": [
+        29,
+        28
+      ],
+      "views_with_boxes": [
+        1,
+        24
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 19,
+        "either": 22,
+        "repeated": 13
+      }
+    },
+    "field_water-07": {
+      "frames": 27,
+      "tile": "2684-1244",
+      "cue": "water",
+      "pixels": [
+        136771,
+        248832
+      ],
+      "in_search": [
+        127859,
+        123268
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        27,
+        27
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "either": 22
+      }
+    },
+    "field_sequence-02": {
+      "frames": 33,
+      "tile": "2686-1249",
+      "cue": "tree",
+      "pixels": [
+        151987,
+        302610
+      ],
+      "in_search": [
+        83298,
+        79204
+      ],
+      "boxes": [
+        40,
+        20
+      ],
+      "supported": [
+        74025,
+        42938
+      ],
+      "views_with_pixels": [
+        33,
+        33
+      ],
+      "views_with_boxes": [
+        32,
+        20
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "boxed": 28,
+        "repeated": 28,
+        "either": 28
+      }
+    },
+    "field_absent-05": {
+      "frames": 39,
+      "tile": "2679-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "north_building-07": {
+      "frames": 31,
+      "tile": "2686-1244",
+      "cue": "building",
+      "pixels": [
+        21368,
+        40578
+      ],
+      "in_search": [
+        10577,
+        12222
+      ],
+      "boxes": [
+        2,
+        15
+      ],
+      "supported": [
+        209,
+        960
+      ],
+      "views_with_pixels": [
+        31,
+        27
+      ],
+      "views_with_boxes": [
+        2,
+        8
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "either": 25,
+        "boxed": 10,
+        "repeated": 6
+      }
+    },
+    "north_tree-02": {
+      "frames": 32,
+      "tile": "2683-1251",
+      "cue": "tree",
+      "pixels": [
+        16308,
+        45477
+      ],
+      "in_search": [
+        10470,
+        12371
+      ],
+      "boxes": [
+        214,
+        1
+      ],
+      "supported": [
+        2013,
+        0
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        32,
+        1
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "repeated": 19,
+        "either": 27
+      }
+    },
+    "north_road-05": {
+      "frames": 38,
+      "tile": "2680-1246",
+      "cue": "road",
+      "pixels": [
+        11487,
+        27424
+      ],
+      "in_search": [
+        3961,
+        5462
+      ],
+      "boxes": [
+        2,
+        8
+      ],
+      "supported": [
+        7,
+        527
+      ],
+      "views_with_pixels": [
+        38,
+        31
+      ],
+      "views_with_boxes": [
+        2,
+        8
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 29,
+        "boxed": 21
+      }
+    },
+    "north_water-08": {
+      "frames": 39,
+      "tile": "2686-1244",
+      "cue": "water",
+      "pixels": [
+        2283,
+        4119
+      ],
+      "in_search": [
+        1045,
+        1296
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        32,
+        21
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 32,
+        "extended": 34,
+        "either": 22
+      }
+    },
+    "north_sequence-03": {
+      "frames": 38,
+      "tile": "2686-1244",
+      "cue": "building",
+      "pixels": [
+        31062,
+        62014
+      ],
+      "in_search": [
+        22044,
+        24436
+      ],
+      "boxes": [
+        2,
+        4
+      ],
+      "supported": [
+        66,
+        798
+      ],
+      "views_with_pixels": [
+        38,
+        31
+      ],
+      "views_with_boxes": [
+        2,
+        4
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 33,
+        "boxed": 7
+      }
+    },
+    "north_absent-06": {
+      "frames": 25,
+      "tile": "2685-1248",
+      "cue": "road",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "south_building-08": {
+      "frames": 36,
+      "tile": "2680-1246",
+      "cue": "building",
+      "pixels": [
+        53141,
+        74137
+      ],
+      "in_search": [
+        34409,
+        33038
+      ],
+      "boxes": [
+        80,
+        9
+      ],
+      "supported": [
+        1392,
+        17386
+      ],
+      "views_with_pixels": [
+        36,
+        35
+      ],
+      "views_with_boxes": [
+        28,
+        9
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 29,
+        "repeated": 17,
+        "either": 31
+      }
+    },
+    "south_tree-03": {
+      "frames": 37,
+      "tile": "2685-1244",
+      "cue": "tree",
+      "pixels": [
+        32429,
+        84308
+      ],
+      "in_search": [
+        20476,
+        25129
+      ],
+      "boxes": [
+        526,
+        35
+      ],
+      "supported": [
+        3133,
+        1781
+      ],
+      "views_with_pixels": [
+        37,
+        37
+      ],
+      "views_with_boxes": [
+        37,
+        20
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 32,
+        "repeated": 31,
+        "either": 32
+      }
+    },
+    "south_road-06": {
+      "frames": 29,
+      "tile": "2686-1244",
+      "cue": "road",
+      "pixels": [
+        9450,
+        20832
+      ],
+      "in_search": [
+        4322,
+        5314
+      ],
+      "boxes": [
+        0,
+        34
+      ],
+      "supported": [
+        0,
+        5314
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        0,
+        29
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 22,
+        "repeated": 22,
+        "either": 22
+      }
+    },
+    "south_water-01": {
+      "frames": 37,
+      "tile": "2685-1248",
+      "cue": "water",
+      "pixels": [
+        4752,
+        10445
+      ],
+      "in_search": [
+        2716,
+        3759
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        37,
+        32
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "either": 29
+      }
+    },
+    "south_sequence-04": {
+      "frames": 26,
+      "tile": "2680-1246",
+      "cue": "tree",
+      "pixels": [
+        61252,
+        117229
+      ],
+      "in_search": [
+        35197,
+        35078
+      ],
+      "boxes": [
+        364,
+        32
+      ],
+      "supported": [
+        4943,
+        3233
+      ],
+      "views_with_pixels": [
+        26,
+        26
+      ],
+      "views_with_boxes": [
+        26,
+        15
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 21,
+        "repeated": 21,
+        "either": 21
+      }
+    },
+    "south_absent-07": {
+      "frames": 33,
+      "tile": "2683-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "west_building-01": {
+      "frames": 29,
+      "tile": "2686-1244",
+      "cue": "building",
+      "pixels": [
+        24036,
+        69407
+      ],
+      "in_search": [
+        15529,
+        19421
+      ],
+      "boxes": [
+        1,
+        4
+      ],
+      "supported": [
+        51,
+        718
+      ],
+      "views_with_pixels": [
+        29,
+        29
+      ],
+      "views_with_boxes": [
+        1,
+        4
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 13,
+        "either": 24,
+        "repeated": 1
+      }
+    },
+    "west_tree-04": {
+      "frames": 31,
+      "tile": "2683-1251",
+      "cue": "tree",
+      "pixels": [
+        54702,
+        106176
+      ],
+      "in_search": [
+        34740,
+        35796
+      ],
+      "boxes": [
+        585,
+        19
+      ],
+      "supported": [
+        10035,
+        18192
+      ],
+      "views_with_pixels": [
+        31,
+        31
+      ],
+      "views_with_boxes": [
+        31,
+        14
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 26,
+        "range": 26,
+        "extended": 26,
+        "boxed": 26,
+        "repeated": 26,
+        "either": 26
+      }
+    },
+    "west_road-07": {
+      "frames": 33,
+      "tile": "2680-1246",
+      "cue": "road",
+      "pixels": [
+        4533,
+        11121
+      ],
+      "in_search": [
+        1601,
+        2050
+      ],
+      "boxes": [
+        2,
+        18
+      ],
+      "supported": [
+        0,
+        1078
+      ],
+      "views_with_pixels": [
+        29,
+        21
+      ],
+      "views_with_boxes": [
+        2,
+        18
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 28,
+        "extended": 28,
+        "either": 20,
+        "boxed": 15,
+        "repeated": 4
+      }
+    },
+    "west_water-02": {
+      "frames": 39,
+      "tile": "2686-1244",
+      "cue": "water",
+      "pixels": [
+        3361,
+        14165
+      ],
+      "in_search": [
+        1739,
+        2180
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        28,
+        27
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 30,
+        "range": 29,
+        "extended": 33,
+        "either": 19
+      }
+    },
+    "west_sequence-05": {
+      "frames": 38,
+      "tile": "2686-1244",
+      "cue": "building",
+      "pixels": [
+        25991,
+        34386
+      ],
+      "in_search": [
+        16189,
+        15661
+      ],
+      "boxes": [
+        5,
+        5
+      ],
+      "supported": [
+        583,
+        1869
+      ],
+      "views_with_pixels": [
+        38,
+        30
+      ],
+      "views_with_boxes": [
+        5,
+        5
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 33,
+        "boxed": 12,
+        "repeated": 4
+      }
+    },
+    "west_absent-08": {
+      "frames": 29,
+      "tile": "2686-1244",
+      "cue": "road",
+      "pixels": [
+        204,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 18
+      }
+    },
+    "a_building-02": {
+      "frames": 39,
+      "tile": "2673-1251",
+      "cue": "building",
+      "pixels": [
+        34994,
+        83529
+      ],
+      "in_search": [
+        26058,
+        25662
+      ],
+      "boxes": [
+        102,
+        25
+      ],
+      "supported": [
+        6070,
+        16910
+      ],
+      "views_with_pixels": [
+        36,
+        24
+      ],
+      "views_with_boxes": [
+        32,
+        20
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 33,
+        "range": 30,
+        "extended": 34,
+        "boxed": 20,
+        "repeated": 18,
+        "either": 28
+      }
+    },
+    "a_tree-05": {
+      "frames": 36,
+      "tile": "2676-1251",
+      "cue": "tree",
+      "pixels": [
+        31358,
+        63296
+      ],
+      "in_search": [
+        19771,
+        20697
+      ],
+      "boxes": [
+        369,
+        28
+      ],
+      "supported": [
+        3213,
+        4353
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        36,
+        16
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 31,
+        "either": 31
+      }
+    },
+    "a_road-08": {
+      "frames": 40,
+      "tile": "2675-1251",
+      "cue": "road",
+      "pixels": [
+        7148,
+        10954
+      ],
+      "in_search": [
+        2649,
+        2798
+      ],
+      "boxes": [
+        1,
+        10
+      ],
+      "supported": [
+        9,
+        926
+      ],
+      "views_with_pixels": [
+        40,
+        31
+      ],
+      "views_with_boxes": [
+        1,
+        9
+      ],
+      "windows": {
+        "direct": 35,
+        "visible": 35,
+        "broad": 35,
+        "range": 35,
+        "extended": 35,
+        "either": 35,
+        "boxed": 19,
+        "repeated": 5
+      }
+    },
+    "a_water-03": {
+      "frames": 31,
+      "tile": "2674-1251",
+      "cue": "water",
+      "pixels": [
+        6938,
+        19843
+      ],
+      "in_search": [
+        5326,
+        7131
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        21,
+        10
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 17,
+        "range": 17,
+        "extended": 21,
+        "either": 14
+      }
+    },
+    "a_sequence-06": {
+      "frames": 27,
+      "tile": "2673-1251",
+      "cue": "tree",
+      "pixels": [
+        52834,
+        62542
+      ],
+      "in_search": [
+        33097,
+        27768
+      ],
+      "boxes": [
+        524,
+        8
+      ],
+      "supported": [
+        18769,
+        14931
+      ],
+      "views_with_pixels": [
+        27,
+        21
+      ],
+      "views_with_boxes": [
+        27,
+        7
+      ],
+      "windows": {
+        "direct": 20,
+        "visible": 20,
+        "broad": 20,
+        "range": 20,
+        "extended": 20,
+        "boxed": 20,
+        "repeated": 20,
+        "either": 20
+      }
+    },
+    "a_absent-01": {
+      "frames": 32,
+      "tile": "2676-1251",
+      "cue": "water",
+      "pixels": [
+        98,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 21
+      }
+    },
+    "b_building-03": {
+      "frames": 33,
+      "tile": "2675-1251",
+      "cue": "building",
+      "pixels": [
+        14004,
+        12586
+      ],
+      "in_search": [
+        4909,
+        6855
+      ],
+      "boxes": [
+        47,
+        18
+      ],
+      "supported": [
+        499,
+        0
+      ],
+      "views_with_pixels": [
+        28,
+        10
+      ],
+      "views_with_boxes": [
+        24,
+        13
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 20,
+        "extended": 20,
+        "boxed": 17,
+        "either": 14,
+        "repeated": 1
+      }
+    },
+    "b_tree-06": {
+      "frames": 28,
+      "tile": "2674-1251",
+      "cue": "tree",
+      "pixels": [
+        67240,
+        57480
+      ],
+      "in_search": [
+        40722,
+        31689
+      ],
+      "boxes": [
+        133,
+        11
+      ],
+      "supported": [
+        28591,
+        19678
+      ],
+      "views_with_pixels": [
+        28,
+        22
+      ],
+      "views_with_boxes": [
+        27,
+        11
+      ],
+      "windows": {
+        "direct": 21,
+        "visible": 21,
+        "broad": 21,
+        "range": 21,
+        "extended": 21,
+        "boxed": 21,
+        "repeated": 18,
+        "either": 21
+      }
+    },
+    "b_road-01": {
+      "frames": 33,
+      "tile": "2673-1251",
+      "cue": "road",
+      "pixels": [
+        5866,
+        14828
+      ],
+      "in_search": [
+        4080,
+        4836
+      ],
+      "boxes": [
+        2,
+        13
+      ],
+      "supported": [
+        0,
+        3550
+      ],
+      "views_with_pixels": [
+        31,
+        18
+      ],
+      "views_with_boxes": [
+        2,
+        13
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 23,
+        "extended": 28,
+        "boxed": 8,
+        "either": 20,
+        "repeated": 4
+      }
+    },
+    "b_water-04": {
+      "frames": 32,
+      "tile": "2676-1251",
+      "cue": "water",
+      "pixels": [
+        24708,
+        51704
+      ],
+      "in_search": [
+        15284,
+        16493
+      ],
+      "boxes": [
+        4,
+        0
+      ],
+      "supported": [
+        3242,
+        0
+      ],
+      "views_with_pixels": [
+        21,
+        13
+      ],
+      "views_with_boxes": [
+        4,
+        0
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 20,
+        "extended": 24,
+        "range": 19,
+        "either": 17,
+        "boxed": 10
+      }
+    },
+    "b_sequence-07": {
+      "frames": 24,
+      "tile": "2675-1251",
+      "cue": "building",
+      "pixels": [
+        27157,
+        31359
+      ],
+      "in_search": [
+        20985,
+        20229
+      ],
+      "boxes": [
+        56,
+        0
+      ],
+      "supported": [
+        6442,
+        0
+      ],
+      "views_with_pixels": [
+        24,
+        20
+      ],
+      "views_with_boxes": [
+        21,
+        0
+      ],
+      "windows": {
+        "direct": 19,
+        "visible": 19,
+        "broad": 19,
+        "range": 19,
+        "extended": 19,
+        "boxed": 19,
+        "either": 19,
+        "repeated": 17
+      }
+    },
+    "b_absent-02": {
+      "frames": 32,
+      "tile": "2674-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "c_building-04": {
+      "frames": 28,
+      "tile": "2673-1251",
+      "cue": "building",
+      "pixels": [
+        48938,
+        111415
+      ],
+      "in_search": [
+        31437,
+        34384
+      ],
+      "boxes": [
+        54,
+        40
+      ],
+      "supported": [
+        2896,
+        24871
+      ],
+      "views_with_pixels": [
+        28,
+        28
+      ],
+      "views_with_boxes": [
+        22,
+        26
+      ],
+      "windows": {
+        "direct": 23,
+        "visible": 23,
+        "broad": 23,
+        "range": 23,
+        "extended": 23,
+        "boxed": 23,
+        "repeated": 18,
+        "either": 23
+      }
+    },
+    "c_tree-07": {
+      "frames": 34,
+      "tile": "2676-1251",
+      "cue": "tree",
+      "pixels": [
+        27759,
+        34399
+      ],
+      "in_search": [
+        14899,
+        10137
+      ],
+      "boxes": [
+        1006,
+        18
+      ],
+      "supported": [
+        3640,
+        1976
+      ],
+      "views_with_pixels": [
+        34,
+        30
+      ],
+      "views_with_boxes": [
+        34,
+        11
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 29,
+        "repeated": 29,
+        "either": 29
+      }
+    },
+    "c_road-02": {
+      "frames": 30,
+      "tile": "2675-1251",
+      "cue": "road",
+      "pixels": [
+        9398,
+        17485
+      ],
+      "in_search": [
+        6705,
+        7406
+      ],
+      "boxes": [
+        1,
+        21
+      ],
+      "supported": [
+        15,
+        5386
+      ],
+      "views_with_pixels": [
+        30,
+        18
+      ],
+      "views_with_boxes": [
+        1,
+        20
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "either": 25,
+        "boxed": 19,
+        "repeated": 10
+      }
+    },
+    "c_water-05": {
+      "frames": 33,
+      "tile": "2674-1251",
+      "cue": "water",
+      "pixels": [
+        6871,
+        20827
+      ],
+      "in_search": [
+        4739,
+        6603
+      ],
+      "boxes": [
+        1,
+        0
+      ],
+      "supported": [
+        283,
+        0
+      ],
+      "views_with_pixels": [
+        25,
+        17
+      ],
+      "views_with_boxes": [
+        1,
+        0
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 25,
+        "range": 25,
+        "extended": 28,
+        "either": 25,
+        "boxed": 6
+      }
+    },
+    "c_sequence-08": {
+      "frames": 37,
+      "tile": "2673-1251",
+      "cue": "tree",
+      "pixels": [
+        82639,
+        127282
+      ],
+      "in_search": [
+        47858,
+        44344
+      ],
+      "boxes": [
+        333,
+        40
+      ],
+      "supported": [
+        10017,
+        23587
+      ],
+      "views_with_pixels": [
+        37,
+        34
+      ],
+      "views_with_boxes": [
+        36,
+        30
+      ],
+      "windows": {
+        "direct": 32,
+        "visible": 32,
+        "broad": 32,
+        "range": 32,
+        "extended": 32,
+        "boxed": 32,
+        "repeated": 29,
+        "either": 32
+      }
+    },
+    "c_absent-03": {
+      "frames": 31,
+      "tile": "2676-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "east1_building-05": {
+      "frames": 39,
+      "tile": "2688-1249",
+      "cue": "building",
+      "pixels": [
+        37449,
+        32264
+      ],
+      "in_search": [
+        24819,
+        19370
+      ],
+      "boxes": [
+        179,
+        13
+      ],
+      "supported": [
+        8020,
+        1620
+      ],
+      "views_with_pixels": [
+        36,
+        21
+      ],
+      "views_with_boxes": [
+        38,
+        13
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 33,
+        "extended": 33,
+        "boxed": 31,
+        "repeated": 25,
+        "either": 26
+      }
+    },
+    "east1_tree-08": {
+      "frames": 39,
+      "tile": "2687-1251",
+      "cue": "tree",
+      "pixels": [
+        22544,
+        47021
+      ],
+      "in_search": [
+        17531,
+        17194
+      ],
+      "boxes": [
+        286,
+        0
+      ],
+      "supported": [
+        3021,
+        0
+      ],
+      "views_with_pixels": [
+        39,
+        30
+      ],
+      "views_with_boxes": [
+        35,
+        0
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 29,
+        "either": 34
+      }
+    },
+    "east1_road-03": {
+      "frames": 27,
+      "tile": "2687-1249",
+      "cue": "road",
+      "pixels": [
+        3869,
+        11441
+      ],
+      "in_search": [
+        2234,
+        3101
+      ],
+      "boxes": [
+        0,
+        2
+      ],
+      "supported": [
+        0,
+        287
+      ],
+      "views_with_pixels": [
+        24,
+        27
+      ],
+      "views_with_boxes": [
+        0,
+        2
+      ],
+      "windows": {
+        "direct": 22,
+        "visible": 22,
+        "broad": 22,
+        "range": 22,
+        "extended": 22,
+        "boxed": 10,
+        "either": 22
+      }
+    },
+    "east1_water-06": {
+      "frames": 36,
+      "tile": "2688-1251",
+      "cue": "water",
+      "pixels": [
+        5386,
+        11004
+      ],
+      "in_search": [
+        2454,
+        3163
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        21,
+        14
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 15,
+        "range": 14,
+        "extended": 22,
+        "either": 14
+      }
+    },
+    "east1_sequence-01": {
+      "frames": 34,
+      "tile": "2688-1249",
+      "cue": "building",
+      "pixels": [
+        15142,
+        38262
+      ],
+      "in_search": [
+        9660,
+        9406
+      ],
+      "boxes": [
+        28,
+        26
+      ],
+      "supported": [
+        1314,
+        2027
+      ],
+      "views_with_pixels": [
+        34,
+        31
+      ],
+      "views_with_boxes": [
+        17,
+        18
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 28,
+        "either": 29,
+        "repeated": 9
+      }
+    },
+    "east1_absent-04": {
+      "frames": 30,
+      "tile": "2687-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "east2_building-06": {
+      "frames": 33,
+      "tile": "2687-1249",
+      "cue": "building",
+      "pixels": [
+        5553,
+        12600
+      ],
+      "in_search": [
+        4001,
+        4827
+      ],
+      "boxes": [
+        52,
+        58
+      ],
+      "supported": [
+        1365,
+        3650
+      ],
+      "views_with_pixels": [
+        27,
+        25
+      ],
+      "views_with_boxes": [
+        23,
+        30
+      ],
+      "windows": {
+        "direct": 26,
+        "visible": 26,
+        "broad": 24,
+        "range": 24,
+        "extended": 26,
+        "boxed": 24,
+        "repeated": 18,
+        "either": 23
+      }
+    },
+    "east2_tree-01": {
+      "frames": 30,
+      "tile": "2688-1251",
+      "cue": "tree",
+      "pixels": [
+        75556,
+        168617
+      ],
+      "in_search": [
+        50115,
+        53031
+      ],
+      "boxes": [
+        484,
+        46
+      ],
+      "supported": [
+        19434,
+        43209
+      ],
+      "views_with_pixels": [
+        30,
+        28
+      ],
+      "views_with_boxes": [
+        30,
+        25
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 25,
+        "range": 25,
+        "extended": 25,
+        "boxed": 25,
+        "repeated": 25,
+        "either": 25
+      }
+    },
+    "east2_road-04": {
+      "frames": 30,
+      "tile": "2688-1249",
+      "cue": "road",
+      "pixels": [
+        7003,
+        14058
+      ],
+      "in_search": [
+        4630,
+        6036
+      ],
+      "boxes": [
+        11,
+        4
+      ],
+      "supported": [
+        1962,
+        407
+      ],
+      "views_with_pixels": [
+        27,
+        13
+      ],
+      "views_with_boxes": [
+        10,
+        3
+      ],
+      "windows": {
+        "direct": 25,
+        "visible": 25,
+        "broad": 24,
+        "range": 23,
+        "extended": 23,
+        "either": 18,
+        "boxed": 13,
+        "repeated": 4
+      }
+    },
+    "east2_water-07": {
+      "frames": 38,
+      "tile": "2687-1251",
+      "cue": "water",
+      "pixels": [
+        7373,
+        14750
+      ],
+      "in_search": [
+        2374,
+        4052
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        37,
+        23
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 33,
+        "visible": 33,
+        "broad": 33,
+        "range": 33,
+        "extended": 33,
+        "either": 27
+      }
+    },
+    "east2_sequence-02": {
+      "frames": 39,
+      "tile": "2687-1249",
+      "cue": "tree",
+      "pixels": [
+        51778,
+        47796
+      ],
+      "in_search": [
+        21648,
+        19716
+      ],
+      "boxes": [
+        139,
+        43
+      ],
+      "supported": [
+        3270,
+        876
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        35,
+        21
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "boxed": 34,
+        "repeated": 26,
+        "either": 34
+      }
+    },
+    "east2_absent-05": {
+      "frames": 37,
+      "tile": "2688-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        4,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        4,
+        0
+      ],
+      "windows": {}
+    },
+    "east3_building-07": {
+      "frames": 35,
+      "tile": "2688-1249",
+      "cue": "building",
+      "pixels": [
+        15459,
+        13827
+      ],
+      "in_search": [
+        7033,
+        3949
+      ],
+      "boxes": [
+        47,
+        0
+      ],
+      "supported": [
+        882,
+        0
+      ],
+      "views_with_pixels": [
+        35,
+        11
+      ],
+      "views_with_boxes": [
+        23,
+        0
+      ],
+      "windows": {
+        "direct": 30,
+        "visible": 30,
+        "broad": 30,
+        "range": 29,
+        "extended": 30,
+        "boxed": 24,
+        "either": 27,
+        "repeated": 6
+      }
+    },
+    "east3_tree-02": {
+      "frames": 32,
+      "tile": "2687-1251",
+      "cue": "tree",
+      "pixels": [
+        29432,
+        73214
+      ],
+      "in_search": [
+        23038,
+        25735
+      ],
+      "boxes": [
+        309,
+        8
+      ],
+      "supported": [
+        3045,
+        784
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        32,
+        7
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "repeated": 26,
+        "either": 27
+      }
+    },
+    "east3_road-05": {
+      "frames": 39,
+      "tile": "2687-1249",
+      "cue": "road",
+      "pixels": [
+        9077,
+        23328
+      ],
+      "in_search": [
+        6105,
+        6984
+      ],
+      "boxes": [
+        0,
+        14
+      ],
+      "supported": [
+        0,
+        3672
+      ],
+      "views_with_pixels": [
+        39,
+        39
+      ],
+      "views_with_boxes": [
+        0,
+        13
+      ],
+      "windows": {
+        "direct": 34,
+        "visible": 34,
+        "broad": 34,
+        "range": 34,
+        "extended": 34,
+        "either": 34,
+        "boxed": 18,
+        "repeated": 9
+      }
+    },
+    "east3_water-08": {
+      "frames": 36,
+      "tile": "2688-1251",
+      "cue": "water",
+      "pixels": [
+        8930,
+        24270
+      ],
+      "in_search": [
+        4943,
+        7769
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        36,
+        28
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 29,
+        "extended": 31,
+        "either": 24
+      }
+    },
+    "east3_sequence-03": {
+      "frames": 29,
+      "tile": "2688-1249",
+      "cue": "building",
+      "pixels": [
+        36464,
+        62060
+      ],
+      "in_search": [
+        27579,
+        24561
+      ],
+      "boxes": [
+        133,
+        5
+      ],
+      "supported": [
+        8289,
+        3912
+      ],
+      "views_with_pixels": [
+        29,
+        23
+      ],
+      "views_with_boxes": [
+        29,
+        4
+      ],
+      "windows": {
+        "direct": 24,
+        "visible": 24,
+        "broad": 24,
+        "range": 24,
+        "extended": 24,
+        "boxed": 24,
+        "repeated": 24,
+        "either": 24
+      }
+    },
+    "east3_absent-06": {
+      "frames": 31,
+      "tile": "2687-1251",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "transfer_building-02": {
+      "frames": 32,
+      "tile": "2678-1251",
+      "cue": "building",
+      "pixels": [
+        62698,
+        141939
+      ],
+      "in_search": [
+        54886,
+        59607
+      ],
+      "boxes": [
+        106,
+        21
+      ],
+      "supported": [
+        17234,
+        27057
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        31,
+        19
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "either": 27,
+        "repeated": 25
+      }
+    },
+    "field_tree-06": {
+      "frames": 34,
+      "tile": "2684-1251",
+      "cue": "tree",
+      "pixels": [
+        31671,
+        52795
+      ],
+      "in_search": [
+        20294,
+        21429
+      ],
+      "boxes": [
+        597,
+        1
+      ],
+      "supported": [
+        5933,
+        0
+      ],
+      "views_with_pixels": [
+        34,
+        27
+      ],
+      "views_with_boxes": [
+        34,
+        1
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 27,
+        "repeated": 27,
+        "either": 27
+      }
+    },
+    "north_road-02": {
+      "frames": 32,
+      "tile": "2677-1246",
+      "cue": "road",
+      "pixels": [
+        5052,
+        15553
+      ],
+      "in_search": [
+        1504,
+        2416
+      ],
+      "boxes": [
+        0,
+        23
+      ],
+      "supported": [
+        0,
+        1645
+      ],
+      "views_with_pixels": [
+        24,
+        29
+      ],
+      "views_with_boxes": [
+        0,
+        23
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 22,
+        "either": 27,
+        "repeated": 13
+      }
+    },
+    "south_water-06": {
+      "frames": 25,
+      "tile": "2685-1244",
+      "cue": "water",
+      "pixels": [
+        36412,
+        85699
+      ],
+      "in_search": [
+        14677,
+        14637
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        25,
+        25
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 18,
+        "visible": 18,
+        "broad": 18,
+        "range": 18,
+        "extended": 18,
+        "either": 18
+      }
+    },
+    "west_sequence-02": {
+      "frames": 36,
+      "tile": "2685-1248",
+      "cue": "tree",
+      "pixels": [
+        101369,
+        154816
+      ],
+      "in_search": [
+        46151,
+        46860
+      ],
+      "boxes": [
+        314,
+        56
+      ],
+      "supported": [
+        10122,
+        166
+      ],
+      "views_with_pixels": [
+        36,
+        36
+      ],
+      "views_with_boxes": [
+        31,
+        22
+      ],
+      "windows": {
+        "direct": 31,
+        "visible": 31,
+        "broad": 31,
+        "range": 31,
+        "extended": 31,
+        "boxed": 31,
+        "repeated": 24,
+        "either": 31
+      }
+    },
+    "a_absent-06": {
+      "frames": 36,
+      "tile": "2675-1250",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    },
+    "field_building-07": {
+      "frames": 33,
+      "tile": "2679-1251",
+      "cue": "building",
+      "pixels": [
+        30179,
+        32617
+      ],
+      "in_search": [
+        16826,
+        15210
+      ],
+      "boxes": [
+        64,
+        4
+      ],
+      "supported": [
+        1571,
+        427
+      ],
+      "views_with_pixels": [
+        25,
+        17
+      ],
+      "views_with_boxes": [
+        17,
+        3
+      ],
+      "windows": {
+        "direct": 28,
+        "visible": 28,
+        "broad": 28,
+        "range": 23,
+        "extended": 23,
+        "either": 23,
+        "boxed": 19,
+        "repeated": 10
+      }
+    },
+    "north_tree-03": {
+      "frames": 34,
+      "tile": "2682-1251",
+      "cue": "tree",
+      "pixels": [
+        33857,
+        74577
+      ],
+      "in_search": [
+        24051,
+        26859
+      ],
+      "boxes": [
+        409,
+        37
+      ],
+      "supported": [
+        5669,
+        15338
+      ],
+      "views_with_pixels": [
+        34,
+        34
+      ],
+      "views_with_boxes": [
+        34,
+        21
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "boxed": 29,
+        "repeated": 29,
+        "either": 29
+      }
+    },
+    "south_road-07": {
+      "frames": 34,
+      "tile": "2677-1246",
+      "cue": "road",
+      "pixels": [
+        4839,
+        20998
+      ],
+      "in_search": [
+        2049,
+        3189
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        28,
+        34
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "either": 28
+      }
+    },
+    "west_water-03": {
+      "frames": 32,
+      "tile": "2685-1244",
+      "cue": "water",
+      "pixels": [
+        94381,
+        207881
+      ],
+      "in_search": [
+        73141,
+        80599
+      ],
+      "boxes": [
+        12,
+        6
+      ],
+      "supported": [
+        24815,
+        9766
+      ],
+      "views_with_pixels": [
+        32,
+        32
+      ],
+      "views_with_boxes": [
+        12,
+        6
+      ],
+      "windows": {
+        "direct": 27,
+        "visible": 27,
+        "broad": 27,
+        "range": 27,
+        "extended": 27,
+        "boxed": 26,
+        "repeated": 10,
+        "either": 27
+      }
+    },
+    "a_sequence-07": {
+      "frames": 34,
+      "tile": "2674-1250",
+      "cue": "building",
+      "pixels": [
+        38170,
+        55335
+      ],
+      "in_search": [
+        25581,
+        25875
+      ],
+      "boxes": [
+        52,
+        28
+      ],
+      "supported": [
+        7152,
+        16060
+      ],
+      "views_with_pixels": [
+        34,
+        23
+      ],
+      "views_with_boxes": [
+        28,
+        14
+      ],
+      "windows": {
+        "direct": 29,
+        "visible": 29,
+        "broad": 29,
+        "range": 29,
+        "extended": 29,
+        "either": 29,
+        "boxed": 27,
+        "repeated": 22
+      }
+    },
+    "b_absent-03": {
+      "frames": 29,
+      "tile": "2675-1250",
+      "cue": "water",
+      "pixels": [
+        0,
+        0
+      ],
+      "in_search": [
+        0,
+        0
+      ],
+      "boxes": [
+        0,
+        0
+      ],
+      "supported": [
+        0,
+        0
+      ],
+      "views_with_pixels": [
+        0,
+        0
+      ],
+      "views_with_boxes": [
+        0,
+        0
+      ],
+      "windows": {}
+    }
+  }
+}

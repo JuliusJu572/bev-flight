@@ -1,0 +1,2404 @@
+{
+  "runtime": "1.32.0",
+  "available": [
+    "CoreMLExecutionProvider",
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "tile": "2681-1245",
+  "seed": 71,
+  "packs": {
+    "portable-fp16-r1": {
+      "requested": "CPU",
+      "reuse_scan": true,
+      "manifest_sha256": "1ff5f1000fc6e9e5f15329085792aba334b9157963b20ccceb37a6464627af06",
+      "fusion_sha256": "ad2e701c4bed147c75a7958bd5339a81df9e6b5e1ce0092d688936e46a249b8d",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CPUExecutionProvider": 1029
+      },
+      "coreml_kernels": 0,
+      "stages": {
+        "view": {
+          "calls": {
+            "CPUExecutionProvider": 207
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 480001
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 54
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float16",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float16",
+                "int64"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CPUExecutionProvider": 198
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 1197056
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float16",
+                "float16"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 39
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 15
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float16",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CPUExecutionProvider": 330
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 468121
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 36
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float16",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float16",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Tanh",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CPUExecutionProvider": 294
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 145016
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float16",
+                "float16"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 60
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 27
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float16",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            }
+          ]
+        }
+      }
+    },
+    "portable-fp32-r1": {
+      "requested": "CPU",
+      "reuse_scan": true,
+      "manifest_sha256": "53cc6194a987981ba8125823e7312281bd4d2ff37b89727c3a1e49e189d3b90b",
+      "fusion_sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CPUExecutionProvider": 945
+      },
+      "coreml_kernels": 0,
+      "stages": {
+        "view": {
+          "calls": {
+            "CPUExecutionProvider": 189
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 541208
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 54
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CPUExecutionProvider": 177
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 1145982
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 39
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 15
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CPUExecutionProvider": 294
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 408620
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 36
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Tanh",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CPUExecutionProvider": 285
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 134327
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 60
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 27
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            }
+          ]
+        }
+      }
+    },
+    "portable-fp8-r1": {
+      "requested": "CPU",
+      "reuse_scan": true,
+      "manifest_sha256": "e9af1ddd04fa784bfb6c48d96f6e5339319deb5939dfd7b2ddade62225c15292",
+      "fusion_sha256": "6b760d784b52d056284a24c0bbc5fe43be74566a18b06e7b3e15a375b09396c7",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CPUExecutionProvider": 945
+      },
+      "coreml_kernels": 0,
+      "stages": {
+        "view": {
+          "calls": {
+            "CPUExecutionProvider": 189
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 487276
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 54
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CPUExecutionProvider": 177
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 1251596
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 39
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 15
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CPUExecutionProvider": 294
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 283029
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 36
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Tanh",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CPUExecutionProvider": 285
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 147315
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 60
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 27
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            }
+          ]
+        }
+      }
+    },
+    "portable-fp8fit-r1": {
+      "requested": "CPU",
+      "reuse_scan": true,
+      "manifest_sha256": "2029de46c98ffaba3584a2e6cf94a2447132b9a5f7659e4c989114eaaa2e67a4",
+      "fusion_sha256": "e17b33076e84bc37e7a9a7ad8395c36c96711b0b37ee98cbf219664bf4862bb5",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CPUExecutionProvider": 945
+      },
+      "coreml_kernels": 0,
+      "stages": {
+        "view": {
+          "calls": {
+            "CPUExecutionProvider": 189
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 517183
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 54
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 18
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CPUExecutionProvider": 177
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 1133230
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 39
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 15
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CPUExecutionProvider": 294
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 356165
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 36
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 24
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 45
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 9
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 21
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Tanh",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CPUExecutionProvider": 285
+          },
+          "kernel_trace_us": {
+            "CPUExecutionProvider": 81145
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Add",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Clip",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Concat",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Conv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 60
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "FusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 27
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Mul",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 33
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "NhwcFusedConv",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 12
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "QuickGelu",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 42
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Resize",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 6
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sigmoid",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Slice",
+              "input_tensor_types": [
+                "float",
+                "int64",
+                "int64",
+                "int64",
+                "int64"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Split",
+              "input_tensor_types": [
+                "float",
+                "int64"
+              ],
+              "calls": 30
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Sub",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Transpose",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 24
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,14 +1,19 @@
 // The geographic display mesh never enters the simulator's collision field.
 let relief=null,reliefData,reliefKey,terrainBuffer;
+function meshBounds(r){
+  const g=r.grid;
+  if(r.truth.city)return r.truth.city.adjacent?.length?[0,0,2000,2000]:[0,0,1000,1000];
+  return r.truth.mesh?.bounds||[g.x0-g.cell/2,g.y0-g.cell/2,g.cell*g.width,g.cell*g.height]
+}
 function cityMesh(r,at){
  const raw=r.truth.mesh;
  if(!raw)return null;
  if(relief!==raw){
    relief=raw;reliefData=Uint8Array.from(atob(raw.data),c=>c.charCodeAt(0));reliefKey=null
  }
- const [h,w]=raw.shape,g=r.grid;
- const x0=g.x0-g.cell/2,y0=g.y0-g.cell/2;
- const dx=g.cell*g.width/w,dy=g.cell*g.height/h;
+ const [h,w]=raw.shape;
+ const [x0,y0,width,height]=meshBounds(r);
+ const dx=width/w,dy=height/h;
  const cx=Math.round((at[0]-x0)/dx/48)*48,cy=Math.round((at[1]-y0)/dy/48)*48;
  const key=[cx,cy].join("/");
  if(key===reliefKey)return terrainBuffer;
@@ -16,7 +21,7 @@ function cityMesh(r,at){
     const vals=[];
     for(let i=0;i<n;i++){
       const delta=Math.abs(i-mid);
-      if(delta<=76||(delta<220?i%3===0:i%9===0)||i===n-1)vals.push(i)
+      if(delta<=105||(delta<245?i%2===0:i%6===0)||i===n-1)vals.push(i)
     }
     return vals
  }
@@ -61,7 +66,7 @@ varying float k,d;
 void main(){
  vec3 off=pos-eye;
  float z=dot(off,cvLook);
- gl_Position=vec4(invtan*dot(off,cvRight)/aspect,invtan*dot(off,cvUp),1.001*z-.8004,z);
+ gl_Position=vec4(invtan*dot(off,cvRight)/aspect,invtan*dot(off,cvUp),1.00008*z-.800032,z);
  n=normal;p=pos;k=cls;rgb=ink;d=z;
 }`;
 const skyFrag=`
@@ -91,9 +96,17 @@ void main(){
     float light=.7+.33*dot(n,normalize(vec3(-.55,-.36,.98)));
     c*=light;
     float isGround=step(.96,n.z);
-    if(photo>.5 && n.z>.05 && k<20.){
+    if(photo>.5 && k<20.){
        vec2 uv=vec2((u.x-bounds.x)/bounds.z,1.-(u.y-bounds.y)/bounds.w);
-       c=texture2D(ortho,uv).rgb * (light+.12);
+       c=texture2D(ortho,uv).rgb;
+       float vertical=1.-smoothstep(.13,.45,n.z);
+       float green=smoothstep(.0,.07,c.g-.5*(c.r+c.b));
+       vec3 wall=mix(vec3(.53,.51,.48),c,.43);
+       float uWall=abs(n.x)>abs(n.y)?p.y:p.x;
+       vec2 pane=fract(vec2(uWall/3.45,p.z/3.25));
+       float shade=step(.19,pane.x)*step(pane.x,.81)*step(.24,pane.y)*step(pane.y,.8);
+       wall=mix(wall,vec3(.16,.235,.255),.42*shade);
+       c=mix(c,wall,vertical*(1.-green)*.86)*(light+.15);
     }else if(k>1.5&&k<2.5){
        float wave=sin(p.x*1.4+p.y*.46+tick*.7)*sin(p.y*3.-tick);
        c+=vec3(.10,.20,.18)*smoothstep(.43,.98,wave)*nearFade;
@@ -181,9 +194,16 @@ function columnMesh(m,run,at){
     const plant=!photo&&Math.hypot(x-at[0],y-at[1])<123&&(kind===3||kind===13)&&top-ground>1.4;
     const z=plant?ground:top,baseColor=turf[kind]||turf[0];
     const gain=mode==="seen"&&!visible.has(id)?coarse?.58:.77:1;
-    let colour=V3.mul(baseColor,gain);
-    if(mode==="cost"){
-       colour=blocked.has(id)?[1,.21,.24]:V3.lerp(colour,[1,.43,.13],.76*cost[id]/hot)
+    const record=localMap()&&evidence.get(id);
+    const blend=record?[0,1,2].map(k=>record.p.reduce((s,p,j)=>s+p*turf[evidenceKinds[j]][k],0)):baseColor;
+    let colour=V3.mul(blend,gain);
+    if(mode==="risk"){
+       colour=blocked.has(id)?[.98,.25,.67]:bandColor(record)
+    }else if(mode==="cost"){
+       const v=urbanMode()?Math.min(1,(record?.cost||0)/Math.max(.001,...run.rules.rules.map(r=>r.weight))):cost[id]/hot;
+       colour=blocked.has(id)?[1,.21,.24]:V3.lerp(colour,[1,.43,.13],.85*v)
+    }else if(mode==="seen"&&urbanMode()&&blocked.has(id)){
+       colour=V3.lerp(colour,[1,.19,.18],.72)
     }
     const q=[[x-d,y-d,z],[x+d,y-d,z],[x+d,y+d,z],[x-d,y+d,z]];
     m.quad(...q,colour,kind,[0,0,1]);
@@ -240,13 +260,13 @@ function airplane(m,row,scale){
  for(const v of [-1,1]){
     const tail=[pt(-2.95,.06*v,.30),pt(-1.7,.06*v,.42),pt(-2.6,.06*v,1.37),pt(-3.2,.06*v,1.25)];
     m.quad(...tail,aqua,70);
-    m.rod(pt(-2.55,0,.4),pt(-2.78,1.15*v,.48),.13,white,70,6);
-    m.rod(pt(.05,.56*v,0),pt(-.18,3.55*v,.24),.38,white,70,7,.46);
-    m.rod(pt(-2.55,3.16*v,.23),pt(2.15,3.16*v,.23),.13,carbon,70,7);
+    m.rod(pt(-2.55,0,.4),pt(-2.78,1.15*v,.48),.13*scale,white,70,6);
+    m.rod(pt(.05,.56*v,0),pt(-.18,3.55*v,.24),.38*scale,white,70,7,.46);
+    m.rod(pt(-2.55,3.16*v,.23),pt(2.15,3.16*v,.23),.13*scale,carbon,70,7);
     for(const a of [-1,1]){
       const x=a*2.08-.18,y=3.16*v;
-      m.rod(pt(x,y,.02),pt(x,y,.66),.32,white,70,10,.8);
-      m.rod(pt(x,y,.53),pt(x,y,.75),.24,carbon,70,10);
+      m.rod(pt(x,y,.02),pt(x,y,.66),.32*scale,white,70,10,.8);
+      m.rod(pt(x,y,.53),pt(x,y,.75),.24*scale,carbon,70,10);
       const angle=a*v*row[0]*10+a,color=v>0?[1,.31,.22]:cool;
       for(let j=0;j<24;j++){
          const t=j*Math.PI/12,u=(j+1)*Math.PI/12;
@@ -275,6 +295,14 @@ function overlays(m,row,e,distance){
      for(let t=0;t<l;t+=period)m.rod(V3.lerp(a,b,t/l),V3.lerp(a,b,Math.min((t+period*.52)/l,1)),r,col,90,4)
    }
  };
+ if(urbanMode())for(const [x,y,x2,y2] of run.rules.no_fly_boxes){
+   const z=at[2]+.65*s;
+   const edge=[[x,y,z],[x2,y,z],[x2,y2,z],[x,y2,z],[x,y,z]];
+   dash(edge,.18*s,[1,.34,.29],4*s);
+   for(let j=0;j<4;j++){
+     const [a,b]=edge[j];m.rod([a,b,z-7*s],[a,b,z+4*s],.13*s,[1,.3,.25],90,6)
+   }
+ }
  const c=run.ticks;
  const last=clamp(Math.floor(clock/(c[1]?.[0]||1)),0,c.length-1);
  const trail=c.slice(Math.max(0,last-600),last+1).map(t=>t.slice(1,4));trail.push(at);
@@ -286,25 +314,48 @@ function overlays(m,row,e,distance){
    dash(e.nodes.map(a=>V3.add(a,[0,0,.44*s])),.128*s,pale,2.65*s);
    for(let i=0;i<e.nodes.length;i+=2)m.band(V3.add(e.nodes[i],[0,0,.49*s]),.45*s,.32*s,pale,90,9);
    if(e.frontier&&e.nodes.length)m.band(e.nodes.at(-1),1.65*s,.34*s,cream);
-   line(next,.305*s,cream,2);
-   if(e.seam&&age<e.seam.duration+.5)line(e.path.slice(0,Math.round(e.seam.duration/e.dt)+1),.395*s,pink,2);
+   const grant=releaseAt();
+   if(grant){
+     let walked=0;
+     for(let l=1;l<next.length;l++){
+       const a=next[l-1],b=next[l],h=Math.hypot(...V3.sub(b,a));
+       if(h>.02&&walked%(6*s)<3.5*s)m.rod(a,b,.195*s,cream,90,5);
+       walked+=h;
+     }
+     line(grant.path,.46*s,[.57,.8,1]);
+     if(grant.brake.length){
+       line(grant.brake,.34*s,[1,.5,.54]);
+       m.band(grant.brake.at(-1),1.4*s,.23*s,[1,.5,.54])
+     }
+   }else line(next,.305*s,cream,2);
+   if(e.seam){
+     const kept=e.seam.retained||0,split=Math.round(kept/e.dt);
+     if(age<kept)line(e.path.slice(j,split+1),.39*s,cool,2);
+     if(age<kept+e.seam.duration+.5)
+       line(e.path.slice(Math.max(split,j),Math.round((kept+e.seam.duration)/e.dt)+1),.375*s,pink,2);
+   }
    if(age>=0&&age<2.3&&e.path.length){
      const prev=run.events[getIndex(run.events,clock)-1];
      if(prev){
        const start=Math.max(0,Math.floor((e.time-prev.time)/prev.dt));
        line(prev.path.slice(start),(.19-.065*age)*s,[.97,.48,.4],3)
      }
-     m.band(e.path[0],s*(2+age*4),s*.20,cream)
+     if(prev)m.band(e.path[0],s*2.3,s*.17*(1-age/2.3),cream)
    }
  }
  line(trail,.31*s,cool,2);
- if(DATA.runs.length===2){
-   const other=DATA.runs[1-index].ticks,p=other[Math.min(other.length-1,Math.round(clock/(other[1]?.[0]||1)))].slice(1,4);
+ for(const compare of DATA.runs){
+   if(compare===run)continue;
+   const other=compare.ticks,p=other[Math.min(other.length-1,Math.round(clock/(other[1]?.[0]||1)))].slice(1,4);
    if(Math.hypot(...V3.sub(at,p))>2)m.band(p,2.7*s,.25*s,pink)
  }
  if(goal){
    const search=currentSearch();
-   if(search?.locked){
+   if(search?.cue&&search.det){
+     const base=V3.add(search.det.point,[0,0,1]);
+     m.band(base,6.8,.62,search.leg?cool:pink);
+     m.band(base,9.2+Math.sin(clock*2)*.6,.3,cream);
+   }else if(search?.locked){
      const loc=run.search.find(x=>x.locked&&x.det)?.det.point;
      if(loc){
         const anchor=[goal[0],goal[1],loc[2]+.85];
@@ -327,7 +378,7 @@ function overlays(m,row,e,distance){
    dash([spot,at],.065*s,[.59,.97,.94],1.65*s);
    m.band(spot,2.2*s,.24*s,cool)
  }
- airplane(m,row,clamp(1.14*s,.78,2.15))
+ airplane(m,row,clamp(1.53*s,.83,2.75))
 }
 function photoTexture(gl){
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -335,7 +386,7 @@ function photoTexture(gl){
  for(const name of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,name,gl.CLAMP_TO_EDGE);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
  let source=null,ready=false;
- return function(image){
+ return function(image,mime="image/jpeg"){
    if(source===image)return ready;
    source=image;ready=false;
    if(image){
@@ -344,7 +395,7 @@ function photoTexture(gl){
        gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
        ready=true;feedKey="";draw()
      };
-     img.src="data:image/jpeg;base64,"+image
+     img.src="data:"+mime+";base64,"+image
    }
    return false
  }
@@ -382,21 +433,28 @@ function makeChase(){
    const dpi=Math.min(window.devicePixelRatio||1,1.65,1440/Math.max(1,canvas.clientWidth));
    const w=Math.max(1,Math.round(canvas.clientWidth*dpi)),h=Math.max(1,Math.round(canvas.clientHeight*dpi));
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   const g=run.grid,at=row.slice(1,4),rot=row[4]+chaseYaw,inc=chaseTilt,C=Math.cos,S=Math.sin;
+   const g=run.grid,at=row.slice(1,4),rot=chaseBearing(run.ticks,clock,row[4])+chaseYaw,inc=chaseTilt,C=Math.cos,S=Math.sin;
    const look=[C(inc)*C(rot),C(inc)*S(rot),-S(inc)],right=[S(rot),-C(rot),0],up=V3.cross(right,look);
    const dist=clamp((62+Math.min(75,Math.max(0,(run.limits.z_max>80?55:run.limits.z_min)-8)))*zoom,23,204);
    const focus=V3.add(at,V3.mul([C(rot),S(rot),-.34],dist*.108));
    const eye=V3.add(focus,V3.mul(look,-dist));
-   const fog=layer==="seen"?[.065,.171,.219]:run.truth.photo?[.63,.73,.75]:[.38,.54,.60];
+   const surveyed=layer==="world"&&run.truth.city;
+   const fog=localMap()?[.055,.145,.192]:run.truth.photo?[.63,.73,.75]:[.38,.54,.60];
    gl.viewport(0,0,w,h);gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   if(surveyed){
+     if(!cityWorld)cityWorld=City3D.renderer(gl,{atlas:atlasURL,refresh:()=>{feedKey="";draw()}});
+     const cam={eye,right,down:up.map(x=>-x),look,scale:[1.83*h/w,1.83],clip:[1.00008,-.800032],focal:.915*h};
+     cityWorld.scene(surveyed,cam,nearViews);
+     gl.useProgram(program);for(const [loc] of fmt)gl.enableVertexAttribArray(loc)
+   }
    for(const [name,value] of [["eye",eye],["cvRight",right],["cvLook",look],["cvUp",up],["focus",focus],["fogColor",fog]])gl.uniform3fv(u[name],value);
-   gl.uniform4f(u.bounds,g.x0-g.cell/2,g.y0-g.cell/2,g.cell*g.width,g.cell*g.height);
+   gl.uniform4f(u.bounds,...meshBounds(run));
    gl.uniform1f(u.invtan,1.83);gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.planeDist,dist);
    gl.uniform1f(u.tick,row[0]);gl.uniform1f(u.cell,g.cell);gl.uniform1f(u.farPlane,dist+(run.truth.photo&&layer==="world"?470:240));
-   gl.uniform1f(u.photo,photo(run.truth.photo)&&layer==="world"?1:0);
+   gl.uniform1f(u.photo,!run.truth.city&&photo(run.truth.photo)&&layer==="world"?1:0);
    const urban=layer==="world"&&run.truth.mesh;
-   const key=[index,layer,layer==="seen"?mapIndex:0,Math.round(at[0]/48),Math.round(at[1]/48)].join("_");
-   if(key!==old){
+   const key=[index,layer,localMap()?mapIndex:0,Math.round(at[0]/48),Math.round(at[1]/48)].join("_");
+   if(!surveyed&&key!==old){
      old=key;
      gl.bindBuffer(gl.ARRAY_BUFFER,base);
      if(urban){
@@ -407,13 +465,24 @@ function makeChase(){
        gl.bufferData(gl.ARRAY_BUFFER,mesh.data.subarray(0,mesh.size),gl.STATIC_DRAW)
      }
    }
-   drawBuffer(base,count,urban);
+   if(!surveyed)drawBuffer(base,count,urban);
    overlays(mesh,row,e,dist);
    gl.bindBuffer(gl.ARRAY_BUFFER,motion);
    gl.bufferData(gl.ARRAY_BUFFER,mesh.data.subarray(0,mesh.size),gl.DYNAMIC_DRAW);
    drawBuffer(motion,mesh.size/10);
    return true
  }
+}
+// Time-based circular mean for the trailing camera only. The airframe, POV
+// feeds and engineering traces always use the actual simulated attitude.
+function chaseBearing(ticks,t,fallback){
+ const dt=ticks[1]?.[0]||1, i=t/dt, extent=1.35/dt;
+ let x=0,y=0;
+ for(let k=Math.max(0,Math.ceil(i-extent));k<=Math.min(ticks.length-1,i+extent);k++){
+   const weight=1+Math.cos(Math.PI*(k-i)/extent);
+   x+=weight*Math.cos(ticks[k][4]);y+=weight*Math.sin(ticks[k][4])
+ }
+ return Math.hypot(x,y)>1e-5?Math.atan2(y,x):fallback
 }
 let chaseYaw=.44,chaseTilt=.58,zoom=1,chase,angle=query.get("angle")==="map2d"?"map2d":"chase";
 let drag=null;
@@ -431,7 +500,7 @@ function drawScene(row,e){
  if(angle==="chase"){
    if(chase===undefined)chase=makeChase();
    if(chase&&chase(row,e)){
-     txt("extra",layer==="seen"?pick("Dark grid · unknown","深色网格 · 未知"):layer==="cost"?pick("Orange · cost / Red · ban","橙 · 高代价 / 红 · 禁飞"):pick("Full scene","全场景"));
+     txt("extra",layer==="risk"?bandLegend():layer==="seen"?pick("Dark grid · unknown","深色网格 · 未知"):layer==="cost"?pick("Orange · cost / Red · ban","橙 · 高代价 / 红 · 禁飞"):pick("Full scene","全场景"));
      const hdg=(Math.round(90-row[4]*180/Math.PI)+360)%360;
      txt("hud","HDG "+String(hdg).padStart(3,"0")+"°   ·   "+format(row[5])+" m/s   ·   Z "+format(row[3])+" m");
      return

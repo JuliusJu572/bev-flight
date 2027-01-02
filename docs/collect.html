@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e36">
+<link rel="icon" href="data:,">
+<title>一张图怎样回到地图上 · BEV Flight</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e37;--ink2:#4e666a;--bg:#f5f6f2;--line:#d4dfdc;--core:#00795e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--lime:#6affcd}
+body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+main,header,footer{width:min(1232px,94%);margin:auto}
+header,nav,.row,.inputs,.actions,.legend,.status{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+a{color:var(--core);text-decoration:none;font-weight:620}a:hover{text-decoration:underline;text-underline-offset:4px}
+header a,nav{font-size:.92rem}.wordmark{font-weight:780;display:flex;align-items:center;gap:9px;color:var(--ink);font-size:1.08rem}
+.wordmark i{font:22px/30px var(--mono);text-align:center;color:var(--lime);background:var(--ink);border-radius:8px;width:30px}
+h1,h2,p,figure{margin:0}h1{font:760 clamp(1.85rem,3.5vw,3.25rem)/1.1 system-ui,"PingFang SC",sans-serif;letter-spacing:-.045em}
+.intro{display:grid;grid-template-columns:1fr minmax(24ch,50%);align-items:end;gap:2rem;margin:32px 0 24px}
+.intro p,.note{font-size:.96rem;line-height:1.85;color:var(--ink2)}
+.eyebrow{display:block;font:700 .78rem var(--mono);letter-spacing:.11em;color:var(--core);margin-bottom:10px}
+.panel{border:1px solid var(--line);border-radius:17px;background:white;overflow:hidden}
+.inputs{padding:14px 18px;justify-content:flex-start}
+label{font-size:.91rem;display:flex;align-items:center;gap:10px;font-weight:650}
+select,button,input{font:inherit;accent-color:var(--core);cursor:pointer;color:inherit}
+select,button{border:1px solid #bdcfca;background:#fff;border-radius:9px;padding:.52rem .75rem;min-height:42px}
+button:hover{background:#edf8f3}button[aria-pressed=true]{color:#fff;background:#056f59;border-color:#056f59}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #17ae89;outline-offset:3px}
+.inputs .actions{gap:6px;margin-left:auto;font-size:.92rem}
+.stage{display:grid;grid-template-columns:1fr minmax(215px,27%);background:#102b36;color:white;gap:18px;padding:18px}
+.sensors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+figure{min-width:0}figcaption,.measure{font-size:.82rem;display:flex;justify-content:space-between;align-items:center;gap:.3em;padding-bottom:7px}
+figcaption span,.measure{font-family:var(--mono);font-size:.77rem;color:#aaccd1}
+.tile{position:relative;background:#243d44;cursor:crosshair;overflow:hidden;border-radius:6px}
+canvas{display:block;width:100%;height:auto}
+.tile canvas{image-rendering:pixelated}.mark{position:absolute;width:14px;height:14px;pointer-events:none;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.4px #09212c,0 0 0 3.8px #00d6a844,inset 0 0 0 1px #09212c}
+.mapbox{border-radius:8px;background:#213a42}#projection{font:600 .9rem/1.65 var(--mono);color:var(--lime);margin-top:9px;min-height:1.65em}
+.legend{font-size:.76rem;justify-content:flex-start;gap:8px 16px;color:#d1e4e8;padding:13px 0}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;display:block;border-radius:3px}
+.probe{padding-top:12px;border-top:1px solid #3d5861;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.probe div{font-size:.81rem;color:#b1cacf}.probe b{font:600 clamp(.84rem,1.4vw,1.22rem) var(--mono);color:#fff;display:block;margin-top:4px;white-space:nowrap}
+#tag{color:var(--lime)}.note.small{font-size:.82rem;margin-top:13px;color:#afc9cd}
+.scroll{padding:17px 19px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+#play{min-width:76px;color:white;background:var(--ink);border:0}#time{width:100%;min-width:0}
+#meta{font:.85rem/1.6 var(--mono);color:var(--ink)}.status{padding:0 18px 18px;font-size:.87rem;color:var(--ink2)}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:32px 0}
+h2{font-size:1.2rem;margin-bottom:.6em}footer{padding:18px 0 42px;border-top:1px solid var(--line);font-size:.83rem;color:var(--ink2)}
+#notice{font-weight:600;color:#a33627}#notice:empty{display:none}
+@media(max-width:940px){.intro{grid-template-columns:1fr;gap:14px}.stage{grid-template-columns:1fr minmax(178px,24%);gap:12px;padding:12px}.inputs .actions{margin:0}.legend{gap:5px 10px}.probe{grid-template-columns:repeat(2,1fr)}figcaption{font-size:.78rem}.measure{font-size:.7rem}.sensors{gap:6px}figcaption span{display:none}.scroll{grid-template-columns:auto 1fr;gap:10px}#meta{grid-column:1/-1}}
+@media(max-width:690px){main,header,footer{width:94%}.intro{margin:24px 0 16px}nav{gap:10px}nav a,header a{font-size:.8rem}.stage,aside{grid-template-columns:1fr}.stage{gap:16px}.sensors{grid-template-columns:1fr 1fr}.sensors figure:first-child{grid-column:1/-1}.sensors figure:first-child figcaption span{display:block}.probe{grid-template-columns:repeat(2,1fr)}.probe b{font-size:1rem}.inputs{padding:12px;gap:9px}.inputs label{gap:5px;font-size:.82rem}.inputs select{padding:5px;font-size:.84rem}.inputs button{padding:.4rem .55rem;font-size:.8rem}.scroll{padding:12px}.status{padding:0 12px 12px;gap:.5rem}aside{gap:1rem}#map{max-height:375px;object-fit:contain}#meta{font-size:.8rem}.wordmark i{display:none}.wordmark{font-size:.95rem}figcaption{padding:6px 0}}
+</style>
+</head>
+<body>
+<header><a id="home" class="wordmark" href="index.html"><i>↗</i>BEV Flight</a>
+<nav><a id="article" href="index.html#perception">博客</a><a id="supplement" href="sorties.html">自动补采</a><a id="routes" href="routes.html">航线图集</a><a id="lang" href="?lang=en">English</a></nav></header>
+<main>
+<div class="intro"><div><strong class="eyebrow">ZÜRICH &nbsp; / &nbsp; CAMERA LAB</strong><h1 id="title">从一个像素找到一格地图</h1></div>
+<p id="lead">点图里的屋顶、树冠或路面，看看这一点会落在哪个 5 米格子里。三幅图来自同一时刻、同一台相机。深度和类别是仿真给出的训练标签。</p></div>
+<div class="panel">
+<div class="inputs">
+<label><span id="tTile">街区</span><select id="tile"></select></label><label><span id="tCam">相机</span><select id="cam"></select></label>
+<div class="actions" id="clips"></div></div>
+<div id="notice" role="alert"></div>
+<div class="stage">
+<div>
+<div class="sensors">
+<figure><figcaption><b id="tColor">相机输入</b><span>96 × 64</span></figcaption><div class="tile"><canvas id="rgb" width="96" height="64" tabindex="0"></canvas><i class="mark"></i></div></figure>
+<figure><figcaption><b id="tDepth">光轴深度</b><span id="dScale">亮色近</span></figcaption><div class="tile"><canvas id="depth" width="96" height="64" tabindex="0"></canvas><i class="mark"></i></div></figure>
+<figure><figcaption><b id="tLabel">弱语义标签</b><span>6 + 1</span></figcaption><div class="tile"><canvas id="label" width="96" height="64" tabindex="0"></canvas><i class="mark"></i></div></figure>
+</div>
+<div class="legend" id="legend"></div>
+<div class="probe">
+<div><span id="tPixel">像素</span><b id="pixel">—</b></div>
+<div><span id="tClass">类别</span><b id="tag">—</b></div>
+<div><span id="tDepthM">深度</span><b id="dist">—</b></div>
+<div><span id="tCell">5 m 网格</span><b id="cell">—</b></div>
+</div>
+<p id="hint" class="note small">点选或用方向键移动。地图上的白点是飞机，绿线连接选中的地物。天空没有可反投影的深度。</p>
+</div>
+<figure><figcaption><b id="tMap">反投影位置</b><span>1 km² · N ↑</span></figcaption><canvas id="map" class="mapbox" width="530" height="530"></canvas><div id="projection"></div><div class="measure">©swisstopo <span id="unit">局部坐标 · m</span></div></figure>
+</div>
+<div class="scroll"><button id="play">播放</button><input id="time" type="range" min="0" max="14" value="4" aria-label="Frame"><span id="meta"></span></div>
+<div class="status"><span id="status" role="status"></span><a href="https://github.com/JuliusJu572/bev-flight/releases/download/v0.2.0/bev-flight-autoflight-19.zip" id="zip">下载五路相机样本 ↗</a></div>
+</div>
+<aside><section><h2 id="how">自动飞一趟，再取三个片段</h2><p class="note" id="story">在 19 块训练街区中，各由便携版自动飞行一次。从起步、航向变化明显的中段和末段各选一段，保存 3、5、7 帧，每一帧都有五个视角。不同片段之间有时间跳跃。这批样本用来说明如何采集，主实验模型在采集前已经固定。</p></section>
+<section><h2 id="math">反投影用的是什么距离？</h2><p class="note" id="why">这里用相机光轴方向上的深度。把像素对应的射线按这个深度缩放，旋转到地图坐标系，加上相机位置，就得到三维点。网页把深度四舍五入到厘米，下载包保留原始浮点数。演示用的稠密标签与飞行时的稀疏观测分开。</p></section></aside>
+</main>
+<footer class="row"><span id="credit">训练街区 · 仿真采样 · 地图与航片 ©swisstopo</span><a href="https://github.com/JuliusJu572/bev-flight/blob/v0.2.0/tools/collect_zurich.py" id="code">采集代码 ↗</a></footer>
+<script src="samples/index.js"></script>
+<script src="collect.js"></script>
+</body></html>

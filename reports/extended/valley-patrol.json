@@ -1,0 +1,3010 @@
+{
+  "2673-1250": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2673-1250",
+    "row": {
+      "case": "sweep-2673-1250",
+      "group": "patrol",
+      "tile": "2673-1250",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 131.8,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1464678,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39498,
+    "repeated": 38994,
+    "readings": 271003,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "ccdeb083ceb8a7fcfa08baaf9127c3b718e3214a156cef3d173117a68c4d5bcb",
+    "range_sha256": "fcc81a1e660c3faf33b8c68b640cac865d906498cb1f6feb766e466e747038dd",
+    "elapsed_s": 45.7849,
+    "first_sha256": "042f58b9a7ed9e34b1a846ae2ba9ad5ac308d6092c9c7020ad2961eae6839761",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2673-1251": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2673-1251",
+    "row": {
+      "case": "sweep-2673-1251",
+      "group": "patrol",
+      "tile": "2673-1251",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 115.3,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1449837,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39384,
+    "repeated": 38819,
+    "readings": 263519,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "33b572907cefc4af23eee1f16b9f86ed2b9b20b9117a27bfde0260a43daef75a",
+    "range_sha256": "f1d7be070a25d9bb9fdf71d17cdef48814d74efeec1381e88cf61a631e20c46d",
+    "elapsed_s": 45.9697,
+    "first_sha256": "5b3251908d8b8b9dec3c7605b9c485a80742ff0c7602764e9929e32d29f70f92",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2674-1250": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2674-1250",
+    "row": {
+      "case": "sweep-2674-1250",
+      "group": "patrol",
+      "tile": "2674-1250",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 112.7,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1478965,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39448,
+    "repeated": 38843,
+    "readings": 263836,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "4c85a2b84b95dd480a3b48c3961355826a850912131f5747e0a399fb2bab31c6",
+    "range_sha256": "cb5437c99300e3b70c859447819ac017bf879f5c0709093b50316a35e5d6c585",
+    "elapsed_s": 47.3943,
+    "first_sha256": "efc48d8229cb565b014eafeca47985e4e1036b244d7577a47729101a6a9001d1",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2674-1251": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2674-1251",
+    "row": {
+      "case": "sweep-2674-1251",
+      "group": "patrol",
+      "tile": "2674-1251",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 103.6,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1537002,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39521,
+    "repeated": 39111,
+    "readings": 264192,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "f2b96c72135c9c759ead52c7364483427943a810cf986a653abfa0552352026f",
+    "range_sha256": "0c55df42cb7444774a055e0aa44912f39b53586c3b2788acb7ea30d8fd78ea55",
+    "elapsed_s": 45.4557,
+    "first_sha256": "9df7b0dac94361939028415e48af5fb452b6ded18f8c0033aefe44e3dec67fb5",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2675-1250": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2675-1250",
+    "row": {
+      "case": "sweep-2675-1250",
+      "group": "patrol",
+      "tile": "2675-1250",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 140.8,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1527891,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39480,
+    "repeated": 39095,
+    "readings": 277592,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "1bef5571bf111c05dd39763570eb77e731d3d86725c2797ceee595889ccf22b1",
+    "range_sha256": "bc8d48c7cc1627d67c26ec094928927cb7b54d5c3aff904bf5e09947ebaf060b",
+    "elapsed_s": 47.1241,
+    "first_sha256": "88665a00448a9414905fd74fe5fedeaf4d033e56509ce8d9d51207255c9602d5",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2675-1251": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2675-1251",
+    "row": {
+      "case": "sweep-2675-1251",
+      "group": "patrol",
+      "tile": "2675-1251",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 129.2,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1576688,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39798,
+    "repeated": 39526,
+    "readings": 281413,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "70ddc78d29bdc75d5a1356be2c11e66f07283faf4f114824499a7be2e3089236",
+    "range_sha256": "d671c3ba1c99aa18e13aae23584602f53b1f76d0810be1fa91eb25717f050ba9",
+    "elapsed_s": 58.2538,
+    "first_sha256": "04f718f7646d31d01dd1733dd3f22630754a30e40f328dae7fea826e0b3e22fb",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2676-1250": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2676-1250",
+    "row": {
+      "case": "sweep-2676-1250",
+      "group": "patrol",
+      "tile": "2676-1250",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 120.1,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1509914,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39393,
+    "repeated": 38921,
+    "readings": 274837,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "55673443eee3486dbf1f7cef94f622b5de1232bf5ab84281fc850db507123862",
+    "range_sha256": "443e03c917d11b5276d8e13dd305f665fe97ab808ec3bbfbaf1d825c5188dc66",
+    "elapsed_s": 70.1187,
+    "first_sha256": "bc41e11185acebf61cd88b7963ea06deb9ac93967c9e6211977d5b3239cb9684",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  },
+  "2676-1251": {
+    "protocol": {
+      "seed": 847173,
+      "path": {
+        "tile": "same-local-route",
+        "crop": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "start": [
+          82.5,
+          82.5,
+          180.0
+        ],
+        "end": [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "band": [
+          180.0,
+          180.0
+        ],
+        "rules": [],
+        "roofs": false,
+        "boxes": [],
+        "speed": 20.0,
+        "search": false,
+        "via": [
+          [
+            917.5,
+            82.5,
+            180.0
+          ],
+          [
+            917.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            252.5,
+            180.0
+          ],
+          [
+            82.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            417.5,
+            180.0
+          ],
+          [
+            917.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            582.5,
+            180.0
+          ],
+          [
+            82.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            747.5,
+            180.0
+          ],
+          [
+            917.5,
+            917.5,
+            180.0
+          ]
+        ],
+        "query": "clay tennis courts",
+        "timeout": 840
+      },
+      "views": [
+        "Lite",
+        "nadir RGB"
+      ],
+      "resolution": 896,
+      "fov": 100.0,
+      "pitch": 0.5,
+      "step_m": 36.0,
+      "recorder_sha256": "e71a21cdb8f65b0f9c583dd28f7814447851e710f3d9db60acf1444c24858eb2",
+      "sensor": {
+        "view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+        "columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc"
+      },
+      "swath_sha256": "d96eff71609f1bc8bb0669ef982db0e41f2634a02ca8a1f4064ba082325eb19e",
+      "guarded_sha256": "fcaea2e31636274290ef316dc56d2b2c9ed6ba715c78a2297a123c25747cc44b",
+      "admission_sha256": "1bb797141b011a0e22b1658ec9dbc5bc1511ec11b559a2a243595676210d6a5d",
+      "period_s": 1.0,
+      "controller_s": 0.1,
+      "ledger": [
+        "second",
+        "shared_s",
+        "duration_s",
+        "terminal",
+        "jet_jump",
+        "stop_x_m",
+        "stop_y_m",
+        "stop_z_m",
+        "stop_mps",
+        "stop_mps2"
+      ]
+    },
+    "key": "2676-1251",
+    "row": {
+      "case": "sweep-2676-1251",
+      "group": "patrol",
+      "tile": "2676-1251",
+      "status": "arrived",
+      "pass_mission": 1,
+      "safe": 1,
+      "collision_free": 1,
+      "band_m": 5.0,
+      "band_weight": 0.85,
+      "time_in_band_s": 0.0,
+      "distance_in_band_m": 0.0,
+      "share_in_band": 0.0,
+      "hard_offset_m": 0.0,
+      "fence_cells_on_chord": 0,
+      "within_20m_water": null,
+      "within_20m_road": null,
+      "within_10m_corridor": null,
+      "target_error_m": null,
+      "seam_max_jump": 0.0,
+      "time_s": 400.2,
+      "goal_error_m": 0.001369,
+      "distance_m": 5845.028951,
+      "min_gap_m": 117.2,
+      "min_z_m": 180.0,
+      "peak_z_m": 180.0,
+      "final_speed_mps": 0.001114,
+      "peak_accel_mps2": 2.497711,
+      "peak_jerk_mps3": 3.120792,
+      "replans": 10,
+      "proposals": 11,
+      "retained_joins": 0,
+      "frontier_renewals": 0,
+      "risk_updates": 0,
+      "yaw_travel_deg": 900.0,
+      "yaw_rate_p95_dps": 18.0,
+      "yaw_rate_peak_dps": 18.0,
+      "yaw_reversals_10deg": 4,
+      "course_travel_deg": 0.220817,
+      "yaw_accel_peak_dps2": 24.0,
+      "lateral_peak_mps2": 0.011284,
+      "tilt_peak_deg": 14.289177,
+      "switch_speed_step_mps": 0.01453,
+      "switch_velocity_step_mps": 0.015606,
+      "switch_yaw_step_deg": 0.24,
+      "switch_course_step_deg": 0.0,
+      "switch_course_samples": 0,
+      "switch_accel_step_mps2": 0.156063,
+      "peak_switch_dp_m": 0.0,
+      "peak_switch_dv_mps": 0.0,
+      "peak_switch_da_mps2": 0.0,
+      "peak_switch_command_step_mps": 0.078032,
+      "horizontal_peak_mps": 19.977257,
+      "climb_peak_mps": 0.0,
+      "descent_peak_mps": 0.0,
+      "cruise_target_mps": 20.0,
+      "comfort_rms": 0.933859,
+      "comfort_p95": 1.804184,
+      "cruise_std_mps": 6.84188,
+      "cruise_share": 0.524089,
+      "speed_reversals": 21,
+      "expanded": 0,
+      "observations": 401,
+      "map_bytes": 1453853,
+      "detail": ""
+    },
+    "visited": 10,
+    "images": 140,
+    "pixels_per_cell": 100,
+    "observed": 39527,
+    "repeated": 39022,
+    "readings": 264511,
+    "mosaic_bytes": 48561600,
+    "rgb_sha256": "706a716c423c667f710f9b2a933dfbc22c9c24eb13e87c1241644142642d5ef0",
+    "range_sha256": "94758d137d5a147795e79907772651adac6719eff95e1640b4264beb4c5c9855",
+    "elapsed_s": 46.941,
+    "first_sha256": "0b4b037cc7ab3fc077619fdc46f1b9f4317700fb1b3fb9a7880f0653a6cdd6eb",
+    "renewals": 0,
+    "aims": [
+      [
+        0.0,
+        0,
+        [
+          917.5,
+          82.5,
+          180.0
+        ],
+        "start swath"
+      ],
+      [
+        51.0,
+        1,
+        [
+          917.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        69.0,
+        2,
+        [
+          82.5,
+          252.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        121.0,
+        3,
+        [
+          82.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        139.0,
+        4,
+        [
+          917.5,
+          417.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        191.0,
+        5,
+        [
+          917.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        209.0,
+        6,
+        [
+          82.5,
+          582.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        261.0,
+        7,
+        [
+          82.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        279.0,
+        8,
+        [
+          917.5,
+          747.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        331.0,
+        9,
+        [
+          917.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ],
+      [
+        349.0,
+        10,
+        [
+          82.5,
+          917.5,
+          180.0
+        ],
+        "checkpoint"
+      ]
+    ],
+    "fallbacks": [],
+    "events": [
+      [
+        0.0,
+        "initial",
+        0
+      ],
+      [
+        51.0,
+        "checkpoint",
+        0
+      ],
+      [
+        69.0,
+        "checkpoint",
+        0
+      ],
+      [
+        121.0,
+        "checkpoint",
+        0
+      ],
+      [
+        139.0,
+        "checkpoint",
+        0
+      ],
+      [
+        191.0,
+        "checkpoint",
+        0
+      ],
+      [
+        209.0,
+        "checkpoint",
+        0
+      ],
+      [
+        261.0,
+        "checkpoint",
+        0
+      ],
+      [
+        279.0,
+        "checkpoint",
+        0
+      ],
+      [
+        331.0,
+        "checkpoint",
+        0
+      ],
+      [
+        349.0,
+        "checkpoint",
+        0
+      ]
+    ],
+    "guard": {
+      "checks": 401,
+      "terminal": 149,
+      "with_brakes": 252,
+      "under_astar": 0,
+      "jump": 0.0,
+      "final_speed": 0.0,
+      "final_accel": 0.0,
+      "ledger_sha256": "492caa12b2ae009febdce2de9321b8a2adc89ea284c5099c6996eabb2e870d30"
+    }
+  }
+}

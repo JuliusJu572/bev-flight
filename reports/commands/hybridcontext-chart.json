@@ -1,0 +1,4160 @@
+{
+  "profile": "lite",
+  "pack": null,
+  "device": "onnx",
+  "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86",
+  "cases": {
+    "road-01": {
+      "request": {
+        "tile": "2679-1249",
+        "start": [
+          687.5,
+          702.5,
+          55.0
+        ],
+        "yaw_deg": 180,
+        "scan_m": 255.0,
+        "prompt": "\u770b\u5230\u9053\u8def\u540e\u53f3\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c120\u7c73",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527415,
+        "perturb": false
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 150.0
+          },
+          {
+            "turn": "left",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 3389,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            663.70575355621,
+            707.8116687574037,
+            55.0
+          ],
+          "incoming_rad": 2.891462371892931,
+          "command_rad": 1.5707963267948966,
+          "metres": 150.0,
+          "goal": [
+            627.70575355621,
+            857.8116687574037,
+            55.0
+          ],
+          "velocity": [
+            -7.596002749150419,
+            1.9265672703628778,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              632.5,
+              752.5,
+              8.806453704833984
+            ],
+            "score": 0.8628998398780823,
+            "base": 0.3545033037662506,
+            "verified": 0.8264486789703369,
+            "support": 0.760892391204834,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.8264486789703369,
+            "chart": 0.91015625,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            628.19547672726,
+            845.9254361037058,
+            55.0
+          ],
+          "along_m": 138.1137673463021,
+          "cross_m": 35.51027682894995,
+          "error_deg": 14.418947414653626,
+          "aligned_s": 15.0,
+          "valid": true
+        },
+        {
+          "time": 24.0,
+          "turn": "left",
+          "origin": [
+            628.19547672726,
+            845.9254361037058,
+            55.0
+          ],
+          "incoming_rad": 1.6122095049809693,
+          "command_rad": 3.141592653589793,
+          "metres": 120.0,
+          "goal": [
+            508.19547672726003,
+            868.2613380190826,
+            55.0
+          ],
+          "velocity": [
+            -0.2499181599764078,
+            6.063665352699928,
+            -7.386643824128734e-20
+          ],
+          "landmark": null,
+          "end": [
+            508.2193672202045,
+            868.2634686281988,
+            55.0
+          ],
+          "along_m": 119.97610950705553,
+          "cross_m": 22.33803252449296,
+          "error_deg": 10.546982378259885,
+          "aligned_s": 15.2,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-01",
+        "group": "fixed",
+        "tile": "2679-1249",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 44.8,
+        "goal_error_m": 0.023985,
+        "distance_m": 306.102176,
+        "min_gap_m": 30.6,
+        "min_z_m": 55.0,
+        "peak_z_m": 55.0,
+        "final_speed_mps": 0.018704,
+        "peak_accel_mps2": 2.489685,
+        "peak_jerk_mps3": 2.863666,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 189.039543,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 211.015573,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.463308,
+        "tilt_peak_deg": 14.245134,
+        "switch_speed_step_mps": 0.159646,
+        "switch_velocity_step_mps": 0.159646,
+        "switch_yaw_step_deg": 0.317623,
+        "switch_course_step_deg": 0.160672,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.096084,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.1603,
+        "horizontal_peak_mps": 8.859283,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.584082,
+        "comfort_p95": 1.114965,
+        "cruise_std_mps": 0.947337,
+        "cruise_share": 0.775068,
+        "speed_reversals": 5,
+        "expanded": 403,
+        "observations": 45,
+        "map_bytes": 966825,
+        "detail": ""
+      },
+      "end": [
+        508.2193672202045,
+        868.2634686281988,
+        55.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-02": {
+      "request": {
+        "tile": "2682-1247",
+        "start": [
+          532.5,
+          737.5,
+          55.0
+        ],
+        "yaw_deg": 330,
+        "scan_m": 180.0,
+        "prompt": "when you see road, turn left and fly 120 m, then turn right and fly 130 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527416,
+        "perturb": true
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 120.0
+          },
+          {
+            "turn": "right",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 12,
+      "inspection_cells": 2389,
+      "legs": [
+        {
+          "time": 11.0,
+          "turn": "left",
+          "origin": [
+            596.8531227126615,
+            704.0542147040737,
+            55.0
+          ],
+          "incoming_rad": -0.4753550902222582,
+          "command_rad": 1.0471975511965972,
+          "metres": 120.0,
+          "goal": [
+            681.7946543416533,
+            793.5772631582064,
+            55.0
+          ],
+          "velocity": [
+            7.127815718996591,
+            -3.640060898540182,
+            -6.0396132468766675e-15
+          ],
+          "landmark": {
+            "point": [
+              632.5,
+              697.5,
+              14.83793330192566
+            ],
+            "score": 0.5665421485900879,
+            "base": 0.3082064092159271,
+            "verified": 0.4406270980834961,
+            "support": 0.4077054560184479,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.4406270980834961,
+            "chart": 0.6968504190444946,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            676.8047306173013,
+            783.3591406126795,
+            55.0
+          ],
+          "along_m": 108.65588443441524,
+          "cross_m": 29.58766056452783,
+          "error_deg": 15.232655731775262,
+          "aligned_s": 11.2,
+          "valid": true
+        },
+        {
+          "time": 27.0,
+          "turn": "right",
+          "origin": [
+            676.8047306173013,
+            783.3591406126795,
+            55.0
+          ],
+          "incoming_rad": 1.1136704140597704,
+          "command_rad": -0.5235987755982994,
+          "metres": 130.0,
+          "goal": [
+            800.0737607788,
+            736.8673638521357,
+            55.0
+          ],
+          "velocity": [
+            2.610670197140752,
+            5.322999891962442,
+            6.992878051172783e-23
+          ],
+          "landmark": null,
+          "end": [
+            800.0542584401984,
+            736.8797469375072,
+            55.0
+          ],
+          "along_m": 129.97691893665203,
+          "cross_m": 21.372428236251622,
+          "error_deg": 9.337727989894038,
+          "aligned_s": 16.6,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-02",
+        "group": "fixed",
+        "tile": "2682-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 49.2,
+        "goal_error_m": 0.023102,
+        "distance_m": 340.244618,
+        "min_gap_m": 14.5,
+        "min_z_m": 55.0,
+        "peak_z_m": 55.0,
+        "final_speed_mps": 0.012822,
+        "peak_accel_mps2": 2.484923,
+        "peak_jerk_mps3": 3.5,
+        "replans": 3,
+        "proposals": 4,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 190.893629,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 194.306756,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.44459,
+        "tilt_peak_deg": 14.218994,
+        "switch_speed_step_mps": 0.159589,
+        "switch_velocity_step_mps": 0.159597,
+        "switch_yaw_step_deg": 0.363742,
+        "switch_course_step_deg": 0.221901,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.066437,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.158373,
+        "horizontal_peak_mps": 9.618753,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.579862,
+        "comfort_p95": 1.106041,
+        "cruise_std_mps": 1.07977,
+        "cruise_share": 0.702179,
+        "speed_reversals": 7,
+        "expanded": 516,
+        "observations": 50,
+        "map_bytes": 889101,
+        "detail": ""
+      },
+      "end": [
+        800.0542584401984,
+        736.8797469375072,
+        55.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-03": {
+      "request": {
+        "tile": "2686-1252",
+        "start": [
+          182.5,
+          252.5,
+          60.0
+        ],
+        "yaw_deg": 45,
+        "scan_m": 180.0,
+        "prompt": "\u770b\u5230\u9053\u8def\u540e\u53f3\u8f6c\u98de\u884c140\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c170\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527417,
+        "perturb": false
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 140.0
+          },
+          {
+            "turn": "left",
+            "metres": 170.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 2241,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            204.71341645100716,
+            275.5001609166167,
+            60.0
+          ],
+          "incoming_rad": 0.8060836077520069,
+          "command_rad": -0.7853981633974483,
+          "metres": 140.0,
+          "goal": [
+            327.4671536649918,
+            200.26399939836807,
+            60.0
+          ],
+          "velocity": [
+            8.094430597461285,
+            8.441879397168828,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              227.5,
+              327.5,
+              8.632403945922851
+            ],
+            "score": 0.887041449546814,
+            "base": 0.5991835594177246,
+            "verified": 0.826612114906311,
+            "support": 0.41455087065696716,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.826612114906311,
+            "chart": 0.9725490212440491,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            316.01895298197235,
+            212.2851987567377,
+            60.0
+          ],
+          "along_m": 123.40462808035392,
+          "cross_m": 34.00517124895101,
+          "error_deg": 15.405986951596741,
+          "aligned_s": 12.4,
+          "valid": true
+        },
+        {
+          "time": 25.0,
+          "turn": "left",
+          "origin": [
+            316.01895298197235,
+            212.2851987567377,
+            60.0
+          ],
+          "incoming_rad": -0.8094528442079265,
+          "command_rad": 0.7853981633974483,
+          "metres": 170.0,
+          "goal": [
+            465.0770624560966,
+            303.64339488603963,
+            60.0
+          ],
+          "velocity": [
+            5.900960549599593,
+            -6.188134757907338,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            465.0551708052469,
+            303.62067975544363,
+            59.99999999999998
+          ],
+          "along_m": 169.96845824235288,
+          "cross_m": 40.80058228811282,
+          "error_deg": 13.49833169756906,
+          "aligned_s": 17.0,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-03",
+        "group": "fixed",
+        "tile": "2686-1252",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 50.2,
+        "goal_error_m": 0.031547,
+        "distance_m": 383.620359,
+        "min_gap_m": 33.2,
+        "min_z_m": 60.0,
+        "peak_z_m": 60.0,
+        "final_speed_mps": 0.013715,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 5,
+        "proposals": 6,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 186.330139,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 97.546155,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 1.315669,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.228351,
+        "switch_velocity_step_mps": 0.228353,
+        "switch_yaw_step_deg": 0.308357,
+        "switch_course_step_deg": 0.070234,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.190303,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.224435,
+        "horizontal_peak_mps": 11.981794,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.731019,
+        "comfort_p95": 1.183767,
+        "cruise_std_mps": 3.442944,
+        "cruise_share": 0.236407,
+        "speed_reversals": 7,
+        "expanded": 171,
+        "observations": 51,
+        "map_bytes": 1072546,
+        "detail": ""
+      },
+      "end": [
+        465.0551708052469,
+        303.62067975544363,
+        59.99999999999998
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-04": {
+      "request": {
+        "tile": "2680-1248",
+        "start": [
+          427.5,
+          117.5,
+          50.0
+        ],
+        "yaw_deg": 105,
+        "scan_m": 255.0,
+        "prompt": "\u770b\u5230\u9053\u8def\u540e\u5de6\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u53f3\u8f6c\u98de\u884c120\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527418,
+        "perturb": true
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 150.0
+          },
+          {
+            "turn": "right",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 14,
+      "inspection_cells": 1450,
+      "legs": [
+        {
+          "time": 13.0,
+          "turn": "left",
+          "origin": [
+            390.39975441067855,
+            243.7499741770731,
+            50.0
+          ],
+          "incoming_rad": 1.8575229222190504,
+          "command_rad": 3.4033920413889427,
+          "metres": 150.0,
+          "goal": [
+            236.19339484362757,
+            239.7004471581015,
+            50.0
+          ],
+          "velocity": [
+            -3.393767875670168,
+            11.510097287191835,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              397.5,
+              377.5,
+              14.600287437438965
+            ],
+            "score": 0.7034077048301697,
+            "base": 0.2654069662094116,
+            "verified": 0.39703720808029175,
+            "support": 0.6233471035957336,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.39703720808029175,
+            "chart": 0.9372549057006836,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            251.45172264920302,
+            244.42148019742532,
+            50.0
+          ],
+          "along_m": 134.0396938434748,
+          "cross_m": 36.61102190694662,
+          "error_deg": 15.276896051467102,
+          "aligned_s": 12.1,
+          "valid": true
+        },
+        {
+          "time": 32.0,
+          "turn": "right",
+          "origin": [
+            251.45172264920302,
+            244.42148019742532,
+            50.0
+          ],
+          "incoming_rad": -2.8380856021038223,
+          "command_rad": 1.8325957145940461,
+          "metres": 120.0,
+          "goal": [
+            192.57477343977536,
+            352.8785908531609,
+            50.0
+          ],
+          "velocity": [
+            -7.995755458102728,
+            -2.4871742748817973,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            192.58203865471717,
+            352.85168398266256,
+            50.0
+          ],
+          "along_m": 119.97212958288733,
+          "cross_m": 28.799946351783245,
+          "error_deg": 13.498729494497248,
+          "aligned_s": 13.9,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-04",
+        "group": "fixed",
+        "tile": "2680-1248",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 53.2,
+        "goal_error_m": 0.02787,
+        "distance_m": 442.514287,
+        "min_gap_m": 9.4,
+        "min_z_m": 50.0,
+        "peak_z_m": 50.0,
+        "final_speed_mps": 0.014686,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 3,
+        "proposals": 4,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 217.257616,
+        "yaw_rate_p95_dps": 17.594906,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 223.621537,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.330406,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.226603,
+        "switch_velocity_step_mps": 0.226614,
+        "switch_yaw_step_deg": 0.476759,
+        "switch_course_step_deg": 0.47025,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.055673,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.223584,
+        "horizontal_peak_mps": 12.0,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.636302,
+        "comfort_p95": 1.032687,
+        "cruise_std_mps": 2.478822,
+        "cruise_share": 0.300221,
+        "speed_reversals": 7,
+        "expanded": 582,
+        "observations": 54,
+        "map_bytes": 880162,
+        "detail": ""
+      },
+      "end": [
+        192.58203865471717,
+        352.85168398266256,
+        50.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-05": {
+      "request": {
+        "tile": "2682-1246",
+        "start": [
+          852.5,
+          632.5,
+          60.0
+        ],
+        "yaw_deg": 150,
+        "scan_m": 205.0,
+        "prompt": "when you see road, turn right and fly 120 m, then turn left and fly 130 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527419,
+        "perturb": false
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 120.0
+          },
+          {
+            "turn": "left",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 1497,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            829.6147402571448,
+            641.1902490409993,
+            60.0
+          ],
+          "incoming_rad": 2.8217281452279064,
+          "command_rad": 1.0471975511965979,
+          "metres": 120.0,
+          "goal": [
+            864.673208628153,
+            759.513297495132,
+            60.0
+          ],
+          "velocity": [
+            -7.443545480522947,
+            2.477855161666978,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              807.5,
+              637.5,
+              8.223185157775879
+            ],
+            "score": 0.7952620983123779,
+            "base": 0.372036337852478,
+            "verified": 0.7379143238067627,
+            "support": 0.23676154017448425,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.7379143238067627,
+            "chart": 0.90625,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            861.6573954314758,
+            752.7302897581088,
+            60.0
+          ],
+          "along_m": 112.61783638733299,
+          "cross_m": 28.02026697287919,
+          "error_deg": 13.971969495968983,
+          "aligned_s": 14.7,
+          "valid": true
+        },
+        {
+          "time": 25.0,
+          "turn": "left",
+          "origin": [
+            861.6573954314758,
+            752.7302897581088,
+            60.0
+          ],
+          "incoming_rad": 1.1513477728837769,
+          "command_rad": 2.6179938779914944,
+          "metres": 130.0,
+          "goal": [
+            756.1503303177531,
+            829.9866924236632,
+            60.0
+          ],
+          "velocity": [
+            1.9355874267185529,
+            4.348911325743622,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            756.1717223061348,
+            829.9763965813701,
+            60.0
+          ],
+          "along_m": 129.97632607347737,
+          "cross_m": 14.154254289720207,
+          "error_deg": 6.214946176938643,
+          "aligned_s": 16.9,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-05",
+        "group": "fixed",
+        "tile": "2682-1246",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 46.8,
+        "goal_error_m": 0.023741,
+        "distance_m": 302.621083,
+        "min_gap_m": 25.9,
+        "min_z_m": 60.0,
+        "peak_z_m": 60.0,
+        "final_speed_mps": 0.017261,
+        "peak_accel_mps2": 2.415661,
+        "peak_jerk_mps3": 3.002166,
+        "replans": 3,
+        "proposals": 4,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 225.894333,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 2,
+        "course_travel_deg": 238.943025,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.272056,
+        "tilt_peak_deg": 13.838108,
+        "switch_speed_step_mps": 0.15721,
+        "switch_velocity_step_mps": 0.157211,
+        "switch_yaw_step_deg": 0.464078,
+        "switch_course_step_deg": 0.359831,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.096102,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.156441,
+        "horizontal_peak_mps": 9.14326,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.62618,
+        "comfort_p95": 1.130326,
+        "cruise_std_mps": 1.507692,
+        "cruise_share": 0.578406,
+        "speed_reversals": 5,
+        "expanded": 170,
+        "observations": 47,
+        "map_bytes": 840711,
+        "detail": ""
+      },
+      "end": [
+        756.1717223061348,
+        829.9763965813701,
+        60.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-06": {
+      "request": {
+        "tile": "2683-1247",
+        "start": [
+          872.5,
+          552.5,
+          80.0
+        ],
+        "yaw_deg": 210,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u9053\u8def\u540e\u5de6\u8f6c\u98de\u884c140\u7c73\uff0c\u518d\u53f3\u8f6c\u98de\u884c120\u7c73",
+        "speed": 20.0,
+        "boxes": [],
+        "seed": 527420,
+        "perturb": true
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 140.0
+          },
+          {
+            "turn": "right",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 9,
+      "inspection_cells": 2620,
+      "legs": [
+        {
+          "time": 8.0,
+          "turn": "left",
+          "origin": [
+            797.4679748892034,
+            508.945336340306,
+            80.0
+          ],
+          "incoming_rad": -2.6154214658868233,
+          "command_rad": -1.0471975511965979,
+          "metres": 140.0,
+          "goal": [
+            838.3695213220464,
+            370.9017798104846,
+            80.0
+          ],
+          "velocity": [
+            -17.066691683662523,
+            -9.912341398765978,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              757.5,
+              392.5,
+              22.114595413208008
+            ],
+            "score": 0.8688868284225464,
+            "base": 0.5519421696662903,
+            "verified": 0.8117619156837463,
+            "support": 0.25277361273765564,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.8117619156837463,
+            "chart": 0.9448819160461426,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            830.2223388577846,
+            380.986727441055,
+            80.0
+          ],
+          "along_m": 127.19258792395954,
+          "cross_m": 35.613193168032524,
+          "error_deg": 15.641940918215266,
+          "aligned_s": 5.4,
+          "valid": true
+        },
+        {
+          "time": 32.0,
+          "turn": "right",
+          "origin": [
+            830.2223388577846,
+            380.986727441055,
+            80.0
+          ],
+          "incoming_rad": -0.8892995175122771,
+          "command_rad": -2.6179938779914944,
+          "metres": 120.0,
+          "goal": [
+            740.699290403652,
+            296.0451958120632,
+            80.0
+          ],
+          "velocity": [
+            4.749203778283866,
+            -5.845217216375403,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            740.72357701939,
+            296.06049240019826,
+            80.0
+          ],
+          "along_m": 119.97131887973143,
+          "cross_m": 28.798896073952783,
+          "error_deg": 13.498343112451325,
+          "aligned_s": 11.8,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-06",
+        "group": "fixed",
+        "tile": "2683-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 49.9,
+        "goal_error_m": 0.028702,
+        "distance_m": 446.74398,
+        "min_gap_m": 20.6,
+        "min_z_m": 80.0,
+        "peak_z_m": 80.0,
+        "final_speed_mps": 0.02378,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 237.756564,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 135.093278,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.401911,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.225085,
+        "switch_velocity_step_mps": 0.225135,
+        "switch_yaw_step_deg": 0.24,
+        "switch_course_step_deg": 0.181912,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.35,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.223883,
+        "horizontal_peak_mps": 19.736425,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 20.0,
+        "comfort_rms": 1.256693,
+        "comfort_p95": 1.815414,
+        "cruise_std_mps": 4.699369,
+        "cruise_share": 0.02619,
+        "speed_reversals": 5,
+        "expanded": 814,
+        "observations": 50,
+        "map_bytes": 990971,
+        "detail": ""
+      },
+      "end": [
+        740.72357701939,
+        296.06049240019826,
+        80.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-07": {
+      "request": {
+        "tile": "2683-1248",
+        "start": [
+          202.5,
+          142.5,
+          105.0
+        ],
+        "yaw_deg": 60,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u9053\u8def\u540e\u53f3\u8f6c\u98de\u884c140\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c120\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527421,
+        "perturb": false
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 140.0
+          },
+          {
+            "turn": "left",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 4364,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            218.4751422714182,
+            170.23481191776793,
+            105.0
+          ],
+          "incoming_rad": 1.048405716943595,
+          "command_rad": -0.5235987755982989,
+          "metres": 140.0,
+          "goal": [
+            356.5186988012396,
+            129.33326548492505,
+            105.0
+          ],
+          "velocity": [
+            5.840866904394567,
+            10.145411116446896,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              367.5,
+              247.5,
+              19.343170166015625
+            ],
+            "score": 0.6372164487838745,
+            "base": 0.684913694858551,
+            "verified": 0.21343669295310974,
+            "support": 0.2449350357055664,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.21343669295310974,
+            "chart": 0.9686274528503418,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            348.01154071627826,
+            134.8660232484311,
+            105.0
+          ],
+          "along_m": 129.86620610266027,
+          "cross_m": 34.13792973370113,
+          "error_deg": 14.728134985199137,
+          "aligned_s": 13.6,
+          "valid": true
+        },
+        {
+          "time": 27.0,
+          "turn": "left",
+          "origin": [
+            348.01154071627826,
+            134.8660232484311,
+            105.0
+          ],
+          "incoming_rad": -0.5774446892100153,
+          "command_rad": 1.0471975511965976,
+          "metres": 120.0,
+          "goal": [
+            430.89380528228054,
+            225.57799009571409,
+            105.0
+          ],
+          "velocity": [
+            5.558412427082526,
+            -3.616338905098191,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            430.8798890545953,
+            225.5534171768892,
+            105.0
+          ],
+          "along_m": 119.9717611142099,
+          "cross_m": 26.422397866411465,
+          "error_deg": 12.420450768281013,
+          "aligned_s": 11.9,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-07",
+        "group": "fixed",
+        "tile": "2683-1248",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 44.9,
+        "goal_error_m": 0.02824,
+        "distance_m": 329.863353,
+        "min_gap_m": 30.2,
+        "min_z_m": 105.0,
+        "peak_z_m": 105.0,
+        "final_speed_mps": 0.01532,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 188.358435,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 103.259989,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.281845,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.22437,
+        "switch_velocity_step_mps": 0.22437,
+        "switch_yaw_step_deg": 0.24772,
+        "switch_course_step_deg": 0.021476,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.183359,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.223402,
+        "horizontal_peak_mps": 11.863734,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.769572,
+        "comfort_p95": 1.068065,
+        "cruise_std_mps": 3.65373,
+        "cruise_share": 0.305405,
+        "speed_reversals": 5,
+        "expanded": 455,
+        "observations": 45,
+        "map_bytes": 1170905,
+        "detail": ""
+      },
+      "end": [
+        430.8798890545953,
+        225.5534171768892,
+        105.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "road-08": {
+      "request": {
+        "tile": "2679-1247",
+        "start": [
+          382.5,
+          622.5,
+          70.0
+        ],
+        "yaw_deg": 285,
+        "scan_m": 205.0,
+        "prompt": "when you see road, turn left and fly 120 m, then turn right and fly 150 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527422,
+        "perturb": true
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 120.0
+          },
+          {
+            "turn": "right",
+            "metres": 150.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 2298,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "left",
+          "origin": [
+            384.21193818329914,
+            598.12589825114,
+            70.0
+          ],
+          "incoming_rad": -1.5279062674254582,
+          "command_rad": 0.2617993877991498,
+          "metres": 120.0,
+          "goal": [
+            507.5770258369399,
+            601.3655198663174,
+            70.0
+          ],
+          "velocity": [
+            0.3243755865106622,
+            -7.834770984268722,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              362.5,
+              517.5,
+              24.231883239746093
+            ],
+            "score": 0.847814679145813,
+            "base": 0.5756375789642334,
+            "verified": 0.8172796964645386,
+            "support": 0.2549050748348236,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.8172796964645386,
+            "chart": 0.9098039269447327,
+            "source": "BEV+oblique+chart",
+            "cue": "road"
+          },
+          "end": [
+            500.0504143082251,
+            599.8970799695172,
+            70.0
+          ],
+          "along_m": 112.34979132808901,
+          "cross_m": 28.27037361195294,
+          "error_deg": 14.124010144278506,
+          "aligned_s": 14.7,
+          "valid": true
+        },
+        {
+          "time": 25.0,
+          "turn": "right",
+          "origin": [
+            500.0504143082251,
+            599.8970799695172,
+            70.0
+          ],
+          "incoming_rad": 0.19410932634479336,
+          "command_rad": -1.3089969389957468,
+          "metres": 150.0,
+          "goal": [
+            552.9776749967781,
+            458.78746966709406,
+            70.0
+          ],
+          "velocity": [
+            4.7504396501299775,
+            0.9299900498401021,
+            4.2731807780353835e-19
+          ],
+          "landmark": null,
+          "end": [
+            552.9594387681486,
+            458.80360138164053,
+            70.0
+          ],
+          "along_m": 149.9796980770171,
+          "cross_m": 14.588513771292916,
+          "error_deg": 5.555678515697323,
+          "aligned_s": 16.3,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-08",
+        "group": "fixed",
+        "tile": "2679-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 49.6,
+        "goal_error_m": 0.024347,
+        "distance_m": 325.931909,
+        "min_gap_m": 22.4,
+        "min_z_m": 70.0,
+        "peak_z_m": 70.0,
+        "final_speed_mps": 0.020154,
+        "peak_accel_mps2": 2.298435,
+        "peak_jerk_mps3": 2.732635,
+        "replans": 3,
+        "proposals": 4,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 269.394896,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 3,
+        "course_travel_deg": 283.114849,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.248872,
+        "tilt_peak_deg": 13.190618,
+        "switch_speed_step_mps": 0.157317,
+        "switch_velocity_step_mps": 0.157318,
+        "switch_yaw_step_deg": 0.359231,
+        "switch_course_step_deg": 0.282575,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.096012,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.156443,
+        "horizontal_peak_mps": 8.901975,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.618475,
+        "comfort_p95": 1.086271,
+        "cruise_std_mps": 1.419619,
+        "cruise_share": 0.642686,
+        "speed_reversals": 5,
+        "expanded": 209,
+        "observations": 50,
+        "map_bytes": 962368,
+        "detail": ""
+      },
+      "end": [
+        552.9594387681486,
+        458.80360138164053,
+        70.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-01": {
+      "request": {
+        "tile": "2679-1250",
+        "start": [
+          507.5,
+          587.5,
+          95.0
+        ],
+        "yaw_deg": 210,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u53f3\u8f6c\u98de\u884c140\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c180\u7c73",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527516,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 140.0
+          },
+          {
+            "turn": "left",
+            "metres": 180.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 17,
+      "inspection_cells": 11231,
+      "legs": [
+        {
+          "time": 16.0,
+          "turn": "right",
+          "origin": [
+            403.8511819900622,
+            544.4615146002408,
+            94.99999999999997
+          ],
+          "incoming_rad": -2.567868501141979,
+          "command_rad": -4.188790204786391,
+          "metres": 140.0,
+          "goal": [
+            304.7527284229051,
+            648.9050711300622,
+            95.0
+          ],
+          "velocity": [
+            -6.731619118097109,
+            -4.322518900227799,
+            1.207922648956326e-14
+          ],
+          "landmark": {
+            "point": [
+              252.5,
+              492.5,
+              22.321826934814453
+            ],
+            "score": 0.464064359664917,
+            "base": 0.011978528462350368,
+            "verified": 0.058117687702178955,
+            "support": 0.2219594568014145,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.058117687702178955,
+            "chart": 0.7686274647712708,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            308.76647658122397,
+            642.8618492648254,
+            94.99999999999997
+          ],
+          "along_m": 132.7595422648399,
+          "cross_m": 33.145603063121236,
+          "error_deg": 14.018254999804817,
+          "aligned_s": 13.9,
+          "valid": true
+        },
+        {
+          "time": 35.0,
+          "turn": "left",
+          "origin": [
+            308.76647658122397,
+            642.8618492648254,
+            94.99999999999997
+          ],
+          "incoming_rad": 2.1559339946949834,
+          "command_rad": -2.617993877991495,
+          "metres": 180.0,
+          "goal": [
+            145.9606678710344,
+            564.8497817182134,
+            95.0
+          ],
+          "velocity": [
+            -2.600928560611254,
+            3.9195387644744657,
+            1.20792265079217e-14
+          ],
+          "landmark": null,
+          "end": [
+            145.98090796809115,
+            564.8608505415568,
+            94.99999999999997
+          ],
+          "along_m": 179.97693715010212,
+          "cross_m": 13.841937891658148,
+          "error_deg": 4.397932549949476,
+          "aligned_s": 21.6,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-01",
+        "group": "fixed",
+        "tile": "2679-1250",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 64.4,
+        "goal_error_m": 0.023069,
+        "distance_m": 460.52147,
+        "min_gap_m": 45.7,
+        "min_z_m": 95.0,
+        "peak_z_m": 95.0,
+        "final_speed_mps": 0.01225,
+        "peak_accel_mps2": 2.441919,
+        "peak_jerk_mps3": 2.466528,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 281.845634,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 5,
+        "course_travel_deg": 306.527733,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.418933,
+        "tilt_peak_deg": 13.982654,
+        "switch_speed_step_mps": 0.15712,
+        "switch_velocity_step_mps": 0.163187,
+        "switch_yaw_step_deg": 0.889209,
+        "switch_course_step_deg": 1.214487,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.161371,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.156422,
+        "horizontal_peak_mps": 11.091612,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.560352,
+        "comfort_p95": 1.018237,
+        "cruise_std_mps": 1.36866,
+        "cruise_share": 0.677876,
+        "speed_reversals": 5,
+        "expanded": 432,
+        "observations": 65,
+        "map_bytes": 1157929,
+        "detail": ""
+      },
+      "end": [
+        145.98090796809115,
+        564.8608505415568,
+        94.99999999999997
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-02": {
+      "request": {
+        "tile": "2682-1247",
+        "start": [
+          697.5,
+          642.5,
+          55.0
+        ],
+        "yaw_deg": 210,
+        "scan_m": 205.0,
+        "prompt": "when you see river, turn left and fly 160 m, then turn right and fly 170 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527517,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 160.0
+          },
+          {
+            "turn": "right",
+            "metres": 170.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 1678,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "left",
+          "origin": [
+            676.5113813445065,
+            629.7493470872131,
+            55.0
+          ],
+          "incoming_rad": -2.585178019338439,
+          "command_rad": -1.0471975511965979,
+          "metres": 160.0,
+          "goal": [
+            724.9339597334784,
+            472.9540496142615,
+            55.0
+          ],
+          "velocity": [
+            -6.675412788600838,
+            -4.133321030669275,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              647.5,
+              622.5,
+              10.0220365524292
+            ],
+            "score": 0.9482296109199524,
+            "base": 0.5490953922271729,
+            "verified": 0.9007749557495117,
+            "support": 0.9214487075805664,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.9007749557495117,
+            "chart": 0.9843137264251709,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            720.0340231344697,
+            482.8440592008105,
+            55.0
+          ],
+          "along_m": 148.98503215487264,
+          "cross_m": 35.76093051328289,
+          "error_deg": 13.497377889443708,
+          "aligned_s": 16.2,
+          "valid": true
+        },
+        {
+          "time": 26.0,
+          "turn": "right",
+          "origin": [
+            720.0340231344697,
+            482.8440592008105,
+            55.0
+          ],
+          "incoming_rad": -1.1111235155507146,
+          "command_rad": -2.6179938779914944,
+          "metres": 170.0,
+          "goal": [
+            583.190363424259,
+            379.8642305125616,
+            55.0
+          ],
+          "velocity": [
+            2.5912750752729594,
+            -5.231945100485709,
+            1.5006660179528856e-22
+          ],
+          "landmark": null,
+          "end": [
+            583.210097828809,
+            379.87591715521376,
+            55.00000000000001
+          ],
+          "along_m": 169.97706618300506,
+          "cross_m": 20.761064139140984,
+          "error_deg": 6.963636726939672,
+          "aligned_s": 21.8,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-02",
+        "group": "fixed",
+        "tile": "2682-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 52.9,
+        "goal_error_m": 0.022935,
+        "distance_m": 371.674075,
+        "min_gap_m": 11.9,
+        "min_z_m": 55.0,
+        "peak_z_m": 55.0,
+        "final_speed_mps": 0.011639,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 2.496861,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 187.550109,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 199.673829,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.439502,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.159564,
+        "switch_velocity_step_mps": 0.159564,
+        "switch_yaw_step_deg": 0.275438,
+        "switch_course_step_deg": 0.171786,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.095545,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.157522,
+        "horizontal_peak_mps": 10.124288,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.566636,
+        "comfort_p95": 1.094136,
+        "cruise_std_mps": 1.128382,
+        "cruise_share": 0.684444,
+        "speed_reversals": 5,
+        "expanded": 341,
+        "observations": 53,
+        "map_bytes": 840025,
+        "detail": ""
+      },
+      "end": [
+        583.210097828809,
+        379.87591715521376,
+        55.00000000000001
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-03": {
+      "request": {
+        "tile": "2683-1247",
+        "start": [
+          532.5,
+          442.5,
+          65.0
+        ],
+        "yaw_deg": 195,
+        "scan_m": 235.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u53f3\u8f6c\u98de\u884c180\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c130\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527518,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 180.0
+          },
+          {
+            "turn": "left",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 8,
+      "inspection_cells": 2750,
+      "legs": [
+        {
+          "time": 7.0,
+          "turn": "right",
+          "origin": [
+            478.06833386824076,
+            430.0558534525442,
+            65.0
+          ],
+          "incoming_rad": -2.9209081591945942,
+          "command_rad": -4.4505895925855405,
+          "metres": 180.0,
+          "goal": [
+            389.7529100540993,
+            592.7415194361477,
+            65.0
+          ],
+          "velocity": [
+            -11.705665112086242,
+            -2.625493163770265,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              332.5,
+              397.5,
+              7.044426727294922
+            ],
+            "score": 0.8951054811477661,
+            "base": 0.03536863625049591,
+            "verified": 0.787760853767395,
+            "support": 0.8828809857368469,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.787760853767395,
+            "chart": 0.9686274528503418,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            393.48182730253086,
+            580.2654696947797,
+            65.0
+          ],
+          "along_m": 166.98394654324025,
+          "cross_m": 42.82718180635759,
+          "error_deg": 14.384866895980526,
+          "aligned_s": 18.9,
+          "valid": true
+        },
+        {
+          "time": 32.0,
+          "turn": "left",
+          "origin": [
+            393.48182730253086,
+            580.2654696947797,
+            65.0
+          ],
+          "incoming_rad": 1.8636355077484619,
+          "command_rad": -2.879793265790644,
+          "metres": 130.0,
+          "goal": [
+            259.83631567775336,
+            576.7558796116709,
+            65.0
+          ],
+          "velocity": [
+            -2.1687476574420144,
+            7.21889219775961,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            259.86730698912027,
+            576.7641318646919,
+            64.99999999999999
+          ],
+          "along_m": 129.96792885171328,
+          "cross_m": 31.19994992270356,
+          "error_deg": 13.498920780742989,
+          "aligned_s": 14.6,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-03",
+        "group": "fixed",
+        "tile": "2683-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 53.6,
+        "goal_error_m": 0.032071,
+        "distance_m": 406.079431,
+        "min_gap_m": 26.8,
+        "min_z_m": 65.0,
+        "peak_z_m": 65.0,
+        "final_speed_mps": 0.013006,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 215.86046,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 238.396641,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.115349,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.224822,
+        "switch_velocity_step_mps": 0.224829,
+        "switch_yaw_step_deg": 1.021994,
+        "switch_course_step_deg": 1.707538,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.138899,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.231667,
+        "horizontal_peak_mps": 11.997193,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.662737,
+        "comfort_p95": 1.02319,
+        "cruise_std_mps": 2.395087,
+        "cruise_share": 0.155361,
+        "speed_reversals": 7,
+        "expanded": 461,
+        "observations": 54,
+        "map_bytes": 1108949,
+        "detail": ""
+      },
+      "end": [
+        259.86730698912027,
+        576.7641318646919,
+        64.99999999999999
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-04": {
+      "request": {
+        "tile": "2682-1246",
+        "start": [
+          807.5,
+          162.5,
+          55.0
+        ],
+        "yaw_deg": 45,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u5de6\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u53f3\u8f6c\u98de\u884c120\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527519,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 150.0
+          },
+          {
+            "turn": "right",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 1254,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "left",
+          "origin": [
+            830.5001609166168,
+            184.71341645100725,
+            55.0
+          ],
+          "incoming_rad": 0.76471271904289,
+          "command_rad": 2.356194490192345,
+          "metres": 150.0,
+          "goal": [
+            749.8899878613504,
+            316.2352777517051,
+            55.0
+          ],
+          "velocity": [
+            8.441879397168819,
+            8.094430597461253,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              947.5,
+              192.5,
+              6.175681686401367
+            ],
+            "score": 0.9561523199081421,
+            "base": 0.6740589737892151,
+            "verified": 0.9282593727111816,
+            "support": 0.9319636821746826,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.9282593727111816,
+            "chart": 0.9803149700164795,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            762.1893096403979,
+            304.69296347236144,
+            55.00000000000001
+          ],
+          "along_m": 133.14141746852985,
+          "cross_m": 36.535285136449716,
+          "error_deg": 15.344798224055774,
+          "aligned_s": 13.6,
+          "valid": true
+        },
+        {
+          "time": 27.0,
+          "turn": "right",
+          "origin": [
+            762.1893096403979,
+            304.69296347236144,
+            55.00000000000001
+          ],
+          "incoming_rad": 2.3867575076012364,
+          "command_rad": 0.7853981633974483,
+          "metres": 120.0,
+          "goal": [
+            826.6774480846111,
+            409.91045251291973,
+            55.0
+          ],
+          "velocity": [
+            -6.278997303694594,
+            5.91620531464185,
+            -1.2799558532837023e-14
+          ],
+          "landmark": null,
+          "end": [
+            826.6811836274653,
+            409.88643438036604,
+            55.0
+          ],
+          "along_m": 119.98565804328351,
+          "cross_m": 28.780375187916228,
+          "error_deg": 13.48842631178356,
+          "aligned_s": 10.5,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-04",
+        "group": "fixed",
+        "tile": "2682-1246",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 59.7,
+        "goal_error_m": 0.024307,
+        "distance_m": 357.332127,
+        "min_gap_m": 16.9,
+        "min_z_m": 55.0,
+        "peak_z_m": 55.0,
+        "final_speed_mps": 0.006443,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 313.208887,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 2,
+        "course_travel_deg": 225.488474,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.495452,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.22976,
+        "switch_velocity_step_mps": 0.229777,
+        "switch_yaw_step_deg": 0.24,
+        "switch_course_step_deg": 0.018523,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.190303,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.225319,
+        "horizontal_peak_mps": 11.95339,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.772289,
+        "comfort_p95": 1.10233,
+        "cruise_std_mps": 3.241997,
+        "cruise_share": 0.162162,
+        "speed_reversals": 6,
+        "expanded": 620,
+        "observations": 60,
+        "map_bytes": 854815,
+        "detail": ""
+      },
+      "end": [
+        826.6811836274653,
+        409.88643438036604,
+        55.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-05": {
+      "request": {
+        "tile": "2683-1248",
+        "start": [
+          457.5,
+          222.5,
+          95.0
+        ],
+        "yaw_deg": 225,
+        "scan_m": 180.0,
+        "prompt": "when you see river, turn right and fly 140 m, then turn left and fly 120 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527520,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 140.0
+          },
+          {
+            "turn": "left",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 4165,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            439.57640432072435,
+            204.57640432041154,
+            95.0
+          ],
+          "incoming_rad": -2.3561944901835226,
+          "command_rad": -3.9269908169872414,
+          "metres": 140.0,
+          "goal": [
+            316.8226671067397,
+            279.8125658386602,
+            95.0
+          ],
+          "velocity": [
+            -5.58306306983512,
+            -5.583063069934671,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              332.5,
+              87.5,
+              10.906223487854003
+            ],
+            "score": 0.9812852144241333,
+            "base": 0.9410854578018188,
+            "verified": 0.9869898557662964,
+            "support": 0.9819706678390503,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.9869898557662964,
+            "chart": 0.9764705896377563,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            323.02447595871627,
+            274.0463679949427,
+            95.0
+          ],
+          "along_m": 131.53734130818876,
+          "cross_m": 33.29197650210047,
+          "error_deg": 14.203239011565978,
+          "aligned_s": 14.0,
+          "valid": true
+        },
+        {
+          "time": 24.0,
+          "turn": "left",
+          "origin": [
+            323.02447595871627,
+            274.0463679949427,
+            95.0
+          ],
+          "incoming_rad": 2.3919327258947995,
+          "command_rad": -2.356194490192345,
+          "metres": 120.0,
+          "goal": [
+            226.81269410379753,
+            200.55252236509,
+            95.0
+          ],
+          "velocity": [
+            -3.7295628128802147,
+            3.4697568519807733,
+            -1.2079202801435005e-14
+          ],
+          "landmark": null,
+          "end": [
+            226.8290344767971,
+            200.5706829324484,
+            95.0
+          ],
+          "along_m": 119.97560415111562,
+          "cross_m": 16.065293831081902,
+          "error_deg": 7.6268044141771965,
+          "aligned_s": 15.6,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-05",
+        "group": "fixed",
+        "tile": "2683-1248",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 44.7,
+        "goal_error_m": 0.02443,
+        "distance_m": 305.243489,
+        "min_gap_m": 51.4,
+        "min_z_m": 95.0,
+        "peak_z_m": 95.0,
+        "final_speed_mps": 0.021732,
+        "peak_accel_mps2": 2.387377,
+        "peak_jerk_mps3": 3.5,
+        "replans": 3,
+        "proposals": 4,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 182.942067,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 191.10083,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.383492,
+        "tilt_peak_deg": 13.682202,
+        "switch_speed_step_mps": 0.157703,
+        "switch_velocity_step_mps": 0.157703,
+        "switch_yaw_step_deg": 0.243867,
+        "switch_course_step_deg": 0.086343,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.092779,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.156441,
+        "horizontal_peak_mps": 10.091301,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.609676,
+        "comfort_p95": 1.130805,
+        "cruise_std_mps": 1.369016,
+        "cruise_share": 0.584239,
+        "speed_reversals": 5,
+        "expanded": 92,
+        "observations": 45,
+        "map_bytes": 1134314,
+        "detail": ""
+      },
+      "end": [
+        226.8290344767971,
+        200.5706829324484,
+        95.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-06": {
+      "request": {
+        "tile": "2679-1250",
+        "start": [
+          197.5,
+          127.5,
+          80.0
+        ],
+        "yaw_deg": 60,
+        "scan_m": 235.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u5de6\u8f6c\u98de\u884c180\u7c73\uff0c\u518d\u53f3\u8f6c\u98de\u884c130\u7c73",
+        "speed": 20.0,
+        "boxes": [],
+        "seed": 527521,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 180.0
+          },
+          {
+            "turn": "right",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 7,
+      "inspection_cells": 3624,
+      "legs": [
+        {
+          "time": 6.0,
+          "turn": "left",
+          "origin": [
+            220.8615145008897,
+            172.30721446287495,
+            80.0
+          ],
+          "incoming_rad": 1.0964024901231657,
+          "command_rad": 2.617993877991494,
+          "metres": 180.0,
+          "goal": [
+            86.57694181969077,
+            299.71951190636275,
+            80.0
+          ],
+          "velocity": [
+            7.189647302645779,
+            14.001496107032967,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              287.5,
+              297.5,
+              5.67910327911377
+            ],
+            "score": 0.8924239873886108,
+            "base": 0.1962004452943802,
+            "verified": 0.8022691011428833,
+            "support": 0.8860515356063843,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.8022691011428833,
+            "chart": 0.94921875,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            99.31827620761992,
+            288.61090013713965,
+            80.0
+          ],
+          "along_m": 163.41137485732958,
+          "cross_m": 39.950327201038554,
+          "error_deg": 13.738029907688464,
+          "aligned_s": 4.1,
+          "valid": true
+        },
+        {
+          "time": 40.0,
+          "turn": "right",
+          "origin": [
+            99.31827620761992,
+            288.61090013713965,
+            80.0
+          ],
+          "incoming_rad": 2.505452468286649,
+          "command_rad": 1.0471975511965974,
+          "metres": 130.0,
+          "goal": [
+            137.29828360954548,
+            416.7942026291167,
+            80.0
+          ],
+          "velocity": [
+            -6.640247271520907,
+            5.03874954288652,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            137.2831482292799,
+            416.7692206879185,
+            80.0
+          ],
+          "along_m": 129.97079731415377,
+          "cross_m": 31.20061665320685,
+          "error_deg": 13.498911665298936,
+          "aligned_s": 12.9,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-06",
+        "group": "fixed",
+        "tile": "2679-1250",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 59.9,
+        "goal_error_m": 0.029209,
+        "distance_m": 538.007059,
+        "min_gap_m": 30.1,
+        "min_z_m": 80.0,
+        "peak_z_m": 80.0,
+        "final_speed_mps": 0.017935,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.38301,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 296.624955,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 191.852237,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.405651,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.245263,
+        "switch_velocity_step_mps": 0.245269,
+        "switch_yaw_step_deg": 1.062191,
+        "switch_course_step_deg": 0.961008,
+        "switch_course_samples": 6,
+        "switch_accel_step_mps2": 0.062575,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.245429,
+        "horizontal_peak_mps": 18.412369,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 20.0,
+        "comfort_rms": 1.19497,
+        "comfort_p95": 1.730523,
+        "cruise_std_mps": 4.585366,
+        "cruise_share": 0.0,
+        "speed_reversals": 5,
+        "expanded": 817,
+        "observations": 60,
+        "map_bytes": 1153716,
+        "detail": ""
+      },
+      "end": [
+        137.2831482292799,
+        416.7692206879185,
+        80.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-07": {
+      "request": {
+        "tile": "2682-1247",
+        "start": [
+          837.5,
+          407.5,
+          55.0
+        ],
+        "yaw_deg": 135,
+        "scan_m": 235.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u53f3\u8f6c\u98de\u884c130\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c140\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527522,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 130.0
+          },
+          {
+            "turn": "left",
+            "metres": 140.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 21,
+      "inspection_cells": 3056,
+      "legs": [
+        {
+          "time": 20.0,
+          "turn": "right",
+          "origin": [
+            686.0700445464408,
+            557.8385102477566,
+            55.0
+          ],
+          "incoming_rad": 2.3206683173709295,
+          "command_rad": 0.7853981633974483,
+          "metres": 130.0,
+          "goal": [
+            755.9321945276718,
+            671.8241233750281,
+            55.0
+          ],
+          "velocity": [
+            -7.041615779629155,
+            7.561435988759287,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              642.5,
+              642.5,
+              13.548136472702026
+            ],
+            "score": 0.7250755429267883,
+            "base": 0.043053917586803436,
+            "verified": 0.4372479319572449,
+            "support": 0.6868563294410706,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.4372479319572449,
+            "chart": 0.9411764740943909,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            746.4699924464355,
+            661.4227146564808,
+            54.99999999999991
+          ],
+          "along_m": 115.95430610462276,
+          "cross_m": 30.535880617821952,
+          "error_deg": 14.753539356648425,
+          "aligned_s": 10.5,
+          "valid": true
+        },
+        {
+          "time": 35.0,
+          "turn": "left",
+          "origin": [
+            746.4699924464355,
+            661.4227146564808,
+            54.99999999999991
+          ],
+          "incoming_rad": 0.8299629858788605,
+          "command_rad": 2.356194490192345,
+          "metres": 140.0,
+          "goal": [
+            671.2338309281869,
+            784.1764518704655,
+            55.0
+          ],
+          "velocity": [
+            5.285631068098374,
+            5.792294960118687,
+            -1.5886395485566998e-13
+          ],
+          "landmark": null,
+          "end": [
+            671.255155618442,
+            784.1530346612644,
+            55.00000000000001
+          ],
+          "along_m": 139.96836269949137,
+          "cross_m": 33.59852036566358,
+          "error_deg": 13.498099440070755,
+          "aligned_s": 14.5,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-07",
+        "group": "fixed",
+        "tile": "2682-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 2.2,
+        "distance_in_band_m": 25.733378,
+        "share_in_band": 0.051003,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 56.4,
+        "goal_error_m": 0.031672,
+        "distance_m": 504.548041,
+        "min_gap_m": 10.6,
+        "min_z_m": 55.0,
+        "peak_z_m": 55.0,
+        "final_speed_mps": 0.014485,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 6,
+        "proposals": 7,
+        "retained_joins": 3,
+        "frontier_renewals": 3,
+        "risk_updates": 1,
+        "yaw_travel_deg": 191.009538,
+        "yaw_rate_p95_dps": 17.999119,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 199.13461,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.289423,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.25,
+        "switch_velocity_step_mps": 0.25,
+        "switch_yaw_step_deg": 0.286641,
+        "switch_course_step_deg": 0.042536,
+        "switch_course_samples": 12,
+        "switch_accel_step_mps2": 0.056818,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.248963,
+        "horizontal_peak_mps": 12.0,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.617696,
+        "comfort_p95": 1.042116,
+        "cruise_std_mps": 2.460426,
+        "cruise_share": 0.420619,
+        "speed_reversals": 5,
+        "expanded": 190,
+        "observations": 57,
+        "map_bytes": 940766,
+        "detail": ""
+      },
+      "end": [
+        671.255155618442,
+        784.1530346612644,
+        55.00000000000001
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "water-08": {
+      "request": {
+        "tile": "2683-1247",
+        "start": [
+          217.5,
+          812.5,
+          90.0
+        ],
+        "yaw_deg": 300,
+        "scan_m": 205.0,
+        "prompt": "when you see river, turn left and fly 150 m, then turn right and fly 180 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527523,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 150.0
+          },
+          {
+            "turn": "right",
+            "metres": 180.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 3637,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "left",
+          "origin": [
+            233.95690544688324,
+            794.4600868786988,
+            90.0
+          ],
+          "incoming_rad": -0.7805710601738967,
+          "command_rad": 0.5235987755982989,
+          "metres": 150.0,
+          "goal": [
+            381.86071601454904,
+            838.283172342459,
+            90.0
+          ],
+          "velocity": [
+            5.586144630216493,
+            -5.5020147620516795,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              342.5,
+              682.5,
+              6.026376152038575
+            ],
+            "score": 0.9806722402572632,
+            "base": 0.968809187412262,
+            "verified": 0.9928652048110962,
+            "support": 0.9808602929115295,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "geometry_check": true,
+            "observed": 0.9928652048110962,
+            "chart": 0.9725490212440491,
+            "source": "BEV+oblique+chart",
+            "cue": "water"
+          },
+          "end": [
+            371.37933227165666,
+            832.4557904988552,
+            90.0
+          ],
+          "along_m": 138.00916449004006,
+          "cross_m": 35.80596884266691,
+          "error_deg": 14.544496993999376,
+          "aligned_s": 15.1,
+          "valid": true
+        },
+        {
+          "time": 24.0,
+          "turn": "right",
+          "origin": [
+            371.37933227165666,
+            832.4557904988552,
+            90.0
+          ],
+          "incoming_rad": 0.5039398355361148,
+          "command_rad": -1.0471975511965976,
+          "metres": 180.0,
+          "goal": [
+            480.87508393187284,
+            687.8270952867362,
+            90.0
+          ],
+          "velocity": [
+            5.332481792597043,
+            2.9498821157535344,
+            -1.207922650792e-14
+          ],
+          "landmark": null,
+          "end": [
+            480.8641399229672,
+            687.8480277927997,
+            90.0
+          ],
+          "along_m": 179.97639991353128,
+          "cross_m": 22.51274340146003,
+          "error_deg": 7.129935457510662,
+          "aligned_s": 22.6,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "water-08",
+        "group": "fixed",
+        "tile": "2683-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 52.1,
+        "goal_error_m": 0.023621,
+        "distance_m": 365.49889,
+        "min_gap_m": 47.2,
+        "min_z_m": 90.0,
+        "peak_z_m": 90.0,
+        "final_speed_mps": 0.016453,
+        "peak_accel_mps2": 2.467315,
+        "peak_jerk_mps3": 2.72613,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 181.659401,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 198.557171,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.451398,
+        "tilt_peak_deg": 14.122284,
+        "switch_speed_step_mps": 0.15968,
+        "switch_velocity_step_mps": 0.15969,
+        "switch_yaw_step_deg": 0.339084,
+        "switch_course_step_deg": 0.215704,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.096563,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.160673,
+        "horizontal_peak_mps": 8.687512,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.541033,
+        "comfort_p95": 1.073634,
+        "cruise_std_mps": 0.886675,
+        "cruise_share": 0.857466,
+        "speed_reversals": 5,
+        "expanded": 389,
+        "observations": 53,
+        "map_bytes": 1222987,
+        "detail": ""
+      },
+      "end": [
+        480.8641399229672,
+        687.8480277927997,
+        90.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-01": {
+      "request": {
+        "tile": "2680-1248",
+        "start": [
+          667.5,
+          472.5,
+          50.0
+        ],
+        "yaw_deg": 105,
+        "scan_m": 180.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u53f3\u8f6c\u98de\u884c160\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c170\u7c73",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527718,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 160.0
+          },
+          {
+            "turn": "left",
+            "metres": 170.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 30,
+      "inspection_cells": 11645,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-01",
+        "group": "fixed",
+        "tile": "2680-1248",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 29.0,
+        "goal_error_m": 0.016848,
+        "distance_m": 181.211844,
+        "min_gap_m": 19.9,
+        "min_z_m": 50.0,
+        "peak_z_m": 50.0,
+        "final_speed_mps": 0.012072,
+        "peak_accel_mps2": 1.597348,
+        "peak_jerk_mps3": 2.380178,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 34.315962,
+        "yaw_rate_p95_dps": 5.513587,
+        "yaw_rate_peak_dps": 6.519231,
+        "yaw_reversals_10deg": 0,
+        "course_travel_deg": 42.961086,
+        "yaw_accel_peak_dps2": 18.050922,
+        "lateral_peak_mps2": 1.385773,
+        "tilt_peak_deg": 9.251327,
+        "switch_speed_step_mps": 2.6e-05,
+        "switch_velocity_step_mps": 0.002339,
+        "switch_yaw_step_deg": 0.07879,
+        "switch_course_step_deg": 0.01675,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 0.00141,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.002869,
+        "horizontal_peak_mps": 8.003674,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.607382,
+        "comfort_p95": 1.355696,
+        "cruise_std_mps": 0.886603,
+        "cruise_share": 0.843602,
+        "speed_reversals": 1,
+        "expanded": 48,
+        "observations": 30,
+        "map_bytes": 828404,
+        "detail": ""
+      },
+      "end": [
+        620.9147951214835,
+        646.3499478333387,
+        50.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-02": {
+      "request": {
+        "tile": "2685-1246",
+        "start": [
+          177.5,
+          497.5,
+          145.0
+        ],
+        "yaw_deg": 285,
+        "scan_m": 205.0,
+        "prompt": "when you see river, turn left and fly 120 m, then turn right and fly 130 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527719,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 120.0
+          },
+          {
+            "turn": "right",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 32,
+      "inspection_cells": 25731,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-02",
+        "group": "fixed",
+        "tile": "2685-1246",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 31.0,
+        "goal_error_m": 0.024344,
+        "distance_m": 205.493642,
+        "min_gap_m": 76.6,
+        "min_z_m": 145.0,
+        "peak_z_m": 145.0,
+        "final_speed_mps": 0.020961,
+        "peak_accel_mps2": 1.592916,
+        "peak_jerk_mps3": 2.428945,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 29.936148,
+        "yaw_rate_p95_dps": 3.727958,
+        "yaw_rate_peak_dps": 4.665435,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 40.582259,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 1.099471,
+        "tilt_peak_deg": 9.226101,
+        "switch_speed_step_mps": 1.4e-05,
+        "switch_velocity_step_mps": 0.00893,
+        "switch_yaw_step_deg": 0.061475,
+        "switch_course_step_deg": 0.06395,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 0.001256,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.008304,
+        "horizontal_peak_mps": 8.003874,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.528145,
+        "comfort_p95": 1.217383,
+        "cruise_std_mps": 0.521987,
+        "cruise_share": 0.896104,
+        "speed_reversals": 1,
+        "expanded": 230,
+        "observations": 32,
+        "map_bytes": 1025960,
+        "detail": ""
+      },
+      "end": [
+        230.55061370891949,
+        299.5084322959102,
+        145.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-03": {
+      "request": {
+        "tile": "2678-1248",
+        "start": [
+          377.5,
+          597.5,
+          75.0
+        ],
+        "yaw_deg": 45,
+        "scan_m": 235.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u53f3\u8f6c\u98de\u884c120\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c130\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527720,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 120.0
+          },
+          {
+            "turn": "left",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 26,
+      "inspection_cells": 12111,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-03",
+        "group": "fixed",
+        "tile": "2678-1248",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 25.0,
+        "goal_error_m": 0.040697,
+        "distance_m": 235.641655,
+        "min_gap_m": 24.3,
+        "min_z_m": 75.0,
+        "peak_z_m": 75.0,
+        "final_speed_mps": 0.00458,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.5,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 12.994968,
+        "yaw_rate_p95_dps": 2.539703,
+        "yaw_rate_peak_dps": 2.922355,
+        "yaw_reversals_10deg": 0,
+        "course_travel_deg": 13.187896,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 1.222414,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.0,
+        "switch_velocity_step_mps": 0.0,
+        "switch_yaw_step_deg": 0.154282,
+        "switch_course_step_deg": 1e-06,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 1e-06,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.0,
+        "horizontal_peak_mps": 12.0,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.63309,
+        "comfort_p95": 1.172412,
+        "cruise_std_mps": 0.735823,
+        "cruise_share": 0.906433,
+        "speed_reversals": 1,
+        "expanded": 73,
+        "observations": 26,
+        "map_bytes": 892857,
+        "detail": ""
+      },
+      "end": [
+        543.6388586321568,
+        763.6440050516281,
+        75.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-04": {
+      "request": {
+        "tile": "2686-1252",
+        "start": [
+          387.5,
+          272.5,
+          65.0
+        ],
+        "yaw_deg": 330,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u5de6\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u53f3\u8f6c\u98de\u884c140\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527721,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 150.0
+          },
+          {
+            "turn": "right",
+            "metres": 140.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 24,
+      "inspection_cells": 14225,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-04",
+        "group": "fixed",
+        "tile": "2686-1252",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 23.0,
+        "goal_error_m": 0.036856,
+        "distance_m": 205.056872,
+        "min_gap_m": 32.3,
+        "min_z_m": 65.0,
+        "peak_z_m": 65.0,
+        "final_speed_mps": 0.002986,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.150156,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 4.30106,
+        "yaw_rate_p95_dps": 1.129133,
+        "yaw_rate_peak_dps": 1.684128,
+        "yaw_reversals_10deg": 0,
+        "course_travel_deg": 4.614121,
+        "yaw_accel_peak_dps2": 16.841283,
+        "lateral_peak_mps2": 0.962237,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 4e-06,
+        "switch_velocity_step_mps": 4e-06,
+        "switch_yaw_step_deg": 0.168413,
+        "switch_course_step_deg": 0.0,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 1e-05,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.0,
+        "horizontal_peak_mps": 11.998903,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.653609,
+        "comfort_p95": 1.135847,
+        "cruise_std_mps": 1.059165,
+        "cruise_share": 0.827815,
+        "speed_reversals": 1,
+        "expanded": 242,
+        "observations": 24,
+        "map_bytes": 902271,
+        "detail": ""
+      },
+      "end": [
+        565.0041814644379,
+        170.01989329963837,
+        65.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-05": {
+      "request": {
+        "tile": "2684-1247",
+        "start": [
+          132.5,
+          187.5,
+          75.0
+        ],
+        "yaw_deg": 15,
+        "scan_m": 255.0,
+        "prompt": "when you see river, turn right and fly 130 m, then turn left and fly 130 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527722,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 130.0
+          },
+          {
+            "turn": "left",
+            "metres": 130.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 39,
+      "inspection_cells": 22647,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-05",
+        "group": "fixed",
+        "tile": "2684-1247",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 38.0,
+        "goal_error_m": 0.018087,
+        "distance_m": 256.322215,
+        "min_gap_m": 38.8,
+        "min_z_m": 75.0,
+        "peak_z_m": 75.0,
+        "final_speed_mps": 0.011062,
+        "peak_accel_mps2": 1.596692,
+        "peak_jerk_mps3": 2.390582,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 32.556699,
+        "yaw_rate_p95_dps": 3.961306,
+        "yaw_rate_peak_dps": 5.425813,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 42.477554,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 1.251588,
+        "tilt_peak_deg": 9.247598,
+        "switch_speed_step_mps": 1.9e-05,
+        "switch_velocity_step_mps": 0.007855,
+        "switch_yaw_step_deg": 0.05456,
+        "switch_course_step_deg": 0.056249,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 0.001609,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.007053,
+        "horizontal_peak_mps": 8.227871,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.524882,
+        "comfort_p95": 1.309801,
+        "cruise_std_mps": 0.710044,
+        "cruise_share": 0.916944,
+        "speed_reversals": 1,
+        "expanded": 125,
+        "observations": 39,
+        "map_bytes": 868401,
+        "detail": ""
+      },
+      "end": [
+        378.79421557407545,
+        253.49233412286608,
+        75.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-06": {
+      "request": {
+        "tile": "2679-1247",
+        "start": [
+          537.5,
+          277.5,
+          70.0
+        ],
+        "yaw_deg": 75,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u5de6\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u53f3\u8f6c\u98de\u884c140\u7c73",
+        "speed": 20.0,
+        "boxes": [],
+        "seed": 527723,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 150.0
+          },
+          {
+            "turn": "right",
+            "metres": 140.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 20,
+      "inspection_cells": 8257,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-06",
+        "group": "fixed",
+        "tile": "2679-1247",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 19.0,
+        "goal_error_m": 0.03893,
+        "distance_m": 204.996782,
+        "min_gap_m": 31.4,
+        "min_z_m": 70.0,
+        "peak_z_m": 70.0,
+        "final_speed_mps": 0.002844,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.376011,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 0.808752,
+        "yaw_rate_p95_dps": 0.197045,
+        "yaw_rate_peak_dps": 0.377857,
+        "yaw_reversals_10deg": 0,
+        "course_travel_deg": 0.89574,
+        "yaw_accel_peak_dps2": 3.793398,
+        "lateral_peak_mps2": 0.502864,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 0.015896,
+        "switch_velocity_step_mps": 0.015896,
+        "switch_yaw_step_deg": 0.037786,
+        "switch_course_step_deg": 2.4e-05,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 0.318259,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.142121,
+        "horizontal_peak_mps": 19.686427,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 20.0,
+        "comfort_rms": 1.190447,
+        "comfort_p95": 1.769809,
+        "cruise_std_mps": 3.625666,
+        "cruise_share": 0.234234,
+        "speed_reversals": 1,
+        "expanded": 717,
+        "observations": 20,
+        "map_bytes": 815640,
+        "detail": ""
+      },
+      "end": [
+        590.5476476406985,
+        475.47723979816817,
+        70.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-07": {
+      "request": {
+        "tile": "2685-1247",
+        "start": [
+          402.5,
+          882.5,
+          175.0
+        ],
+        "yaw_deg": 300,
+        "scan_m": 235.0,
+        "prompt": "\u770b\u5230\u6cb3\u6d41\u540e\u53f3\u8f6c\u98de\u884c170\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c120\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527724,
+        "perturb": false
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 170.0
+          },
+          {
+            "turn": "left",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 27,
+      "inspection_cells": 12256,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-07",
+        "group": "fixed",
+        "tile": "2685-1247",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 26.0,
+        "goal_error_m": 0.030527,
+        "distance_m": 235.324018,
+        "min_gap_m": 26.7,
+        "min_z_m": 175.0,
+        "peak_z_m": 175.0,
+        "final_speed_mps": 0.023674,
+        "peak_accel_mps2": 2.5,
+        "peak_jerk_mps3": 3.378013,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 9.032752,
+        "yaw_rate_p95_dps": 1.890145,
+        "yaw_rate_peak_dps": 2.088841,
+        "yaw_reversals_10deg": 0,
+        "course_travel_deg": 9.222258,
+        "yaw_accel_peak_dps2": 13.501355,
+        "lateral_peak_mps2": 0.935633,
+        "tilt_peak_deg": 14.301735,
+        "switch_speed_step_mps": 1e-06,
+        "switch_velocity_step_mps": 1e-06,
+        "switch_yaw_step_deg": 0.118655,
+        "switch_course_step_deg": 0.0,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 5e-06,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 1e-06,
+        "horizontal_peak_mps": 11.996029,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.636413,
+        "comfort_p95": 1.136195,
+        "cruise_std_mps": 1.19584,
+        "cruise_share": 0.845304,
+        "speed_reversals": 1,
+        "expanded": 358,
+        "observations": 27,
+        "map_bytes": 844854,
+        "detail": ""
+      },
+      "end": [
+        519.987046233326,
+        679.0116723001069,
+        175.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    },
+    "absent-08": {
+      "request": {
+        "tile": "2679-1249",
+        "start": [
+          592.5,
+          147.5,
+          70.0
+        ],
+        "yaw_deg": 120,
+        "scan_m": 180.0,
+        "prompt": "when you see river, turn left and fly 120 m, then turn right and fly 170 m",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527725,
+        "perturb": true
+      },
+      "order": {
+        "cue": "water",
+        "legs": [
+          {
+            "turn": "left",
+            "metres": 120.0
+          },
+          {
+            "turn": "right",
+            "metres": 170.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "search_exhausted",
+      "recognized": false,
+      "reference_distance_m": null,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 30,
+      "inspection_cells": 12649,
+      "legs": [],
+      "followed": false,
+      "flight": {
+        "case": "absent-08",
+        "group": "fixed",
+        "tile": "2679-1249",
+        "status": "search_exhausted",
+        "pass_mission": 0,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 29.0,
+        "goal_error_m": 0.020448,
+        "distance_m": 188.921609,
+        "min_gap_m": 12.0,
+        "min_z_m": 70.0,
+        "peak_z_m": 70.0,
+        "final_speed_mps": 0.006691,
+        "peak_accel_mps2": 1.999917,
+        "peak_jerk_mps3": 2.425177,
+        "replans": 1,
+        "proposals": 2,
+        "retained_joins": 1,
+        "frontier_renewals": 1,
+        "risk_updates": 0,
+        "yaw_travel_deg": 81.340895,
+        "yaw_rate_p95_dps": 10.177732,
+        "yaw_rate_peak_dps": 11.314578,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 92.975498,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 1.990823,
+        "tilt_peak_deg": 11.526541,
+        "switch_speed_step_mps": 0.000173,
+        "switch_velocity_step_mps": 0.031422,
+        "switch_yaw_step_deg": 0.388047,
+        "switch_course_step_deg": 0.225031,
+        "switch_course_samples": 2,
+        "switch_accel_step_mps2": 0.016828,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.038103,
+        "horizontal_peak_mps": 8.99548,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.627789,
+        "comfort_p95": 1.332612,
+        "cruise_std_mps": 0.822712,
+        "cruise_share": 0.78673,
+        "speed_reversals": 1,
+        "expanded": 55,
+        "observations": 30,
+        "map_bytes": 848512,
+        "detail": ""
+      },
+      "end": [
+        502.51529083320463,
+        303.3709963028193,
+        70.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-14e09ad5b40b+geometry+chart-7b3eb62a9d86"
+      }
+    }
+  }
+}

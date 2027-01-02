@@ -1,0 +1,3800 @@
+{
+  "split": "review",
+  "protocol": "573452be01c7e8cb5d91cf3f2b8eb270b1ecb09aabfb2d29655b2aefce303446",
+  "student": "square-pupil",
+  "inputs": {
+    "examples/zurich/paired/square-native/head.onnx": "887970b049ab18eb2874911e06580bd0d8fec1cef04c4f8631cf829259ab5879",
+    "examples/zurich/paired/square-pupil/head.onnx": "28a475e9f415a2aa02a5f2330739740dd45d0b1dd2af6ee0722c7f051ce0ad35",
+    "examples/zurich/compact/columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc",
+    "examples/zurich/compact/view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+    "tools/ray_benchmark.py": "065cd9224982e437c62a182ef9a6af400c267cdfbd04e63f26f5acc6c06a9b77",
+    "tools/air_io.py": "4ba6c5c1c5e11e6559c0ead494ac7bc004d930ff934bb6b22d663f05808452a4",
+    "tools/pair_boxes.py": "948d76a36f2b5efb1fdef1f2ee6d2fed91d1b77094048a3a1c0a680d8cdff100",
+    "src/bevflight/vision/ground_pair.py": "fc18b1c8a0fc53a2cb41fc8f26c6a048288119bd632be25d852a89b664269ae6",
+    "src/bevflight/vision/rig_pair.py": "20af73fbd81cc35298f29771d1deffa15f1d093a1aa36bc7d4f212ff6220acc6",
+    "src/bevflight/vision/pixel_head.py": "e56d8c25f302ad7289350ca1f276a0c4639dcf35e553d5f988cc153d6d59bdf4",
+    "tools/rig_depth_study.py": "c0a14f2cfdb13f8c8c2f698ba45777887fce438102f4e42372cb5905a822e7cf",
+    "src/bevflight/vision/square_head.py": "4a45cddb469111f4c3369f7175bf38bcbb9bf3f97c2e945e2a9279a8322529a9"
+  },
+  "cases": {
+    "transfer_building-01": {
+      "tile": "2677-1251",
+      "repeat": "f03ad5060035671418259f0fb34c443fd5337b697e2f9c0c9bedb245ee12d595",
+      "original": "5bfbbd0d05b911a71542c1c54d8b0fcf4ee046d79a8d609258f8fba7a977d825",
+      "frames": 37,
+      "n": 475083,
+      "matched": 19120
+    },
+    "transfer_tree-04": {
+      "tile": "2680-1247",
+      "repeat": "c78045884f46a0239af9e4f627c6d1c95ed2a73291ee81360edd43a91d1f7e2e",
+      "original": "0ed45af6c7d3623f8f964c4cee33896441e0d9f37d1602edeb512c21df09ba46",
+      "frames": 36,
+      "n": 498000,
+      "matched": 86986
+    },
+    "transfer_road-07": {
+      "tile": "2678-1251",
+      "repeat": "68fc99e982f1c0c8ac7c78edd77763a95b1c2d51bd43c89e968f1e63fe56fb63",
+      "original": "09d5e5d9ea460c90a9f142d6ba93a7af20f153077d1a4565b93fff9d6de857b4",
+      "frames": 25,
+      "n": 339783,
+      "matched": 1659
+    },
+    "transfer_water-02": {
+      "tile": "2682-1249",
+      "repeat": "bf851fbec1d4f51ec15e194db496b8623720a3642a76fc711581516c50c618bd",
+      "original": "304260a6dd863b7f7a8698f17844c8e6a6d1caf10b0760cf7d3c825aa3205cc3",
+      "frames": 38,
+      "n": 533643,
+      "matched": 0
+    },
+    "transfer_sequence-05": {
+      "tile": "2678-1251",
+      "repeat": "77329fb5bb5a97b807e12bec63d4d5884bfddfc1c5aff6ece793dabbbcb956a7",
+      "original": "1b4686ccb50e8dd88992e54874d4906b59ff32fd3eb00d1de6e895ed6a3d5381",
+      "frames": 29,
+      "n": 393292,
+      "matched": 6150
+    },
+    "transfer_absent-08": {
+      "tile": "2680-1247",
+      "repeat": "98ab8f4fa4d9e774fa210242de75ed917bec01431c50892560feb922e59193e9",
+      "original": "90bceda252c5078476bd8dda9026d44a87ba0082c56bb7ae8fbfb8cd42d10e0c",
+      "frames": 32,
+      "n": 442890,
+      "matched": 0
+    },
+    "field_building-02": {
+      "tile": "2682-1244",
+      "repeat": "85df7b69d0a142807304ea0d5f461a0c4b8d6aebf2f50fbcf3105791cbe92f3c",
+      "original": "991c395c57ad567a826c7c9c66dd2b84b6f46bffdad6460f39040f709513a380",
+      "frames": 33,
+      "n": 458859,
+      "matched": 166682
+    },
+    "field_tree-05": {
+      "tile": "2683-1249",
+      "repeat": "d893b709a335b49dee78540f48ae8380101c76081c645d983ab577db145103de",
+      "original": "1d88857b3ca65cff345cf660f7fab742e1afce7dcd4eb08f9603284149d891f9",
+      "frames": 39,
+      "n": 535758,
+      "matched": 18163
+    },
+    "field_road-08": {
+      "tile": "2684-1251",
+      "repeat": "759740ec1cf965e0784d9753ef2d0d5a9973553f97c1eab704bb4b905810d59e",
+      "original": "f5fd14bbb4b9f88fdeaddd83fc1f6d9768bc6275a2751bb81cde8789496978ed",
+      "frames": 38,
+      "n": 526285,
+      "matched": 211
+    },
+    "field_water-03": {
+      "tile": "2684-1245",
+      "repeat": "7f8e580a393a2967c90df870d977a227282324e4cb86bd4e35055a0ac23bf028",
+      "original": "67da8787791464334545985023e42e4c07a95cb1f604fd23321f2a06e0265987",
+      "frames": 29,
+      "n": 399683,
+      "matched": 25650
+    },
+    "field_sequence-06": {
+      "tile": "2683-1249",
+      "repeat": "d83a32eda8988352f44c0a73a909776f6dc9ff9a5e5509c7641278ab695096cf",
+      "original": "e764d52195c7af2699f40301cc2d9d98e99e55192a864c98f14a345593135c87",
+      "frames": 25,
+      "n": 334894,
+      "matched": 5286
+    },
+    "field_absent-01": {
+      "tile": "2683-1249",
+      "repeat": "f5ddec58181bf7006b5badefaf5eadf0d239682e66b7bc275a9d01d340a71048",
+      "original": "9972c469813fb14a8dc33fa70020bdbc60bc7b4f1678aada207acda6ad48361c",
+      "frames": 39,
+      "n": 523430,
+      "matched": 0
+    },
+    "north_building-03": {
+      "tile": "2680-1246",
+      "repeat": "c59feb7c9680dc8dd044c660821619fc059979cd2dfa01bf1303aa043fb94034",
+      "original": "899c7ee0b888a4d1eeb2331855920dfd0fcb5357bed8046daa2ff59476ae0734",
+      "frames": 36,
+      "n": 481088,
+      "matched": 79453
+    },
+    "north_tree-06": {
+      "tile": "2685-1244",
+      "repeat": "91379b7a1601b05b26aef0cc4c1f15b31d770d3ac41252b07217734fe6e19469",
+      "original": "7a4c27661e33f8be9ec1f33d64eade10c604bf37bfb7cd47f5a2b65eeb65dc96",
+      "frames": 30,
+      "n": 417187,
+      "matched": 33067
+    },
+    "north_road-01": {
+      "tile": "2686-1244",
+      "repeat": "836aa6b51f04ac7367a1c903b17d6c9f1fae0a68c24509b811577c628e6e0954",
+      "original": "ba7f98f271a03ae5b475876b649b3b3f4d414f3844e68ca48dfdd2340e496148",
+      "frames": 33,
+      "n": 425407,
+      "matched": 0
+    },
+    "north_water-04": {
+      "tile": "2685-1248",
+      "repeat": "30b2cb5a277f9c9c2f58ddcbd9003a03fd77f568ebc775ee1fc5e67c0788d2c9",
+      "original": "9785f726cc5519a95426e1144f90ba1195cb215c1760540af2241735ffbcb9dd",
+      "frames": 31,
+      "n": 413787,
+      "matched": 0
+    },
+    "north_sequence-07": {
+      "tile": "2680-1246",
+      "repeat": "3889a7215f45ffc270767d55b47f0418918ad424b1409f365465f67c083c7b53",
+      "original": "2aa4ea8e02b8784f5803a2deebce13e0ea2eb4ee89c91c4a049a8b78c239f72f",
+      "frames": 25,
+      "n": 328826,
+      "matched": 1027
+    },
+    "north_absent-02": {
+      "tile": "2683-1251",
+      "repeat": "17404536f6afd721168b1432dee1ed494e12f69b37735f69ff6708fba35abda2",
+      "original": "07083c61b58615560350fb9fbc98d4f1df3872b9edb30524a53e7596170c89d6",
+      "frames": 30,
+      "n": 415932,
+      "matched": 0
+    },
+    "south_building-04": {
+      "tile": "2686-1244",
+      "repeat": "d5cb044252781a05a1fb86ab41e2c1a0fd2cd546b1ef89fb381f0b6dc873daa6",
+      "original": "54abf557373c6f0366904c311cb37b2b4193c74dad1b782a8c4932dfdffbdebb",
+      "frames": 38,
+      "n": 521794,
+      "matched": 19873
+    },
+    "south_tree-07": {
+      "tile": "2683-1251",
+      "repeat": "93f71da66b6ebb290bf075dea007e4aa36cff13d76ca6c787b6c67321e261280",
+      "original": "76ee3232b61ed83193885d4855d3e0a6712049e9bf29f6ca9e3a2315eb3dc7ed",
+      "frames": 31,
+      "n": 428895,
+      "matched": 9211
+    },
+    "south_road-02": {
+      "tile": "2680-1246",
+      "repeat": "ed77c143b69d9d04e49dd70d44e175bf43d689f7f6a695abb86e30bf5236853f",
+      "original": "1f07badb63839b8acd0936cd35552be14fd8ca13b048fcf22ab91e0864df8ede",
+      "frames": 39,
+      "n": 523488,
+      "matched": 763
+    },
+    "south_water-05": {
+      "tile": "2686-1244",
+      "repeat": "61cba584e6876fa663e92611c80ed940b4fbbaacdcdb7709e785662b73fbadd9",
+      "original": "7807fd83b7bcfaec76ec0667c4826d4344099fee30d9719540953885cfdfc4c1",
+      "frames": 30,
+      "n": 415804,
+      "matched": 0
+    },
+    "south_sequence-08": {
+      "tile": "2686-1244",
+      "repeat": "f98145bf6fc9583b3b771b341e503e26481aa243a04ca4a841346821979f46e0",
+      "original": "3b4fa28fb2abeb0b55066b391970f3ecc9a521f149e07efbcb283a3c6841a643",
+      "frames": 38,
+      "n": 516711,
+      "matched": 53243
+    },
+    "south_absent-03": {
+      "tile": "2685-1248",
+      "repeat": "3390188688d37231dcbf2a946cf97579bcb4d8cd8df2b2ab2f3ac7a1c295ba5a",
+      "original": "bb9c215a47ba000907a91e2ca9107fa5881108a49422dadd12cb2ec4533a2c6a",
+      "frames": 24,
+      "n": 331367,
+      "matched": 0
+    },
+    "west_building-05": {
+      "tile": "2680-1246",
+      "repeat": "1f1ba532ebc7e8028412ac9013def84750a7ee00eb5e0cabf679a28aa55f4778",
+      "original": "acd32f0ea9c0d7310acdb052686944a8ac25d31b33b687975d553fc94aaf95a1",
+      "frames": 37,
+      "n": 508333,
+      "matched": 31854
+    },
+    "west_tree-08": {
+      "tile": "2685-1244",
+      "repeat": "405a309f1eeb5317eef5ed50c20864c4556f1d6d904abae8b998339ce35c2636",
+      "original": "35f9fff73b846a2a6ba57f8cc87d9f66d07e15967129b66af222f05beac2b331",
+      "frames": 39,
+      "n": 541773,
+      "matched": 109252
+    },
+    "west_road-03": {
+      "tile": "2686-1244",
+      "repeat": "69e827b7c556026a94953934807834e29e2587f6a9a50786bbe3ad52bc9863e4",
+      "original": "5fa1765dc54f4fc7ca39a42e71ab3b499b48565a97fe89ad5b1bcedc56ea730c",
+      "frames": 29,
+      "n": 346345,
+      "matched": 38
+    },
+    "west_water-06": {
+      "tile": "2685-1248",
+      "repeat": "47d3074f63f502dbf92cfd50658d35967059f06889a58afc397c729169d6603e",
+      "original": "bf9daaa55fafc4edd373b80b5903ae7b896419472214a76929719468715d4b6a",
+      "frames": 31,
+      "n": 402635,
+      "matched": 0
+    },
+    "west_sequence-01": {
+      "tile": "2680-1246",
+      "repeat": "fc1b321c3cdf5a3b9ba7ecb74f3310b71a5d5b93675ca424f57275790eaf2ce2",
+      "original": "34f8bfb4bf934213cb68c1249a1c2e5b1f31ede71aa26a88e424e0859a62a109",
+      "frames": 29,
+      "n": 384033,
+      "matched": 6587
+    },
+    "west_absent-04": {
+      "tile": "2683-1251",
+      "repeat": "6fadf68ab4ac0f76e55d731b25d86a38a0a02f77cbc28d88330504879d5c8dae",
+      "original": "4138e06ca4d089b721163431d5c36cb0361d5420ed6da1797690e674b4595ad9",
+      "frames": 30,
+      "n": 424900,
+      "matched": 0
+    },
+    "a_building-06": {
+      "tile": "2675-1251",
+      "repeat": "d30697697943ddd18f8e61d21c479a2f3ad1122781764dabf5dee387dec185e8",
+      "original": "1dbe7549609be7241323e10f9c39fba79c7102b5f6e0df426eb047595af2e75f",
+      "frames": 34,
+      "n": 471489,
+      "matched": 7628
+    },
+    "a_tree-01": {
+      "tile": "2674-1251",
+      "repeat": "cebd5fcb2cdd3dc2efe8b71b9b2803ee9d1226d79e8ce8b3fd68f11d1d608443",
+      "original": "d5c8ff140392ae994220aadb4f8d10fc86202497c41feaf01c3538a14aa77e15",
+      "frames": 32,
+      "n": 434239,
+      "matched": 269787
+    },
+    "a_road-04": {
+      "tile": "2673-1251",
+      "repeat": "0172c05db7140fcbb5f1b0720aa6fd9ed13d0299c4ddbcf164065819da424ad9",
+      "original": "b9b4da6af8846ddca00851cadf414b0936b8287dc1b85f5f6b7461c4004ee462",
+      "frames": 27,
+      "n": 364643,
+      "matched": 5896
+    },
+    "a_water-07": {
+      "tile": "2676-1251",
+      "repeat": "92c3e74bf23bbadac0b233808da05dc6c46acb9230ef5a723c49e8a321edc8f4",
+      "original": "d4e5a3cd5212a8484dbee3df83cbb6c42747e6ff100c21c1800d8b9b45b177a3",
+      "frames": 36,
+      "n": 500764,
+      "matched": 32497
+    },
+    "a_sequence-02": {
+      "tile": "2675-1251",
+      "repeat": "2bfcbd310b85152d5587225938e1e3eec77f7a869ef53dbbe7f21ac6949b3d03",
+      "original": "108e514a40e3a0b5c7af4952bfa032fc1949f51e8d4bf49051fc0f363e794572",
+      "frames": 37,
+      "n": 518920,
+      "matched": 4907
+    },
+    "a_absent-05": {
+      "tile": "2674-1251",
+      "repeat": "0a5989ececbdccb961e1ebfc888682d90c89b788493048ed6088bf043ae81125",
+      "original": "386677bfaeeb1e538f5627325b5220165463f228132d08fd1ffb7e6eef7ba237",
+      "frames": 30,
+      "n": 409846,
+      "matched": 0
+    },
+    "b_building-07": {
+      "tile": "2673-1251",
+      "repeat": "9d8c93c1abe394eefcdc533fd8eab8fb9c902ae98fa744c7206ccd5e71e03cba",
+      "original": "c665b307d6823d94ad5f32dbc4500a9c91bbee79ee01662e3a4a74b3f12f4cae",
+      "frames": 32,
+      "n": 447316,
+      "matched": 22427
+    },
+    "b_tree-02": {
+      "tile": "2676-1251",
+      "repeat": "abbe528b66ddc839cdd3fb8f39442a2434ea7b5ae0860161d22dc519b2925e47",
+      "original": "72ea61c3033c45039ab565c22bb221f78ee21658a93107b71ddad3c0e0995b0e",
+      "frames": 29,
+      "n": 400828,
+      "matched": 33155
+    },
+    "b_road-05": {
+      "tile": "2675-1251",
+      "repeat": "5b116a6b1ac7e36c90c818023bb78674d5e75e4f9b311f5caba60a1017972e51",
+      "original": "adf58e6b1ee86f6c48639d08629f0c93f66e46b454b9918f04c917c47e513369",
+      "frames": 37,
+      "n": 511312,
+      "matched": 554
+    },
+    "b_water-08": {
+      "tile": "2674-1251",
+      "repeat": "0ba922c02255f5029efee9dc9c8afe4aca845c5383c0098f53063b74d62cbf96",
+      "original": "30efa9a9fcd0423e00084ebd6fb35ed0f3cb87d6cf51fd1c32def4e19ca7726a",
+      "frames": 39,
+      "n": 534104,
+      "matched": 0
+    },
+    "b_sequence-03": {
+      "tile": "2673-1251",
+      "repeat": "71134d4bc3b02c86091d546ceb1c0822ad5faec61a200054da8fede347f1bb93",
+      "original": "9c06f4a2f7ff64360046e7cdd2047c1b638b665b7ac49e51daa5f95a5eb4a809",
+      "frames": 31,
+      "n": 419701,
+      "matched": 26368
+    },
+    "b_absent-06": {
+      "tile": "2676-1251",
+      "repeat": "df0d690da5be68e18c4c2362d0f2faa55ed96e3b78f8307a173048e01975e538",
+      "original": "130b312138a5673d910beda045dc55c9e23acbe6cd87cea29bede1b6de622556",
+      "frames": 28,
+      "n": 387286,
+      "matched": 0
+    },
+    "c_building-08": {
+      "tile": "2675-1251",
+      "repeat": "d3458c2023880bf35dd5f6c2a58bc942b2602d151278bd5371cafaa77281c4ab",
+      "original": "f6a0fe99e04ca1620726a0195c83a7a188c272357c32014e875e5a04c43306a8",
+      "frames": 39,
+      "n": 546743,
+      "matched": 10390
+    },
+    "c_tree-03": {
+      "tile": "2674-1251",
+      "repeat": "ea13e8b35cfc0806e7a26224c0c58dd478d6f35185259338da7515908a8128d1",
+      "original": "3e094e14366b3382e10d5b01f870b647f63b15e73596a1bd05666dda0ac8b3ae",
+      "frames": 27,
+      "n": 366136,
+      "matched": 81942
+    },
+    "c_road-06": {
+      "tile": "2673-1251",
+      "repeat": "eab57e219c70d4f5043a63c2307b34ef25d4496cc5b0a7944676f987cad4e4c4",
+      "original": "a3895d57fe15a15d6cf0b27be967fd7c3ec7b97e123a4bae73639ab1a0922f90",
+      "frames": 31,
+      "n": 425939,
+      "matched": 2855
+    },
+    "c_water-01": {
+      "tile": "2676-1251",
+      "repeat": "5fa13677137757809b7ad383897e43db1fe3f97cabaa7c315e60632d00c12437",
+      "original": "0070f638f00899e1a0a6e8fb2139eaa9a1b45c7a59424d374cd1a05eed3e3549",
+      "frames": 37,
+      "n": 505266,
+      "matched": 27320
+    },
+    "c_sequence-04": {
+      "tile": "2675-1251",
+      "repeat": "2909caa2020673d48b4233596f4fbe96e0511e75a9936642ecb87a271b4fe24f",
+      "original": "a7ca782acba4ce921f952d658a3ef06c90916ad356295f932d4b70bf2a4157d2",
+      "frames": 36,
+      "n": 502485,
+      "matched": 51319
+    },
+    "c_absent-07": {
+      "tile": "2674-1251",
+      "repeat": "12bb3b832b1a8ffe9c25386b1b55d7a6206516c3626b9d36258fda955a686d82",
+      "original": "b6430b9af3e26d4d5bcd38c43364c27e895c6f1caba4585ece54448178a22550",
+      "frames": 31,
+      "n": 421771,
+      "matched": 0
+    },
+    "east1_building-01": {
+      "tile": "2687-1249",
+      "repeat": "e0b8813eb91ceed6fb681de5c39657b4df7a01077e4d47a317fa0e7372ee80c6",
+      "original": "4c7f833802c328f0b3f0003375031f87b954412b46d1041b864c740e707249a1",
+      "frames": 29,
+      "n": 376052,
+      "matched": 5136
+    },
+    "east1_tree-04": {
+      "tile": "2688-1251",
+      "repeat": "dad2b5d14d5fbd6fe085c68d4ea731558bcd4c6f02caf95e9f144ff617241411",
+      "original": "481849c5b57721fc7d863efe23d3faae6d76af5b3a87a4119b2e61c09d4abeb8",
+      "frames": 28,
+      "n": 389502,
+      "matched": 44997
+    },
+    "east1_road-07": {
+      "tile": "2688-1249",
+      "repeat": "c8edffc9e42d7e01c47b870eebbaa8c4a0e7665270ba690c9cf0c21e19568f41",
+      "original": "589db6c94b7d62c6e6f825730e9979d83c4db139581f96438b0b46cb006ec9c3",
+      "frames": 27,
+      "n": 378251,
+      "matched": 756
+    },
+    "east1_water-02": {
+      "tile": "2687-1251",
+      "repeat": "14939285a8b629bb0962080e9100edaae5f30168e0e2d90d5f87665d6a97c158",
+      "original": "3023c287a6705ebd4adec245d2f8af35f999bc698ff9e202c47ee02b1dcd0535",
+      "frames": 39,
+      "n": 533991,
+      "matched": 0
+    },
+    "east1_sequence-05": {
+      "tile": "2687-1249",
+      "repeat": "6255151b22c24d6fa6286d3572089db178bbdd79919d9a29287d030a1e4f1655",
+      "original": "36b962b5919854b8b7a27de0a4fc106be9cca21f13b38a794e6d233f7cf34a40",
+      "frames": 37,
+      "n": 462843,
+      "matched": 3280
+    },
+    "east1_absent-08": {
+      "tile": "2688-1251",
+      "repeat": "46cc477815bfe53a7b190d035db94153b472c6051d8c9ea9b1506a4e098ce5c1",
+      "original": "df73e84da34f721561e33b843a9faccb0a5cdaa3e1eeb8c336ed8100a74d6b2a",
+      "frames": 39,
+      "n": 539427,
+      "matched": 0
+    },
+    "east2_building-02": {
+      "tile": "2688-1249",
+      "repeat": "74932f1ec5ef168a51751c53483cf5710a24ae1d1b64bce36ee55db0b23a0a59",
+      "original": "b56d8ace14a699440f8b0030ae8fe068684d8febc8d53c427cf8170cfc639fd7",
+      "frames": 40,
+      "n": 561011,
+      "matched": 6873
+    },
+    "east2_tree-05": {
+      "tile": "2687-1251",
+      "repeat": "c40121e45703a1571fb41ca2502b0ebe3e13554e34cc27cd6aff6b790e3a0eb8",
+      "original": "1b79a2e7584f2219b7159c69b1791eb6b91f1a56a5c69a0a64d470671ebca53e",
+      "frames": 39,
+      "n": 543717,
+      "matched": 29568
+    },
+    "east2_road-08": {
+      "tile": "2687-1249",
+      "repeat": "3645c4575e3c682e4dc5b7b4b8569d6fff6fd279bfbf7678967107b6629ec45e",
+      "original": "3e6fe6e099b0d153d0a7d987ef66215feced3156dae2b64eb706a0cd5f34a1dc",
+      "frames": 37,
+      "n": 459147,
+      "matched": 1924
+    },
+    "east2_water-03": {
+      "tile": "2688-1251",
+      "repeat": "2314f1ac4c5ee6bf85ccfb25cec6ab4d94ae447c5cde2d51d3fd8d7e73a296e6",
+      "original": "be1caf8eafd9527997ec4a0a38a4c2acc5db65d9b660eff8d212ad97086b92ca",
+      "frames": 31,
+      "n": 418039,
+      "matched": 0
+    },
+    "east2_sequence-06": {
+      "tile": "2688-1249",
+      "repeat": "0be632f4880d145eaf30ace8b72a07e990bcf25f464a3cfca316eccb4fd5619c",
+      "original": "4b9c1f0c75ac99b6cb036f3b18cec30d012a24aee9eea18b44fe34df8e2c6cac",
+      "frames": 31,
+      "n": 432803,
+      "matched": 23238
+    },
+    "east2_absent-01": {
+      "tile": "2687-1251",
+      "repeat": "34799715a7df3913d84c0eb4505c11b2a8ed4e3adf58c99043ea08bc2c41661c",
+      "original": "75eecfbb36d09758b1ab4ee7e13f2a7741c18ebb68db57ba7eb9a16bb56a425c",
+      "frames": 38,
+      "n": 545911,
+      "matched": 0
+    },
+    "east3_building-03": {
+      "tile": "2687-1249",
+      "repeat": "76ba7fa1ae2759f3753653a8f99e3175a3f89b064e59617ca3b5559c731f3473",
+      "original": "e7f1af2114fdb57637aa3bcf767993687d0887798cde32f51a665d493a3c409b",
+      "frames": 31,
+      "n": 387925,
+      "matched": 4106
+    },
+    "east3_tree-06": {
+      "tile": "2688-1251",
+      "repeat": "b2a0a53fd7e93e160829bc5401a8bba0ec862318e75a10107a6455513db6720e",
+      "original": "14e49f01111838be50f533383336e73b82521c504b886dc02df7c2c22f0d7a11",
+      "frames": 25,
+      "n": 348360,
+      "matched": 8845
+    },
+    "east3_road-01": {
+      "tile": "2688-1249",
+      "repeat": "5402522277ffed382e2e1f135f070a69c8aeb00924fc016229b7bad4169b6b9b",
+      "original": "feeccdc077a108c0877faa87b6aa0e0c2096b6b0ca2c72df1befbe7545ff2ee6",
+      "frames": 33,
+      "n": 461476,
+      "matched": 1882
+    },
+    "east3_water-04": {
+      "tile": "2687-1251",
+      "repeat": "f949ebcf44b30de537292bd16af108e42c08f3b73b20017da831fc5e68710a6c",
+      "original": "b54b353b9334209730be597d4eb5a484871e7ec69347a4ac18424c1b2a0a8c46",
+      "frames": 36,
+      "n": 504669,
+      "matched": 0
+    },
+    "east3_sequence-07": {
+      "tile": "2687-1249",
+      "repeat": "f4d76f22195bc7da4559b7cef00602b265df2048bfd45c8ff2eacf421d62f74b",
+      "original": "8b13811c38f467163a9bc5f95b154f6c28f3a9a46ba6a04a87b29e2049d67246",
+      "frames": 31,
+      "n": 397952,
+      "matched": 6180
+    },
+    "east3_absent-02": {
+      "tile": "2688-1251",
+      "repeat": "ad5cfdaa36adbaf2fa9cf42d3aeb87674e751d9e4ead08f1b4dc012205842ddf",
+      "original": "27d0b90c71e4b74499c2134b7c997a954caaf605206d174797304086b7497a68",
+      "frames": 37,
+      "n": 516142,
+      "matched": 0
+    },
+    "transfer_building-05": {
+      "tile": "2681-1246",
+      "repeat": "b8dfa7fa812985e317cda913c7fc0255e6bafba60981a2158ec0efe9d8f09979",
+      "original": "83f4ae60d6cb84d5be7ed95d5f97c75ab64a9e91acc8ddd7b46d28f6cfe3d80f",
+      "frames": 29,
+      "n": 405056,
+      "matched": 94063
+    },
+    "transfer_tree-08": {
+      "tile": "2678-1251",
+      "repeat": "f83bcf099b6508f76eae8899fa4feca7cf156d8ecb76d89428df29772546ba83",
+      "original": "06925df1c791b15490a95941f503268fbd6060b44dbc8f5b83ab9a340e003511",
+      "frames": 39,
+      "n": 541536,
+      "matched": 83730
+    },
+    "transfer_road-03": {
+      "tile": "2681-1246",
+      "repeat": "d63c01ab6e35fc5a1828ef15cc09c73b6ff8689c377e0668f6ae22b4fb431131",
+      "original": "536216bfb69ea912762577991578764d612697855df60ce4dda295edb06891ad",
+      "frames": 34,
+      "n": 475109,
+      "matched": 7183
+    },
+    "transfer_water-06": {
+      "tile": "2681-1246",
+      "repeat": "343b69e75d29cc5ebe561bb3e7ba062776ddf9c01a26e498d288f520ed31c633",
+      "original": "6788fb56692e23e995ac495ec6b2913b8dcb5d6f2435d9657f997ecd0347637f",
+      "frames": 28,
+      "n": 384662,
+      "matched": 0
+    },
+    "transfer_sequence-01": {
+      "tile": "2682-1249",
+      "repeat": "dcf9069d14367b6ff6b7ab19ca40a63856c25085f95181a5f37eedf1655aa36f",
+      "original": "4c55bda4a39bef52d73e578dc2fbecae6bd05353fe0b8e88ec73c953eed28673",
+      "frames": 39,
+      "n": 530651,
+      "matched": 110548
+    },
+    "transfer_absent-04": {
+      "tile": "2680-1251",
+      "repeat": "aaa9ef111c183cca492b828ae51eae6f34c554aa550d9220fd2f4629b5d2da4b",
+      "original": "d61e2f526ab4ea3049a6ae374d4044c805c76e86f3e570c8081ac327671f3c1b",
+      "frames": 31,
+      "n": 429800,
+      "matched": 0
+    },
+    "field_building-06": {
+      "tile": "2686-1249",
+      "repeat": "d2af6aa5e7bb31926117b8e455a7135d0e135c7b3db31c4db0356423ffcfdeb5",
+      "original": "802d4afd8fd103d65356cacc493e2d2647a8135d4b981f6fbf3d87e770465b5d",
+      "frames": 34,
+      "n": 463600,
+      "matched": 107
+    },
+    "field_tree-01": {
+      "tile": "2686-1249",
+      "repeat": "811f5ac712939588a4841251268c599a6d533874fc664b54cb4a70569167926e",
+      "original": "18bc21cf7b72d77622ced13b37749e34cf2ff6c19d2f31df21b43a3b1fde2878",
+      "frames": 36,
+      "n": 474797,
+      "matched": 347511
+    },
+    "field_road-04": {
+      "tile": "2684-1245",
+      "repeat": "9f1eb0b2b855da388fea9cbbb9495a6cdb184aa70d344f0488a3cf27829648ea",
+      "original": "f371027692cb7aa38543875449ba8c7c8cc8cd6e12871e7f090aabe5687dc2bf",
+      "frames": 29,
+      "n": 394373,
+      "matched": 1420
+    },
+    "field_water-07": {
+      "tile": "2684-1244",
+      "repeat": "3bad5517da085c93afba8bd93a6e4e9672e02806e5d81431c0500349106f0337",
+      "original": "222d2c2c6f31689ced8ac783eb48bd92c81fa58acb50214116ca054d70bafa8e",
+      "frames": 27,
+      "n": 379542,
+      "matched": 0
+    },
+    "field_sequence-02": {
+      "tile": "2686-1249",
+      "repeat": "c9dd20037e0876d88977740a198ad3f7bdd3024276e993ad065e641177c6100a",
+      "original": "3210c5b734f29e9fc012d0060b9f2712a938c4ae7253cdfd643669982609d834",
+      "frames": 33,
+      "n": 450338,
+      "matched": 244479
+    },
+    "field_absent-05": {
+      "tile": "2679-1251",
+      "repeat": "91ae2e8562cbe90b015b2e9a2340f162e4aea29b1f6181f31f675a5f7cb06299",
+      "original": "9a1a4a5dc8ba872203598d696771f779617a57f64b9115e458f12b73059ca887",
+      "frames": 39,
+      "n": 515774,
+      "matched": 0
+    },
+    "north_building-07": {
+      "tile": "2686-1244",
+      "repeat": "602cbca7a4468a909d6574459be8e5ee863f35aa1535b7d06414c884480430b1",
+      "original": "ca7a62705a9768116c04130765b803d5f11177d9612845e134524b285f178f14",
+      "frames": 31,
+      "n": 411314,
+      "matched": 1596
+    },
+    "north_tree-02": {
+      "tile": "2683-1251",
+      "repeat": "1cda8ba3464f24d530365f59f8ae308a036397a8543da138731b664680c345a2",
+      "original": "f71638e5600814189f9b775595f70ce954ad9c4baf6c2f40db3a4ce524f39f11",
+      "frames": 32,
+      "n": 443412,
+      "matched": 2876
+    },
+    "north_road-05": {
+      "tile": "2680-1246",
+      "repeat": "cd6cd92c4ed88d22b5b9f3439c84d560cc3f22b798094df27756cf3711721eba",
+      "original": "9ffb82072d7448d1a5bfe7237e7e147a8d472b488c5f750747a87934b514a450",
+      "frames": 38,
+      "n": 523612,
+      "matched": 1734
+    },
+    "north_water-08": {
+      "tile": "2686-1244",
+      "repeat": "cc6935af0e696ea37aa2a7ae63eff09e5db1454e37e326d65b1c0c6632bac78b",
+      "original": "28647e3fc6f5e7212e65cc65f5b69ae8d46c2e0b04c3d81d180c0232e83cfd45",
+      "frames": 39,
+      "n": 530364,
+      "matched": 0
+    },
+    "north_sequence-03": {
+      "tile": "2686-1244",
+      "repeat": "b3f2612975d522e7f6a476daf23041abad9a8a5869379b72ef2fac28801242b0",
+      "original": "a8f3d7b85832dc0e3133c04ee0e27409c1cbd6a18e129bbe789d651a257a6a29",
+      "frames": 38,
+      "n": 518406,
+      "matched": 1498
+    },
+    "north_absent-06": {
+      "tile": "2685-1248",
+      "repeat": "6adfc91a2c57b3adb9214ea1f63e71af46b332ac696b65c47f639a760e5ce1b5",
+      "original": "86b0ef5830f004c312fe7f0104cf6890d6a5db105075ed0892b98692c946223c",
+      "frames": 25,
+      "n": 332876,
+      "matched": 0
+    },
+    "south_building-08": {
+      "tile": "2680-1246",
+      "repeat": "4e68c3ebfb6768eebd30095a04c994a15e042fc0daca8c7d120c8e7067742e5f",
+      "original": "28a818258dd9e3243b6a2c6d2606ea231a1548f551cf7f19538e1500a167039b",
+      "frames": 36,
+      "n": 482709,
+      "matched": 29830
+    },
+    "south_tree-03": {
+      "tile": "2685-1244",
+      "repeat": "d8493bd28814bf76ce2507249fa598c0dd4ffee31499eca4ba101e12626aa573",
+      "original": "740115878df6b6956df457d1edc28474343060caa8649817efe9bca6c18f9ea0",
+      "frames": 37,
+      "n": 419691,
+      "matched": 9094
+    },
+    "south_road-06": {
+      "tile": "2686-1244",
+      "repeat": "94e86cc3649d105580d7b410f0056c1f43c1af5b698b5c86d30059eded65001b",
+      "original": "f0b5b7e05af294f9b284e288f3c15ad88118a7769916c6453976ffdfee8d115c",
+      "frames": 29,
+      "n": 384993,
+      "matched": 2215
+    },
+    "south_water-01": {
+      "tile": "2685-1248",
+      "repeat": "f13fe9f98e0af23e5ccd1a0b0f1a44fb340871d9161104b591a59ba83c9544d1",
+      "original": "a32063b803626d38d9f5d91a06281a46336080d702f5d78511adb40fe0e4de56",
+      "frames": 37,
+      "n": 462215,
+      "matched": 0
+    },
+    "south_sequence-04": {
+      "tile": "2680-1246",
+      "repeat": "8cbc287cb6d33036956a279ee30df0b7f6c5dca1a1c2a9577bc63c526bd71d5d",
+      "original": "69f9cf401ec0d88b9f3c5d6ddf4bfaed8a6690f4b448051f1623f9383f419e56",
+      "frames": 26,
+      "n": 355257,
+      "matched": 13287
+    },
+    "south_absent-07": {
+      "tile": "2683-1251",
+      "repeat": "c9565b63156afd23ba9a7e83bcf24d2e5bd5239936cd73261315e2464021829d",
+      "original": "3ed8e3a37deb4f9bd75e2429c19cca493ed4db1f2214c3b07a24c445693e9f0c",
+      "frames": 33,
+      "n": 458986,
+      "matched": 0
+    },
+    "west_building-01": {
+      "tile": "2686-1244",
+      "repeat": "81c7d51f256a474daa0bf4af8e9433b3e7fac81962094a85f62c3b817f7742d8",
+      "original": "a2232432d06608499051849bd2d745a009f86d48fae048e33057034ffb7078b3",
+      "frames": 29,
+      "n": 389784,
+      "matched": 1400
+    },
+    "west_tree-04": {
+      "tile": "2683-1251",
+      "repeat": "b9162cd0b83c777fc30ec74162130555498a9f264b2421dd15534627fda2e3b6",
+      "original": "7649e828de7e0e1e452a64817c1acabf627db7a1eea21cbc40b7e5affdb43dc9",
+      "frames": 31,
+      "n": 429547,
+      "matched": 39959
+    },
+    "west_road-07": {
+      "tile": "2680-1246",
+      "repeat": "4b62cbe0882df9cc4d12e2a658bcfa356f759545d795dcd0dbdda42e3c444d68",
+      "original": "640f0d7980289fcd3668e827d615070a20b9771d7071b7f551f3da859cc7a59d",
+      "frames": 33,
+      "n": 455560,
+      "matched": 1479
+    },
+    "west_water-02": {
+      "tile": "2686-1244",
+      "repeat": "550b8bd05553d1ea9c6d34eedb1f17150d48de2175a8df221c43e885fa1feb77",
+      "original": "b701ce04ba450823103f8ad69832cd73ad9dacba50451ba8472c8c4b74be944e",
+      "frames": 39,
+      "n": 508264,
+      "matched": 0
+    },
+    "west_sequence-05": {
+      "tile": "2686-1244",
+      "repeat": "e30f35fb9121fa22e180a92ffdba18b5191adb96fe3adfabca3163a926de349c",
+      "original": "09dd7eb83ca4d706b84458d78d2785ba6cfec0e0e29480c90af1cdbf832d74c6",
+      "frames": 38,
+      "n": 517460,
+      "matched": 4858
+    },
+    "west_absent-08": {
+      "tile": "2686-1244",
+      "repeat": "a471a0547924999e63252daf252e04c4d365842b491da4071a7b5c7df2575ede",
+      "original": "feac1ed729421e132c5e978d7d7d888972e1cafbb6bcb0a77e7cad51b14050ae",
+      "frames": 29,
+      "n": 312486,
+      "matched": 0
+    },
+    "a_building-02": {
+      "tile": "2673-1251",
+      "repeat": "0c442c8ab911f99125e282cd9d9d4ba7d2b90c0c4a08031838dfcb3a523fff73",
+      "original": "b49569477d4d25caf2b017bd0ec32201ab8d70f2fd4aa0367482bd9d4cc24ae7",
+      "frames": 39,
+      "n": 536292,
+      "matched": 64418
+    },
+    "a_tree-05": {
+      "tile": "2676-1251",
+      "repeat": "ef69e42ba3b6a341b8f06b7a90bd4ff9d79e3bba35a71ab17312010a4cd89cd6",
+      "original": "049336ac32d3795077a2494db8d3d4dbcbb28ec66b649a4e231348e7e04e873b",
+      "frames": 36,
+      "n": 491642,
+      "matched": 13635
+    },
+    "a_road-08": {
+      "tile": "2675-1251",
+      "repeat": "a263ee41f9fcd369b61e17b8eeaa668a59fd5003ed17fe6e884410ee6795858e",
+      "original": "622459f0db0190afef679fbcb84a7d613eba7a70ea6f48973d99d7df32d1337f",
+      "frames": 40,
+      "n": 558591,
+      "matched": 248
+    },
+    "a_water-03": {
+      "tile": "2674-1251",
+      "repeat": "82676336c0ff384c7719a8d0b505d786185c3759a43bf1a918461f7ecc8c4360",
+      "original": "f401bafe964814a8950c996fc3012962202d69a708935a9b9cf957fa45597ff6",
+      "frames": 31,
+      "n": 425512,
+      "matched": 0
+    },
+    "a_sequence-06": {
+      "tile": "2673-1251",
+      "repeat": "4f4854f69423ae922a0690154639e8cc649584215324ddad80ff8a0debd28111",
+      "original": "4580383d7644459e0b5c5cb0a8707e6e12f5d82742552cea3f98829ba4331044",
+      "frames": 27,
+      "n": 376908,
+      "matched": 32267
+    },
+    "a_absent-01": {
+      "tile": "2676-1251",
+      "repeat": "f9e7820b5a5e09d1aaa47e803d357164a8ee90634d272b75217cdc953af8ee9a",
+      "original": "ee2429afc48b827ec9163568b635dc10cc641cba15bbfe623cd2b5644e368f75",
+      "frames": 32,
+      "n": 435344,
+      "matched": 0
+    },
+    "b_building-03": {
+      "tile": "2675-1251",
+      "repeat": "d58b92abd7ebc26146d427226471d0b91e168be289621a107f57483ddb96eb2b",
+      "original": "5330e0293e24ae052cb0407cafe6a324799c56b0e83331e21c4104742e05281b",
+      "frames": 33,
+      "n": 466370,
+      "matched": 708
+    },
+    "b_tree-06": {
+      "tile": "2674-1251",
+      "repeat": "94d657577ca3dbae21784f9bba27191055b798ef736e05ae0bb8a66e97cd6eb5",
+      "original": "48f93ffa6c2edf15e083091876c5f510f2dc399a98dd6ed9b71a3c3c22438003",
+      "frames": 28,
+      "n": 388266,
+      "matched": 52497
+    },
+    "b_road-01": {
+      "tile": "2673-1251",
+      "repeat": "f8ad72ae79d08c2da832b4c8c8a20ebdef856a17a2312ade5b6ddbb90d6bf750",
+      "original": "4f792c52b43cfef36060a3d73723a396fb9b7ed6d25cabafda2a19957b4436fe",
+      "frames": 33,
+      "n": 458526,
+      "matched": 688
+    },
+    "b_water-04": {
+      "tile": "2676-1251",
+      "repeat": "03b500aa0bd0140008bb4f095ffb6082d7fa931fdcdcab7972fdb6510683faec",
+      "original": "fe3694f4fcbd23dbfe20bfe65592d34ef81acf7f35561e6045195b70d3f33e4a",
+      "frames": 32,
+      "n": 437063,
+      "matched": 3995
+    },
+    "b_sequence-07": {
+      "tile": "2675-1251",
+      "repeat": "4a94052527f0c9ce64b8a8ff99ef6cb29cabb5e83e4d1e07a8935e930f09a3b9",
+      "original": "ff612e4e68439d48a8303182beab5be6cc5e3556f5ecdc0a95f0eb5b494abd97",
+      "frames": 24,
+      "n": 332848,
+      "matched": 8168
+    },
+    "b_absent-02": {
+      "tile": "2674-1251",
+      "repeat": "dbe00d8f1c9db3e560b8a2808e09e2e1ea2c07b68e239e253b0c3dd31321b554",
+      "original": "494ec8ce2a2add7a9ef998036e232f07f824e731151adca03a9b7caaeda8e31d",
+      "frames": 32,
+      "n": 443805,
+      "matched": 0
+    },
+    "c_building-04": {
+      "tile": "2673-1251",
+      "repeat": "96af7482161e9083f4cc4ad46d15369d8b419476eb5f387c0b0146ae73e92451",
+      "original": "2560c438cd601421a0b0bf12a4428fadc75c0ba0377723c763af3a28f23e8e70",
+      "frames": 28,
+      "n": 376622,
+      "matched": 64792
+    },
+    "c_tree-07": {
+      "tile": "2676-1251",
+      "repeat": "5b99ffa435b7dc96f596b18db2ba92510dfb57006b1b331c2b67bea76e7e0215",
+      "original": "942411acea6e324857e1cd5cc607cd17786e4c1316021c24238cd1892fafec41",
+      "frames": 34,
+      "n": 469903,
+      "matched": 9300
+    },
+    "c_road-02": {
+      "tile": "2675-1251",
+      "repeat": "65adb0632f35f2889abf0718912dc845818e32ff7afaffa5996bdb95eb977a36",
+      "original": "b425d5b4459f9e634ff59330614e6f8fd87a48d95722622f065a512a88e03dee",
+      "frames": 30,
+      "n": 418007,
+      "matched": 776
+    },
+    "c_water-05": {
+      "tile": "2674-1251",
+      "repeat": "ce3367e4de7ea92d86a67c1ca214f77cf47d96361fc171b0c945391004e187f6",
+      "original": "08b33bdc0b09eea925320ac3794728c605d6ecffc337403ed58c068d18b8c3e5",
+      "frames": 33,
+      "n": 452008,
+      "matched": 140
+    },
+    "c_sequence-08": {
+      "tile": "2673-1251",
+      "repeat": "52c866f00d9c95b3b7f87aebca8bcf41ef3f96f3cd165737ddf473a58ed8f5fb",
+      "original": "3847c3a6dd19c7a33cb7893459ffdfce5754c424fc709963c1e45a369c8c35d7",
+      "frames": 37,
+      "n": 501664,
+      "matched": 62209
+    },
+    "c_absent-03": {
+      "tile": "2676-1251",
+      "repeat": "cc578f2c9ef86e9ceebb7d0c3c03d8b912ec7321500b8b0be91e35e9839678bf",
+      "original": "34b61789f35673a95db49d58a65c079958a8e87171b45a9c6dbd8cbd2f133579",
+      "frames": 31,
+      "n": 381694,
+      "matched": 0
+    },
+    "east1_building-05": {
+      "tile": "2688-1249",
+      "repeat": "d5e62deac008ce2f6e2053c53beb33381858bf05b6b2657081498a5ed076c357",
+      "original": "c81edf9389131bf4c2746cba90daeba9d0666e5a3778263218efd4046625f2af",
+      "frames": 39,
+      "n": 543001,
+      "matched": 11832
+    },
+    "east1_tree-08": {
+      "tile": "2687-1251",
+      "repeat": "d9bf555f55175db119e05c2cbb856b0c1bd91c0a334320a5ea8845ff78b70e90",
+      "original": "3de2e2f7b356c83bd1f732856b86a260f9acb363e1e8424df4b4d78476a5d5ea",
+      "frames": 39,
+      "n": 565999,
+      "matched": 3009
+    },
+    "east1_road-03": {
+      "tile": "2687-1249",
+      "repeat": "bcabc09ff2db0c983001da8c00b893fd1ee1a1e65712659df430bb863f8b2272",
+      "original": "cd644fd1017b40ecece7a53f96700545d2c90911548721bd1cc272e5795481c7",
+      "frames": 27,
+      "n": 336685,
+      "matched": 94
+    },
+    "east1_water-06": {
+      "tile": "2688-1251",
+      "repeat": "9fa2cea0de238a047e6ddd424ec76887964b407770fefaf74482cf83dc700e1c",
+      "original": "c496ad926f2276e70058eab471543989bc96bffa307ce4048335f31e65b558b4",
+      "frames": 36,
+      "n": 482323,
+      "matched": 0
+    },
+    "east1_sequence-01": {
+      "tile": "2688-1249",
+      "repeat": "3cf1b7361a693e7d12f6acbdd9ac2bd1e4f6964ee0f7afdc4cac7258d7899961",
+      "original": "3875c10dff997b559047c1c67b7ef4826b83f2bea3212c03c4c9863bdbec2c16",
+      "frames": 34,
+      "n": 453539,
+      "matched": 9139
+    },
+    "east1_absent-04": {
+      "tile": "2687-1251",
+      "repeat": "6e009f6f6c6c4036884ecac815283efe0404d73957c8707493e4642d9de32b89",
+      "original": "e6cd7522c1fdafdc09589b0c6b02c34886eb0abffc2fa108650e67d4b47c7a8b",
+      "frames": 30,
+      "n": 418890,
+      "matched": 0
+    },
+    "east2_building-06": {
+      "tile": "2687-1249",
+      "repeat": "586558e920c699e1a4ab04f1ccdb1f593fba697106f599e35cbd3bd4b972187c",
+      "original": "ff12eb6f04a569417cc6714777b5d3a5c61a318c9a038d334b865413ae2911b6",
+      "frames": 33,
+      "n": 418852,
+      "matched": 5324
+    },
+    "east2_tree-01": {
+      "tile": "2688-1251",
+      "repeat": "9990d54dd2115ff3e5003d70dc6a42b47f5f244dc7c6fb4096afeba83fac4665",
+      "original": "c8ec024f1225d9e579c4a1f2d381596d98f944ba929e5350d045d628a73b2d74",
+      "frames": 30,
+      "n": 414200,
+      "matched": 82546
+    },
+    "east2_road-04": {
+      "tile": "2688-1249",
+      "repeat": "d9f241b7f187bbfb396051f379837630f6a396a6971a51d8f1896187e06c0a7b",
+      "original": "2b1e01002369778afd83c1f16940b4a37b83f682470ebdae455d5b906c6fca87",
+      "frames": 30,
+      "n": 420025,
+      "matched": 39
+    },
+    "east2_water-07": {
+      "tile": "2687-1251",
+      "repeat": "361450a3010468a519e99a60aec655c31a57ac90e99b13d88fe0dcae4774803f",
+      "original": "d037dcb61c2ba33731f1846cc49303bbd767e195d0cd5d55300e123fcda7bd86",
+      "frames": 38,
+      "n": 525876,
+      "matched": 0
+    },
+    "east2_sequence-02": {
+      "tile": "2687-1249",
+      "repeat": "b42677b172289608234968a5c86172e2e10aaa88a8503351a96fc188d391a8e1",
+      "original": "7e37cbba3061a6a6156b5a35fa4c3bb85376044fe66ca599531b17241019875e",
+      "frames": 39,
+      "n": 511239,
+      "matched": 7595
+    },
+    "east2_absent-05": {
+      "tile": "2688-1251",
+      "repeat": "1f98171f9285b25902877005f533ca49778c5291a931d7bdb9c1cc314fdad077",
+      "original": "74f35115450618fa64f1472ec61700903d08d1505be700b2876ac314dc6a3f65",
+      "frames": 37,
+      "n": 515091,
+      "matched": 0
+    },
+    "east3_building-07": {
+      "tile": "2688-1249",
+      "repeat": "5b53617137e84e52649eb834bb2b08e31712c9a7d91c87c794d652fc1eb131d3",
+      "original": "042357c3413401806517eb61ecd19213ae060d745102bbb8023aa29c839e8f0c",
+      "frames": 35,
+      "n": 488926,
+      "matched": 1210
+    },
+    "east3_tree-02": {
+      "tile": "2687-1251",
+      "repeat": "41c1715d6ba7447d8e000cfec05e0114dc5c9b2d0ea8514ed817d96ec73e990b",
+      "original": "068250a4071b0cf250203d6ad6175f1feb439d6854d5b38cf3e99bb7eb7946f4",
+      "frames": 32,
+      "n": 445123,
+      "matched": 7131
+    },
+    "east3_road-05": {
+      "tile": "2687-1249",
+      "repeat": "03986e3bf7a366c3eeffbc144e1513d91c7f6e98516333734e0c59eca48eac9e",
+      "original": "b2fb92a2a04f144129c40970894ce3c57af285bd702d39d6bd56f6bdec2bb621",
+      "frames": 39,
+      "n": 520637,
+      "matched": 1799
+    },
+    "east3_water-08": {
+      "tile": "2688-1251",
+      "repeat": "16f577f92aad67dce037c1b391a5b73f5d0f75c995c80ef669fc4a7009387bb9",
+      "original": "45fc423cba8fd520f99d0a64e980a837bfd616d15f92bd3a4077a1f340ab9df3",
+      "frames": 36,
+      "n": 482274,
+      "matched": 0
+    },
+    "east3_sequence-03": {
+      "tile": "2688-1249",
+      "repeat": "8275cab24fdbf53ff0c060a948b6f773906d60b06c7d5a4fafb43bd1cfea8e5d",
+      "original": "a980e828600601a8c3208ea8670aa4ce8d7a30bd32ca8b3151d37af2ca646987",
+      "frames": 29,
+      "n": 405984,
+      "matched": 19032
+    },
+    "east3_absent-06": {
+      "tile": "2687-1251",
+      "repeat": "863c3fc2180743226e122b16ad1e3eb625ffdf827b591365560277b29ce62781",
+      "original": "73e14c7d7f11ba1cb9c5350a2946644922bacafdff4069965327e4b4b343fc91",
+      "frames": 31,
+      "n": 429254,
+      "matched": 0
+    },
+    "transfer_building-02": {
+      "tile": "2678-1251",
+      "repeat": "903075956e5e5ddbe16426f36c0be2a93cca056d30b4e27d20c7b8e0915693ed",
+      "original": "0ca3c7410f9df10116dcdb3d77d2556e03320fd4c6ab7939aefa5dd428d192f9",
+      "frames": 32,
+      "n": 438871,
+      "matched": 81584
+    },
+    "field_tree-06": {
+      "tile": "2684-1251",
+      "repeat": "484ca94da3c4126a541c12d560dffb097b5d9d75f203c42f0b602294dc826949",
+      "original": "8b18152e351c504b235a3842b6395251278c842faa333b06c0595acee49462e1",
+      "frames": 34,
+      "n": 471953,
+      "matched": 7133
+    },
+    "north_road-02": {
+      "tile": "2677-1246",
+      "repeat": "6ee61e3a010b4e145c8f095a09b8fa29dab41030ce3b8309e459823103e5bbc5",
+      "original": "cfd013cb1697bf10c5d9618736fe4403bef12653bdfb330755414b85844f1a90",
+      "frames": 32,
+      "n": 435894,
+      "matched": 810
+    },
+    "south_water-06": {
+      "tile": "2685-1244",
+      "repeat": "088593fa31767a9976149b6af7c901c9172f468c5b9f51dcdb4e79592cc0eb04",
+      "original": "855c9f084e5992b0eff0d1e4035778beb8f194913c962ee2245dd5f5c068c252",
+      "frames": 25,
+      "n": 330825,
+      "matched": 0
+    },
+    "west_sequence-02": {
+      "tile": "2685-1248",
+      "repeat": "91c7b8f1f5207fba24f8aaf10f818750ebc13bafd42f7c4220bfc4eee754ba69",
+      "original": "cd5b40471c5ac2cce384b30dd50fb81dc18327738995b069abde6b5e78567eee",
+      "frames": 36,
+      "n": 478938,
+      "matched": 16690
+    },
+    "a_absent-06": {
+      "tile": "2675-1250",
+      "repeat": "fbfcb475c3f2a28d845525b973f552227aaf4a9d2cce75e3e54eec4c4e34de15",
+      "original": "62fbd0ebee1fa4511d6e4befcf2d76b0d9bdc4f93f26c1d0674f2645403a4047",
+      "frames": 36,
+      "n": 519349,
+      "matched": 0
+    },
+    "field_building-07": {
+      "tile": "2679-1251",
+      "repeat": "4fa61a76b1d3bb49064ca5e52dff5afeee4732d6d4d9d60002b031dfe437ca83",
+      "original": "e0f05d6a33fd6c11ceeff894a3f2ee0d81f284cd8548816ffd57fea583654c3f",
+      "frames": 33,
+      "n": 444273,
+      "matched": 3028
+    },
+    "north_tree-03": {
+      "tile": "2682-1251",
+      "repeat": "a0a743f6365416fa55d0174c72303ab626a9961f14ec4c9e6e77a3410330d6be",
+      "original": "b8690ce07c9585de78ced1bc8c6863cd9e6baeff2c32962e265047251b138258",
+      "frames": 34,
+      "n": 475068,
+      "matched": 35990
+    },
+    "south_road-07": {
+      "tile": "2677-1246",
+      "repeat": "c4860f8ee901d8f23a3734e1800eb62ae60c611e63e7d06e996ac649eda227f6",
+      "original": "5ae7d379e8aa95cbeb8a978b8a12779e7246ef89ba3cd33ee59f1c131c1849fc",
+      "frames": 34,
+      "n": 444228,
+      "matched": 0
+    },
+    "west_water-03": {
+      "tile": "2685-1244",
+      "repeat": "5cb8771ffc7d983cf810efe03bb86b506e6eff4be03cc7365133bdae04e04189",
+      "original": "e81f2dc94953cd045f5cdca4f5ec7ce0a368baee54b09d5f232cf07091159dc6",
+      "frames": 32,
+      "n": 406657,
+      "matched": 75395
+    },
+    "a_sequence-07": {
+      "tile": "2674-1250",
+      "repeat": "f7406f6c6894a4b1aab45faf316021767958e28b221a46aca42ce5dc2f4fd695",
+      "original": "bb6064cbb87009b308863ed51a5083106b7c6fa5137280333bfdf4de7c6c64cb",
+      "frames": 34,
+      "n": 459477,
+      "matched": 48299
+    },
+    "b_absent-03": {
+      "tile": "2675-1250",
+      "repeat": "b86273e402642145a4d8343479986e9ca180e0ecb6a99dd1c1c294a9f6d65d87",
+      "original": "8bfddc721c10735aa2b1132d1c6c8321f512ec6ac5768ae6413e1c13fde6f1e3",
+      "frames": 29,
+      "n": 403766,
+      "matched": 0
+    }
+  },
+  "metrics": {
+    "front": {
+      "views": 4764,
+      "visible": 21985979,
+      "eligible": 21638889,
+      "cue_pixels": 4215642,
+      "in_box": 1787078,
+      "correct": 1290346,
+      "centres": 18103,
+      "correct_centres": 17316,
+      "labels": {
+        "compact": {
+          "confusion": [
+            [
+              2969325,
+              1357801,
+              1094496,
+              47091,
+              66189,
+              298217,
+              1122
+            ],
+            [
+              78644,
+              5027117,
+              504812,
+              7710,
+              19191,
+              96,
+              6539
+            ],
+            [
+              466291,
+              1291777,
+              6092620,
+              66531,
+              48709,
+              5455,
+              228
+            ],
+            [
+              53063,
+              128668,
+              146048,
+              483037,
+              15421,
+              49,
+              116
+            ],
+            [
+              472336,
+              649957,
+              142590,
+              7810,
+              108892,
+              121,
+              416
+            ],
+            [
+              204152,
+              5137,
+              36422,
+              2785,
+              70,
+              78928,
+              0
+            ],
+            [
+              39,
+              28748,
+              301,
+              61,
+              269,
+              12,
+              21889615
+            ]
+          ],
+          "iou": [
+            0.41769907744888496,
+            0.5520544965148458,
+            0.6156474958267146,
+            0.5040088064357934,
+            0.07107967448469978,
+            0.12499604082072202,
+            0.9982738087474403
+          ],
+          "miou": 0.3809142652552768
+        },
+        "image": {
+          "confusion": [
+            [
+              3811571,
+              386456,
+              700335,
+              71814,
+              484298,
+              378231,
+              1536
+            ],
+            [
+              249592,
+              4568878,
+              663479,
+              12426,
+              141992,
+              136,
+              7606
+            ],
+            [
+              610715,
+              378460,
+              6676994,
+              98829,
+              196469,
+              9611,
+              533
+            ],
+            [
+              50237,
+              13886,
+              135575,
+              594412,
+              31965,
+              31,
+              296
+            ],
+            [
+              412873,
+              172911,
+              195764,
+              7329,
+              592269,
+              321,
+              655
+            ],
+            [
+              226582,
+              559,
+              8010,
+              6042,
+              1042,
+              85254,
+              5
+            ],
+            [
+              1016,
+              31562,
+              215,
+              420,
+              733,
+              12,
+              21885087
+            ]
+          ],
+          "iou": [
+            0.5161054674340334,
+            0.6893357411190772,
+            0.6901293634545734,
+            0.5808991245643833,
+            0.2645686786642312,
+            0.11909711162892059,
+            0.997966727825801
+          ],
+          "miou": 0.4766892478108699
+        },
+        "range": {
+          "confusion": [
+            [
+              3928247,
+              324846,
+              764562,
+              47280,
+              487927,
+              279802,
+              1577
+            ],
+            [
+              139179,
+              4803416,
+              635743,
+              6223,
+              52659,
+              115,
+              6774
+            ],
+            [
+              296213,
+              492985,
+              7073645,
+              36468,
+              71361,
+              285,
+              654
+            ],
+            [
+              50005,
+              21548,
+              118725,
+              608443,
+              27455,
+              50,
+              176
+            ],
+            [
+              366058,
+              162008,
+              178840,
+              2604,
+              667208,
+              4709,
+              695
+            ],
+            [
+              169061,
+              843,
+              8487,
+              2208,
+              230,
+              146652,
+              13
+            ],
+            [
+              200,
+              66197,
+              733,
+              63,
+              322,
+              20,
+              21851510
+            ]
+          ],
+          "iou": [
+            0.5730520264386779,
+            0.7155888623912036,
+            0.7308465257889463,
+            0.6604551651672513,
+            0.32996188076016925,
+            0.239441609861627,
+            0.9964693222205876
+          ],
+          "miou": 0.5415576784013125
+        },
+        "attention": {
+          "confusion": [
+            [
+              3968849,
+              305891,
+              805695,
+              43636,
+              430820,
+              277942,
+              1408
+            ],
+            [
+              136386,
+              4704827,
+              743887,
+              6960,
+              45749,
+              46,
+              6254
+            ],
+            [
+              283454,
+              433638,
+              7172465,
+              31097,
+              50131,
+              385,
+              441
+            ],
+            [
+              51764,
+              15001,
+              134646,
+              599769,
+              25110,
+              6,
+              106
+            ],
+            [
+              402874,
+              156858,
+              198505,
+              2541,
+              616547,
+              4155,
+              642
+            ],
+            [
+              169173,
+              989,
+              9903,
+              2184,
+              158,
+              145073,
+              14
+            ],
+            [
+              287,
+              53075,
+              986,
+              159,
+              721,
+              8,
+              21863809
+            ]
+          ],
+          "iou": [
+            0.577020313079959,
+            0.7118214053853198,
+            0.7270446628072545,
+            0.6569362493551331,
+            0.31866006550510617,
+            0.2378105554426296,
+            0.9970767391876381
+          ],
+          "miou": 0.5382155419292337
+        },
+        "square-native": {
+          "confusion": [
+            [
+              4027485,
+              195217,
+              707114,
+              50747,
+              535296,
+              317121,
+              1261
+            ],
+            [
+              152907,
+              4698732,
+              725003,
+              9603,
+              52090,
+              84,
+              5690
+            ],
+            [
+              312960,
+              232939,
+              7291924,
+              52732,
+              79271,
+              1213,
+              572
+            ],
+            [
+              44524,
+              5557,
+              133282,
+              616734,
+              26028,
+              111,
+              166
+            ],
+            [
+              319337,
+              81718,
+              218878,
+              3648,
+              753913,
+              4069,
+              559
+            ],
+            [
+              166175,
+              217,
+              6993,
+              2482,
+              143,
+              151480,
+              4
+            ],
+            [
+              181,
+              33964,
+              1547,
+              289,
+              725,
+              32,
+              21882307
+            ]
+          ],
+          "iou": [
+            0.58964763755751,
+            0.7586282946874746,
+            0.746784553073667,
+            0.6520055439088364,
+            0.36321341250436606,
+            0.23300170429025846,
+            0.9979482195183473
+          ],
+          "miou": 0.5572135243370188
+        },
+        "square-pupil": {
+          "confusion": [
+            [
+              3915221,
+              186690,
+              758339,
+              59387,
+              595560,
+              317758,
+              1286
+            ],
+            [
+              139988,
+              4691872,
+              749206,
+              12231,
+              44842,
+              117,
+              5853
+            ],
+            [
+              294128,
+              211101,
+              7333941,
+              59182,
+              71871,
+              683,
+              705
+            ],
+            [
+              38842,
+              4808,
+              136166,
+              618326,
+              28044,
+              25,
+              191
+            ],
+            [
+              283011,
+              77390,
+              243520,
+              4716,
+              768986,
+              3944,
+              555
+            ],
+            [
+              165401,
+              269,
+              6986,
+              2858,
+              300,
+              151677,
+              3
+            ],
+            [
+              258,
+              35979,
+              1990,
+              53,
+              978,
+              36,
+              21879751
+            ]
+          ],
+          "iou": [
+            0.5795288511366932,
+            0.7616247528953731,
+            0.7432181055629522,
+            0.6408658943709196,
+            0.36209438451545095,
+            0.23332876963097082,
+            0.997816135052941
+          ],
+          "miou": 0.5534434596853933
+        }
+      },
+      "all": {
+        "compact": {
+          "n": 21638889,
+          "absrel": 0.05693937792591364,
+          "mae_z": 5.328610565721807,
+          "mae_3d": 6.724751336056555,
+          "p50": 1.725,
+          "p90": 18.05,
+          "within_2_5": 0.5699924797432993,
+          "within_5": 0.6930085458638843,
+          "within_10": 0.8131641139247029
+        },
+        "image": {
+          "n": 21638889,
+          "absrel": 0.045723991294081716,
+          "mae_z": 4.50093124845555,
+          "mae_3d": 5.682242777961937,
+          "p50": 1.325,
+          "p90": 15.175,
+          "within_2_5": 0.6237360892234347,
+          "within_5": 0.7442718061911588,
+          "within_10": 0.8470984346747192
+        },
+        "range": {
+          "n": 21638889,
+          "absrel": 0.04022054472161978,
+          "mae_z": 3.891470906874951,
+          "mae_3d": 4.990880023449498,
+          "p50": 1.325,
+          "p90": 12.375,
+          "within_2_5": 0.6403567669301321,
+          "within_5": 0.7743740910173346,
+          "within_10": 0.875409176506243
+        },
+        "attention": {
+          "n": 21638889,
+          "absrel": 0.039806184855935234,
+          "mae_z": 3.8836551130175603,
+          "mae_3d": 4.975259225914589,
+          "p50": 1.25,
+          "p90": 12.525,
+          "within_2_5": 0.6487545640628777,
+          "within_5": 0.7748970845961639,
+          "within_10": 0.8739774024442752
+        },
+        "square-native": {
+          "n": 21638889,
+          "absrel": 0.03347794495439481,
+          "mae_z": 3.4554877249260114,
+          "mae_3d": 4.435220635120682,
+          "p50": 0.975,
+          "p90": 10.725,
+          "within_2_5": 0.697017393083351,
+          "within_5": 0.8115230869754912,
+          "within_10": 0.8932431789820633
+        },
+        "square-pupil": {
+          "n": 21638889,
+          "absrel": 0.03603569212971126,
+          "mae_z": 3.640395073056452,
+          "mae_3d": 4.67902377255574,
+          "p50": 1.15,
+          "p90": 11.425,
+          "within_2_5": 0.6747014137370916,
+          "within_5": 0.7996673026974721,
+          "within_10": 0.8865389530858077
+        }
+      },
+      "boxed": {
+        "compact": {
+          "n": 1269849,
+          "absrel": 0.09503617438809497,
+          "mae_z": 7.739867262061769,
+          "mae_3d": 9.845507357069094,
+          "p50": 4.825,
+          "p90": 24.55,
+          "within_2_5": 0.3512330993685076,
+          "within_5": 0.5095330232177212,
+          "within_10": 0.6952795174859373
+        },
+        "image": {
+          "n": 1269849,
+          "absrel": 0.07477986564152907,
+          "mae_z": 6.44853287967452,
+          "mae_3d": 8.192906063803592,
+          "p50": 3.45,
+          "p90": 20.875,
+          "within_2_5": 0.4242937546117688,
+          "within_5": 0.5904182308290198,
+          "within_10": 0.7549283418737188
+        },
+        "range": {
+          "n": 1269849,
+          "absrel": 0.06361905054529354,
+          "mae_z": 5.392211968868213,
+          "mae_3d": 6.930382281978089,
+          "p50": 2.925,
+          "p90": 17.15,
+          "within_2_5": 0.45787570018167517,
+          "within_5": 0.6424039393660191,
+          "within_10": 0.8071928237136856
+        },
+        "attention": {
+          "n": 1269849,
+          "absrel": 0.06366289634645655,
+          "mae_z": 5.406958552093546,
+          "mae_3d": 6.945634871977793,
+          "p50": 2.925,
+          "p90": 17.275,
+          "within_2_5": 0.46054688392084414,
+          "within_5": 0.6384286635655105,
+          "within_10": 0.8038388816308081
+        },
+        "square-native": {
+          "n": 1269849,
+          "absrel": 0.052986094231860605,
+          "mae_z": 4.763228286184101,
+          "mae_3d": 6.118273855876964,
+          "p50": 2.175,
+          "p90": 15.275,
+          "within_2_5": 0.5352179668606267,
+          "within_5": 0.702445723861656,
+          "within_10": 0.8389265180348214
+        },
+        "square-pupil": {
+          "n": 1269849,
+          "absrel": 0.057093363241592844,
+          "mae_z": 5.046013644869294,
+          "mae_3d": 6.493524243342388,
+          "p50": 2.425,
+          "p90": 16.25,
+          "within_2_5": 0.5071595126664666,
+          "within_5": 0.6811841407915429,
+          "within_10": 0.8261903580661952
+        }
+      },
+      "matched": {
+        "compact": {
+          "n": 1018424,
+          "absrel": 0.07754030698117018,
+          "mae_z": 5.894125867285872,
+          "mae_3d": 7.508929351239665,
+          "p50": 4.15,
+          "p90": 18.925,
+          "within_2_5": 0.37640118457538313,
+          "within_5": 0.5509748395560199,
+          "within_10": 0.7487902877387022
+        },
+        "image": {
+          "n": 1018424,
+          "absrel": 0.062190824093932714,
+          "mae_z": 4.902681090021789,
+          "mae_3d": 6.224113036384282,
+          "p50": 2.975,
+          "p90": 16.075,
+          "within_2_5": 0.4566781615515738,
+          "within_5": 0.6367073046196869,
+          "within_10": 0.806908517474058
+        },
+        "range": {
+          "n": 1018424,
+          "absrel": 0.05119373859227715,
+          "mae_z": 3.8584092477185954,
+          "mae_3d": 4.956913636369066,
+          "p50": 2.425,
+          "p90": 12.075,
+          "within_2_5": 0.507907315617071,
+          "within_5": 0.7075795542917291,
+          "within_10": 0.8683063242814387
+        },
+        "attention": {
+          "n": 1018424,
+          "absrel": 0.05055871448176956,
+          "mae_z": 3.841206903551396,
+          "mae_3d": 4.931290339408407,
+          "p50": 2.375,
+          "p90": 12.1,
+          "within_2_5": 0.5133490569743054,
+          "within_5": 0.7062628139164042,
+          "within_10": 0.8673636913505574
+        },
+        "square-native": {
+          "n": 1018424,
+          "absrel": 0.04238434779252314,
+          "mae_z": 3.322348188587669,
+          "mae_3d": 4.245935790138507,
+          "p50": 1.775,
+          "p90": 10.475,
+          "within_2_5": 0.5956448394774672,
+          "within_5": 0.7687505400501167,
+          "within_10": 0.8939027359920819
+        },
+        "square-pupil": {
+          "n": 1018424,
+          "absrel": 0.04613693308273641,
+          "mae_z": 3.581324175127193,
+          "mae_3d": 4.588069849671909,
+          "p50": 1.975,
+          "p90": 11.3,
+          "within_2_5": 0.566153193561817,
+          "within_5": 0.7473439353353809,
+          "within_10": 0.8823260253096942
+        },
+        "pull": {
+          "n": 1018424,
+          "absrel": 0.11460717578258053,
+          "mae_z": 8.274739993481324,
+          "mae_3d": 10.839155243060171,
+          "p50": 6.275,
+          "p90": 26.75,
+          "within_2_5": 0.2499420673511229,
+          "within_5": 0.4287084750555761,
+          "within_10": 0.6387771694304141
+        }
+      }
+    },
+    "down": {
+      "views": 4764,
+      "visible": 43781619,
+      "eligible": 43097478,
+      "cue_pixels": 7539101,
+      "in_box": 8076629,
+      "correct": 2911080,
+      "centres": 2239,
+      "correct_centres": 1365,
+      "labels": {
+        "compact": {
+          "confusion": [
+            [
+              7395086,
+              2621429,
+              2386869,
+              93068,
+              226418,
+              978898,
+              15
+            ],
+            [
+              304178,
+              8127669,
+              1030132,
+              26109,
+              86153,
+              352,
+              273
+            ],
+            [
+              1725109,
+              2530094,
+              10111248,
+              133232,
+              225612,
+              20588,
+              19
+            ],
+            [
+              181688,
+              346479,
+              260864,
+              1002470,
+              46716,
+              328,
+              30
+            ],
+            [
+              1337110,
+              1096438,
+              362064,
+              16346,
+              354046,
+              229,
+              8
+            ],
+            [
+              445660,
+              2435,
+              53966,
+              4441,
+              21,
+              247729,
+              0
+            ],
+            [
+              36,
+              8203,
+              284,
+              53,
+              257,
+              0,
+              114572
+            ]
+          ],
+          "iou": [
+            0.4179062051935728,
+            0.5023298597325182,
+            0.5366881384427169,
+            0.4746939138867633,
+            0.0943765797359825,
+            0.1411845231547998,
+            0.9258343434343435
+          ],
+          "miou": 0.36119653669105894
+        },
+        "image": {
+          "confusion": [
+            [
+              8892862,
+              557954,
+              1815871,
+              120033,
+              1216765,
+              1098234,
+              64
+            ],
+            [
+              565044,
+              7267973,
+              1352570,
+              16868,
+              371566,
+              521,
+              324
+            ],
+            [
+              1499980,
+              665870,
+              11868587,
+              153298,
+              538983,
+              19138,
+              46
+            ],
+            [
+              106978,
+              14458,
+              286195,
+              1361688,
+              68813,
+              103,
+              340
+            ],
+            [
+              851511,
+              195269,
+              555980,
+              12159,
+              1550954,
+              313,
+              55
+            ],
+            [
+              495800,
+              178,
+              15794,
+              9387,
+              5170,
+              227923,
+              0
+            ],
+            [
+              200,
+              2029,
+              413,
+              704,
+              1976,
+              0,
+              118083
+            ]
+          ],
+          "iou": [
+            0.5163875006851981,
+            0.6600872938718096,
+            0.6322250499061803,
+            0.633041751277531,
+            0.2888443907586422,
+            0.12171726314923786,
+            0.9504885941046735
+          ],
+          "miou": 0.47538387494143325
+        },
+        "range": {
+          "confusion": [
+            [
+              9225225,
+              481305,
+              1781953,
+              94583,
+              1265550,
+              853099,
+              68
+            ],
+            [
+              285728,
+              7692808,
+              1451564,
+              14872,
+              129414,
+              220,
+              260
+            ],
+            [
+              507785,
+              836779,
+              13149400,
+              68654,
+              182711,
+              504,
+              69
+            ],
+            [
+              95168,
+              31104,
+              247337,
+              1398871,
+              66017,
+              52,
+              26
+            ],
+            [
+              749524,
+              186988,
+              472378,
+              6081,
+              1740205,
+              11016,
+              49
+            ],
+            [
+              313351,
+              54,
+              12453,
+              1976,
+              527,
+              425891,
+              0
+            ],
+            [
+              51,
+              3604,
+              563,
+              239,
+              776,
+              18,
+              118154
+            ]
+          ],
+          "iou": [
+            0.5893435862774773,
+            0.6921291622805834,
+            0.7027198905523951,
+            0.6908073166154728,
+            0.36169603819060214,
+            0.2630319035599301,
+            0.9538009477142649
+          ],
+          "miou": 0.5499546495794102
+        },
+        "attention": {
+          "confusion": [
+            [
+              9350934,
+              470744,
+              1913289,
+              60567,
+              1140549,
+              765599,
+              101
+            ],
+            [
+              278518,
+              7479505,
+              1703460,
+              13292,
+              99623,
+              138,
+              330
+            ],
+            [
+              469376,
+              663274,
+              13434874,
+              47286,
+              130593,
+              415,
+              84
+            ],
+            [
+              107602,
+              22183,
+              274952,
+              1371588,
+              62189,
+              28,
+              33
+            ],
+            [
+              800680,
+              187467,
+              542146,
+              4926,
+              1622436,
+              8536,
+              50
+            ],
+            [
+              357357,
+              51,
+              13538,
+              1235,
+              551,
+              381520,
+              0
+            ],
+            [
+              89,
+              2802,
+              983,
+              247,
+              1073,
+              11,
+              118200
+            ]
+          ],
+          "iou": [
+            0.5950170549215881,
+            0.6848493694070176,
+            0.6999419097470234,
+            0.6976087009594493,
+            0.35264069288533195,
+            0.24952599087364835,
+            0.9532027450948768
+          ],
+          "miou": 0.5465972864656764
+        },
+        "square-native": {
+          "confusion": [
+            [
+              9636305,
+              380541,
+              1514227,
+              81217,
+              1221199,
+              868252,
+              42
+            ],
+            [
+              339764,
+              7664475,
+              1456423,
+              14769,
+              99084,
+              109,
+              242
+            ],
+            [
+              669537,
+              488412,
+              13333831,
+              83045,
+              170209,
+              776,
+              92
+            ],
+            [
+              114323,
+              10282,
+              264946,
+              1398138,
+              50792,
+              30,
+              64
+            ],
+            [
+              735812,
+              118148,
+              495910,
+              5914,
+              1801661,
+              8771,
+              25
+            ],
+            [
+              332657,
+              45,
+              10713,
+              3367,
+              34,
+              407436,
+              0
+            ],
+            [
+              165,
+              1796,
+              1289,
+              351,
+              1174,
+              8,
+              118622
+            ]
+          ],
+          "iou": [
+            0.6062841413332204,
+            0.7248354231900807,
+            0.7211604372448878,
+            0.6896762984908531,
+            0.3826211849344611,
+            0.24962412648465443,
+            0.9576330023411641
+          ],
+          "miou": 0.5623669352796928
+        },
+        "square-pupil": {
+          "confusion": [
+            [
+              9228260,
+              434855,
+              1676678,
+              76286,
+              1454291,
+              831355,
+              58
+            ],
+            [
+              257393,
+              7746429,
+              1465501,
+              16535,
+              88552,
+              119,
+              337
+            ],
+            [
+              554327,
+              514116,
+              13467814,
+              56757,
+              152129,
+              713,
+              46
+            ],
+            [
+              94447,
+              9736,
+              287100,
+              1385246,
+              61908,
+              50,
+              88
+            ],
+            [
+              557439,
+              135502,
+              560320,
+              6478,
+              1899517,
+              6957,
+              28
+            ],
+            [
+              354005,
+              68,
+              12890,
+              2336,
+              155,
+              384798,
+              0
+            ],
+            [
+              60,
+              1503,
+              1453,
+              240,
+              1370,
+              3,
+              118776
+            ]
+          ],
+          "iou": [
+            0.5946253006065806,
+            0.7259568914571808,
+            0.718289389501054,
+            0.6935916006703361,
+            0.38571645555843,
+            0.24148749034327424,
+            0.9581645988286733
+          ],
+          "miou": 0.5599445213561426
+        }
+      },
+      "all": {
+        "compact": {
+          "n": 43097478,
+          "absrel": 0.03484475541246396,
+          "mae_z": 1.703727569036894,
+          "mae_3d": 2.38179326377136,
+          "p50": 0.75,
+          "p90": 6.675,
+          "within_2_5": 0.74326827198566,
+          "within_5": 0.857649071715983,
+          "within_10": 0.947786944748832
+        },
+        "image": {
+          "n": 43097478,
+          "absrel": 0.02375122794616836,
+          "mae_z": 1.1462508306272956,
+          "mae_3d": 1.6113170610630518,
+          "p50": 0.35,
+          "p90": 4.55,
+          "within_2_5": 0.8312457169767568,
+          "within_5": 0.9094442138818425,
+          "within_10": 0.9663550382228863
+        },
+        "range": {
+          "n": 43097478,
+          "absrel": 0.024358969757868217,
+          "mae_z": 1.1868589448353737,
+          "mae_3d": 1.6693028558605163,
+          "p50": 0.525,
+          "p90": 4.35,
+          "within_2_5": 0.8225127929759602,
+          "within_5": 0.9153656508624473,
+          "within_10": 0.9709838241578777
+        },
+        "attention": {
+          "n": 43097478,
+          "absrel": 0.023948879092363023,
+          "mae_z": 1.1658625854519922,
+          "mae_3d": 1.6386712603018891,
+          "p50": 0.5,
+          "p90": 4.275,
+          "within_2_5": 0.8269928695131534,
+          "within_5": 0.9171061007328549,
+          "within_10": 0.971752407414652
+        },
+        "square-native": {
+          "n": 43097478,
+          "absrel": 0.01796784070366886,
+          "mae_z": 0.8697838134127058,
+          "mae_3d": 1.2297541863519996,
+          "p50": 0.25,
+          "p90": 3.225,
+          "within_2_5": 0.8707995859989766,
+          "within_5": 0.940327645158262,
+          "within_10": 0.9796399223174962
+        },
+        "square-pupil": {
+          "n": 43097478,
+          "absrel": 0.019988224616967535,
+          "mae_z": 0.9787731732185367,
+          "mae_3d": 1.3810491615482892,
+          "p50": 0.3,
+          "p90": 3.65,
+          "within_2_5": 0.8523591798109393,
+          "within_5": 0.9311472471776655,
+          "within_10": 0.9760172741430485
+        }
+      },
+      "boxed": {
+        "compact": {
+          "n": 2865461,
+          "absrel": 0.06498914431809406,
+          "mae_z": 3.3043881684147514,
+          "mae_3d": 4.521634540953589,
+          "p50": 1.975,
+          "p90": 11.95,
+          "within_2_5": 0.5538257194915582,
+          "within_5": 0.7199089430985102,
+          "within_10": 0.8707119029014877
+        },
+        "image": {
+          "n": 2865461,
+          "absrel": 0.04937667265019304,
+          "mae_z": 2.531407819354811,
+          "mae_3d": 3.494532531720225,
+          "p50": 1.15,
+          "p90": 9.75,
+          "within_2_5": 0.6472801409616115,
+          "within_5": 0.7849592090068579,
+          "within_10": 0.9035799126213897
+        },
+        "range": {
+          "n": 2865461,
+          "absrel": 0.04704478169841637,
+          "mae_z": 2.4001624097156005,
+          "mae_3d": 3.3184369711345236,
+          "p50": 1.275,
+          "p90": 8.775,
+          "within_2_5": 0.6557095001467478,
+          "within_5": 0.8060559888967255,
+          "within_10": 0.917056627188435
+        },
+        "attention": {
+          "n": 2865461,
+          "absrel": 0.04651007495096779,
+          "mae_z": 2.3797112754528102,
+          "mae_3d": 3.2859246649786447,
+          "p50": 1.25,
+          "p90": 8.75,
+          "within_2_5": 0.6597709757696929,
+          "within_5": 0.8061708046279464,
+          "within_10": 0.917676771730622
+        },
+        "square-native": {
+          "n": 2865461,
+          "absrel": 0.03723023802662166,
+          "mae_z": 1.9140407807283437,
+          "mae_3d": 2.6651048140859115,
+          "p50": 0.875,
+          "p90": 7.175,
+          "within_2_5": 0.7212692826738873,
+          "within_5": 0.8474664286130573,
+          "within_10": 0.937312006689325
+        },
+        "square-pupil": {
+          "n": 2865461,
+          "absrel": 0.041657264637331784,
+          "mae_z": 2.1580720804182367,
+          "mae_3d": 2.996574951660191,
+          "p50": 1.05,
+          "p90": 8.075,
+          "within_2_5": 0.6907084060819533,
+          "within_5": 0.8265902066020092,
+          "within_10": 0.9257976290725994
+        }
+      },
+      "matched": {
+        "compact": {
+          "n": 2100068,
+          "absrel": 0.06544651096857608,
+          "mae_z": 3.353655859867986,
+          "mae_3d": 4.630114032474462,
+          "p50": 2.3,
+          "p90": 11.65,
+          "within_2_5": 0.522144521034557,
+          "within_5": 0.7083246828197944,
+          "within_10": 0.8741021719296709
+        },
+        "image": {
+          "n": 2100068,
+          "absrel": 0.05193726113425321,
+          "mae_z": 2.6694462622801205,
+          "mae_3d": 3.714161881402546,
+          "p50": 1.525,
+          "p90": 9.875,
+          "within_2_5": 0.6092693188982452,
+          "within_5": 0.7689255776479619,
+          "within_10": 0.9018736536150258
+        },
+        "range": {
+          "n": 2100068,
+          "absrel": 0.04745280972049093,
+          "mae_z": 2.430152951446641,
+          "mae_3d": 3.3844338044601896,
+          "p50": 1.45,
+          "p90": 8.6,
+          "within_2_5": 0.6367793804772036,
+          "within_5": 0.8034006517884182,
+          "within_10": 0.919860690225269
+        },
+        "attention": {
+          "n": 2100068,
+          "absrel": 0.04650726049149908,
+          "mae_z": 2.3916432799354803,
+          "mae_3d": 3.329532326017968,
+          "p50": 1.425,
+          "p90": 8.5,
+          "within_2_5": 0.6412797109426933,
+          "within_5": 0.8043487163272808,
+          "within_10": 0.9219825262801014
+        },
+        "square-native": {
+          "n": 2100068,
+          "absrel": 0.03815013139427183,
+          "mae_z": 1.9737249982967198,
+          "mae_3d": 2.7624466645615136,
+          "p50": 1.05,
+          "p90": 7.075,
+          "within_2_5": 0.7055004885556087,
+          "within_5": 0.8463411660955741,
+          "within_10": 0.9384800873114585
+        },
+        "square-pupil": {
+          "n": 2100068,
+          "absrel": 0.04217289296712593,
+          "mae_z": 2.195041316745951,
+          "mae_3d": 3.0678291225519687,
+          "p50": 1.2,
+          "p90": 7.925,
+          "within_2_5": 0.6782108960281286,
+          "within_5": 0.8271865482451044,
+          "within_10": 0.9276823417146493
+        },
+        "pull": {
+          "n": 2100068,
+          "absrel": 0.1282031005996221,
+          "mae_z": 6.587929719229874,
+          "mae_3d": 9.040325857297173,
+          "p50": 5.8,
+          "p90": 21.35,
+          "within_2_5": 0.28189896708106593,
+          "within_5": 0.4540672016334709,
+          "within_10": 0.6775852020029828
+        }
+      }
+    },
+    "both": {
+      "views": 9528,
+      "visible": 65767598,
+      "eligible": 64736367,
+      "cue_pixels": 11754743,
+      "in_box": 9863707,
+      "correct": 4201426,
+      "centres": 20342,
+      "correct_centres": 18681,
+      "labels": {
+        "compact": {
+          "confusion": [
+            [
+              10364411,
+              3979230,
+              3481365,
+              140159,
+              292607,
+              1277115,
+              1137
+            ],
+            [
+              382822,
+              13154786,
+              1534944,
+              33819,
+              105344,
+              448,
+              6812
+            ],
+            [
+              2191400,
+              3821871,
+              16203868,
+              199763,
+              274321,
+              26043,
+              247
+            ],
+            [
+              234751,
+              475147,
+              406912,
+              1485507,
+              62137,
+              377,
+              146
+            ],
+            [
+              1809446,
+              1746395,
+              504654,
+              24156,
+              462938,
+              350,
+              424
+            ],
+            [
+              649812,
+              7572,
+              90388,
+              7226,
+              91,
+              326657,
+              0
+            ],
+            [
+              75,
+              36951,
+              585,
+              114,
+              526,
+              12,
+              22004187
+            ]
+          ],
+          "iou": [
+            0.417846843676084,
+            0.5202369946446158,
+            0.563880304816605,
+            0.4838447743382057,
+            0.0876214111813459,
+            0.13690047864897023,
+            0.9978672831466527
+          ],
+          "miou": 0.3683884678843044
+        },
+        "image": {
+          "confusion": [
+            [
+              12704433,
+              944410,
+              2516206,
+              191847,
+              1701063,
+              1476465,
+              1600
+            ],
+            [
+              814636,
+              11836851,
+              2016049,
+              29294,
+              513558,
+              657,
+              7930
+            ],
+            [
+              2110695,
+              1044330,
+              18545581,
+              252127,
+              735452,
+              28749,
+              579
+            ],
+            [
+              157215,
+              28344,
+              421770,
+              1956100,
+              100778,
+              134,
+              636
+            ],
+            [
+              1264384,
+              368180,
+              751744,
+              19488,
+              2143223,
+              634,
+              710
+            ],
+            [
+              722382,
+              737,
+              23804,
+              15429,
+              6212,
+              313177,
+              5
+            ],
+            [
+              1216,
+              33591,
+              628,
+              1124,
+              2709,
+              12,
+              22003170
+            ]
+          ],
+          "iou": [
+            0.5163028529962264,
+            0.671077814881447,
+            0.6519181470961076,
+            0.6162330678458084,
+            0.2817014945186961,
+            0.12099264525495895,
+            0.997699274187661
+          ],
+          "miou": 0.4763710037655407
+        },
+        "range": {
+          "confusion": [
+            [
+              13153472,
+              806151,
+              2546515,
+              141863,
+              1753477,
+              1132901,
+              1645
+            ],
+            [
+              424907,
+              12496224,
+              2087307,
+              21095,
+              182073,
+              335,
+              7034
+            ],
+            [
+              803998,
+              1329764,
+              20223045,
+              105122,
+              254072,
+              789,
+              723
+            ],
+            [
+              145173,
+              52652,
+              366062,
+              2007314,
+              93472,
+              102,
+              202
+            ],
+            [
+              1115582,
+              348996,
+              651218,
+              8685,
+              2407413,
+              15725,
+              744
+            ],
+            [
+              482412,
+              897,
+              20940,
+              4184,
+              757,
+              572543,
+              13
+            ],
+            [
+              251,
+              69801,
+              1296,
+              302,
+              1098,
+              38,
+              21969664
+            ]
+          ],
+          "iou": [
+            0.5843819628336101,
+            0.7009625047876182,
+            0.7123085179799648,
+            0.6813165851386926,
+            0.35230544134381686,
+            0.2565575210294152,
+            0.9962296416542997
+          ],
+          "miou": 0.5479720888521863
+        },
+        "attention": {
+          "confusion": [
+            [
+              13319783,
+              776635,
+              2718984,
+              104203,
+              1571369,
+              1043541,
+              1509
+            ],
+            [
+              414904,
+              12184332,
+              2447347,
+              20252,
+              145372,
+              184,
+              6584
+            ],
+            [
+              752830,
+              1096912,
+              20607339,
+              78383,
+              180724,
+              800,
+              525
+            ],
+            [
+              159366,
+              37184,
+              409598,
+              1971357,
+              87299,
+              34,
+              139
+            ],
+            [
+              1203554,
+              344325,
+              740651,
+              7467,
+              2238983,
+              12691,
+              692
+            ],
+            [
+              526530,
+              1040,
+              23441,
+              3419,
+              709,
+              526593,
+              14
+            ],
+            [
+              376,
+              55877,
+              1969,
+              406,
+              1794,
+              19,
+              21982009
+            ]
+          ],
+          "iou": [
+            0.5895382954736177,
+            0.6950184325456901,
+            0.7091428576737875,
+            0.6847112663753032,
+            0.34258105186493115,
+            0.2461848093631882,
+            0.9968300255855354
+          ],
+          "miou": 0.5445294522160863
+        },
+        "square-native": {
+          "confusion": [
+            [
+              13663790,
+              575758,
+              2221341,
+              131964,
+              1756495,
+              1185373,
+              1303
+            ],
+            [
+              492671,
+              12363207,
+              2181426,
+              24372,
+              151174,
+              193,
+              5932
+            ],
+            [
+              982497,
+              721351,
+              20625755,
+              135777,
+              249480,
+              1989,
+              664
+            ],
+            [
+              158847,
+              15839,
+              398228,
+              2014872,
+              76820,
+              141,
+              230
+            ],
+            [
+              1055149,
+              199866,
+              714788,
+              9562,
+              2555574,
+              12840,
+              584
+            ],
+            [
+              498832,
+              262,
+              17706,
+              5849,
+              177,
+              558916,
+              4
+            ],
+            [
+              346,
+              35760,
+              2836,
+              640,
+              1899,
+              40,
+              22000929
+            ]
+          ],
+          "iou": [
+            0.6012836617752064,
+            0.7373178884232414,
+            0.730016042422272,
+            0.6776913708431588,
+            0.37668341880382195,
+            0.2448891961782781,
+            0.997721753229659
+          ],
+          "miou": 0.5613135964076631
+        },
+        "square-pupil": {
+          "confusion": [
+            [
+              13143481,
+              621545,
+              2435017,
+              135673,
+              2049851,
+              1149113,
+              1344
+            ],
+            [
+              397381,
+              12438301,
+              2214707,
+              28766,
+              133394,
+              236,
+              6190
+            ],
+            [
+              848455,
+              725217,
+              20801755,
+              115939,
+              224000,
+              1396,
+              751
+            ],
+            [
+              133289,
+              14544,
+              423266,
+              2003572,
+              89952,
+              75,
+              279
+            ],
+            [
+              840450,
+              212892,
+              803840,
+              11194,
+              2668503,
+              10901,
+              583
+            ],
+            [
+              519406,
+              337,
+              19876,
+              5194,
+              455,
+              536475,
+              3
+            ],
+            [
+              318,
+              37482,
+              3443,
+              293,
+              2348,
+              39,
+              21998527
+            ]
+          ],
+          "iou": [
+            0.59004670774022,
+            0.7390117587840337,
+            0.7268852011740162,
+            0.6764171671107306,
+            0.3785989739745243,
+            0.23912349688389511,
+            0.9975932358649713
+          ],
+          "miou": 0.5583472176112366
+        }
+      },
+      "all": {
+        "compact": {
+          "n": 64736367,
+          "absrel": 0.0422301418068756,
+          "mae_z": 2.915387173031233,
+          "mae_3d": 3.833477873410225,
+          "p50": 0.975,
+          "p90": 9.775,
+          "within_2_5": 0.6853488086534112,
+          "within_5": 0.8026160473293165,
+          "within_10": 0.9027876865564606
+        },
+        "image": {
+          "n": 64736367,
+          "absrel": 0.031095881487025318,
+          "mae_z": 2.267592057450531,
+          "mae_3d": 2.9720716692915365,
+          "p50": 0.525,
+          "p90": 7.55,
+          "within_2_5": 0.761883193105353,
+          "within_5": 0.8542334017600957,
+          "within_10": 0.9264921214994966
+        },
+        "range": {
+          "n": 64736367,
+          "absrel": 0.02966088699406096,
+          "mae_z": 2.09090717532453,
+          "mae_3d": 2.779578933515482,
+          "p50": 0.7,
+          "p90": 6.55,
+          "within_2_5": 0.761625007470685,
+          "within_5": 0.8682375703906894,
+          "within_10": 0.9390368786064254
+        },
+        "attention": {
+          "n": 64736367,
+          "absrel": 0.029249369298385848,
+          "mae_z": 2.0743165743670753,
+          "mae_3d": 2.7539648730347293,
+          "p50": 0.675,
+          "p90": 6.5,
+          "within_2_5": 0.7674146280096318,
+          "within_5": 0.8695710712341952,
+          "within_10": 0.9390699666541373
+        },
+        "square-native": {
+          "n": 64736367,
+          "absrel": 0.023152274736858998,
+          "mae_z": 1.7340856351090368,
+          "mae_3d": 2.3012188961051696,
+          "p50": 0.4,
+          "p90": 5.15,
+          "within_2_5": 0.8127108523096453,
+          "within_5": 0.8972732127522696,
+          "within_10": 0.950760798794903
+        },
+        "square-pupil": {
+          "n": 64736367,
+          "absrel": 0.02535227861523048,
+          "mae_z": 1.8684514718255896,
+          "mae_3d": 2.4834358081824512,
+          "p50": 0.475,
+          "p90": 5.65,
+          "within_2_5": 0.7929749903945027,
+          "within_5": 0.8871985355619354,
+          "within_10": 0.9461080971689375
+        }
+      },
+      "boxed": {
+        "compact": {
+          "n": 4135310,
+          "absrel": 0.0742158264984773,
+          "mae_z": 4.666411497158805,
+          "mae_3d": 6.156461088823389,
+          "p50": 2.6,
+          "p90": 16.025,
+          "within_2_5": 0.491614655249546,
+          "within_5": 0.655307824564543,
+          "within_10": 0.8168410590741686
+        },
+        "image": {
+          "n": 4135310,
+          "absrel": 0.05717735004000302,
+          "mae_z": 3.734257748555263,
+          "mae_3d": 4.937284086341894,
+          "p50": 1.7,
+          "p90": 13.2,
+          "within_2_5": 0.5788066674566115,
+          "within_5": 0.7252206001484773,
+          "within_10": 0.8579327789210482
+        },
+        "range": {
+          "n": 4135310,
+          "absrel": 0.05213432002104228,
+          "mae_z": 3.3189450742898123,
+          "mae_3d": 4.427573926049486,
+          "p50": 1.675,
+          "p90": 11.25,
+          "within_2_5": 0.5949597490877346,
+          "within_5": 0.755802587955921,
+          "within_10": 0.8833202347587
+        },
+        "attention": {
+          "n": 4135310,
+          "absrel": 0.0517772721130282,
+          "mae_z": 3.309302267904395,
+          "mae_3d": 4.409729010154136,
+          "p50": 1.625,
+          "p90": 11.275,
+          "within_2_5": 0.5985943012736651,
+          "within_5": 0.7546614401338715,
+          "within_10": 0.8827200379173508
+        },
+        "square-native": {
+          "n": 4135310,
+          "absrel": 0.04206846254820927,
+          "mae_z": 2.7889541257050174,
+          "mae_3d": 3.725485596796114,
+          "p50": 1.2,
+          "p90": 9.425,
+          "within_2_5": 0.6641376341797833,
+          "within_5": 0.8029342419310765,
+          "within_10": 0.9071003141239714
+        },
+        "square-pupil": {
+          "n": 4135310,
+          "absrel": 0.04639729969553113,
+          "mae_z": 3.044885815706912,
+          "mae_3d": 4.0703995406494915,
+          "p50": 1.4,
+          "p90": 10.375,
+          "within_2_5": 0.6343451881479261,
+          "within_5": 0.781939685295661,
+          "within_10": 0.8952107580810145
+        }
+      },
+      "matched": {
+        "compact": {
+          "n": 3118492,
+          "absrel": 0.06939605200005224,
+          "mae_z": 4.183311868873157,
+          "mae_3d": 5.570265430072446,
+          "p50": 2.775,
+          "p90": 14.325,
+          "within_2_5": 0.47454827525611737,
+          "within_5": 0.6569380328697332,
+          "within_10": 0.8331783438918554
+        },
+        "image": {
+          "n": 3118492,
+          "absrel": 0.0552858265959086,
+          "mae_z": 3.398766698634609,
+          "mae_3d": 4.533851171951029,
+          "p50": 1.925,
+          "p90": 11.975,
+          "within_2_5": 0.559436740578459,
+          "within_5": 0.7257462901941066,
+          "within_10": 0.870860338907395
+        },
+        "range": {
+          "n": 3118492,
+          "absrel": 0.048674506535913264,
+          "mae_z": 2.896586884987105,
+          "mae_3d": 3.8979676536193235,
+          "p50": 1.75,
+          "p90": 9.8,
+          "within_2_5": 0.5946928836116944,
+          "within_5": 0.7721078008216792,
+          "within_10": 0.903024282249241
+        },
+        "attention": {
+          "n": 3118492,
+          "absrel": 0.047830367293949495,
+          "mae_z": 2.8650356708146023,
+          "mae_3d": 3.8526277205320936,
+          "p50": 1.7,
+          "p90": 9.725,
+          "within_2_5": 0.5995006560863392,
+          "within_5": 0.7723162348981495,
+          "within_10": 0.9041453369128412
+        },
+        "square-native": {
+          "n": 3118492,
+          "absrel": 0.03953292397516435,
+          "mae_z": 2.4141526870478436,
+          "mae_3d": 3.2469183031697333,
+          "p50": 1.275,
+          "p90": 8.175,
+          "within_2_5": 0.6696242927671452,
+          "within_5": 0.8210019458122708,
+          "within_10": 0.9239222034239626
+        },
+        "square-pupil": {
+          "n": 3118492,
+          "absrel": 0.04346745251408019,
+          "mae_z": 2.647767741493572,
+          "mae_3d": 3.564302944603267,
+          "p50": 1.425,
+          "p90": 9.025,
+          "within_2_5": 0.641615562906687,
+          "within_5": 0.8011118835642356,
+          "within_10": 0.9128700666860777
+        },
+        "pull": {
+          "n": 3118492,
+          "absrel": 0.12376300066161657,
+          "mae_z": 7.1388011233393796,
+          "mae_3d": 9.627779991656439,
+          "p50": 5.95,
+          "p90": 23.125,
+          "within_2_5": 0.27146261718805115,
+          "within_5": 0.44578565537445664,
+          "within_10": 0.6649114379642468
+        }
+      }
+    }
+  },
+  "estimates": {
+    "tiles": [
+      "2673-1251",
+      "2674-1250",
+      "2674-1251",
+      "2675-1250",
+      "2675-1251",
+      "2676-1251",
+      "2677-1246",
+      "2677-1251",
+      "2678-1251",
+      "2679-1251",
+      "2680-1246",
+      "2680-1247",
+      "2680-1251",
+      "2681-1246",
+      "2682-1244",
+      "2682-1249",
+      "2682-1251",
+      "2683-1249",
+      "2683-1251",
+      "2684-1244",
+      "2684-1245",
+      "2684-1251",
+      "2685-1244",
+      "2685-1248",
+      "2686-1244",
+      "2686-1249",
+      "2687-1249",
+      "2687-1251",
+      "2688-1249",
+      "2688-1251"
+    ],
+    "seed": 24019,
+    "draws": 4000,
+    "contrasts": {
+      "range minus compact": {
+        "miou": {
+          "delta": 0.17958362096788189,
+          "p025_p975": [
+            0.13994202866792582,
+            0.21980705057458955
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.absrel": {
+          "delta": -0.012569254812814623,
+          "p025_p975": [
+            -0.014019200502363882,
+            -0.011157452844243671
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.mae_3d": {
+          "delta": -1.0538989398947414,
+          "p025_p975": [
+            -1.1854349185573068,
+            -0.9343170906126658
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.within_5": {
+          "delta": 0.06562152306137292,
+          "p025_p975": [
+            0.05402905416930077,
+            0.07828843583368338
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "boxed.absrel": {
+          "delta": -0.02208150647743505,
+          "p025_p975": [
+            -0.02403139099687202,
+            -0.019128237969470736
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "boxed.mae_3d": {
+          "delta": -1.7288871627739022,
+          "p025_p975": [
+            -2.127789650594369,
+            -1.352922669913008
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "boxed.within_5": {
+          "delta": 0.10049476339137808,
+          "p025_p975": [
+            0.08814887890797353,
+            0.1105321838487733
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.absrel": {
+          "delta": -0.020721545464138985,
+          "p025_p975": [
+            -0.022435964467924126,
+            -0.018568107069570294
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.mae_3d": {
+          "delta": -1.6722977764531208,
+          "p025_p975": [
+            -2.0875142007032887,
+            -1.2940999290818898
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.within_5": {
+          "delta": 0.115169767951946,
+          "p025_p975": [
+            0.10218057143487538,
+            0.12630777874357252
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        }
+      },
+      "range minus image": {
+        "miou": {
+          "delta": 0.07160108508664559,
+          "p025_p975": [
+            0.043579851695016464,
+            0.09562704372900532
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 26
+        },
+        "all.absrel": {
+          "delta": -0.0014349944929643553,
+          "p025_p975": [
+            -0.0024962900316582784,
+            -0.0005326875645127831
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 23
+        },
+        "all.mae_3d": {
+          "delta": -0.19249273577605353,
+          "p025_p975": [
+            -0.297999395576522,
+            -0.09722125811174974
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 28
+        },
+        "all.within_5": {
+          "delta": 0.014004168630593727,
+          "p025_p975": [
+            0.008132489925891018,
+            0.020863838818553963
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 27
+        },
+        "boxed.absrel": {
+          "delta": -0.005043030018960719,
+          "p025_p975": [
+            -0.007166888384954104,
+            -0.0027644322914566876
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 22
+        },
+        "boxed.mae_3d": {
+          "delta": -0.509710160292407,
+          "p025_p975": [
+            -0.7193677335619897,
+            -0.29279501095015587
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 23
+        },
+        "boxed.within_5": {
+          "delta": 0.0305819878074437,
+          "p025_p975": [
+            0.017325890258337747,
+            0.043412208907931266
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 24
+        },
+        "matched.absrel": {
+          "delta": -0.006611320059995332,
+          "p025_p975": [
+            -0.008600970244375259,
+            -0.004343272958506018
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 23
+        },
+        "matched.mae_3d": {
+          "delta": -0.6358835183317053,
+          "p025_p975": [
+            -0.8452677157959557,
+            -0.41029615152489796
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 24
+        },
+        "matched.within_5": {
+          "delta": 0.046361510627572544,
+          "p025_p975": [
+            0.03238040646935178,
+            0.05946158058546034
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 24
+        }
+      },
+      "square-pupil minus range": {
+        "miou": {
+          "delta": 0.010375128759050334,
+          "p025_p975": [
+            -0.000769629331290622,
+            0.019776658954038927
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 24
+        },
+        "all.absrel": {
+          "delta": -0.004308608378830476,
+          "p025_p975": [
+            -0.004746777998229026,
+            -0.0038567414186114566
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.mae_3d": {
+          "delta": -0.29614312533303266,
+          "p025_p975": [
+            -0.34037936995342544,
+            -0.2536752050320932
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.within_5": {
+          "delta": 0.018960965171246014,
+          "p025_p975": [
+            0.015037868718037892,
+            0.023096011394063167
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "boxed.absrel": {
+          "delta": -0.005737020325511148,
+          "p025_p975": [
+            -0.006616989101779707,
+            -0.004986746877298506
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "boxed.mae_3d": {
+          "delta": -0.35717438539999513,
+          "p025_p975": [
+            -0.43575192713229066,
+            -0.2707030697360691
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "boxed.within_5": {
+          "delta": 0.026137097339740012,
+          "p025_p975": [
+            0.021449773707859224,
+            0.030516766631844224
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.absrel": {
+          "delta": -0.005207054021833045,
+          "p025_p975": [
+            -0.00618636986401289,
+            -0.004481508183867411
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.mae_3d": {
+          "delta": -0.33366470901605627,
+          "p025_p975": [
+            -0.3981492678307817,
+            -0.2689782871537323
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.within_5": {
+          "delta": 0.029004082742556392,
+          "p025_p975": [
+            0.023916200091825313,
+            0.03326563325540446
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 26
+        }
+      },
+      "square-pupil minus square-native": {
+        "miou": {
+          "delta": -0.002966378796426472,
+          "p025_p975": [
+            -0.006724091274950858,
+            0.00044711132449996323
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 8
+        },
+        "all.absrel": {
+          "delta": 0.002200003878371482,
+          "p025_p975": [
+            0.0018365822606250834,
+            0.0025758281007054154
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 0
+        },
+        "all.mae_3d": {
+          "delta": 0.18221691207728252,
+          "p025_p975": [
+            0.14566972749374896,
+            0.22287086996604477
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 0
+        },
+        "all.within_5": {
+          "delta": -0.01007467719033417,
+          "p025_p975": [
+            -0.012701070041028679,
+            -0.007825043169842028
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 0
+        },
+        "boxed.absrel": {
+          "delta": 0.004328837147321858,
+          "p025_p975": [
+            0.0025354640826293585,
+            0.0057390560476191154
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 0
+        },
+        "boxed.mae_3d": {
+          "delta": 0.34491394385337815,
+          "p025_p975": [
+            0.1791554389316015,
+            0.4683974125137785
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 0
+        },
+        "boxed.within_5": {
+          "delta": -0.020994556635415496,
+          "p025_p975": [
+            -0.028227033452122883,
+            -0.010514730098127397
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 2
+        },
+        "matched.absrel": {
+          "delta": 0.003934528538915842,
+          "p025_p975": [
+            0.0023120768609970165,
+            0.0051905115805765695
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 0
+        },
+        "matched.mae_3d": {
+          "delta": 0.3173846414335335,
+          "p025_p975": [
+            0.15690040272326575,
+            0.44882160411924055
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 0
+        },
+        "matched.within_5": {
+          "delta": -0.019890062248035245,
+          "p025_p975": [
+            -0.027092951373771133,
+            -0.010246087892282726
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 3
+        }
+      },
+      "square-pupil minus compact": {
+        "miou": {
+          "delta": 0.18995874972693222,
+          "p025_p975": [
+            0.14605724655681207,
+            0.23226163488852294
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.absrel": {
+          "delta": -0.0168778631916451,
+          "p025_p975": [
+            -0.0186285907903259,
+            -0.015153720624384375
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.mae_3d": {
+          "delta": -1.350042065227774,
+          "p025_p975": [
+            -1.5079142630729452,
+            -1.2015434088953176
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "all.within_5": {
+          "delta": 0.08458248823261894,
+          "p025_p975": [
+            0.06914473809817873,
+            0.10058867479286338
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 30,
+          "improved_tiles": 30
+        },
+        "boxed.absrel": {
+          "delta": -0.0278185268029462,
+          "p025_p975": [
+            -0.03000186067827807,
+            -0.024651727832419472
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "boxed.mae_3d": {
+          "delta": -2.0860615481738973,
+          "p025_p975": [
+            -2.5469314029977976,
+            -1.6817922651460142
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "boxed.within_5": {
+          "delta": 0.1266318607311181,
+          "p025_p975": [
+            0.1110907839872983,
+            0.14019582152450316
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.absrel": {
+          "delta": -0.02592859948597203,
+          "p025_p975": [
+            -0.02782587675690146,
+            -0.023538733613760146
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.mae_3d": {
+          "delta": -2.005962485469177,
+          "p025_p975": [
+            -2.474194267106384,
+            -1.5845155528911092
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        },
+        "matched.within_5": {
+          "delta": 0.1441738506945024,
+          "p025_p975": [
+            0.12710513374390606,
+            0.15853791948524476
+          ],
+          "resamples": 4000,
+          "contributing_tiles": 27,
+          "improved_tiles": 27
+        }
+      }
+    },
+    "unit": "Paired, percentile bootstrap of whole 1 km launch tiles, recomputing pooled metrics. Drop empty denominators only. Neighbouring tiles can still be correlated."
+  },
+  "definitions": {
+    "all": "Every first surface in the neutral scan except the sparse anchors.",
+    "boxed": "Same true cue class, non-anchor, box weight \u003e= 0.015, no prediction filter.",
+    "matched": "Same cue class off-anchor, compact p \u003e .30, box \u003e .012, valid pulled column.",
+    "labels": "6-class macro IoU. Unknown pixels count in false positives and negatives.",
+    "centres": "Distinct 5-pixel centres of cue boxes scoring at least 0.015.",
+    "distance": "Euclidean metres along the ray. Quantiles rounded into 0.025 m bins."
+  },
+  "observation": "mIoU includes the full 96x96 label plane. Depth and 3-D errors exclude sparse anchor pixels."
+}

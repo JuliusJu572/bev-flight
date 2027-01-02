@@ -1,0 +1,58 @@
+{
+  "profile": "portable",
+  "precision": "fp8",
+  "rotations": 1,
+  "files": {
+    "view": {
+      "source_sha256": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+      "sha256": "f29ade433d0c69c69dc8927a62121b6aa0ec30441ee99c9698294bdacc2aa032",
+      "bytes": 85148,
+      "input": [
+        5,
+        9,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.4747007,
+        0.3046265
+      ],
+      "fp8_tensors": 24
+    },
+    "scan": {
+      "source_sha256": "8ed7d0867f71513275e5a1dd59ea8feeb8090b239011a3a472723e92b8ba15aa",
+      "sha256": "a672a994a35b18b2cbbf7c35d843f3af1328e184e758a51d23c11c3636f465c4",
+      "bytes": 108758,
+      "input": [
+        5,
+        23,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.4421043,
+        2.4852219
+      ],
+      "fp8_tensors": 17
+    },
+    "refined": {
+      "source_sha256": "24e831d546c7626cd984a22814292bebf9258e0ea30fb0650faf48605c8f3922",
+      "sha256": "16f9254340799c7960c7e423e2bbb5a0c9ac72a4a515c3e9adab7fd1ced1afe8",
+      "bytes": 331385,
+      "input": [
+        1,
+        43,
+        96,
+        96
+      ],
+      "smoke_max_abs": [
+        0.2903335,
+        0.0527306,
+        0.333931
+      ],
+      "fp8_tensors": 30
+    }
+  },
+  "bytes": 525291,
+  "arithmetic": "E4M3FN conv weights expanded to float32"
+}

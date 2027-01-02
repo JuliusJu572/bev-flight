@@ -110,7 +110,7 @@ class Limits:
     z_min: float = 5.0
     z_max: float = 65.0
     dz: float = 5.0
-    clearance: float = 5.0
+    clearance: float = 0.0  # historical benchmark override only, metres
     radius: float = 1.0
     cruise: float = 9.0
     climb: float = 3.5
@@ -120,6 +120,10 @@ class Limits:
     turn_accel: float = 2.5
     yaw_rate: float = 1.3
     nominal: float = 0.0  # 0 selects a cruise target below the horizontal speed limit
+
+    yaw_accel: float = 2.6
+    tilt: float = pi / 2
+    body_model: bool = False
 
     def __post_init__(self):
         if not all(map(isfinite, vars(self).values())) or self.z_min > self.z_max:
@@ -137,6 +141,8 @@ class Limits:
             "jerk",
             "turn_accel",
             "yaw_rate",
+            "yaw_accel",
+            "tilt",
         ):
             if getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be positive")

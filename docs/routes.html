@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122b33">
+<link rel="icon" href="data:,">
+<title>苏黎世航线图集 · BEV Flight</title>
+<style>
+:root{color-scheme:light;--ink:#112f38;--sub:#496466;--deep:#102934;--mint:#067b61;--light:#62f0c3;--line:#d4dfd9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f5f7f3;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body,figure,h1,h2,p,dl,dd{margin:0}body{width:min(95%,1310px);margin:auto}a,button,select{color:inherit;font:inherit}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.3em}button,select{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:14px}button:hover,select:hover{border-color:#679a91}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f9ae45;outline-offset:3px}button:disabled{cursor:default;opacity:.45}
+header,nav,footer,.row,.intro,.filters,.actions,.current,.scrub{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:17px 0;border-bottom:1px solid var(--line)}nav{font:560 14px system-ui;gap:24px}.brand{font-size:21px;font-weight:760;letter-spacing:-.05em;color:var(--deep)}.brand i{color:var(--mint);font-size:25px}nav button{min-height:30px;padding:5px 15px}
+.intro{margin:28px 0 19px;align-items:end}.pre,.mark,.serial,.distance,.muted{font:600 12px/1.5 var(--mono);letter-spacing:.05em;color:var(--mint)}.pre{text-transform:uppercase;letter-spacing:.1em}h1{font-size:clamp(28px,3vw,45px);line-height:1.21;letter-spacing:-.045em;margin:7px 0}h2{font-size:clamp(23px,2vw,30px);letter-spacing:-.04em;line-height:1.32}.subtitle{max-width:71ch;font-size:14px;color:var(--sub)}.filters{gap:7px}.filters select{max-width:205px}
+.layout{display:grid;grid-template-columns:minmax(248px,.95fr) minmax(410px,2.04fr) minmax(295px,1.17fr);gap:14px;align-items:start}
+.panel,.chart,.map{border-radius:17px;overflow:hidden}.panel{background:white;border:1px solid var(--line)}.index .row{padding:16px 15px 13px;color:var(--sub);font-size:13px;border-bottom:1px solid var(--line)}
+#list{overflow:auto;max-height:clamp(385px,44vw,617px);overscroll-behavior:contain;padding:6px;scrollbar-width:thin;scrollbar-color:#abc3ba transparent}
+#list button{border:0;background:transparent;display:grid;width:100%;text-align:left;grid-template-columns:24px 1fr;column-gap:7px;row-gap:3px;padding:12px 9px;align-items:baseline}
+#list button:hover{background:#f1f8f4}#list button[aria-pressed=true]{background:#e1f6ee;color:#005b46}
+.serial{font-size:11px;align-self:center}.muted{grid-column:2;letter-spacing:0;color:var(--sub);font-size:11px;font-weight:450}
+#list b{font-weight:640;font-size:14px;letter-spacing:-.01em}.map{background:var(--deep);color:white;position:relative}
+.mast{padding:13px 16px;font-size:13px;line-height:1.4}.mast strong{font-weight:600}.mark{font-size:12px;color:var(--light)}.map canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:crosshair;touch-action:pan-y}#legend{display:flex;flex-wrap:wrap;gap:6px 13px;padding:12px 15px;font-size:12px;color:#d9e9ec}
+#legend b{font-size:15px;margin-right:5px}#legend span{display:inline-flex;align-items:center}#legend i{height:0;width:17px;border-top:3px solid var(--light);margin-right:6px}
+.scrub{padding:1px 15px 14px;gap:11px;font:12px var(--mono);color:#e1eeef}.scrub button{color:#19363e;background:var(--light);border:0;border-radius:100%;height:32px;min-width:32px;padding:3px;font-size:13px;font-weight:700}.scrub input{flex:1;min-width:55px;accent-color:var(--light);cursor:pointer}.scrub output{min-width:8ch;text-align:right}
+.detail{padding:20px 19px}.current{margin-bottom:12px}.status{color:#047459;font-size:12px;font-weight:600;padding:4px 9px;border-radius:14px;background:#e2f5ee}.status.miss{color:#994229;background:#ffebd8}#story{font-size:14px;color:var(--sub);margin:12px 0 15px;line-height:1.68}
+#summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+dt{font-size:12px;color:var(--sub);margin-bottom:3px}dd{font:560 18px var(--mono);letter-spacing:-.04em}
+.actions{margin:17px 0 0;gap:7px}.actions a{padding:10px 13px;border-radius:9px;font-size:14px;text-align:center;font-weight:600;background:#eff5f0;flex:1;white-space:nowrap}.actions a.primary{background:#06785e;color:#fff;flex-basis:100%;font-size:15px;padding:12px}
+#coordinates{margin-top:16px;font-size:12px;color:#466266}.fix{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:5px 0}.fix code{font:12px var(--mono);color:#0d3f48}
+.chart{margin-top:16px;padding:15px 0 3px;border-top:1px solid var(--line);border-radius:0}.chart .row{color:var(--sub);font-size:13px}.chart canvas{display:block;width:100%;height:88px;cursor:pointer}#explain{font-size:12px;line-height:1.65;color:var(--sub);margin-top:15px}footer{margin:25px auto 0;padding:20px 0 28px;font-size:13px;border-top:1px solid var(--line);color:var(--sub)}[hidden]{display:none!important}
+@media(max-width:1090px){.layout{grid-template-columns:minmax(0,1.5fr) minmax(288px,1fr)}.index{grid-column:1/-1;order:3}#list{display:grid;grid-template-columns:repeat(3,1fr);max-height:360px}.intro{align-items:start}.filters{justify-content:start}.layout{gap:11px}}
+@media(max-width:740px){body{width:94%}header{padding:11px 0;gap:6px}.brand{font-size:18px}nav{gap:12px;font-size:13px}nav a:nth-child(2){display:none}nav button{padding:5px 10px}.layout{display:flex;flex-direction:column}.panel,.map{width:100%}.index{order:-1}.index .row{display:none}#list{display:flex;padding:5px;max-height:none;scroll-snap-type:x proximity}#list button{width:auto;min-width:max-content;scroll-snap-align:start;padding:8px 12px;grid-template-columns:20px 1fr}.intro{margin:17px 0 13px;gap:10px}.filters{display:grid;width:100%;grid-template-columns:1fr 1fr}.filters select{min-width:0;max-width:100%;font-size:13px}.detail{padding:16px}#summary{gap:10px}.mast{padding:10px 12px}.subtitle{font-size:13px}#legend{padding:10px 12px;font-size:11px;gap:5px 12px}#coordinates{margin-top:12px}.actions{margin-top:14px}footer{gap:8px}.scrub{padding:0 12px 11px}.scrub input{width:60px}}
+#clearFilters{font-size:13px;padding:7px 12px}#clearFilters:disabled{opacity:.5;cursor:default}.filters{gap:7px}.filters select{min-width:0}#summary dd{font-variant-numeric:tabular-nums}#status{max-width:100%}@media(max-width:740px){.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.filters select{width:100%;font-size:13px}}@media(max-width:395px){nav a[href*="github"]{display:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" id="brand" href="index.html"><i>↗</i> BEV Flight</a><nav><a id="article"></a><a id="city"></a><a id="speeds" href="speeds.html"></a><a href="https://github.com/JuliusJu572/bev-flight">GitHub</a><button id="lang">EN</button></nav></header>
+<main>
+<div class="intro"><div><span class="pre">Zürich / Flight atlas</span><h1 id="title">苏黎世航线图集</h1><p class="subtitle" id="intro"></p></div>
+<div class="filters"><select id="family"></select><select id="pace"></select><select id="area"></select><button id="clearFilters"></button></div></div>
+<div class="layout">
+<section class="index panel"><div class="row"><strong id="choose"></strong><span id="count" class="pre"></span></div><div id="list"></div></section>
+<figure class="map">
+<div class="mast row"><strong id="site"></strong><span id="tile" class="mark"></span></div>
+<canvas id="board" width="1400" height="1400"></canvas>
+<figcaption id="legend"></figcaption>
+<div class="scrub" id="scrub"><button id="play">▶</button><input type="range" id="time" value="0" min="0" step=".1"><output id="now"></output></div>
+</figure>
+<section class="panel detail" aria-live="polite">
+<div class="current"><small class="pre" id="category"></small><span class="status" id="status"></span></div>
+<h2 id="routeTitle"></h2><p id="story"></p>
+<dl id="summary"></dl>
+<div id="coordinates"></div>
+<div id="chart" class="chart"><div class="row"><span id="profile"></span><span class="distance" id="alt"></span></div><canvas id="plot"></canvas></div>
+<div class="actions"><a id="open" class="primary"></a><a id="design"></a><a id="task" download></a></div>
+<p id="explain"></p>
+</section>
+</div>
+</main>
+<footer><span id="foot"></span><a href="https://github.com/JuliusJu572/bev-flight/blob/v0.2.0/reports/demo-catalog.json" id="audit"></a><span>©swisstopo · SWISSIMAGE · LV95</span></footer>
+<script src="gallery-data.js"></script>
+<script src="routes.js"></script>
+</body>
+</html>

@@ -1,0 +1,2308 @@
+{
+  "all": {
+    "all": {
+      "topology": {
+        "n": 576,
+        "passed": 551,
+        "missed": [
+          "transfer/road-05",
+          "transfer/water-04",
+          "north/road-08",
+          "north/water-04",
+          "south/road-01",
+          "west/road-01",
+          "west/water-06",
+          "b/water-06",
+          "c/building-06",
+          "c/absent-07",
+          "east1/tree-07",
+          "east1/tree-08",
+          "east1/road-07",
+          "east1/water-01",
+          "east1/water-06",
+          "east1/water-07",
+          "east1/water-08",
+          "east2/road-02",
+          "east2/water-03",
+          "east2/water-04",
+          "east3/water-01",
+          "east3/water-02",
+          "east3/water-07",
+          "east3/water-08",
+          "east3/sequence-01"
+        ],
+        "outcomes": {
+          "pass": 551,
+          "wrong_cell": 9,
+          "unconfirmed": 15,
+          "false_turn": 1
+        },
+        "recovered": [],
+        "lost": [],
+        "safe": 576,
+        "collision": 0,
+        "seconds": 28406.2,
+        "replans": 2009,
+        "passed_all": false
+      },
+      "patrol": {
+        "n": 576,
+        "passed": 537,
+        "missed": [
+          "development/building-08",
+          "transfer/road-05",
+          "north/road-01",
+          "north/road-08",
+          "north/water-04",
+          "north/water-05",
+          "north/water-08",
+          "south/water-01",
+          "south/water-02",
+          "south/water-05",
+          "west/water-02",
+          "west/water-06",
+          "west/water-07",
+          "a/building-04",
+          "a/absent-04",
+          "b/road-08",
+          "b/water-06",
+          "b/sequence-05",
+          "c/building-05",
+          "c/building-06",
+          "c/water-03",
+          "c/absent-06",
+          "east1/tree-07",
+          "east1/tree-08",
+          "east1/water-01",
+          "east1/water-04",
+          "east1/water-06",
+          "east1/water-07",
+          "east1/water-08",
+          "east1/absent-03",
+          "east2/road-02",
+          "east2/water-01",
+          "east2/water-02",
+          "east2/water-03",
+          "east2/water-04",
+          "east3/water-01",
+          "east3/water-02",
+          "east3/water-06",
+          "east3/sequence-01"
+        ],
+        "outcomes": {
+          "pass": 537,
+          "wrong_cell": 11,
+          "unconfirmed": 25,
+          "false_turn": 3
+        },
+        "recovered": [
+          "transfer/water-04",
+          "south/road-01",
+          "west/road-01",
+          "c/absent-07",
+          "east1/road-07",
+          "east3/water-07",
+          "east3/water-08"
+        ],
+        "lost": [
+          "development/building-08",
+          "north/road-01",
+          "north/water-05",
+          "north/water-08",
+          "south/water-01",
+          "south/water-02",
+          "south/water-05",
+          "west/water-02",
+          "west/water-07",
+          "a/building-04",
+          "a/absent-04",
+          "b/road-08",
+          "b/sequence-05",
+          "c/building-05",
+          "c/water-03",
+          "c/absent-06",
+          "east1/water-04",
+          "east1/absent-03",
+          "east2/water-01",
+          "east2/water-02",
+          "east3/water-06"
+        ],
+        "safe": 576,
+        "collision": 0,
+        "seconds": 28210.8,
+        "replans": 1990,
+        "passed_all": false
+      },
+      "joint": {
+        "n": 576,
+        "passed": 556,
+        "missed": [
+          "development/road-06",
+          "north/water-04",
+          "south/water-02",
+          "west/water-06",
+          "b/water-06",
+          "c/building-05",
+          "c/building-06",
+          "c/water-03",
+          "east1/tree-07",
+          "east1/tree-08",
+          "east1/water-01",
+          "east1/water-07",
+          "east1/water-08",
+          "east2/water-01",
+          "east2/water-03",
+          "east2/water-04",
+          "east3/water-01",
+          "east3/water-02",
+          "east3/water-07",
+          "east3/sequence-01"
+        ],
+        "outcomes": {
+          "pass": 556,
+          "wrong_cell": 4,
+          "unconfirmed": 16
+        },
+        "recovered": [
+          "transfer/road-05",
+          "transfer/water-04",
+          "north/road-08",
+          "south/road-01",
+          "west/road-01",
+          "c/absent-07",
+          "east1/road-07",
+          "east1/water-06",
+          "east2/road-02",
+          "east3/water-08"
+        ],
+        "lost": [
+          "development/road-06",
+          "south/water-02",
+          "c/building-05",
+          "c/water-03",
+          "east2/water-01"
+        ],
+        "safe": 576,
+        "collision": 0,
+        "seconds": 28293.2,
+        "replans": 2008,
+        "passed_all": false
+      }
+    },
+    "families": {
+      "building": {
+        "topology": {
+          "n": 96,
+          "passed": 95,
+          "missed": [
+            "c/building-06"
+          ],
+          "outcomes": {
+            "pass": 95,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4768.0,
+          "replans": 361
+        },
+        "patrol": {
+          "n": 96,
+          "passed": 92,
+          "missed": [
+            "development/building-08",
+            "a/building-04",
+            "c/building-05",
+            "c/building-06"
+          ],
+          "outcomes": {
+            "pass": 92,
+            "wrong_cell": 2,
+            "unconfirmed": 2
+          },
+          "recovered": [],
+          "lost": [
+            "development/building-08",
+            "a/building-04",
+            "c/building-05"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4744.1,
+          "replans": 358
+        },
+        "joint": {
+          "n": 96,
+          "passed": 94,
+          "missed": [
+            "c/building-05",
+            "c/building-06"
+          ],
+          "outcomes": {
+            "pass": 94,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [
+            "c/building-05"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4762.4,
+          "replans": 361
+        }
+      },
+      "tree": {
+        "topology": {
+          "n": 96,
+          "passed": 94,
+          "missed": [
+            "east1/tree-07",
+            "east1/tree-08"
+          ],
+          "outcomes": {
+            "pass": 94,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4686.4,
+          "replans": 360
+        },
+        "patrol": {
+          "n": 96,
+          "passed": 94,
+          "missed": [
+            "east1/tree-07",
+            "east1/tree-08"
+          ],
+          "outcomes": {
+            "pass": 94,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4686.4,
+          "replans": 360
+        },
+        "joint": {
+          "n": 96,
+          "passed": 94,
+          "missed": [
+            "east1/tree-07",
+            "east1/tree-08"
+          ],
+          "outcomes": {
+            "pass": 94,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4686.4,
+          "replans": 360
+        }
+      },
+      "road": {
+        "topology": {
+          "n": 96,
+          "passed": 90,
+          "missed": [
+            "transfer/road-05",
+            "north/road-08",
+            "south/road-01",
+            "west/road-01",
+            "east1/road-07",
+            "east2/road-02"
+          ],
+          "outcomes": {
+            "pass": 90,
+            "wrong_cell": 5,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4703.8,
+          "replans": 357
+        },
+        "patrol": {
+          "n": 96,
+          "passed": 91,
+          "missed": [
+            "transfer/road-05",
+            "north/road-01",
+            "north/road-08",
+            "b/road-08",
+            "east2/road-02"
+          ],
+          "outcomes": {
+            "pass": 91,
+            "wrong_cell": 5
+          },
+          "recovered": [
+            "south/road-01",
+            "west/road-01",
+            "east1/road-07"
+          ],
+          "lost": [
+            "north/road-01",
+            "b/road-08"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4651.1,
+          "replans": 360
+        },
+        "joint": {
+          "n": 96,
+          "passed": 95,
+          "missed": [
+            "development/road-06"
+          ],
+          "outcomes": {
+            "pass": 95,
+            "wrong_cell": 1
+          },
+          "recovered": [
+            "transfer/road-05",
+            "north/road-08",
+            "south/road-01",
+            "west/road-01",
+            "east1/road-07",
+            "east2/road-02"
+          ],
+          "lost": [
+            "development/road-06"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4645.6,
+          "replans": 364
+        }
+      },
+      "water": {
+        "topology": {
+          "n": 96,
+          "passed": 82,
+          "missed": [
+            "transfer/water-04",
+            "north/water-04",
+            "west/water-06",
+            "b/water-06",
+            "east1/water-01",
+            "east1/water-06",
+            "east1/water-07",
+            "east1/water-08",
+            "east2/water-03",
+            "east2/water-04",
+            "east3/water-01",
+            "east3/water-02",
+            "east3/water-07",
+            "east3/water-08"
+          ],
+          "outcomes": {
+            "pass": 82,
+            "unconfirmed": 12,
+            "wrong_cell": 2
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4764.1,
+          "replans": 331
+        },
+        "patrol": {
+          "n": 96,
+          "passed": 73,
+          "missed": [
+            "north/water-04",
+            "north/water-05",
+            "north/water-08",
+            "south/water-01",
+            "south/water-02",
+            "south/water-05",
+            "west/water-02",
+            "west/water-06",
+            "west/water-07",
+            "b/water-06",
+            "c/water-03",
+            "east1/water-01",
+            "east1/water-04",
+            "east1/water-06",
+            "east1/water-07",
+            "east1/water-08",
+            "east2/water-01",
+            "east2/water-02",
+            "east2/water-03",
+            "east2/water-04",
+            "east3/water-01",
+            "east3/water-02",
+            "east3/water-06"
+          ],
+          "outcomes": {
+            "pass": 73,
+            "unconfirmed": 21,
+            "wrong_cell": 2
+          },
+          "recovered": [
+            "transfer/water-04",
+            "east3/water-07",
+            "east3/water-08"
+          ],
+          "lost": [
+            "north/water-05",
+            "north/water-08",
+            "south/water-01",
+            "south/water-02",
+            "south/water-05",
+            "west/water-02",
+            "west/water-07",
+            "c/water-03",
+            "east1/water-04",
+            "east2/water-01",
+            "east2/water-02",
+            "east3/water-06"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4621.8,
+          "replans": 310
+        },
+        "joint": {
+          "n": 96,
+          "passed": 82,
+          "missed": [
+            "north/water-04",
+            "south/water-02",
+            "west/water-06",
+            "b/water-06",
+            "c/water-03",
+            "east1/water-01",
+            "east1/water-07",
+            "east1/water-08",
+            "east2/water-01",
+            "east2/water-03",
+            "east2/water-04",
+            "east3/water-01",
+            "east3/water-02",
+            "east3/water-07"
+          ],
+          "outcomes": {
+            "pass": 82,
+            "unconfirmed": 14
+          },
+          "recovered": [
+            "transfer/water-04",
+            "east1/water-06",
+            "east3/water-08"
+          ],
+          "lost": [
+            "south/water-02",
+            "c/water-03",
+            "east2/water-01"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 4730.4,
+          "replans": 325
+        }
+      },
+      "sequence": {
+        "topology": {
+          "n": 96,
+          "passed": 95,
+          "missed": [
+            "east3/sequence-01"
+          ],
+          "outcomes": {
+            "pass": 95,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 6483.8,
+          "replans": 510
+        },
+        "patrol": {
+          "n": 96,
+          "passed": 94,
+          "missed": [
+            "b/sequence-05",
+            "east3/sequence-01"
+          ],
+          "outcomes": {
+            "pass": 94,
+            "unconfirmed": 1,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [
+            "b/sequence-05"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 6454.6,
+          "replans": 505
+        },
+        "joint": {
+          "n": 96,
+          "passed": 95,
+          "missed": [
+            "east3/sequence-01"
+          ],
+          "outcomes": {
+            "pass": 95,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 6482.4,
+          "replans": 510
+        }
+      },
+      "absent": {
+        "topology": {
+          "n": 96,
+          "passed": 95,
+          "missed": [
+            "c/absent-07"
+          ],
+          "outcomes": {
+            "pass": 95,
+            "false_turn": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 3000.1,
+          "replans": 90
+        },
+        "patrol": {
+          "n": 96,
+          "passed": 93,
+          "missed": [
+            "a/absent-04",
+            "c/absent-06",
+            "east1/absent-03"
+          ],
+          "outcomes": {
+            "pass": 93,
+            "false_turn": 3
+          },
+          "recovered": [
+            "c/absent-07"
+          ],
+          "lost": [
+            "a/absent-04",
+            "c/absent-06",
+            "east1/absent-03"
+          ],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 3052.8,
+          "replans": 97
+        },
+        "joint": {
+          "n": 96,
+          "passed": 96,
+          "missed": [],
+          "outcomes": {
+            "pass": 96
+          },
+          "recovered": [
+            "c/absent-07"
+          ],
+          "lost": [],
+          "safe": 96,
+          "collision": 0,
+          "seconds": 2986.0,
+          "replans": 88
+        }
+      }
+    }
+  },
+  "review": {
+    "all": {
+      "topology": {
+        "n": 144,
+        "passed": 142,
+        "missed": [
+          "transfer/road-05",
+          "transfer/water-04"
+        ],
+        "outcomes": {
+          "pass": 142,
+          "wrong_cell": 1,
+          "unconfirmed": 1
+        },
+        "recovered": [],
+        "lost": [],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7138.9,
+        "replans": 506,
+        "passed_all": true
+      },
+      "patrol": {
+        "n": 144,
+        "passed": 142,
+        "missed": [
+          "development/building-08",
+          "transfer/road-05"
+        ],
+        "outcomes": {
+          "pass": 142,
+          "wrong_cell": 2
+        },
+        "recovered": [
+          "transfer/water-04"
+        ],
+        "lost": [
+          "development/building-08"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7163.9,
+        "replans": 510,
+        "passed_all": true
+      },
+      "joint": {
+        "n": 144,
+        "passed": 143,
+        "missed": [
+          "development/road-06"
+        ],
+        "outcomes": {
+          "pass": 143,
+          "wrong_cell": 1
+        },
+        "recovered": [
+          "transfer/road-05",
+          "transfer/water-04"
+        ],
+        "lost": [
+          "development/road-06"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7134.3,
+        "replans": 511,
+        "passed_all": true
+      }
+    },
+    "families": {
+      "building": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1240.4,
+          "replans": 90
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "development/building-08"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [
+            "development/building-08"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1238.4,
+          "replans": 90
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1240.4,
+          "replans": 90
+        }
+      },
+      "tree": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1196.2,
+          "replans": 94
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1196.2,
+          "replans": 94
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1196.2,
+          "replans": 94
+        }
+      },
+      "road": {
+        "topology": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "transfer/road-05"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1167.4,
+          "replans": 86
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "transfer/road-05"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1167.6,
+          "replans": 86
+        },
+        "joint": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "development/road-06"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [
+            "transfer/road-05"
+          ],
+          "lost": [
+            "development/road-06"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1132.1,
+          "replans": 88
+        }
+      },
+      "water": {
+        "topology": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "transfer/water-04"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1170.2,
+          "replans": 86
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [
+            "transfer/water-04"
+          ],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1193.6,
+          "replans": 90
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [
+            "transfer/water-04"
+          ],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1200.9,
+          "replans": 89
+        }
+      },
+      "sequence": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1625.7,
+          "replans": 127
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1629.1,
+          "replans": 127
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1625.7,
+          "replans": 127
+        }
+      },
+      "absent": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 739.0,
+          "replans": 23
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 739.0,
+          "replans": 23
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 739.0,
+          "replans": 23
+        }
+      }
+    }
+  },
+  "outer": {
+    "all": {
+      "topology": {
+        "n": 144,
+        "passed": 139,
+        "missed": [
+          "north/road-08",
+          "north/water-04",
+          "south/road-01",
+          "west/road-01",
+          "west/water-06"
+        ],
+        "outcomes": {
+          "pass": 139,
+          "wrong_cell": 2,
+          "unconfirmed": 3
+        },
+        "recovered": [],
+        "lost": [],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 6989.8,
+        "replans": 498,
+        "passed_all": false
+      },
+      "patrol": {
+        "n": 144,
+        "passed": 133,
+        "missed": [
+          "north/road-01",
+          "north/road-08",
+          "north/water-04",
+          "north/water-05",
+          "north/water-08",
+          "south/water-01",
+          "south/water-02",
+          "south/water-05",
+          "west/water-02",
+          "west/water-06",
+          "west/water-07"
+        ],
+        "outcomes": {
+          "pass": 133,
+          "wrong_cell": 2,
+          "unconfirmed": 9
+        },
+        "recovered": [
+          "south/road-01",
+          "west/road-01"
+        ],
+        "lost": [
+          "north/road-01",
+          "north/water-05",
+          "north/water-08",
+          "south/water-01",
+          "south/water-02",
+          "south/water-05",
+          "west/water-02",
+          "west/water-07"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 6845.1,
+        "replans": 483,
+        "passed_all": false
+      },
+      "joint": {
+        "n": 144,
+        "passed": 141,
+        "missed": [
+          "north/water-04",
+          "south/water-02",
+          "west/water-06"
+        ],
+        "outcomes": {
+          "pass": 141,
+          "unconfirmed": 3
+        },
+        "recovered": [
+          "north/road-08",
+          "south/road-01",
+          "west/road-01"
+        ],
+        "lost": [
+          "south/water-02"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 6983.5,
+        "replans": 501,
+        "passed_all": false
+      }
+    },
+    "families": {
+      "building": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1151.4,
+          "replans": 88
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1157.9,
+          "replans": 88
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1151.4,
+          "replans": 88
+        }
+      },
+      "tree": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1128.8,
+          "replans": 88
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1128.8,
+          "replans": 88
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1128.8,
+          "replans": 88
+        }
+      },
+      "road": {
+        "topology": {
+          "n": 24,
+          "passed": 21,
+          "missed": [
+            "north/road-08",
+            "south/road-01",
+            "west/road-01"
+          ],
+          "outcomes": {
+            "pass": 21,
+            "wrong_cell": 2,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1168.8,
+          "replans": 89
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "north/road-01",
+            "north/road-08"
+          ],
+          "outcomes": {
+            "wrong_cell": 2,
+            "pass": 22
+          },
+          "recovered": [
+            "south/road-01",
+            "west/road-01"
+          ],
+          "lost": [
+            "north/road-01"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1153.1,
+          "replans": 91
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [
+            "north/road-08",
+            "south/road-01",
+            "west/road-01"
+          ],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1170.3,
+          "replans": 92
+        }
+      },
+      "water": {
+        "topology": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "north/water-04",
+            "west/water-06"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "unconfirmed": 2
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1193.8,
+          "replans": 84
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 15,
+          "missed": [
+            "north/water-04",
+            "north/water-05",
+            "north/water-08",
+            "south/water-01",
+            "south/water-02",
+            "south/water-05",
+            "west/water-02",
+            "west/water-06",
+            "west/water-07"
+          ],
+          "outcomes": {
+            "pass": 15,
+            "unconfirmed": 9
+          },
+          "recovered": [],
+          "lost": [
+            "north/water-05",
+            "north/water-08",
+            "south/water-01",
+            "south/water-02",
+            "south/water-05",
+            "west/water-02",
+            "west/water-07"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1051.4,
+          "replans": 67
+        },
+        "joint": {
+          "n": 24,
+          "passed": 21,
+          "missed": [
+            "north/water-04",
+            "south/water-02",
+            "west/water-06"
+          ],
+          "outcomes": {
+            "pass": 21,
+            "unconfirmed": 3
+          },
+          "recovered": [],
+          "lost": [
+            "south/water-02"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1186.0,
+          "replans": 84
+        }
+      },
+      "sequence": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1618.0,
+          "replans": 128
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1624.9,
+          "replans": 128
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1618.0,
+          "replans": 128
+        }
+      },
+      "absent": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 729.0,
+          "replans": 21
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 729.0,
+          "replans": 21
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 729.0,
+          "replans": 21
+        }
+      }
+    }
+  },
+  "valley": {
+    "all": {
+      "topology": {
+        "n": 144,
+        "passed": 141,
+        "missed": [
+          "b/water-06",
+          "c/building-06",
+          "c/absent-07"
+        ],
+        "outcomes": {
+          "pass": 141,
+          "wrong_cell": 1,
+          "unconfirmed": 1,
+          "false_turn": 1
+        },
+        "recovered": [],
+        "lost": [],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7209.9,
+        "replans": 521,
+        "passed_all": true
+      },
+      "patrol": {
+        "n": 144,
+        "passed": 135,
+        "missed": [
+          "a/building-04",
+          "a/absent-04",
+          "b/road-08",
+          "b/water-06",
+          "b/sequence-05",
+          "c/building-05",
+          "c/building-06",
+          "c/water-03",
+          "c/absent-06"
+        ],
+        "outcomes": {
+          "pass": 135,
+          "unconfirmed": 4,
+          "false_turn": 2,
+          "wrong_cell": 3
+        },
+        "recovered": [
+          "c/absent-07"
+        ],
+        "lost": [
+          "a/building-04",
+          "a/absent-04",
+          "b/road-08",
+          "b/sequence-05",
+          "c/building-05",
+          "c/water-03",
+          "c/absent-06"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7159.1,
+        "replans": 512,
+        "passed_all": false
+      },
+      "joint": {
+        "n": 144,
+        "passed": 140,
+        "missed": [
+          "b/water-06",
+          "c/building-05",
+          "c/building-06",
+          "c/water-03"
+        ],
+        "outcomes": {
+          "pass": 140,
+          "unconfirmed": 3,
+          "wrong_cell": 1
+        },
+        "recovered": [
+          "c/absent-07"
+        ],
+        "lost": [
+          "c/building-05",
+          "c/water-03"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7145.4,
+        "replans": 512,
+        "passed_all": true
+      }
+    },
+    "families": {
+      "building": {
+        "topology": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "c/building-06"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1195.2,
+          "replans": 90
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 21,
+          "missed": [
+            "a/building-04",
+            "c/building-05",
+            "c/building-06"
+          ],
+          "outcomes": {
+            "pass": 21,
+            "unconfirmed": 2,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [
+            "a/building-04",
+            "c/building-05"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1166.8,
+          "replans": 87
+        },
+        "joint": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "c/building-05",
+            "c/building-06"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [
+            "c/building-05"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1191.7,
+          "replans": 90
+        }
+      },
+      "tree": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1175.4,
+          "replans": 92
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1175.4,
+          "replans": 92
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1175.4,
+          "replans": 92
+        }
+      },
+      "road": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1190.8,
+          "replans": 92
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "b/road-08"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [
+            "b/road-08"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1167.5,
+          "replans": 91
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1188.3,
+          "replans": 93
+        }
+      },
+      "water": {
+        "topology": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "b/water-06"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1281.3,
+          "replans": 95
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "b/water-06",
+            "c/water-03"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [
+            "c/water-03"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1281.7,
+          "replans": 91
+        },
+        "joint": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "b/water-06",
+            "c/water-03"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "unconfirmed": 2
+          },
+          "recovered": [],
+          "lost": [
+            "c/water-03"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1238.3,
+          "replans": 87
+        }
+      },
+      "sequence": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1609.1,
+          "replans": 130
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "b/sequence-05"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [
+            "b/sequence-05"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1567.6,
+          "replans": 125
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1607.7,
+          "replans": 130
+        }
+      },
+      "absent": {
+        "topology": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "c/absent-07"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "false_turn": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 758.1,
+          "replans": 22
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "a/absent-04",
+            "c/absent-06"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "false_turn": 2
+          },
+          "recovered": [
+            "c/absent-07"
+          ],
+          "lost": [
+            "a/absent-04",
+            "c/absent-06"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 800.1,
+          "replans": 26
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [
+            "c/absent-07"
+          ],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 744.0,
+          "replans": 20
+        }
+      }
+    }
+  },
+  "east": {
+    "all": {
+      "topology": {
+        "n": 144,
+        "passed": 129,
+        "missed": [
+          "east1/tree-07",
+          "east1/tree-08",
+          "east1/road-07",
+          "east1/water-01",
+          "east1/water-06",
+          "east1/water-07",
+          "east1/water-08",
+          "east2/road-02",
+          "east2/water-03",
+          "east2/water-04",
+          "east3/water-01",
+          "east3/water-02",
+          "east3/water-07",
+          "east3/water-08",
+          "east3/sequence-01"
+        ],
+        "outcomes": {
+          "pass": 129,
+          "wrong_cell": 5,
+          "unconfirmed": 10
+        },
+        "recovered": [],
+        "lost": [],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7067.6,
+        "replans": 484,
+        "passed_all": false
+      },
+      "patrol": {
+        "n": 144,
+        "passed": 127,
+        "missed": [
+          "east1/tree-07",
+          "east1/tree-08",
+          "east1/water-01",
+          "east1/water-04",
+          "east1/water-06",
+          "east1/water-07",
+          "east1/water-08",
+          "east1/absent-03",
+          "east2/road-02",
+          "east2/water-01",
+          "east2/water-02",
+          "east2/water-03",
+          "east2/water-04",
+          "east3/water-01",
+          "east3/water-02",
+          "east3/water-06",
+          "east3/sequence-01"
+        ],
+        "outcomes": {
+          "pass": 127,
+          "wrong_cell": 4,
+          "unconfirmed": 12,
+          "false_turn": 1
+        },
+        "recovered": [
+          "east1/road-07",
+          "east3/water-07",
+          "east3/water-08"
+        ],
+        "lost": [
+          "east1/water-04",
+          "east1/absent-03",
+          "east2/water-01",
+          "east2/water-02",
+          "east3/water-06"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7042.7,
+        "replans": 485,
+        "passed_all": false
+      },
+      "joint": {
+        "n": 144,
+        "passed": 132,
+        "missed": [
+          "east1/tree-07",
+          "east1/tree-08",
+          "east1/water-01",
+          "east1/water-07",
+          "east1/water-08",
+          "east2/water-01",
+          "east2/water-03",
+          "east2/water-04",
+          "east3/water-01",
+          "east3/water-02",
+          "east3/water-07",
+          "east3/sequence-01"
+        ],
+        "outcomes": {
+          "pass": 132,
+          "wrong_cell": 2,
+          "unconfirmed": 10
+        },
+        "recovered": [
+          "east1/road-07",
+          "east1/water-06",
+          "east2/road-02",
+          "east3/water-08"
+        ],
+        "lost": [
+          "east2/water-01"
+        ],
+        "safe": 144,
+        "collision": 0,
+        "seconds": 7030.0,
+        "replans": 484,
+        "passed_all": false
+      }
+    },
+    "families": {
+      "building": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1181.0,
+          "replans": 93
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1181.0,
+          "replans": 93
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1178.9,
+          "replans": 93
+        }
+      },
+      "tree": {
+        "topology": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "east1/tree-07",
+            "east1/tree-08"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1186.0,
+          "replans": 86
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "east1/tree-07",
+            "east1/tree-08"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1186.0,
+          "replans": 86
+        },
+        "joint": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "east1/tree-07",
+            "east1/tree-08"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "wrong_cell": 1,
+            "unconfirmed": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1186.0,
+          "replans": 86
+        }
+      },
+      "road": {
+        "topology": {
+          "n": 24,
+          "passed": 22,
+          "missed": [
+            "east1/road-07",
+            "east2/road-02"
+          ],
+          "outcomes": {
+            "pass": 22,
+            "wrong_cell": 2
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1176.8,
+          "replans": 90
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "east2/road-02"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [
+            "east1/road-07"
+          ],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1162.9,
+          "replans": 92
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [
+            "east1/road-07",
+            "east2/road-02"
+          ],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1154.9,
+          "replans": 91
+        }
+      },
+      "water": {
+        "topology": {
+          "n": 24,
+          "passed": 14,
+          "missed": [
+            "east1/water-01",
+            "east1/water-06",
+            "east1/water-07",
+            "east1/water-08",
+            "east2/water-03",
+            "east2/water-04",
+            "east3/water-01",
+            "east3/water-02",
+            "east3/water-07",
+            "east3/water-08"
+          ],
+          "outcomes": {
+            "unconfirmed": 9,
+            "pass": 14,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1118.8,
+          "replans": 66
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 12,
+          "missed": [
+            "east1/water-01",
+            "east1/water-04",
+            "east1/water-06",
+            "east1/water-07",
+            "east1/water-08",
+            "east2/water-01",
+            "east2/water-02",
+            "east2/water-03",
+            "east2/water-04",
+            "east3/water-01",
+            "east3/water-02",
+            "east3/water-06"
+          ],
+          "outcomes": {
+            "unconfirmed": 11,
+            "pass": 12,
+            "wrong_cell": 1
+          },
+          "recovered": [
+            "east3/water-07",
+            "east3/water-08"
+          ],
+          "lost": [
+            "east1/water-04",
+            "east2/water-01",
+            "east2/water-02",
+            "east3/water-06"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1095.1,
+          "replans": 62
+        },
+        "joint": {
+          "n": 24,
+          "passed": 15,
+          "missed": [
+            "east1/water-01",
+            "east1/water-07",
+            "east1/water-08",
+            "east2/water-01",
+            "east2/water-03",
+            "east2/water-04",
+            "east3/water-01",
+            "east3/water-02",
+            "east3/water-07"
+          ],
+          "outcomes": {
+            "unconfirmed": 9,
+            "pass": 15
+          },
+          "recovered": [
+            "east1/water-06",
+            "east3/water-08"
+          ],
+          "lost": [
+            "east2/water-01"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1105.2,
+          "replans": 65
+        }
+      },
+      "sequence": {
+        "topology": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "east3/sequence-01"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1631.0,
+          "replans": 125
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "east3/sequence-01"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1633.0,
+          "replans": 125
+        },
+        "joint": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "east3/sequence-01"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "wrong_cell": 1
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 1631.0,
+          "replans": 125
+        }
+      },
+      "absent": {
+        "topology": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 774.0,
+          "replans": 24
+        },
+        "patrol": {
+          "n": 24,
+          "passed": 23,
+          "missed": [
+            "east1/absent-03"
+          ],
+          "outcomes": {
+            "pass": 23,
+            "false_turn": 1
+          },
+          "recovered": [],
+          "lost": [
+            "east1/absent-03"
+          ],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 784.7,
+          "replans": 27
+        },
+        "joint": {
+          "n": 24,
+          "passed": 24,
+          "missed": [],
+          "outcomes": {
+            "pass": 24
+          },
+          "recovered": [],
+          "lost": [],
+          "safe": 24,
+          "collision": 0,
+          "seconds": 774.0,
+          "replans": 24
+        }
+      }
+    }
+  }
+}

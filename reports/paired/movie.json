@@ -1,0 +1,123 @@
+{
+  "inputs": {
+    "docs/lake.html": "91ec40b29866e6a380dc5c7cfe007292cd24433211c18101a73ee7184fea02a2",
+    "docs/lake-data.js": "c842013c7629d9bd4c1f094bf5f0503bce4f1616bab2cebc092b7758ecb29529",
+    "docs/rig.html": "6ac4089ef3f13abd86392e75c9c1fcae7678be2c3861afb64f8d313c3c29d390",
+    "docs/rig-data.js": "946b3946113d0e8574adac7186e24caf3da9e15b3df7b05ab360eca5ea6ecbd7",
+    "docs/rig.js": "c6a7e72b63eee070c31a4521749439c5469d09fb6340040301b5c33041935ce2",
+    "docs/rig.css": "d79418de9633fa48acb771904557fc91674bac9a2f118bd1371e8c7681a994a2",
+    "docs/lab.css": "8be610029c990945395f5050b0403855f8908ef2a7cdddf737a04a3797cddabb",
+    "tools/rig_movie.py": "5181e75f43fdafab9ef217a4ddb8608debfbb25c741da260ab8343ee0b197145",
+    "tools/rig_movie.js": "4e92e36af644322e11d0dfc81856b8104056fdf5dee4e947067794d4ae043de2"
+  },
+  "clips": [
+    {
+      "key": "compact/pair/building-01",
+      "zh": "\u5efa\u7b51\u4ece\u673a\u5934\u79fb\u5230\u673a\u8179",
+      "en": "From nose to nadir",
+      "noteZh": "\u4e24\u53f0\u76f8\u673a\u540c\u4e00\u79d2\u770b\u5230\u540c\u4e00\u680b\u697c\uff0c\u5408\u8d77\u6765\u53ea\u7b97\u4e00\u4e2a\u673a\u4f4d\u3002",
+      "noteEn": "Both cameras see the same building. The two rays count as one pose.",
+      "end": "\u53cc\u89c6\u89d2    Two views",
+      "error": false,
+      "seconds": 0.0,
+      "frames": 96,
+      "source_s": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "key": "ranked-range/hybrid/tree-08",
+      "zh": "\u627e\u5230\u6811\u51a0",
+      "en": "Finding the canopy",
+      "noteZh": "\u8ddf\u8e2a\u540c\u4e00\u68f5\u6811\u3002\u524d\u3001\u53f3\u3001\u4e0b\u4e09\u4e2a\u65b9\u5411\u7684\u8ddd\u79bb\u968f\u98de\u673a\u8fd0\u52a8\u800c\u53d8\u5316\u3002",
+      "noteEn": "The crown stays still. Forward, right and down distances change as the aircraft moves.",
+      "end": "\u524d\u89c6\u6846    Front box",
+      "error": false,
+      "seconds": 6.0,
+      "frames": 80,
+      "source_s": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "ranked-range/hybrid/road-08",
+      "zh": "\u54ea\u6761\u5c04\u7ebf\u843d\u5728\u8def\u4e0a\uff1f",
+      "en": "Which ray hits the road?",
+      "noteZh": "\u4e0b\u89c6\u76f8\u673a\u7ed9\u51fa\u8857\u9053\u6846\uff0c\u518d\u7528\u8bed\u4e49\u548c\u6df1\u5ea6\u9009\u62e9\u843d\u70b9\u3002",
+      "noteEn": "The down camera finds a street. Semantics and depth select a point inside the box.",
+      "end": "\u4e0b\u89c6\u6846    Down box",
+      "error": false,
+      "seconds": 11.0,
+      "frames": 80,
+      "source_s": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "key": "ranked-range/hybrid/water-07",
+      "zh": "\u6ca1\u6709\u68c0\u6d4b\u6846\u7684\u6c34\u9762",
+      "en": "A water cue without a box",
+      "noteZh": "\u8fd9\u6b21\u7531\u4e24\u8def\u8bed\u4e49\u548c\u673a\u8f7d\u9ad8\u5ea6\u56fe\u786e\u8ba4\u6c34\u9762\uff0c\u5355\u72ec\u8ba1\u5165\u8bed\u4e49\u8865\u5145\u3002",
+      "noteEn": "Both semantic views and the local elevation map agree. This is a dense-only detection.",
+      "end": "\u65e0\u5339\u914d\u6846    No box",
+      "error": false,
+      "seconds": 16.0,
+      "frames": 80,
+      "source_s": [
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "key": "ask-lake/word/lake-02",
+      "zh": "\u627e\u4e00\u7247\u6e56",
+      "en": "Find a lake",
+      "noteZh": "\u6d45\u84dd\u659c\u8fb9\u662f\u5207\u7247\u8fb9\u754c\u3002\u7b2c 18 \u79d2\uff0c\u524d\u89c6\u76f8\u673a\u7ed9\u51fa\u6e56\u6cca\u6846\u3002",
+      "noteEn": "The pale edge is a tile cutoff. The front camera detects a lake at 18 s.",
+      "end": "\u8f6c\u5411\u6b63\u786e    Correct turn",
+      "error": false,
+      "seconds": 21.0,
+      "frames": 128,
+      "source_s": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "key": "ask-pool/word/lake-02",
+      "zh": "\u628a\u6e56\u6539\u6210\u6cf3\u6c60",
+      "en": "Change lake to pool",
+      "noteZh": "\u7b2c 23 \u79d2\uff0c\u4e00\u4e2a\u6781\u5f31\u7684\u6cf3\u6c60\u6846\u89e6\u53d1\u8bef\u8f6c\u3002\u4e5d\u6761\u5c04\u7ebf\u90fd\u843d\u5728\u6e56\u9762\u3002",
+      "noteEn": "At 23 s a weak pool box triggers a false turn. All nine rays hit the lake.",
+      "end": "\u8bef\u8f6c    False turn",
+      "error": true,
+      "seconds": 29.0,
+      "frames": 128,
+      "source_s": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    }
+  ],
+  "frames": 592,
+  "fps": 16,
+  "seconds": 37,
+  "sha256": "8115a7d94e2a938d425914155582484c9cdac7eb01bb55f381ae33b0754e0e5e",
+  "poster": "d60e64d290583e73d1786f22b6d44c10b2a326335cf5bcea6dc7d5e24b15c120"
+}

@@ -1,0 +1,254 @@
+{
+  "task": {
+    "group": "road",
+    "criterion": "road",
+    "draw": 11,
+    "chord_m": 562.2277,
+    "chord_obstacles": 12,
+    "chord_fences": 0,
+    "chord_corridor": 0.53778,
+    "seed": 11806617,
+    "perturb": true,
+    "task": {
+      "tile": "2687-1250",
+      "crop": [
+        0,
+        415,
+        900,
+        810
+      ],
+      "start": [
+        727.5,
+        637.5,
+        40.0
+      ],
+      "band": [
+        35,
+        55
+      ],
+      "cruise_mps": 20.0,
+      "timeout_s": 240.0,
+      "launch": {
+        "yaw_offset_deg": -15.0,
+        "speed_mps": 0.0,
+        "pitch_deg": 2.0
+      },
+      "forbid_roofs": false,
+      "no_fly_boxes": [],
+      "rules": [
+        {
+          "kind": "road",
+          "effect": "follow",
+          "weight": 3.2,
+          "scale": 14.0,
+          "buffer": 10.0
+        },
+        {
+          "kind": "building",
+          "effect": "avoid",
+          "weight": 2.2,
+          "scale": 9.0,
+          "buffer": 0.0
+        }
+      ],
+      "via": [],
+      "goal": [
+        167.5,
+        587.5,
+        40.0
+      ]
+    },
+    "draw_group": 1
+  },
+  "maps": {
+    "2687-1250/collision.npz": "0e682bba16dd4cddee4284bb1efbf3c09491f1c81113429fa17f73799b7694db",
+    "2687-1250/geometry.gz": "0a5b9c67f1a8ac75d014d49873e33dc8137fb6fcfe7745a5de89811e5808a942",
+    "2687-1250/geometry.json": "becd7772d09cd34c50cf7be8193bb2e93fcdac4b80ecbb67e891fd79647c8b4f",
+    "2687-1250/ortho.jpg": "e1e4380110f5b44077b56165015454a686dc1f83174dee23051858eefc347822",
+    "2687-1250/reference.npz": "8897eb012bc34e75ff4e45a73e6a4101d29a3e73726276be717e141b47c7404f",
+    "2687-1250/shadow.png": "2b0dca2b5dd7f541f8101b358ed483ea27fabbe3e948945f3bb48b4d31ba51e0",
+    "2687-1250/sports.json": "92dbf3f24d24fe423a6444643538d471c7c209268c2bc2bd789d225b113a9494",
+    "2687-1250/surface.npz": "2f17975b10fbc3814a29f9455d2f1ca960aec4482b5fc8186ae21ef5ea13b6a1",
+    "2687-1250/tile.json": "ade8a5a60162d024a3a89f2ba0ae3240b09a632825b3ff66614aaf6f51e48fd3",
+    "2687-1250/trees.bin": "12193f739d4d2e1803d42e3ad357746d171415243be6c86383b6d49f395df46e"
+  },
+  "columns": [
+    "t",
+    "x",
+    "y",
+    "z",
+    "vx",
+    "vy",
+    "vz",
+    "yaw",
+    "pitch",
+    "roll",
+    "ax",
+    "ay",
+    "az",
+    "ref_x",
+    "ref_y",
+    "ref_z",
+    "request_vx",
+    "request_vy",
+    "request_vz",
+    "request_yaw_rate",
+    "separation"
+  ],
+  "rows": {
+    "link": {
+      "status": "arrived",
+      "safe": 1,
+      "time_s": 97.9,
+      "distance_m": 855.083552,
+      "peak_jerk_mps3": 2.048253,
+      "horizontal_peak_mps": 11.427856,
+      "cruise_std_mps": 1.130342,
+      "yaw_travel_deg": 664.640037,
+      "yaw_reversals_10deg": 5,
+      "speed_reversals": 9,
+      "replans": 0,
+      "seam_max_jump": 0.0,
+      "within_10m_corridor": 0.678855,
+      "trace_sha256": "70b72be224a7a88d3af4f071f2b765c3f1ec5af9f08f7690766666cdc6c8cb9f",
+      "pass_mission": 1,
+      "permission": {
+        "releases": 98,
+        "prefix_points": 1834,
+        "max_rounding_m": 7.821510456623177e-05
+      },
+      "checks": {
+        "ticks": 980,
+        "columns": 2078,
+        "settled": [
+          97.9
+        ],
+        "min_gap": 2.738344,
+        "geofence_touches": 0,
+        "common_scales": {
+          "comfort_rms": 2.0254441,
+          "comfort_p95": 2.9505962,
+          "cruise_target_mps": 20.0,
+          "cruise_std_mps": 1.1303422,
+          "cruise_share": 0.0,
+          "speed_reversals": 9.0,
+          "speed_variation_mps": 26.2574842,
+          "speed_error_forward_rms": 11.5160602,
+          "speed_error_left_rms": 0.3410433,
+          "speed_error_up_rms": 0.4758934,
+          "accel_forward_rms": 0.6697308,
+          "accel_left_rms": 1.2696786,
+          "accel_up_rms": 0.1580816,
+          "jerk_forward_rms": 0.4432745,
+          "jerk_left_rms": 0.5407241,
+          "jerk_up_rms": 0.1300437
+        },
+        "snapped": 0.8052117,
+        "lateral_interval": [
+          0.804971,
+          0.8050154
+        ],
+        "unsnapped": "inside"
+      },
+      "outside_m": [
+        166.728124392732,
+        166.76609010244985
+      ],
+      "source": "48f4e82c2f7ff9db53ab6873a091be034e13ddb1a0d3c85ea757fde040a89fa8",
+      "hashes": {
+        "metrics.json": "c91283e65f652a914da712b71a8396177253e010f53e4332f291501a371e9308",
+        "events.json": "6c4447cd9800084a6bcfcf82e6616d833b5df1236583c93bb73ddf778e723fd6",
+        "comfort.csv": "c5a678727c16e54795288f7c5e14439a4acb1fcee5c2bc60e8a84ac5dbf3dfea",
+        "flight.csv": "296147e10934ceea1d001a6b73669ee4cb0d3ed035f0d024952c23bc2c6c46b2",
+        "references.csv": "4b8e2c9ef97936f763481c4fcf3ad9fc1e823e4dd58ff807e6ec3b20783cf89a",
+        "permissions.json": "5d34704687d8beeef5df81eca12ed0371624025ec35bfcf1f2a895022467a4a6"
+      }
+    },
+    "passage": {
+      "status": "arrived",
+      "safe": 1,
+      "time_s": 96.6,
+      "distance_m": 854.101108,
+      "peak_jerk_mps3": 1.934572,
+      "horizontal_peak_mps": 12.828088,
+      "cruise_std_mps": 1.601469,
+      "yaw_travel_deg": 601.766657,
+      "yaw_reversals_10deg": 5,
+      "speed_reversals": 7,
+      "replans": 0,
+      "seam_max_jump": 0.0,
+      "within_10m_corridor": 0.617054,
+      "trace_sha256": "99d6e6deca55ff61d51defbb1323a5e21ebcf54987f631061670c863e298d65b",
+      "pass_mission": 0,
+      "permission": {
+        "releases": 97,
+        "prefix_points": 1775,
+        "max_rounding_m": 8.217376079039928e-05
+      },
+      "checks": {
+        "ticks": 967,
+        "columns": 2060,
+        "settled": [
+          96.6
+        ],
+        "min_gap": 2.458312,
+        "geofence_touches": 0,
+        "common_scales": {
+          "comfort_rms": 2.0157469,
+          "comfort_p95": 3.0016355,
+          "cruise_target_mps": 20.0,
+          "cruise_std_mps": 1.6014693,
+          "cruise_share": 0.0,
+          "speed_reversals": 7.0,
+          "speed_variation_mps": 31.4594303,
+          "speed_error_forward_rms": 11.4747498,
+          "speed_error_left_rms": 0.3304237,
+          "speed_error_up_rms": 0.3742381,
+          "accel_forward_rms": 0.7094728,
+          "accel_left_rms": 1.2180732,
+          "accel_up_rms": 0.1610577,
+          "jerk_forward_rms": 0.4695872,
+          "jerk_left_rms": 0.5459197,
+          "jerk_up_rms": 0.1610515
+        },
+        "snapped": 0.7622284,
+        "lateral_interval": [
+          0.7664191,
+          0.7664492
+        ],
+        "unsnapped": "outside"
+      },
+      "outside_m": [
+        199.47599695934048,
+        199.50170540267908
+      ],
+      "source": "498dee67a11c2fa4cc4351edb44cd6776005ae797898bff1dd0810ce0bf4470a",
+      "hashes": {
+        "metrics.json": "16446e7584cbaa5d8e387855b0d34a95c161aaca51139f8aed7101887d4e137f",
+        "events.json": "8958fef293cfcbceb4b135b5f9e4a536a0d4e0c097ab356c237f48898905828c",
+        "comfort.csv": "5bd1f65400f242d19232a48a0a82ee98484904aa12600eb13e0a9161312cf77f",
+        "flight.csv": "5f4351b66b0675887e3fb4ee0ec67b0f285895cfa4c5766058ee9769f82f420f",
+        "references.csv": "7d0d17a0f537bbe3dc260e4c9def41751c498a21066b2c4ac24f52e2f54fb78c",
+        "permissions.json": "f23fb922c3473f7e23cfa416ac0760e36eb85ba5ba88ff9e0a6e34a10c084bbe"
+      }
+    }
+  },
+  "decision": {
+    "before": [
+      81.79550221179977,
+      854.1083969189876,
+      97.4
+    ],
+    "chosen": true,
+    "length": 913.5533905932742,
+    "heading_pops": 14976,
+    "relaxed_pops": 14220,
+    "after": [
+      81.70174723821707,
+      855.0911947200798,
+      98.80000000000001
+    ]
+  },
+  "chart": "8e4c14c98812d99f65f377b3e512fffa73a34483ff75c0bbeba8d627799b7c49",
+  "scope": "One development example. The 10 m preference is distinct from the unchanged score requiring 80 percent of distance within 20 m."
+}

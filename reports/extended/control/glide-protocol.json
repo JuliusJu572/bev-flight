@@ -1,0 +1,26 @@
+{
+  "utc": "2027-01-02T03:34:54.407052+00:00",
+  "recipe": {
+    "parent": "f294043ab7b772a051e46965a301399f7a6f23ed94159b655a0d0a085ee43e83",
+    "mode": "glide",
+    "note": "Paired development comparison. Candidate designed after viewing early logs. Same evaluation geometry, cutoffs, measurements and models as parent. No new launches.",
+    "pilots": [
+      "local/road_box-12",
+      "heading/low-01",
+      "heading/canopy-08",
+      "heading/low-18",
+      "local/road-13",
+      "aerial/road_box-03",
+      "heading/double-03"
+    ],
+    "conditions": "Each variant on 288 missions using the autonomous prior only for follow, plus 96 no-prior and 96 external-image controls.",
+    "change": "Velocity difference over a 0.1 s control interval, same position feedback and yaw plus constrained retiming of verified references",
+    "files": {
+      "reports/extended/protocol.json": "f294043ab7b772a051e46965a301399f7a6f23ed94159b655a0d0a085ee43e83",
+      "tools/servo_trial.py": "48435702ecb5a4119b99c049f074cf24839e24d1adc482f19ab6207229ea5795",
+      "src/bevflight/interval.py": "5df77d037d661cfd07d68d43fb2d5ae92d22bf5716ff1b444782c63d086cc4df",
+      "src/bevflight/route_loop.py": "bea80028f8b0be6d30ede1acebaac6902f60e33cf91e59fc5ac13ee7031a2cd0",
+      "src/bevflight/glide.py": "ffe6e95a3d7d2289ea35300d034932eb0bd9f6e24769616259bcb29dfe87819e"
+    }
+  }
+}

@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bevflight"
-version = "0.1.0"
+version = "0.2.0"
 description = "Single-aircraft navigation with online 2.5D semantic maps, altitude and heading aware A*, and closed-loop trajectory tracking."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "LicenseRef-BEVFlight-NC-1.0"
+license-files = ["LICENSE", "LICENSES/MIT-v0.1.0.txt"]
 dependencies = ["numpy>=1.24,<3"]
 keywords = ["bev", "path-planning", "trajectory", "simulation", "robotics"]
 
@@ -20,12 +20,12 @@ Issues = "https://github.com/JuliusJu572/bev-flight/issues"
 
 [project.optional-dependencies]
 onnx = ["onnxruntime>=1.18"]
-export = ["torch>=2.6", "safetensors>=0.4", "onnx>=1.17", "onnxscript>=0.3", "onnxruntime>=1.18"]
+export = ["torch>=2.6", "safetensors>=0.4", "onnx>=1.17", "onnxscript>=0.3", "onnxruntime>=1.18", "ml_dtypes>=0.4"]
 vision = ["torch>=2.3", "safetensors>=0.4"]
 qwen = ["torch>=2.3", "torchvision", "transformers>=5.3,<6", "safetensors>=0.4"]
-city = ["onnxruntime>=1.18", "pillow>=10.3", "opencv-python-headless>=4.9"]
-geo = ["pillow>=10.3", "opencv-python-headless>=4.9", "rasterio>=1.4", "shapely>=2.1", "pyproj>=3.7", "mapbox-vector-tile>=2.1"]
-dev = ["pytest>=8", "ruff>=0.12", "build>=1.2"]
+city = ["onnxruntime>=1.18", "pillow>=10.3", "opencv-python-headless>=4.9", "moderngl>=5.10", "glcontext>=3.0"]
+geo = ["pillow>=10.3", "opencv-python-headless>=4.9", "rasterio>=1.4", "shapely>=2.1", "pyproj>=3.7", "mapbox-vector-tile>=2.1", "mapbox-earcut>=1.0", "lxml>=5"]
+dev = ["pytest>=8", "ruff>=0.12", "build>=1.2", "pillow>=10.3"]
 
 [project.scripts]
 bevflight = "bevflight.cli:main"
@@ -34,7 +34,7 @@ bevflight = "bevflight.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bevflight = ["*.html", "*.js", "scenes/*.json", "assets/*.safetensors", "assets/*.onnx"]
+bevflight = ["*.html", "*.css", "*.js", "*.glsl", "scenes/*.json", "assets/*.safetensors", "assets/*.onnx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

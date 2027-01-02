@@ -1,0 +1,137 @@
+{
+  "inputs": {
+    "case": null,
+    "task": {
+      "tile": "2679-1250",
+      "crop": [
+        10,
+        125,
+        945,
+        745
+      ],
+      "start": [
+        142.5,
+        582.5,
+        40.0
+      ],
+      "band": [
+        35,
+        60
+      ],
+      "cruise_mps": 8.0,
+      "timeout_s": 210.0,
+      "launch": {
+        "yaw_offset_deg": 16.0,
+        "speed_mps": 3.0,
+        "pitch_deg": -4.0
+      },
+      "forbid_roofs": false,
+      "no_fly_boxes": [],
+      "rules": [
+        {
+          "kind": "water",
+          "effect": "follow",
+          "weight": 3.2,
+          "scale": 14.0,
+          "buffer": 10.0
+        },
+        {
+          "kind": "building",
+          "effect": "avoid",
+          "weight": 2.2,
+          "scale": 9.0,
+          "buffer": 0.0
+        }
+      ],
+      "via": [],
+      "goal": [
+        752.5,
+        352.5,
+        40.0
+      ]
+    },
+    "seed": 409,
+    "perturb": true,
+    "ceiling_mps": 9.0,
+    "policy": "repair",
+    "comparison": "local",
+    "declined": null
+  },
+  "comparison": {
+    "repair": {
+      "time_s": 90.4,
+      "distance_m": 685.6116582747973,
+      "replans": 0,
+      "observations": 91,
+      "yaw_travel_deg": 180.68514635124728,
+      "yaw_reversals_10deg": 4,
+      "comfort_rms": 0.31717243450781324,
+      "speed_reversals": 0,
+      "cruise_share": 0.983030303030303,
+      "cruise_std_mps": 0.24689225921358582,
+      "min_gap_m": 11.399999999999999,
+      "peak_jerk_mps3": 2.713719058699181,
+      "peak_switch_dv_mps": 0.0,
+      "tracking_rmse_m": 0.000226962374940222,
+      "expanded": 0,
+      "final_speed_mps": 0.029111658937329876,
+      "segments": 904,
+      "swept_columns": 1827,
+      "within_10m": [
+        1.0,
+        1.0
+      ],
+      "cell_centre": 1.0,
+      "sha": {
+        "metrics.json": "e37eb7bc3ee5d4ccd8dd4a9d48d85f8ed7f555be6e2a5f28c8785bba8e411371",
+        "events.json": "8696156978f70d4bb942cdb32710d0d3306f8864c25eb143cc72f41a6269348b",
+        "comfort.csv": "8aaf3b1bbcfb09172eb1d140db35b011c04e8e6d6a5dc051cd2d9845b0e057d7",
+        "flight.csv": "3ce14a3f594dda81532c4a318fd219ba47b7f5b76f100292c0dad1dc932ea558",
+        "references.csv": "0cc72a3fa436333e4eaa7faade5fc91883e37235ab4d79c3ce3d4d30e3342f7f"
+      }
+    },
+    "local": {
+      "time_s": 89.5,
+      "distance_m": 680.6183682372848,
+      "replans": 5,
+      "observations": 90,
+      "yaw_travel_deg": 180.37467014054047,
+      "yaw_reversals_10deg": 3,
+      "comfort_rms": 0.36726298235186666,
+      "speed_reversals": 1,
+      "cruise_share": 0.9816176470588235,
+      "cruise_std_mps": 0.29602862649991,
+      "min_gap_m": 11.8,
+      "peak_jerk_mps3": 2.9178603887568206,
+      "peak_switch_dv_mps": 8.881784197001252e-16,
+      "tracking_rmse_m": 0.00042256954305715233,
+      "expanded": 377,
+      "final_speed_mps": 0.02586772050407446,
+      "segments": 895,
+      "swept_columns": 2048,
+      "within_10m": [
+        1.0,
+        1.0
+      ],
+      "cell_centre": 1.0,
+      "sha": {
+        "metrics.json": "25b73a77b2db22bbfc0177f1a396b520b3f2bfebfe733081e33e87a735e0aac9",
+        "events.json": "c412078f12c6345acb6e69ddc868fd90e6989cc4b1cf118ed94097463de554ac",
+        "comfort.csv": "945b697bd8482e4a1b951a82cf59295fd6a3b692aacfa638a93ca6054538a62c",
+        "flight.csv": "95b408dc2e43eee5f99060d1a1db365fe4af5bada412ec1a6ac69f473667537f",
+        "references.csv": "e6a3b92e0e839b5ed056b554bf1d35001b121b4a496bc932fbb231938ea96398"
+      }
+    }
+  },
+  "ledger": {
+    "releases": 91,
+    "brakes": 79,
+    "terminal": 12,
+    "max_rounding_m": 6.925587972865784e-05,
+    "prefix_points": 1685,
+    "heading_pops": 2337,
+    "relaxed_pops": 23188,
+    "suggestion_m": 705.269119345812,
+    "max_joint": 0.0
+  }
+}

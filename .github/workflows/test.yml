@@ -17,8 +17,15 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e '.[dev,onnx]'
       - run: ruff check src tests tools
+      - run: ruff format --check src tests tools
       - run: python -m pytest -q
-      - run: sha256sum -c reports/SHA256SUMS
+      - run: sha256sum --quiet -c reports/SHA256SUMS
+      - name: Recompute body coordinates and verify both camera feeds
+        run: |
+          python tools/check_landmark.py examples/onboard/building --pixels
+          python tools/check_landmark.py examples/onboard/pond --pixels
+          python tools/check_decisions.py
+          python tools/check_panel.py
       - run: bevflight run --scene canal --mode two-stage --out runs/ci
       - run: python -m build --wheel
   city:
@@ -30,9 +37,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -e '.[city]'
-      - run: python tools/search_city.py --tables-only --out runs/zurich
-      - name: Verify the pitch was confirmed
+      - name: Install headless OpenGL for the mesh sensor
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1 libgl1-mesa-dri
+      - run: python -m pip install -e '.[city,geo,dev]' ./accelerators/rays
+      - run: python -m pytest -q
+      - name: Check experiments and geographic separation
+        run: |
+          python tools/check_selection.py
+          python tools/verify_collection.py
+          python tools/verify_regression.py --out reports/regression.json
+          python tools/verify_flights.py reports/urban-flights.csv --perception reports/urban-city-large.json --out reports/urban-summary.json
+          python tools/score_bends.py --check --out reports/urban-curves.csv
+          python tools/city_scores.py --governor reports/governor/large --out runs/ci-results.json
+          python tools/compare_profiles.py --out runs/profiles.json
+          python tools/audit_stress.py
+          python tools/pace_study.py --check --compare-lite reports/ablations/event-policy/lite --out reports/ablations/risk-band/pace.csv
+          python tools/reserve_flights.py --check --out reports/transfer-flights.csv
+      - name: Regenerate both articles and the public flight index
+        run: |
+          python tools/build_catalog.py
+          python tools/build_records.py
+          python tools/build_article.py
+          git diff --exit-code -- reports/ docs/ REPORT.md REPORT.zh-CN.md
+      - run: bevflight zurich --profile lite --tables-only --out runs/zurich
+      - name: Verify the clay courts were confirmed
         run: |
           python - <<'PY'
           import json

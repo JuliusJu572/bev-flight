@@ -1,0 +1,69 @@
+{
+  "case": "transfer/terraces-05",
+  "task": {
+    "tile": "2674-1248",
+    "crop": [
+      0,
+      95,
+      495,
+      890
+    ],
+    "start": [
+      322.5,
+      267.5,
+      60.0
+    ],
+    "band": [
+      55,
+      105.0
+    ],
+    "cruise_mps": 20.0,
+    "timeout_s": 320,
+    "launch": {
+      "yaw_offset_deg": 0,
+      "speed_mps": 2.0,
+      "pitch_deg": 0
+    },
+    "forbid_roofs": false,
+    "no_fly_boxes": [
+      [
+        190,
+        465,
+        245,
+        510
+      ]
+    ],
+    "rules": [
+      {
+        "kind": "tree",
+        "effect": "avoid",
+        "weight": 0.55,
+        "scale": 5.0,
+        "buffer": 0.0
+      }
+    ],
+    "via": [
+      [
+        182.5,
+        382.5,
+        105.0
+      ],
+      [
+        257.5,
+        612.5,
+        60.0
+      ]
+    ],
+    "goal": [
+      122.5,
+      717.5,
+      80.0
+    ]
+  },
+  "seed": 136048384,
+  "perturb": false,
+  "ceiling_mps": 21.0,
+  "policy": "arrival",
+  "comparison": "sightline",
+  "declined": null
+}

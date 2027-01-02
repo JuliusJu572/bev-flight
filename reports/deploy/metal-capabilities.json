@@ -1,0 +1,57 @@
+{
+  "torch": "2.16.0",
+  "device": "mps",
+  "os": "Darwin",
+  "machine": "arm64",
+  "tile": "2681-1245",
+  "input_shape": [
+    2,
+    9,
+    64,
+    96
+  ],
+  "weights": [
+    16,
+    9,
+    3,
+    3
+  ],
+  "results": {
+    "float32": {
+      "accepted": true,
+      "dtype": "torch.float32",
+      "device": "mps",
+      "finite": true,
+      "shape": [
+        2,
+        16,
+        64,
+        96
+      ],
+      "max_drift": 0.0
+    },
+    "float16": {
+      "accepted": true,
+      "dtype": "torch.float16",
+      "device": "mps",
+      "finite": true,
+      "shape": [
+        2,
+        16,
+        64,
+        96
+      ],
+      "max_drift": 0.005489826202392578
+    },
+    "float8_e4m3fn": {
+      "accepted": false,
+      "stage": "convolution",
+      "reason": "Trying to convert Float8_e4m3fn to the MPS backend but it does not have support for that dtype."
+    },
+    "float8_e5m2": {
+      "accepted": false,
+      "stage": "convolution",
+      "reason": "Trying to convert Float8_e5m2 to the MPS backend but it does not have support for that dtype."
+    }
+  }
+}

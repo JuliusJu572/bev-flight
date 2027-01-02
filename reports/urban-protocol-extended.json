@@ -1,0 +1,61 @@
+{
+  "declared_utc": "2027-01-01T12:16:46.736007+00:00",
+  "training": [
+    "2677-1250",
+    "2678-1250",
+    "2679-1248",
+    "2685-1252",
+    "2686-1251",
+    "2682-1248",
+    "2680-1250",
+    "2681-1248",
+    "2683-1246",
+    "2681-1247",
+    "2683-1252",
+    "2677-1249",
+    "2678-1249",
+    "2680-1249",
+    "2681-1249",
+    "2682-1245",
+    "2683-1245",
+    "2684-1248",
+    "2684-1252"
+  ],
+  "development": [
+    "2681-1245",
+    "2679-1250",
+    "2680-1248",
+    "2683-1247",
+    "2682-1247"
+  ],
+  "first_holdout_untouched_by_training": [
+    "2679-1249",
+    "2682-1246",
+    "2683-1248",
+    "2678-1248",
+    "2686-1252"
+  ],
+  "second_holdout": [
+    "2677-1251",
+    "2678-1251",
+    "2680-1247",
+    "2680-1251",
+    "2681-1246",
+    "2682-1249",
+    "2683-1244",
+    "2685-1251"
+  ],
+  "rule": "Keep all 8 new tiles hidden from model selection. Report both geographic checks independently. No pooling with the development scores or the first check. Use the same 16 clips, seed 6842, 5 timestamps, 5 cameras, first two scored. No test-time updates.",
+  "criteria": "For clean and perturbed development cases require six-class image mIoU >= 0.50, BEV mIoU >= 0.55, depth AbsRel <= 0.05, mean top MAE <= 0.22 m, no measured surface above the bound. Prefer higher worst-condition BEV mIoU. Include image-only and reprojected scores separately. Recheck the deployed model on the second holdout without retuning.",
+  "training_metadata": {
+    "generator_seed": 7193,
+    "clips_per_tile": 26,
+    "steps": [
+      1250,
+      1900
+    ],
+    "seed": 8913,
+    "sha256": "608fb6eb3a2390a9df5e540899b8234b9f4bc37bc4e6c234fadb90f6fd37f24a"
+  },
+  "extra_task_manifest_sha256": "fc3dcc8850c4c737223c36c223826a4e1360cdd41cf7d29b9985f8e1683692d1"
+}

@@ -1,0 +1,49 @@
+{
+  "tile": "2680-1248",
+  "crop": [
+    0,
+    0,
+    960,
+    780
+  ],
+  "start": [
+    112.5,
+    572.5,
+    45.0
+  ],
+  "band": [
+    35,
+    65
+  ],
+  "cruise_mps": 20.0,
+  "timeout_s": 300.0,
+  "launch": {
+    "yaw_offset_deg": 0.0,
+    "speed_mps": 2.0,
+    "pitch_deg": 0.0
+  },
+  "forbid_roofs": false,
+  "no_fly_boxes": [],
+  "rules": [
+    {
+      "kind": "road",
+      "effect": "follow",
+      "weight": 3.2,
+      "scale": 14.0,
+      "buffer": 10.0
+    },
+    {
+      "kind": "building",
+      "effect": "avoid",
+      "weight": 2.2,
+      "scale": 9.0,
+      "buffer": 0.0
+    }
+  ],
+  "via": [],
+  "goal": [
+    782.5,
+    147.5,
+    45.0
+  ]
+}

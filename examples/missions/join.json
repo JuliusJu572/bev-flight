@@ -1,0 +1,49 @@
+{
+  "tile": "2679-1250",
+  "crop": [
+    60,
+    5,
+    990,
+    580
+  ],
+  "start": [
+    842.5,
+    152.5,
+    40
+  ],
+  "band": [
+    30,
+    60
+  ],
+  "cruise_mps": 8.0,
+  "timeout_s": 300.0,
+  "launch": {
+    "yaw_offset_deg": 0.0,
+    "speed_mps": 2.0,
+    "pitch_deg": 0.0
+  },
+  "forbid_roofs": false,
+  "no_fly_boxes": [
+    [
+      457,
+      213,
+      493,
+      421
+    ]
+  ],
+  "rules": [
+    {
+      "kind": "building",
+      "effect": "avoid",
+      "weight": 2.2,
+      "scale": 9.0,
+      "buffer": 0.0
+    }
+  ],
+  "via": [],
+  "goal": [
+    207.5,
+    432.5,
+    40
+  ]
+}

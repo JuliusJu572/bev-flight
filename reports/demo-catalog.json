@@ -1,0 +1,2697 @@
+{
+  "crs": "EPSG:2056",
+  "comparison": "All pairs of horizontal start and end positions across all five tiles",
+  "unique_requested_xy": 138,
+  "closest_requests": {
+    "distance_m": 35.0,
+    "first": "dock.request",
+    "second": "missing.start"
+  },
+  "families": {
+    "bend": 6,
+    "road": 6,
+    "fixed": 6,
+    "roofs": 6,
+    "corridor": 6,
+    "closures": 6,
+    "relief": 6,
+    "mixed": 6,
+    "patrol": 6,
+    "search": 2,
+    "comfort": 3,
+    "handoff": 3,
+    "sensor": 3,
+    "refusal": 4
+  },
+  "routes": 69,
+  "closest_flown": {
+    "distance_m": 35.327,
+    "first": "island.stop",
+    "second": "comfort.start"
+  },
+  "completed": {
+    "passed": 65,
+    "total": 65,
+    "by_210_s": 65
+  },
+  "controls": {
+    "passed": 4,
+    "total": 4,
+    "by_210_s": 4
+  },
+  "by_group": {
+    "bend": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "road": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "fixed": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "roofs": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "corridor": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "closures": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "relief": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "mixed": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "patrol": {
+      "passed": 6,
+      "total": 6,
+      "by_210_s": 6
+    },
+    "search": {
+      "passed": 2,
+      "total": 2,
+      "by_210_s": 2
+    },
+    "comfort": {
+      "passed": 3,
+      "total": 3,
+      "by_210_s": 3
+    },
+    "handoff": {
+      "passed": 3,
+      "total": 3,
+      "by_210_s": 3
+    },
+    "sensor": {
+      "passed": 3,
+      "total": 3,
+      "by_210_s": 3
+    },
+    "refusal": {
+      "passed": 4,
+      "total": 4,
+      "by_210_s": 4
+    }
+  },
+  "comparison_runs": 12,
+  "contacts": [],
+  "failed": [],
+  "limit_flags": [],
+  "tasks": {
+    "bend": {
+      "group": "bend",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679142.5,
+        1250582.5
+      ],
+      "request_lv95": [
+        2679752.5,
+        1250352.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679752.48,
+        1250352.49
+      ],
+      "local_z_m": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 91.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 9.547756,
+      "replans": 5,
+      "distance_m": 695.197015,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "no_follow"
+      ],
+      "model": "large"
+    },
+    "fork": {
+      "group": "bend",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679702.5,
+        1250357.5
+      ],
+      "request_lv95": [
+        2679182.5,
+        1250542.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679182.52,
+        1250542.49
+      ],
+      "local_z_m": [
+        45.0,
+        40.0,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 76.7,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.661404,
+      "replans": 5,
+      "distance_m": 574.28988,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "linden": {
+      "group": "bend",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682492.5,
+        1247252.5
+      ],
+      "request_lv95": [
+        2682857.5,
+        1247892.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682857.48,
+        1247892.48
+      ],
+      "local_z_m": [
+        45.0,
+        40.0,
+        40.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 70.4,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.999067,
+      "replans": 6,
+      "distance_m": 749.280257,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "meander": {
+      "group": "bend",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682307.5,
+        1247037.5
+      ],
+      "request_lv95": [
+        2682647.5,
+        1247647.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682647.49,
+        1247647.46
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 65.1,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.999421,
+      "replans": 5,
+      "distance_m": 711.347576,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "bendwest": {
+      "group": "bend",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679787.5,
+        1250367.5
+      ],
+      "request_lv95": [
+        2679057.5,
+        1250642.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679057.53,
+        1250642.49
+      ],
+      "local_z_m": [
+        40,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 58.2,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 19.680763,
+      "replans": 8,
+      "distance_m": 814.592807,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "bows": {
+      "group": "bend",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682412.5,
+        1247142.5
+      ],
+      "request_lv95": [
+        2682907.5,
+        1247962.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682907.47,
+        1247962.47
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 64.3,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 19.72931,
+      "replans": 9,
+      "distance_m": 974.801738,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "boulevard": {
+      "group": "road",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682842.5,
+        1247937.5
+      ],
+      "request_lv95": [
+        2682507.5,
+        1247412.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682507.51,
+        1247412.52
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 84.4,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.453235,
+      "replans": 5,
+      "distance_m": 634.940134,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "no_follow"
+      ],
+      "model": "large"
+    },
+    "arc": {
+      "group": "road",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681922.5,
+        1245467.5
+      ],
+      "request_lv95": [
+        2681717.5,
+        1245802.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681717.52,
+        1245802.49
+      ],
+      "local_z_m": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 56.1,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.392107,
+      "replans": 3,
+      "distance_m": 408.170534,
+      "target_error_m": null,
+      "risk_band_s": 4.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "avenue": {
+      "group": "road",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683492.5,
+        1247937.5
+      ],
+      "request_lv95": [
+        2683422.5,
+        1247197.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683422.49,
+        1247197.54
+      ],
+      "local_z_m": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 69.4,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.999678,
+      "replans": 6,
+      "distance_m": 758.15228,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "embankment": {
+      "group": "road",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679202.5,
+        1250577.5
+      ],
+      "request_lv95": [
+        2679602.5,
+        1250377.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679602.47,
+        1250377.53
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 45.3,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.999378,
+      "replans": 3,
+      "distance_m": 470.966372,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "diagonal": {
+      "group": "road",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680062.5,
+        1248857.5
+      ],
+      "request_lv95": [
+        2680702.5,
+        1248527.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680702.47,
+        1248527.52
+      ],
+      "local_z_m": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 48.9,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 19.696264,
+      "replans": 8,
+      "distance_m": 728.833908,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "boulevardeast": {
+      "group": "road",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680112.5,
+        1248572.5
+      ],
+      "request_lv95": [
+        2680782.5,
+        1248147.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680782.47,
+        1248147.52
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 51.4,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 19.725055,
+      "replans": 8,
+      "distance_m": 795.294667,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "grove": {
+      "group": "fixed",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680222.5,
+        1248502.5
+      ],
+      "request_lv95": [
+        2680642.5,
+        1248577.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680642.51,
+        1248577.48
+      ],
+      "local_z_m": [
+        25.0,
+        25.0,
+        25.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 78.6,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.036018,
+      "replans": 7,
+      "distance_m": 542.768098,
+      "target_error_m": null,
+      "risk_band_s": 58.7,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "field": {
+      "group": "fixed",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681632.5,
+        1245452.5
+      ],
+      "request_lv95": [
+        2681897.5,
+        1245207.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681897.48,
+        1245207.51
+      ],
+      "local_z_m": [
+        22.0,
+        22.0,
+        22.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 50.4,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.078733,
+      "replans": 2,
+      "distance_m": 361.913808,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "ring": {
+      "group": "fixed",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680252.5,
+        1248357.5
+      ],
+      "request_lv95": [
+        2680662.5,
+        1248657.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680662.46,
+        1248657.5
+      ],
+      "local_z_m": [
+        29.0,
+        29.0,
+        29.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 54.1,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.999903,
+      "replans": 5,
+      "distance_m": 573.991255,
+      "target_error_m": null,
+      "risk_band_s": 38.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "spine": {
+      "group": "fixed",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680477.5,
+        1248832.5
+      ],
+      "request_lv95": [
+        2680782.5,
+        1248347.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680782.51,
+        1248347.51
+      ],
+      "local_z_m": [
+        32,
+        32,
+        32.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 57.9,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.993902,
+      "replans": 6,
+      "distance_m": 588.855347,
+      "target_error_m": null,
+      "risk_band_s": 15.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "lakeside": {
+      "group": "fixed",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681647.5,
+        1245617.5
+      ],
+      "request_lv95": [
+        2681472.5,
+        1245122.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681472.53,
+        1245122.53
+      ],
+      "local_z_m": [
+        27,
+        27,
+        27.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 54.2,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 19.995399,
+      "replans": 3,
+      "distance_m": 594.330806,
+      "target_error_m": null,
+      "risk_band_s": 11.1,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "terrace": {
+      "group": "fixed",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680132.5,
+        1248282.5
+      ],
+      "request_lv95": [
+        2680472.5,
+        1248732.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680472.48,
+        1248732.47
+      ],
+      "local_z_m": [
+        31,
+        31,
+        31.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 45.9,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 20.370456,
+      "replans": 7,
+      "distance_m": 579.133291,
+      "target_error_m": null,
+      "risk_band_s": 24.6,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "campus": {
+      "group": "roofs",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680297.5,
+        1248722.5
+      ],
+      "request_lv95": [
+        2680612.5,
+        1248377.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680612.49,
+        1248377.51
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 84.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.428502,
+      "replans": 4,
+      "distance_m": 565.760156,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "passage": {
+      "group": "roofs",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680097.5,
+        1248682.5
+      ],
+      "request_lv95": [
+        2680692.5,
+        1248297.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680692.52,
+        1248297.51
+      ],
+      "local_z_m": [
+        50,
+        50,
+        50.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 186.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.09009,
+      "replans": 8,
+      "distance_m": 1234.690739,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "lanes": {
+      "group": "roofs",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683222.5,
+        1247642.5
+      ],
+      "request_lv95": [
+        2683377.5,
+        1247167.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683377.48,
+        1247167.52
+      ],
+      "local_z_m": [
+        55,
+        55,
+        55.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 133.8,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.096998,
+      "replans": 6,
+      "distance_m": 924.411173,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "junction": {
+      "group": "roofs",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682222.5,
+        1247302.5
+      ],
+      "request_lv95": [
+        2682762.5,
+        1247697.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682762.49,
+        1247697.48
+      ],
+      "local_z_m": [
+        55,
+        55,
+        55.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 175.9,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 10.55223,
+      "replans": 9,
+      "distance_m": 1212.45426,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "slalom": {
+      "group": "roofs",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680122.5,
+        1248412.5
+      ],
+      "request_lv95": [
+        2680622.5,
+        1248822.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680622.48,
+        1248822.52
+      ],
+      "local_z_m": [
+        50,
+        50,
+        50.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 124.9,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 11.973303,
+      "replans": 5,
+      "distance_m": 762.997988,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "gallery": {
+      "group": "roofs",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679102.5,
+        1250452.5
+      ],
+      "request_lv95": [
+        2679777.5,
+        1250202.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679777.48,
+        1250202.49
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 99.7,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 9.647036,
+      "replans": 6,
+      "distance_m": 760.606901,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "river": {
+      "group": "corridor",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679102.5,
+        1250352.5
+      ],
+      "request_lv95": [
+        2679807.5,
+        1250332.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679807.48,
+        1250332.5
+      ],
+      "local_z_m": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 94.8,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.098631,
+      "replans": 4,
+      "distance_m": 717.250928,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "plain"
+      ],
+      "model": "large"
+    },
+    "canal": {
+      "group": "corridor",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683377.5,
+        1247082.5
+      ],
+      "request_lv95": [
+        2683352.5,
+        1247677.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683352.51,
+        1247677.48
+      ],
+      "local_z_m": [
+        25.0,
+        25.0,
+        25.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 80.1,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.065444,
+      "replans": 4,
+      "distance_m": 598.438566,
+      "target_error_m": null,
+      "risk_band_s": 7.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "inlet": {
+      "group": "corridor",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679847.5,
+        1250322.5
+      ],
+      "request_lv95": [
+        2679227.5,
+        1250317.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679227.51,
+        1250317.48
+      ],
+      "local_z_m": [
+        35.0,
+        30.0,
+        30.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 62.7,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 11.99989,
+      "replans": 4,
+      "distance_m": 642.762947,
+      "target_error_m": null,
+      "risk_band_s": 2.7,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "oldtown": {
+      "group": "corridor",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683397.5,
+        1247867.5
+      ],
+      "request_lv95": [
+        2683372.5,
+        1247127.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683372.5,
+        1247127.54
+      ],
+      "local_z_m": [
+        35.0,
+        35.0,
+        35.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 67.9,
+      "cruise_mps": 12.0,
+      "horizontal_peak_mps": 12.0,
+      "replans": 4,
+      "distance_m": 743.28949,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "quay": {
+      "group": "corridor",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683342.5,
+        1247547.5
+      ],
+      "request_lv95": [
+        2683397.5,
+        1247932.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683397.5,
+        1247932.46
+      ],
+      "local_z_m": [
+        30,
+        30,
+        30.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 28.7,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 19.772473,
+      "replans": 3,
+      "distance_m": 388.981526,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "shallows": {
+      "group": "corridor",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681612.5,
+        1245037.5
+      ],
+      "request_lv95": [
+        2681962.5,
+        1245187.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681962.47,
+        1245187.49
+      ],
+      "local_z_m": [
+        25,
+        25,
+        25.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 31.6,
+      "cruise_mps": 20.0,
+      "horizontal_peak_mps": 16.745892,
+      "replans": 3,
+      "distance_m": 383.901593,
+      "target_error_m": null,
+      "risk_band_s": 0.2,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "closures": {
+      "group": "closures",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679077.5,
+        1250397.5
+      ],
+      "request_lv95": [
+        2679752.5,
+        1250427.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679752.48,
+        1250427.52
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 96.6,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.443463,
+      "replans": 4,
+      "distance_m": 731.845674,
+      "target_error_m": null,
+      "risk_band_s": 2.1,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "zigzag": {
+      "group": "closures",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683187.5,
+        1247427.5
+      ],
+      "request_lv95": [
+        2683562.5,
+        1247332.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683562.48,
+        1247332.52
+      ],
+      "local_z_m": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 65.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.054132,
+      "replans": 3,
+      "distance_m": 465.016642,
+      "target_error_m": null,
+      "risk_band_s": 2.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "chicane": {
+      "group": "closures",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682387.5,
+        1247117.5
+      ],
+      "request_lv95": [
+        2682702.5,
+        1247712.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682702.48,
+        1247712.49
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 110.9,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.053548,
+      "replans": 5,
+      "distance_m": 775.386666,
+      "target_error_m": null,
+      "risk_band_s": 11.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "blocks": {
+      "group": "closures",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680157.5,
+        1248317.5
+      ],
+      "request_lv95": [
+        2680772.5,
+        1248707.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680772.48,
+        1248707.52
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 122.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.890199,
+      "replans": 8,
+      "distance_m": 928.060912,
+      "target_error_m": null,
+      "risk_band_s": 5.7,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "gates": {
+      "group": "closures",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681952.5,
+        1245102.5
+      ],
+      "request_lv95": [
+        2681622.5,
+        1245592.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681622.52,
+        1245592.49
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 85.4,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.038938,
+      "replans": 3,
+      "distance_m": 641.095022,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "offset": {
+      "group": "closures",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683092.5,
+        1247387.5
+      ],
+      "request_lv95": [
+        2683612.5,
+        1247747.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683612.48,
+        1247747.51
+      ],
+      "local_z_m": [
+        55,
+        55,
+        55.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 100.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.876706,
+      "replans": 4,
+      "distance_m": 724.954536,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "relief": {
+      "group": "relief",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679542.5,
+        1250727.5
+      ],
+      "request_lv95": [
+        2679777.5,
+        1250162.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679777.5,
+        1250162.51
+      ],
+      "local_z_m": [
+        90.0,
+        35.0,
+        35.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 100.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.012644,
+      "replans": 4,
+      "distance_m": 668.600175,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "downhill": {
+      "group": "relief",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681107.5,
+        1245247.5
+      ],
+      "request_lv95": [
+        2681782.5,
+        1245462.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681782.49,
+        1245462.5
+      ],
+      "local_z_m": [
+        90,
+        30,
+        30.11
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 108.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.344443,
+      "replans": 4,
+      "distance_m": 749.11855,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "summit": {
+      "group": "relief",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681832.5,
+        1245172.5
+      ],
+      "request_lv95": [
+        2681087.5,
+        1245482.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681087.52,
+        1245482.49
+      ],
+      "local_z_m": [
+        35,
+        95,
+        94.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 111.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.716838,
+      "replans": 5,
+      "distance_m": 835.438549,
+      "target_error_m": null,
+      "risk_band_s": 5.9,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "highbank": {
+      "group": "relief",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679472.5,
+        1250092.5
+      ],
+      "request_lv95": [
+        2679602.5,
+        1250737.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679602.5,
+        1250737.48
+      ],
+      "local_z_m": [
+        30,
+        90,
+        89.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 89.3,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 10.742372,
+      "replans": 4,
+      "distance_m": 687.963769,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "westhill": {
+      "group": "relief",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683322.5,
+        1247212.5
+      ],
+      "request_lv95": [
+        2683867.5,
+        1247787.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683867.48,
+        1247787.49
+      ],
+      "local_z_m": [
+        40,
+        110,
+        110.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 108.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.542015,
+      "replans": 5,
+      "distance_m": 817.298599,
+      "target_error_m": null,
+      "risk_band_s": 0.5,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "descent": {
+      "group": "relief",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683777.5,
+        1247952.5
+      ],
+      "request_lv95": [
+        2683342.5,
+        1247402.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683342.5,
+        1247402.51
+      ],
+      "local_z_m": [
+        115,
+        35,
+        35.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 110.6,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.13518,
+      "replans": 5,
+      "distance_m": 748.069263,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "estuary": {
+      "group": "mixed",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682352.5,
+        1247082.5
+      ],
+      "request_lv95": [
+        2682652.5,
+        1247602.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682652.49,
+        1247602.48
+      ],
+      "local_z_m": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 81.3,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.582725,
+      "replans": 5,
+      "distance_m": 611.80666,
+      "target_error_m": null,
+      "risk_band_s": 1.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "island": {
+      "group": "mixed",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682807.5,
+        1247842.5
+      ],
+      "request_lv95": [
+        2682442.5,
+        1247187.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682442.52,
+        1247187.52
+      ],
+      "local_z_m": [
+        50,
+        45,
+        45.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 102.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.560699,
+      "replans": 5,
+      "distance_m": 773.42073,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "dock": {
+      "group": "mixed",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683367.5,
+        1247282.5
+      ],
+      "request_lv95": [
+        2683392.5,
+        1247777.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683392.49,
+        1247777.48
+      ],
+      "local_z_m": [
+        40,
+        45,
+        44.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 67.7,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.093056,
+      "replans": 2,
+      "distance_m": 497.866176,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "bank": {
+      "group": "mixed",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679662.5,
+        1250367.5
+      ],
+      "request_lv95": [
+        2679217.5,
+        1250527.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679217.52,
+        1250527.49
+      ],
+      "local_z_m": [
+        40,
+        45,
+        44.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 69.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.107278,
+      "replans": 4,
+      "distance_m": 508.230476,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "weave": {
+      "group": "mixed",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680777.5,
+        1248622.5
+      ],
+      "request_lv95": [
+        2680362.5,
+        1248237.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680362.52,
+        1248237.5
+      ],
+      "local_z_m": [
+        50,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 141.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.483993,
+      "replans": 7,
+      "distance_m": 1000.266932,
+      "target_error_m": null,
+      "risk_band_s": 9.1,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "survey": {
+      "group": "mixed",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679832.5,
+        1250257.5
+      ],
+      "request_lv95": [
+        2679307.5,
+        1250162.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679307.48,
+        1250162.51
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 120.6,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 9.115485,
+      "replans": 5,
+      "distance_m": 797.402673,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "patrol": {
+      "group": "patrol",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680242.5,
+        1248597.5
+      ],
+      "request_lv95": [
+        2680662.5,
+        1248367.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680662.49,
+        1248367.52
+      ],
+      "local_z_m": [
+        45.0,
+        40.0,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 105.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.450614,
+      "replans": 6,
+      "distance_m": 685.066283,
+      "target_error_m": null,
+      "risk_band_s": 9.8,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "sweep": {
+      "group": "patrol",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680632.5,
+        1248212.5
+      ],
+      "request_lv95": [
+        2680202.5,
+        1248617.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680202.52,
+        1248617.5
+      ],
+      "local_z_m": [
+        45,
+        50,
+        49.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 125.6,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.540861,
+      "replans": 7,
+      "distance_m": 785.619338,
+      "target_error_m": null,
+      "risk_band_s": 1.3,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "northloop": {
+      "group": "patrol",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679182.5,
+        1250377.5
+      ],
+      "request_lv95": [
+        2679687.5,
+        1250447.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679687.48,
+        1250447.51
+      ],
+      "local_z_m": [
+        45,
+        50,
+        49.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 100.2,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.301373,
+      "replans": 5,
+      "distance_m": 646.270203,
+      "target_error_m": null,
+      "risk_band_s": 1.4,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "switchback": {
+      "group": "patrol",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681727.5,
+        1245532.5
+      ],
+      "request_lv95": [
+        2681677.5,
+        1245222.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681677.5,
+        1245222.52
+      ],
+      "local_z_m": [
+        50,
+        45,
+        44.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 193.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.003942,
+      "replans": 4,
+      "distance_m": 1329.142663,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "twobanks": {
+      "group": "patrol",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683112.5,
+        1247592.5
+      ],
+      "request_lv95": [
+        2683497.5,
+        1247187.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683497.48,
+        1247187.52
+      ],
+      "local_z_m": [
+        55,
+        55,
+        55.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 157.9,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.244786,
+      "replans": 7,
+      "distance_m": 1030.23222,
+      "target_error_m": null,
+      "risk_band_s": 4.7,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "rounds": {
+      "group": "patrol",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682512.5,
+        1247102.5
+      ],
+      "request_lv95": [
+        2682812.5,
+        1247552.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682812.49,
+        1247552.48
+      ],
+      "local_z_m": [
+        50,
+        55,
+        54.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 110.1,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.290738,
+      "replans": 5,
+      "distance_m": 699.280225,
+      "target_error_m": null,
+      "risk_band_s": 5.3,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "zurich": {
+      "group": "search",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681482.5,
+        1245932.5
+      ],
+      "request_lv95": [
+        2681062.5,
+        1245932.5
+      ],
+      "request_kind": "last_survey_fix",
+      "final_lv95": [
+        2681151.21,
+        1245937.78
+      ],
+      "local_z_m": [
+        125.0,
+        125.0,
+        125.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 51.9,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.062103,
+      "replans": 4,
+      "distance_m": 345.39127,
+      "target_error_m": 0.432052,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "stadium": {
+      "group": "search",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680752.5,
+        1248532.5
+      ],
+      "request_lv95": [
+        2680172.5,
+        1248532.5
+      ],
+      "request_kind": "last_survey_fix",
+      "final_lv95": [
+        2680432.04,
+        1248534.06
+      ],
+      "local_z_m": [
+        155.0,
+        155.0,
+        155.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 45.1,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.014646,
+      "replans": 2,
+      "distance_m": 320.504668,
+      "target_error_m": 0.964622,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "comfort": {
+      "group": "comfort",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682467.5,
+        1247212.5
+      ],
+      "request_lv95": [
+        2682712.5,
+        1247747.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682712.49,
+        1247747.48
+      ],
+      "local_z_m": [
+        40,
+        45,
+        44.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 79.5,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.863949,
+      "replans": 5,
+      "distance_m": 597.767697,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "fast"
+      ],
+      "model": "large"
+    },
+    "pace": {
+      "group": "comfort",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683532.5,
+        1247697.5
+      ],
+      "request_lv95": [
+        2683197.5,
+        1247212.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683197.5,
+        1247212.52
+      ],
+      "local_z_m": [
+        45,
+        50,
+        49.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 84.7,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.173645,
+      "replans": 5,
+      "distance_m": 628.9061,
+      "target_error_m": null,
+      "risk_band_s": 6.4,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "fast"
+      ],
+      "model": "large"
+    },
+    "cruise": {
+      "group": "comfort",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680317.5,
+        1248852.5
+      ],
+      "request_lv95": [
+        2680817.5,
+        1248432.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680817.48,
+        1248432.52
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 87.3,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.133497,
+      "replans": 5,
+      "distance_m": 656.920937,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "fast"
+      ],
+      "model": "large"
+    },
+    "crossing": {
+      "group": "handoff",
+      "tile": "2680-1248",
+      "start_lv95": [
+        2680152.5,
+        1248567.5
+      ],
+      "request_lv95": [
+        2680722.5,
+        1248567.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2680722.49,
+        1248567.5
+      ],
+      "local_z_m": [
+        25.0,
+        25.0,
+        25.11
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 84.7,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.176005,
+      "replans": 8,
+      "distance_m": 617.997651,
+      "target_error_m": null,
+      "risk_band_s": 16.2,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "raw"
+      ],
+      "model": "large"
+    },
+    "handover": {
+      "group": "handoff",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682137.5,
+        1247177.5
+      ],
+      "request_lv95": [
+        2682517.5,
+        1247717.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682517.48,
+        1247717.49
+      ],
+      "local_z_m": [
+        45,
+        50,
+        49.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 94.6,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 9.5668,
+      "replans": 7,
+      "distance_m": 712.487121,
+      "target_error_m": null,
+      "risk_band_s": 9.7,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "raw"
+      ],
+      "model": "large"
+    },
+    "join": {
+      "group": "handoff",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679842.5,
+        1250152.5
+      ],
+      "request_lv95": [
+        2679207.5,
+        1250432.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2679207.52,
+        1250432.5
+      ],
+      "local_z_m": [
+        40,
+        40,
+        40.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 103.1,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.739199,
+      "replans": 5,
+      "distance_m": 746.047679,
+      "target_error_m": null,
+      "risk_band_s": 1.1,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "raw"
+      ],
+      "model": "large"
+    },
+    "skyline": {
+      "group": "sensor",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683212.5,
+        1247297.5
+      ],
+      "request_lv95": [
+        2683542.5,
+        1247432.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683542.51,
+        1247432.49
+      ],
+      "local_z_m": [
+        35.0,
+        35.0,
+        35.01
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 63.3,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.068158,
+      "replans": 5,
+      "distance_m": 412.54185,
+      "target_error_m": null,
+      "risk_band_s": 14.9,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "one"
+      ],
+      "model": "large"
+    },
+    "facades": {
+      "group": "sensor",
+      "tile": "2682-1247",
+      "start_lv95": [
+        2682872.5,
+        1247632.5
+      ],
+      "request_lv95": [
+        2682642.5,
+        1247197.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2682642.52,
+        1247197.51
+      ],
+      "local_z_m": [
+        45,
+        45,
+        45.0
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 72.9,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.353571,
+      "replans": 4,
+      "distance_m": 514.203656,
+      "target_error_m": null,
+      "risk_band_s": 6.1,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "one"
+      ],
+      "model": "large"
+    },
+    "forest": {
+      "group": "sensor",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681822.5,
+        1245612.5
+      ],
+      "request_lv95": [
+        2681542.5,
+        1245252.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2681542.52,
+        1245252.5
+      ],
+      "local_z_m": [
+        40,
+        45,
+        44.99
+      ],
+      "expected": "arrived",
+      "passed": true,
+      "by_210_s": true,
+      "status": "arrived",
+      "seconds": 67.4,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 9.773127,
+      "replans": 3,
+      "distance_m": 503.372823,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [
+        "one"
+      ],
+      "model": "large"
+    },
+    "negative": {
+      "group": "refusal",
+      "tile": "2681-1245",
+      "start_lv95": [
+        2681412.5,
+        1245302.5
+      ],
+      "request_lv95": [
+        2681902.5,
+        1245302.5
+      ],
+      "request_kind": "last_survey_fix",
+      "final_lv95": [
+        2681902.48,
+        1245302.5
+      ],
+      "local_z_m": [
+        125.0,
+        125.0,
+        125.0
+      ],
+      "expected": "search_exhausted",
+      "passed": true,
+      "by_210_s": true,
+      "status": "search_exhausted",
+      "seconds": 67.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.065325,
+      "replans": 3,
+      "distance_m": 489.980335,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "missing": {
+      "group": "refusal",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683357.5,
+        1247777.5
+      ],
+      "request_lv95": [
+        2683342.5,
+        1247157.5
+      ],
+      "request_kind": "last_survey_fix",
+      "final_lv95": [
+        2683342.5,
+        1247157.52
+      ],
+      "local_z_m": [
+        135,
+        135,
+        135.0
+      ],
+      "expected": "search_exhausted",
+      "passed": true,
+      "by_210_s": true,
+      "status": "search_exhausted",
+      "seconds": 83.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.04502,
+      "replans": 3,
+      "distance_m": 620.468887,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "empty": {
+      "group": "refusal",
+      "tile": "2679-1250",
+      "start_lv95": [
+        2679867.5,
+        1250392.5
+      ],
+      "request_lv95": [
+        2679142.5,
+        1250277.5
+      ],
+      "request_kind": "last_survey_fix",
+      "final_lv95": [
+        2679142.52,
+        1250277.5
+      ],
+      "local_z_m": [
+        155,
+        155,
+        155.0
+      ],
+      "expected": "search_exhausted",
+      "passed": true,
+      "by_210_s": true,
+      "status": "search_exhausted",
+      "seconds": 98.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 8.223766,
+      "replans": 4,
+      "distance_m": 735.939763,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    },
+    "courtyard": {
+      "group": "refusal",
+      "tile": "2683-1247",
+      "start_lv95": [
+        2683252.5,
+        1247697.5
+      ],
+      "request_lv95": [
+        2683517.5,
+        1247257.5
+      ],
+      "request_kind": "destination",
+      "final_lv95": [
+        2683253.53,
+        1247695.78
+      ],
+      "local_z_m": [
+        55,
+        55.0,
+        55.0
+      ],
+      "expected": "no_path",
+      "passed": true,
+      "by_210_s": true,
+      "status": "no_path",
+      "seconds": 2.0,
+      "cruise_mps": 8.0,
+      "horizontal_peak_mps": 2.0,
+      "replans": 0,
+      "distance_m": 2.013142,
+      "target_error_m": null,
+      "risk_band_s": 0.0,
+      "collision_free": true,
+      "within_limits": true,
+      "paired_runs": [],
+      "model": "large"
+    }
+  }
+}

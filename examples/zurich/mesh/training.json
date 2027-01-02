@@ -1,0 +1,511 @@
+{
+  "tiles": [
+    "2677-1249",
+    "2677-1250",
+    "2678-1249",
+    "2678-1250",
+    "2679-1248",
+    "2680-1249",
+    "2680-1250",
+    "2681-1247",
+    "2681-1248",
+    "2681-1249",
+    "2682-1245",
+    "2682-1248",
+    "2683-1245",
+    "2683-1246",
+    "2683-1252",
+    "2684-1248",
+    "2684-1252",
+    "2685-1252",
+    "2686-1251"
+  ],
+  "device": "mps",
+  "torch": "2.16.0",
+  "seed": 4913,
+  "encoder_sha256": "4e01e34ed5549b529b70b92d53226bc370f03041977b390d3dde45d47f516cf9",
+  "pairs": 3043,
+  "render_seed": 39208,
+  "clips_per_tile": 32,
+  "mps_limit_gib": 3.0,
+  "surround": true,
+  "targeted": true,
+  "broad": false,
+  "mixed": true,
+  "warm": true,
+  "mesh": true,
+  "scan": {
+    "name": "scan",
+    "steps": 1650,
+    "batch_pairs": 2,
+    "parameters": 87049,
+    "trace": [
+      {
+        "step": 50,
+        "train_loss": 0.88703,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 100,
+        "train_loss": 0.79265,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 150,
+        "train_loss": 0.79491,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 200,
+        "train_loss": 0.8047,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 250,
+        "train_loss": 0.79567,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 300,
+        "train_loss": 0.7838,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 350,
+        "train_loss": 0.72452,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 400,
+        "train_loss": 0.74497,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 450,
+        "train_loss": 0.74507,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 500,
+        "train_loss": 0.71707,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 550,
+        "train_loss": 0.72078,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 600,
+        "train_loss": 0.7192,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 650,
+        "train_loss": 0.66338,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 700,
+        "train_loss": 0.65642,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 750,
+        "train_loss": 0.68782,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 800,
+        "train_loss": 0.6835,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 850,
+        "train_loss": 0.65525,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 900,
+        "train_loss": 0.70571,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 950,
+        "train_loss": 0.69233,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.64605,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1050,
+        "train_loss": 0.63694,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1100,
+        "train_loss": 0.695,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1150,
+        "train_loss": 0.71292,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.64785,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1250,
+        "train_loss": 0.65102,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1300,
+        "train_loss": 0.61118,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1350,
+        "train_loss": 0.62913,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1400,
+        "train_loss": 0.65038,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1450,
+        "train_loss": 0.68847,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.59605,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1550,
+        "train_loss": 0.6839,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1600,
+        "train_loss": 0.67467,
+        "sampled_driver_mib": 2070
+      },
+      {
+        "step": 1650,
+        "train_loss": 0.66106,
+        "sampled_driver_mib": 2070
+      }
+    ],
+    "training_counts": [
+      10562954,
+      19629780,
+      12282301,
+      6211071,
+      3208546,
+      975359,
+      40610949
+    ],
+    "weights": [
+      0.9118612503627687,
+      0.7116668609465476,
+      0.858481659888143,
+      1.1276551783880369,
+      1.4686543910730423,
+      2.2,
+      0.45
+    ],
+    "expected_counts_per_draw": [
+      3623.64143963074,
+      6052.409615727389,
+      4052.154039245265,
+      2393.170011233122,
+      1097.7974421893696,
+      659.73801415354,
+      12841.089437820578
+    ],
+    "training_s": 70.78
+  },
+  "refined": {
+    "name": "refined",
+    "steps": 2400,
+    "batch_pairs": 2,
+    "parameters": 292256,
+    "trace": [
+      {
+        "step": 50,
+        "train_loss": 0.94455,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 100,
+        "train_loss": 1.01328,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 150,
+        "train_loss": 0.95232,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 200,
+        "train_loss": 0.85083,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 250,
+        "train_loss": 0.89127,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 300,
+        "train_loss": 0.89023,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 350,
+        "train_loss": 0.9282,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 400,
+        "train_loss": 0.87505,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 450,
+        "train_loss": 0.89589,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 500,
+        "train_loss": 1.02507,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 550,
+        "train_loss": 0.90775,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 600,
+        "train_loss": 0.83765,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 650,
+        "train_loss": 0.9475,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 700,
+        "train_loss": 0.86655,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 750,
+        "train_loss": 0.90034,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 800,
+        "train_loss": 0.88139,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 850,
+        "train_loss": 0.85397,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 900,
+        "train_loss": 0.8862,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 950,
+        "train_loss": 0.93643,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.88678,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1050,
+        "train_loss": 0.87507,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1100,
+        "train_loss": 0.87799,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1150,
+        "train_loss": 0.81395,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.8304,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1250,
+        "train_loss": 0.8756,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1300,
+        "train_loss": 0.91021,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1350,
+        "train_loss": 0.82943,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1400,
+        "train_loss": 0.85755,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1450,
+        "train_loss": 0.85639,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.81547,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1550,
+        "train_loss": 0.83482,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1600,
+        "train_loss": 0.77559,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1650,
+        "train_loss": 0.78909,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1700,
+        "train_loss": 0.83702,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1750,
+        "train_loss": 0.83602,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1800,
+        "train_loss": 0.83459,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1850,
+        "train_loss": 0.80111,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1900,
+        "train_loss": 0.73769,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 1950,
+        "train_loss": 0.76716,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2000,
+        "train_loss": 0.81524,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2050,
+        "train_loss": 0.77217,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2100,
+        "train_loss": 0.82694,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2150,
+        "train_loss": 0.7938,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2200,
+        "train_loss": 0.75625,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2250,
+        "train_loss": 0.81041,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2300,
+        "train_loss": 0.79559,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2350,
+        "train_loss": 0.83259,
+        "sampled_driver_mib": 2109
+      },
+      {
+        "step": 2400,
+        "train_loss": 0.81324,
+        "sampled_driver_mib": 2109
+      }
+    ],
+    "training_counts": [
+      943835,
+      1432813,
+      981839,
+      711741,
+      247028,
+      100756
+    ],
+    "weights": [
+      0.9488754694407482,
+      0.8029561804237788,
+      0.9340100278681739,
+      1.0622796379250743,
+      1.6220684519168345,
+      2.2
+    ],
+    "expected_counts_per_draw": [
+      337.06524489710506,
+      439.04071097656345,
+      322.335792449886,
+      276.608586247934,
+      89.34331789417973,
+      60.45578053352382
+    ],
+    "training_s": 83.82
+  }
+}

@@ -17,6 +17,17 @@ from .world import load_scene, names
 def parser():
     root = argparse.ArgumentParser(prog="bevflight", description=__doc__)
     sub = root.add_subparsers(dest="action", required=True)
+    sub.add_parser(
+        "zurich", help="fly on Zürich geodata. Run bevflight zurich --help for profiles"
+    )
+    sub.add_parser("course", help="fly a Zürich course with a rolling stop check and 3D replay")
+    sub.add_parser("water-pair", help="compare two water nouns at the same pose in 3-D")
+    sub.add_parser("water", help="test river, lake and pool cues with paired counterexamples")
+    sub.add_parser("survey", help="search for a landmark with three-view corroboration, then turn")
+    sub.add_parser("locate", help="compare live camera grounding and optional survey support")
+    sub.add_parser("rig-water", help="identify river, lake and pool pixels from both cameras")
+    sub.add_parser("rig", help="synchronous front and down cameras with optional live YOLO boxes")
+    sub.add_parser("command", help="Zürich cue and relative turns. Run bevflight command --help")
     sub.add_parser("list", help="list built-in synthetic maps")
     run = sub.add_parser("run", help="simulate a single mission, optionally with a control")
     run.add_argument("--scene", default="river", help="built-in name or path to a scene JSON")
@@ -85,7 +96,7 @@ def run_examples(args):
         smooth_handoff=not args.raw_handoff,
         block_factor=args.block_factor,
         detail_radius=args.detail_radius,
-    )
+    ).for_limits(scene.limits)
     if args.compare == "sensor" and args.mode == "visible":
         raise ValueError("select a sensor such as --mode onnx to compare with visible")
     options = dict(
@@ -139,11 +150,48 @@ def run_examples(args):
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
-    if args.action == "list":
-        print("\n".join(names()))
-        return 0
+    argv = sys.argv[1:] if argv is None else list(argv)
     try:
+        if argv[:1] == ["course"]:
+            from .course_cli import main as course_main
+
+            return course_main(argv[1:])
+        if argv[:1] == ["locate"]:
+            from .locate_cli import main as locate_main
+
+            return locate_main(argv[1:])
+        if argv[:1] == ["rig-water"]:
+            from .surface_cli import main as surface_main
+
+            return surface_main(argv[1:])
+        if argv[:1] == ["water-pair"]:
+            from .water_pair import main as pair_main
+
+            return pair_main(argv[1:])
+        if argv[:1] == ["water"]:
+            from .water_cli import main as water_main
+
+            return water_main(argv[1:])
+        if argv[:1] == ["survey"]:
+            from .survey_cli import main as survey_main
+
+            return survey_main(argv[1:])
+        if argv[:1] == ["rig"]:
+            from .rig_cli import main as rig_main
+
+            return rig_main(argv[1:])
+        if argv[:1] == ["command"]:
+            from .command import main as command_main
+
+            return command_main(argv[1:])
+        if argv[:1] == ["zurich"]:
+            from .zurich_cli import main as zurich_main
+
+            return zurich_main(argv[1:])
+        args = parser().parse_args(argv)
+        if args.action == "list":
+            print("\n".join(names()))
+            return 0
         return run_examples(args)
     except (ValueError, FileNotFoundError, TypeError, KeyError, ModuleNotFoundError) as exc:
         print(f"bevflight: {exc}", file=sys.stderr)

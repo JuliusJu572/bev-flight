@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import gzip
 import json
 from dataclasses import asdict
 from math import isfinite
@@ -45,6 +46,7 @@ def event(rev: Revision, *, display=False):
         candidates=p.candidates,
         frontier=p.frontier,
         indirect=p.indirect,
+        sightline=p.sightline,
         tail_cost=p.tail_cost,
         seam=asdict(rev.seam) if rev.seam else None,
     )
@@ -85,6 +87,9 @@ def _maps(run: Run):
                 remove=sorted(previous.keys() - current.keys()),
                 visible=_intervals(m.visible),
                 air=m.air.round(1).tolist(),
+                evidence=base64.b64encode(m.evidence).decode("ascii") if m.evidence else None,
+                nadir=base64.b64encode(m.nadir).decode("ascii") if m.nadir else None,
+                band=base64.b64encode(m.band).decode("ascii") if m.band else None,
             )
         )
         previous = current
@@ -192,11 +197,24 @@ def payload(run: Run, name="main"):
         id=name,
         scene=s.name,
         mode=run.mode,
+        chart_digest=run.chart_digest,
+        guide_source=getattr(
+            run.corridor_guide, "source_label", "aerial RGB" if run.chart_digest else "onboard"
+        )
+        if run.corridor_guide
+        else None,
+        guide=(
+            run.corridor_guide.ribbon.points.tolist()
+            if run.corridor_guide and run.chart_digest and run.corridor_guide.ribbon is not None
+            else None
+        ),
         metrics=run.metrics(),
         detail=run.detail,
         task=task_metrics(run),
         grid=asdict(g),
         limits=asdict(s.limits),
+        band_m=run.policy.weights.influence,
+        proximity=run.policy.weights.proximity,
         start=s.initial.position,
         goal=run.search.waypoints[0] if run.search else s.goal,
         search=run.search.events if run.search else [],
@@ -230,12 +248,90 @@ def write_replay(path: Path, runs: dict[str, Run], language: str = "en"):
     """Bundle the player and data. It works without a server or network requests."""
     if not runs or language not in {"en", "zh"}:
         raise ValueError("provide at least one run and language en or zh")
-    data = dict(
-        language=language,
-        kinds=[c.name.lower() for c in Land],
-        runs=[payload(run, name) for name, run in runs.items()],
+    write_player(path, [payload(run, name) for name, run in runs.items()], language)
+
+
+def city_js():
+    """Use identical shader sources in the offline replay and city explorer."""
+    script = Path(__file__).with_name("city.js").read_text("utf8")
+    script = script.replace(
+        "__CITY_FAR__", Path(__file__).with_name("city_far.js").read_text("utf8")
     )
+    for key, name in [
+        ("__CITY_MATERIAL__", "city_material.glsl"),
+        ("__CITY_DETAIL__", "city_high.glsl"),
+        ("__TREE_VERT__", "city_tree.vert.glsl"),
+        ("__TREE_FRAG__", "city_tree.frag.glsl"),
+    ]:
+        script = script.replace(key, json.dumps(Path(__file__).with_name(name).read_text("utf8")))
+    return script
+
+
+def web_shell(template: str, folder: Path) -> str:
+    """Cache the WebGL renderer and styles once for the whole atlas.
+
+    The standalone CLI does not call this function. It retains all scripts,
+    styles, shaders and flight data in a single HTML file.
+    """
+    import hashlib
+
+    front, style = template.split("<style>", 1)
+    css, rest = style.split("</style>", 1)
+    markup, script = rest.split("<script>", 1)
+    js, tail = script.split("startReplay(__FLIGHT_DATA__)", 1)
+    refs = []
+    for name, data in [("player.css", css), ("player.js", js)]:
+        raw = data.encode("utf8")
+        asset = folder / name
+        if not asset.exists() or asset.read_bytes() != raw:
+            asset.write_bytes(raw)
+        refs.append(name + "?v=" + hashlib.sha256(raw).hexdigest()[:12])
+    return (
+        front
+        + f'<link rel="stylesheet" href="{refs[0]}">'
+        + markup
+        + f'<script src="{refs[1]}"></script>\n<script>\nstartReplay(__FLIGHT_DATA__)'
+        + tail
+    )
+
+
+def write_player(
+    path: Path,
+    replay_runs: list[dict],
+    language: str = "en",
+    *,
+    share_city: bool | str = False,
+    library: bool = False,
+):
+    """Pack flight data. The gallery can share a local display asset across routes.
+
+    The default CLI export remains a single, offline HTML file. Display assets
+    never replace the flight's own measured, cropped layers or feed times.
+    """
+    if library and share_city != "atlas":
+        raise ValueError("a shared player needs a web atlas")
+    if not replay_runs or language not in {"en", "zh"}:
+        raise ValueError("provide at least one run and language en or zh")
+    # Comparisons share the same display image and relief. Avoid embedding
+    # several megabytes twice. Neither input dictionary is mutated.
+    packed_runs = [replay_runs[0]]
+    for r in replay_runs[1:]:
+        truth = r["truth"]
+        first = replay_runs[0]["truth"]
+        if (
+            truth.get("photo")
+            and truth["photo"] == first.get("photo")
+            and truth.get("mesh") == first.get("mesh")
+            and truth.get("city") == first.get("city")
+        ):
+            truth = dict(truth, photo=None, mesh=None, city=None, shared_display=True)
+        packed_runs.append(dict(r, truth=truth))
+    data = dict(language=language, kinds=[c.name.lower() for c in Land], runs=packed_runs)
     template = Path(__file__).with_name("replay.html").read_text(encoding="utf8")
+    template = template.replace("__CITY_JS__", city_js())
+    template = template.replace(
+        "__MAPS_JS__", Path(__file__).with_name("maps.js").read_text("utf8")
+    )
     template = template.replace(
         "__VIEWS_JS__", Path(__file__).with_name("views.js").read_text(encoding="utf8")
     )
@@ -246,9 +342,67 @@ def write_replay(path: Path, runs: dict[str, Run], language: str = "en"):
         "__SCENE_JS__", Path(__file__).with_name("scene3d.js").read_text(encoding="utf8")
     )
     path.parent.mkdir(exist_ok=True, parents=True)
-    path.write_text(
-        template.replace("__FLIGHT_DATA__", dumps(data, compact=True)), encoding="utf8"
-    )
+    if share_city == "atlas":
+        from .replay_codec import pack_layers, pack_maps
+
+        # One compressed telemetry file per page. Keep the web shell small
+        # and permit the browser to reuse tiles between different flights.
+        city = packed_runs[0]["truth"]["city"]
+        data["atlas"] = [dict(key=city["tile"], dx=0, dy=0), *city.get("adjacent", ())]
+        for i, r in enumerate(packed_runs):
+            packed_runs[i] = pack_maps(
+                dict(
+                    r,
+                    truth=dict(
+                        r["truth"], city=None, mesh=None, photo=None, shared_display=bool(i)
+                    ),
+                )
+            )
+        data["runs"] = [pack_layers(r) for r in packed_runs]
+        blob = path.with_suffix(".bev")
+        blob.write_bytes(
+            gzip.compress(dumps(data, compact=True).encode("utf8"), compresslevel=6, mtime=0)
+        )
+        body = dumps({"file": blob.name}, compact=True)
+        if library:
+            # The query selects a flat, safe filename in the same directory.
+            # One player, including shaders, is shared across the catalogue.
+            import re
+
+            if not re.fullmatch(r"trial-[a-z0-9_-]+", path.stem):
+                raise ValueError("invalid catalogue key")
+            path = path.parent / "district.html"
+            body = """{catalogue:new URLSearchParams(location.search).get("trial")}"""
+        html = web_shell(template, path.parent).replace("__FLIGHT_DATA__", body)
+        if not path.is_file() or path.read_text(encoding="utf8") != html:
+            path.write_text(html, encoding="utf8")
+        return
+    if share_city:
+        import re
+
+        main = packed_runs[0]
+        truth = main["truth"]
+        tile = (truth.get("city") or {}).get("tile", "")
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{4}", tile):
+            raise ValueError("a shared display needs a valid tile")
+        group = "quad-" if truth["city"].get("adjacent") else ""
+        asset = f"shared/{group}{tile}.js"
+        destination = path.parent / asset
+        destination.parent.mkdir(exist_ok=True)
+        display = {k: truth[k] for k in ("city", "photo", "mesh")}
+        raw = ("window.BEV_DISPLAY=" + dumps(display, compact=True) + ";\n").encode()
+        if not destination.is_file() or destination.read_bytes() != raw:
+            destination.write_bytes(raw)
+        template = template.replace("<script>", f'<script src="{asset}"></script>\n<script>', 1)
+        data["display_tile"] = tile
+        packed_runs[0] = dict(main, truth=dict(truth, photo=None, mesh=None, city=None))
+    body = dumps(data, compact=True)
+    if len(body) > 2**20:
+        # All browsers with DecompressionStream can open this from file://.
+        # Compress once before armouring to keep the entire replay portable.
+        packed = gzip.compress(body.encode("utf8"), compresslevel=5, mtime=0)
+        body = '"' + base64.b64encode(packed).decode("ascii") + '"'
+    path.write_text(template.replace("__FLIGHT_DATA__", body), encoding="utf8")
 
 
 def write_tables(folder: Path, run: Run):
@@ -270,6 +424,13 @@ def write_tables(folder: Path, run: Run):
         mission=asdict(run.scene.mission),
         classes=[land.name.lower() for land in Land],
     )
+    if run.corridor_guide is not None:
+        config["guide"] = dict(
+            source=getattr(
+                run.corridor_guide, "source_label", "aerial RGB" if run.chart_digest else "onboard"
+            ),
+            manifest_sha256=run.chart_digest,
+        )
     (folder / "settings.json").write_text(dumps(config) + "\n", encoding="utf8")
     with (folder / "flight.csv").open("w", newline="", encoding="utf8") as fp:
         writer = csv.writer(fp, lineterminator="\n")

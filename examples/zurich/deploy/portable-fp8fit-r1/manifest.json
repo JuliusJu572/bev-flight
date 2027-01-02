@@ -1,0 +1,58 @@
+{
+  "profile": "portable",
+  "precision": "fp8fit",
+  "rotations": 1,
+  "files": {
+    "view": {
+      "source_sha256": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+      "sha256": "b739e77a8318bdd6dd7a4c21fdb81f266455671190d198b5cf433dc9a49c448d",
+      "bytes": 85148,
+      "input": [
+        5,
+        9,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.4465988,
+        0.2588692
+      ],
+      "fp8_tensors": 24
+    },
+    "scan": {
+      "source_sha256": "8ed7d0867f71513275e5a1dd59ea8feeb8090b239011a3a472723e92b8ba15aa",
+      "sha256": "3689bb435e33cdc7f8acfb65a163fedf60b9c09a50061c5525c99b7bd4af8546",
+      "bytes": 108758,
+      "input": [
+        5,
+        23,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.4483452,
+        2.1596642
+      ],
+      "fp8_tensors": 17
+    },
+    "refined": {
+      "source_sha256": "24e831d546c7626cd984a22814292bebf9258e0ea30fb0650faf48605c8f3922",
+      "sha256": "e9cc26f93d6aa8da8a28da3874437e4f3797e09da9549e18128f21fc5e32dadc",
+      "bytes": 331385,
+      "input": [
+        1,
+        43,
+        96,
+        96
+      ],
+      "smoke_max_abs": [
+        0.2483187,
+        0.0161972,
+        0.2065544
+      ],
+      "fp8_tensors": 30
+    }
+  },
+  "bytes": 525291,
+  "arithmetic": "E4M3FN conv weights with channel MSE fit, expanded to float32"
+}

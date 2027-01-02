@@ -1,0 +1,55 @@
+{
+  "utc": "2027-01-02T04:08:32.436354+00:00",
+  "recipe": {
+    "scenario": "Development reflight, 576 historical prompts, 55 non-fitting tiles. No new geographic holdout.",
+    "smoke_test": [
+      "east1/water-01",
+      "east1/water-02",
+      "east1/tree-02",
+      "east1/absent-05"
+    ],
+    "arms": [
+      "patrol",
+      "joint"
+    ],
+    "panels": [
+      "development",
+      "transfer",
+      "field",
+      "north",
+      "south",
+      "west",
+      "a",
+      "b",
+      "c",
+      "east1",
+      "east2",
+      "east3"
+    ],
+    "architecture": "Compact five-frame sensing and independent oblique verifier, unchanged. Only the previous chart is replaced.",
+    "scoring": "Use the existing generic-water score. Three distinct positions within five seconds. 10 m localization, requested turns, final position and motion checks. No turn if absent.",
+    "command_hash": "aef5eedf5a3f07e8bf639edfa2d2f4fa28dd6a5a5f93aeaa3fe6476f79d08e27",
+    "files": {
+      "examples/zurich/alignment/joint/maps/tiles.json": "40ec14f1f82efaae640e378b65cb1cfd86b148550e257f90edf62ff0b86672e8",
+      "examples/zurich/alignment/joint/model.json": "c193752de2aaffb5bb61fe5376ff9b4456fa1be9578b37ff421a8c2ab2cf7bf8",
+      "examples/zurich/alignment/joint/prob.onnx": "6a52fe277f8221b1faf33c8e32406751f3b46664c56bae5e340b5fa40ae3425d",
+      "examples/zurich/alignment/patrol/maps/tiles.json": "ae3257bb7b06e819ccb4c35f037cae7d2f4dce7319d97ea9fd0ea5a91792c90a",
+      "examples/zurich/alignment/patrol/model.json": "34a7c76acf81acb639292060ca876c74cc71a92d1219fbc86bed32a7dc3c910a",
+      "examples/zurich/alignment/patrol/prob.onnx": "485901f56b8d002fdbbc4f5beca8843d2dd28adce52b3d087f2f052c430e0f6f",
+      "examples/zurich/compact/columns.onnx": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc",
+      "examples/zurich/compact/view.onnx": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+      "examples/zurich/inspection-context/surface.onnx": "14e09ad5b40b94c53cfb032d020381da1d4dede2366e97e8550116da0eba1c43",
+      "reports/coverage/forecasts.json": "75a4f25d94b25e17e19a25f9032aca7d413b6b6efa90b6479c14c99c1f8c5c05",
+      "reports/east/protocol.json": "7dd77397c673c4da1ec55584e27e6bc0043e9204a0d979decdf9d52864578c04",
+      "reports/topology/protocol.json": "7df78a860952bca5d627a617e05f8667968b7bf7a030838a415f4f8c741e3c83",
+      "src/bevflight/active_survey.py": "83a9bf780af9cc297218e4d6acfbbd270b5a021acf39f61c8005cd66660aebc5",
+      "src/bevflight/instructions.py": "202d65c578731272916e79732bf952624c188518056d536a16a11e084c06221c",
+      "src/bevflight/vision/alignment.py": "9128c420b4731978c61cb1080a6b9ab29cd25846e284798a0c0305221fc2ceb9",
+      "tools/command_study.py": "3bff42db8f5eb938da0126447f56385ca8b31db4d3ec721c5ef12f458785b245",
+      "tools/cue_outcomes.py": "3786ab53558ea368b05f3afa2c0feb8cb5dd26d257e3189ab4f29cd8602eb572",
+      "tools/score_zurich.py": "b598830a2287cf69b2da3dbc869cab0ac1ae88bc549f764c1dd0bfd70dfe33bc",
+      "tools/survey_commands.py": "1e01f67b1cab43aebb1efdfb12c677c86a0ebc0311c50ae947aa52a153240b1d",
+      "tools/water_study.py": "443a9088b6c01e11eb9aa85d2f45265d8cecd31e11c2b8f9b9805bf62c571ca4"
+    }
+  }
+}

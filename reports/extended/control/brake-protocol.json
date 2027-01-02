@@ -1,0 +1,32 @@
+{
+  "utc": "2027-01-02T08:37:14.533612+00:00",
+  "recipe": {
+    "parent": "76a456afbd6f10ead091510ff289b3bd97233a776e1e678a9e539c4b3e2eda66",
+    "change": "At initial NoPath only, try a closed-loop screened brake with the original physical footprint. All other replans and stops retain the nominal 18 cm uncertainty allowance at exclusions.",
+    "observed": "Developed on the locally observed roofs-07 failure in the original 288. No change to any primary or its denominator.",
+    "panels": {
+      "review": [
+        "passage"
+      ],
+      "transfer": [
+        "survey",
+        "passage"
+      ]
+    },
+    "reuse": "If a first plan was issued, no initial NoPath exception occurred. Reuse these corresponding records. Execute every request with a launch but no first plan. Also run three fixed parity sentinels for each panel and policy.",
+    "sentinels": [
+      "low-01",
+      "roofs-01",
+      "canopy-01"
+    ],
+    "files": {
+      "tools/brake_study.py": "569ccbd5d742fe7efa8b22a2136ca000ff61b240d31acdd8e59c3f23311900e9",
+      "src/bevflight/vision/launch_guard.py": "ed7909db14ff8068f1add6a6eb05110a9e38262ecd9aae6718422a59b38d2d53",
+      "tools/route_breakdown.py": "d40be0185ad5fab94382e4c59a0c788319fc10066ef09b891f20e2d960cfcf23",
+      "tools/passage_study.py": "2176350225363dca0fafe4056da9e6ad0c04040d5ed6765ac5f5ca74f1eeb7d9",
+      "tools/transfer_flights.py": "5759a9cf466ef55a9d010da7ba8a9e02f162aa9970773108bcb40962bde9d215",
+      "reports/extended/control/admission.json": "69a7119f5792b1b297896cafcacf4685f7826e4929172d980d6dc61eff97d881",
+      "reports/transfer24/routes/admission.json": "1200c8c7e488d6e4df9f7e531ac995894460eb254c871403bc7c39748cf4f4bc"
+    }
+  }
+}

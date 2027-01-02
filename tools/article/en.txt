@@ -1,0 +1,199 @@
+I wanted a single aircraft to follow a river through a city. A block of flats hides the next bend. I know where the flight should end. Can I let the aircraft decide where to turn, without drawing a string of waypoints around every bend?
+
+> I reconstructed this project from memory. As I recall, the internal version I worked on at XPENG AEROHT used high-definition maps and corresponding 3D mesh models from several regions in China. I remember a success rate above 80% on complex missions on those data. The reconstruction lacks the full task list, scoring rules and original logs needed to verify that figure. It is a personal recollection, independent of any official company statement. The Zürich measurements below come from a separate simulation with a different protocol. A direct comparison would be misleading.
+
+I wrote the implementation, training pipeline and experiments afresh. This repository differs from the internal one. It uses no company code, maps, model weights or flight logs.
+
+## A map that gets better as you move
+
+My starting point at XPENG AEROHT was an environment with one aircraft and mostly stationary obstacles. The building ahead will still be there at the next observation. A riverbank hidden by the canopy might appear after another ten metres. If I place each observation in the same world coordinates, the last few seconds of flight can help decide the next move.
+
+What is the ground elevation? Will the aircraft clip that overhanging roof? How likely is the blue-grey strip on the left to be water? I keep a column for every 5 m × 5 m square, with ground and surface estimates, class probabilities and a history of observations. I expand those columns into altitude layers only for planning. That lets a 2.5D map support a search through three dimensions.
+
+@flow
+
+There is a practical reason to separate perception from flight decisions. Asking a pilot to repeat the same turn at different heights, speeds, headings and light levels is expensive. With aligned city geometry and imagery I can sample camera poses automatically, render short sequences and generate depth and approximate class labels. Perception training needs no recorded pilot commands. I can change a river preference without collecting a new set of expert trajectories.
+
+@collection
+
+I still have to design costs and check the controller. The map labels and simulated sensors bring their own biases. The assumptions leave out other aircraft, thin cables, moving cranes and gusts. A filled column also loses the space under a bridge.
+
+## What the aircraft sees around a corner
+
+Aerial photography alone gives a poor impression of a street from low altitude. Here measured roof and wall triangles are projected into a camera that moves with the aircraft. When the view clears a corner, the building across the street comes into sight. Try lowering the free camera to street level or use the image comparison to inspect the track, road markings and roof edges.
+
+@city
+
+The Swiss Federal Office of Topography provides the terrain, surface, buildings and imagery. The base package has 42 one-square-kilometre tiles. Four further groups of eight and a final transfer set of 24 bring the total to 98 distinct tiles. They use 50 cm orthophotos, a 4 m terrain grid and surveyed LoD2 buildings. The browser displays 53 tiles covering routes and surrounding areas, with 10 cm photos on demand for five core tiles. These areas overlap. I generated the windows, wall materials, lighting and tree crowns. The street layout follows the survey. The individual windows may look quite different in person.
+
+I switch between three views of the same flight. The front and downward views put me in the aircraft. The input tab shows the actual low-resolution camera data. The chase camera follows the aircraft through its estimated columns, flown track and current plan. The reference view reveals the larger city used for replay. Ordinary flights have only the sensors, the mission and published exclusions. I also evaluate a version with an explicit aerial photo prior.
+
+@geometry
+
+## Predict depth and classes, then combine observations by cell
+
+The visual encoder I remember was a modified Qwen3.5 ViT. We fused features from several layers to predict semantics and depth. The exact feature taps, training recipe and weights are unavailable. For this reconstruction I compared a compact convolutional branch with Small, Base and Large encoders from Depth Anything V2.
+
+The Large model taps blocks 5, 12, 18 and 24. I freeze the original weights, learn rank-eight query and value updates in the last two blocks, and train new task heads. A forward camera, a downward camera and three additional directions supply five images at 96 × 64. Stage one estimates class probabilities and metric depth at each pixel. Stage two combines pose, camera rays and depth to estimate ground, top and class in world cells. I rotate the scalar grid four ways and average the predictions after undoing the rotations. Where depth agrees, I read the map probabilities back into the image. The results separate the image scores before and after this feedback.
+
+One sensor assumption matters a great deal. In addition to RGB and known pose, the estimator receives one depth sample per 8 × 8 pixel patch and a noisy simulated range return for visible columns. The latter has a bounded error of ±0.75 m. This bound feeds the geometry check directly. The experiment cannot establish how a monocular system would perform on its own.
+
+### Five observations of one square
+
+Five cameras describe one instant. A five-frame history spans different instants. The map updates once per second over an envelope 200 m ahead, 100 m behind and 100 m on either side. Occlusion leaves holes within it. I align observations of the same world cell over the last five timestamps, giving better-supported observations more weight in the semantic vote. Move the slider to inspect one cell through time.
+
+@probe
+
+I keep a mean estimate for the most likely surface and a conservative upper bound for contact checks. Repeated ranges to the same fixed column can narrow that interval. A direct return from a distant top also tells me something about the columns the ray passed over. This inference relies on solid columns, exact poses and bounded range error in the simulator. A ray cannot supply a semantic class or cancel a contradictory direct measurement. Only direct returns can create another ray.
+
+The nearby map keeps 5 m cells. Beyond 225 m I merge 4 × 4 cells into 20 m blocks. Each block retains high obstacles, a subcell visibility mask and the classes seen. New measurements restore detail on the return journey. Compression can temporarily hide narrow passages. A rolling window replaces the last estimate so overlapping histories do not count the same observations twice.
+
+## How A* treats a 5 m risk band
+
+Let d be the three-dimensional distance from the aircraft footprint to a solid obstacle. Contact rejects a move. Extending the obstacle by 5 m defines a possible collision region. Paths through that band stay in the search. At d = 4.9 m the distance term alone adds just 0.034% to the time cost. It can break a tie in favour of a wider path while still allowing a narrow passage when the detour is long.
+
+@band
+
+The distance term is 0.85 × max(0, 1 − d / 5)². Height disagreement adds another 0.25 × σ / √n times the same kernel. I chose both coefficients for this reconstruction. The contact check covers the footprint swept along each motion segment. Checking just the endpoints could miss a roof corner halfway through a diagonal move.
+
+### Preferences and restrictions
+
+A nearby, high-confidence water cell makes a river route cheaper. Evidence for buildings raises an exponentially decaying cost near the footprint. Neighbouring cells often describe the same building, so I use the strongest influence rather than counting each one separately. The plot below normalises each weight to one to isolate the effects of probability and distance.
+
+@cost
+
+I give roads and rivers a 10 m band so the aircraft has room to set up a bend. The water preference has weight 3.2 and decays over 14 m beyond the band. Buildings use 2.2 and 9 m. I also charge three seconds of the local corridor cost at a frontier to account for a possible wait there.
+
+Suppose cells A and C look like water along the same line, with a tree covering B in between. I give B some credit, taking the weaker of the two readings and discounting it by their separation. A local elongated patch also suggests a direction to follow. These cues work for roads too. Inference stops after one pass. It changes the soft price without declaring any unknown space traversable.
+
+Explicit roof bans and rectangular geofences remove their footprints from every flight level. Even a low building probability or a high flight level cannot lift a published restriction. This distinction explains why a vague label can be harmless on one mission and decisive on the next.
+
+@cases
+
+## From a local route to continuous velocity commands
+
+The initial inputs are a start, a destination, velocity, attitude and any task-specific rules. A* tracks the horizontal cell, a 5 m altitude layer, one of eight headings and the incoming motion type. It compares level flight, diagonal climbs and descents, and vertical moves. A fixed-height task removes all vertical choices. An obstacle ahead must be passed horizontally.
+
+A move takes the maximum of horizontal travel time, climb time and descent time. Climbing while advancing can save time. The vertical limits are 3.5 m/s up and 2.5 m/s down. Heading changes, vertical distance, comfort and mission preferences all enter the score. Weighted A* limits the search effort, so I make no claim of global optimality.
+
+When the goal is out of view, the planner compares reachable frontiers. Each bid combines a checked prefix with an estimated continuation, charging for travel time and each unknown metre. A known barrier can add a detour estimate. Only the checked prefix reaches the controller.
+
+I initially tied a new observation to a new choice of route. A tree appearing far along the bank could cause the aircraft to switch sides of the river. I now update the map once a second. The planner usually renews after about 200 m or when the remaining verified distance must be reserved for braking. A new risk on approach, a blocked path, a tracking error or a change of mission can trigger an earlier search.
+
+### Match velocity and acceleration at every handoff
+
+I simplify the polyline, round corners where space allows, then account for curvature, stopping distance and the aircraft envelope. I use targets of 8, 12 and 20 m/s. On long, fast, level legs I also compare a direct edge to a reachable frontier. This avoids some zigzags from the eight-heading lattice. Every edge pays for the cells along it and must pass a complete swept-body check. A shortcut on a corridor also needs supporting evidence along the way.
+
+I measure speed error, acceleration and jerk along the forward, lateral and vertical axes. I take the derivative of acceleration in the world frame before projecting it onto the heading axes. That keeps coordinate rotation out of jerk. I weight the normalised squared terms by 0.18, 0.46 and 0.36. This is an engineering proxy with no passenger validation.
+
+I want the first second of a new plan to feel like a continuation. A large early departure from the incoming heading costs extra. Where safe, the controller retains a short piece of the old trajectory and uses a quintic polynomial to match position, velocity and acceleration at both ends of the join. It checks the swept hull and derivatives before adoption. If the join fails, it can retain a still-valid reference or attempt a checked stop. C² continuity is a property of the reference. Actual changes in speed, tracking error and jerk need separate measurements.
+
+@comfort
+
+@pace
+
+@handoff
+
+@bend-release
+
+@course-recovery
+
+@blind-bend
+
+@tree-barrier
+
+@road-link
+
+@braking
+
+### Searching without a destination coordinate
+
+I chose red clay tennis courts and an oval running track. Rows of clay rectangles and the shape of a track stand out more reliably than a patch of green. The aircraft knows its survey legs and receives no target centre. A separate detector looks for candidates in a 384 × 256 downward render and projects a candidate into map coordinates using pose and sparse simulated depth. Three consistent sightings from distinct poses trigger a new destination. A search that ends without confirmation reports no lock.
+
+In the main study I use dedicated shape detectors for these two targets. The language layer remained a proposal in my earlier work. This reconstruction accepts structured restrictions, altitude bands and patrol rules. A separate Chinese and English parser handles short visual conditions and relative turns. A future model such as Qwen3.5 could suggest more complex rules and candidate locations for independent coordinate, reachability and geofence checks.
+
+@search
+
+### What changes when I ask for a different place?
+
+I tried two requests over the same stretch of city. With “fly to the clay tennis courts” the aircraft should stop over the courts. Change that to “find a running track stadium” and it should keep searching past the courts, then report that the survey ended without a match.
+
+@grounding
+
+@rig
+
+@witness
+
+@decisions
+
+@nouns
+
+@commands
+
+@cues
+
+@water
+
+@shore
+
+## Measure perception, flight and failure separately
+
+I split by geographic tile before sampling clips with varied heights, headings, speeds, viewing distances and durations. Exposure shifts, white balance changes and noise are present during training. Sampling and class weights help rare water and sports cells compete with abundant background. I use the development geography for model selection and planner work. The primary closed-loop benchmark runs on five development tiles. After assessing perception on the second geographic holdout I add a separate closed-loop check on those eight tiles.
+
+@vision
+
+@optical
+
+@matched
+
+@registered
+
+@acquisition
+
+### Inspect eight kinds of missions
+
+Each family has four routes or survey patterns. Each is repeated with a level launch, an offset heading from rest, and an offset launch with image perturbations. The target is over 90% in every family and overall. Arrival and a final hold are the starting point. Following water, respecting exclusions, visiting checkpoints and confirming targets have additional criteria. Negative controls require refusal or an exhausted search and contribute no arrivals. Each triplet below shows the three launches of one route.
+
+@trials
+
+@outcomes
+
+@governor
+
+@districts
+
+@sweeps
+
+@survey-maps
+
+@ledger
+
+@unseen
+
+@recovery
+
+@deployment
+
+@efficiency
+
+@transfer
+
+### Can the aircraft still avoid a tree it calls a building?
+
+Preserving the geometry of an obstacle often lets the aircraft fly around it even with a poor label. Small height errors can be absorbed by the range interval and by a preference for wider routes. But labelling an entire river as a road removes the incentive to follow water. A shared error in the vertical datum can give five very consistent, very wrong observations.
+
+@stress
+
+### Where this reconstruction ends
+
+I want readers to be able to isolate the reason a flight went wrong. Disable the river term to find where the route leaves the bank. Use one frame to inspect changes in the same column. Open a full replay to compare the three motion axes across a handoff. I also kept a case-by-case account of the 21 missed arrivals in the earlier two-stage study, including the interventions and reruns.
+
+@limits
+
+## Change a route and fly it locally
+
+@run
+
+Open the route atlas and select a fixed-height passage. Scrub to the first detour and switch from the predicted BEV to the risk band. Move a goal or add a rectangle in the mission editor, export the file and run it locally. The web viewer plays recorded flights. Your local simulator solves the edited mission.
+
+@license

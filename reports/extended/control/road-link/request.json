@@ -1,0 +1,58 @@
+{
+  "case": "review/road-24",
+  "task": {
+    "tile": "2687-1250",
+    "crop": [
+      0,
+      415,
+      900,
+      810
+    ],
+    "start": [
+      727.5,
+      637.5,
+      40.0
+    ],
+    "band": [
+      35,
+      55
+    ],
+    "cruise_mps": 20.0,
+    "timeout_s": 240.0,
+    "launch": {
+      "yaw_offset_deg": -15.0,
+      "speed_mps": 0.0,
+      "pitch_deg": 2.0
+    },
+    "forbid_roofs": false,
+    "no_fly_boxes": [],
+    "rules": [
+      {
+        "kind": "road",
+        "effect": "follow",
+        "weight": 3.2,
+        "scale": 14.0,
+        "buffer": 10.0
+      },
+      {
+        "kind": "building",
+        "effect": "avoid",
+        "weight": 2.2,
+        "scale": 9.0,
+        "buffer": 0.0
+      }
+    ],
+    "via": [],
+    "goal": [
+      167.5,
+      587.5,
+      40.0
+    ]
+  },
+  "seed": 11806617,
+  "perturb": true,
+  "ceiling_mps": 21.0,
+  "policy": "link",
+  "comparison": "passage",
+  "declined": null
+}

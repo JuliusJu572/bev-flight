@@ -1,0 +1,58 @@
+{
+  "profile": "portable",
+  "precision": "fp16",
+  "rotations": 2,
+  "files": {
+    "view": {
+      "source_sha256": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+      "sha256": "f4cfc3c192b20b8562276fbe76e56f692322021cd0005f97c4ca47d9de690688",
+      "bytes": 131445,
+      "input": [
+        5,
+        9,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.0082273,
+        0.0275574
+      ],
+      "fp8_tensors": 0
+    },
+    "scan": {
+      "source_sha256": "8ed7d0867f71513275e5a1dd59ea8feeb8090b239011a3a472723e92b8ba15aa",
+      "sha256": "2a735e48710fb65848cab89c1bdf2f9db76782f916d016b46585355c3a79b986",
+      "bytes": 185746,
+      "input": [
+        5,
+        23,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.0050141,
+        0.0460281
+      ],
+      "fp8_tensors": 0
+    },
+    "refined": {
+      "source_sha256": "24e831d546c7626cd984a22814292bebf9258e0ea30fb0650faf48605c8f3922",
+      "sha256": "98fe4527d4c8ae25dc0d7271fda8496efc0a692e6d7eeb452e121344f6f529ac",
+      "bytes": 602599,
+      "input": [
+        2,
+        43,
+        96,
+        96
+      ],
+      "smoke_max_abs": [
+        0.0045395,
+        0.0244675,
+        0.0542374
+      ],
+      "fp8_tensors": 0
+    }
+  },
+  "bytes": 919790,
+  "arithmetic": "float16 graph with float32 IO, provider may promote"
+}

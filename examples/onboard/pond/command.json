@@ -1,0 +1,199 @@
+{
+  "request": {
+    "tile": "2681-1245",
+    "start": [
+      452.5,
+      807.5,
+      85.0
+    ],
+    "yaw_deg": 270,
+    "scan_m": 205.0,
+    "prompt": "\u770b\u5230\u6c34\u4f53\u540e\u53f3\u8f6c\u98de\u884c150\u7c73,\u518d\u5de6\u8f6c\u98de\u884c120\u7c73",
+    "speed": 8.0,
+    "boxes": [],
+    "seed": 409150,
+    "perturb": false
+  },
+  "order": {
+    "cue": "water",
+    "legs": [
+      {
+        "turn": "right",
+        "metres": 150.0
+      },
+      {
+        "turn": "left",
+        "metres": 120.0
+      }
+    ],
+    "prefer": null
+  },
+  "status": "arrived",
+  "recognized": true,
+  "reference_distance_m": 0.0,
+  "box_frames": 11,
+  "cells_reweighted": 0,
+  "inspection_frames": 0,
+  "inspection_cells": 0,
+  "legs": [
+    {
+      "time": 10.0,
+      "turn": "right",
+      "origin": [
+        452.5000000011796,
+        742.1663228392889,
+        85.0
+      ],
+      "incoming_rad": -1.570796326786689,
+      "command_rad": -3.1415926535897936,
+      "metres": 150.0,
+      "goal": [
+        302.5000000011796,
+        706.1663228392889,
+        85.0
+      ],
+      "velocity": [
+        7.009024738045551e-11,
+        -8.003889235417132,
+        0.0
+      ],
+      "landmark": {
+        "point": [
+          482.7597602544633,
+          638.0217933044012,
+          14.525772357840726
+        ],
+        "body": [
+          104.14203489616233,
+          -30.259760252178953,
+          70.47791399832545
+        ],
+        "cell": 10924,
+        "score": 0.28049352765083313,
+        "box": 0.0,
+        "peak_box": 0.0,
+        "base": 0.209390789270401,
+        "support": 0.16373056173324585,
+        "cue": "lake",
+        "votes": 3,
+        "box_views": [],
+        "source": "rig+range+columns5+names",
+        "type_prior": null
+      },
+      "end": [
+        310.6208111401547,
+        707.0799216798106,
+        85.0
+      ],
+      "along_m": 141.87918886102494,
+      "cross_m": 35.08640115947837,
+      "error_deg": 13.890429904136543,
+      "aligned_s": 15.2,
+      "valid": true
+    },
+    {
+      "time": 30.0,
+      "turn": "left",
+      "origin": [
+        310.6208111401547,
+        707.0799216798106,
+        85.0
+      ],
+      "incoming_rad": -3.0312476770711294,
+      "command_rad": -1.570796326794897,
+      "metres": 120.0,
+      "goal": [
+        295.0980817295325,
+        587.0799216798106,
+        85.0
+      ],
+      "velocity": [
+        -4.970680206105483,
+        -0.5551694744097162,
+        0.0
+      ],
+      "landmark": null,
+      "end": [
+        295.0965983755837,
+        587.1033306077836,
+        85.0
+      ],
+      "along_m": 119.97659107202696,
+      "cross_m": 15.524212764570915,
+      "error_deg": 7.372747311064926,
+      "aligned_s": 15.7,
+      "valid": true
+    }
+  ],
+  "followed": true,
+  "chart_sha256": null,
+  "collision_free": true,
+  "motion_and_limits": true,
+  "seam_max_jump": 1.1102230246251565e-16,
+  "final_position": [
+    295.0965983755837,
+    587.1033306077836,
+    85.0
+  ],
+  "stopped_without_trigger": false,
+  "additional_votes": [
+    [
+      0.0,
+      0,
+      0
+    ],
+    [
+      1.0,
+      0,
+      0
+    ],
+    [
+      2.0,
+      0,
+      0
+    ],
+    [
+      3.0,
+      0,
+      0
+    ],
+    [
+      4.0,
+      0,
+      0
+    ],
+    [
+      5.0,
+      0,
+      0
+    ],
+    [
+      6.0,
+      0,
+      0
+    ],
+    [
+      7.0,
+      3,
+      1
+    ],
+    [
+      8.0,
+      1,
+      1
+    ],
+    [
+      9.0,
+      3,
+      2
+    ],
+    [
+      10.0,
+      5,
+      3
+    ]
+  ],
+  "safe": true,
+  "prompt": "\u770b\u5230\u6e56\u9762\u540e\u53f3\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c120\u7c73",
+  "noun": "lake"
+}

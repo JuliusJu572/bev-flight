@@ -1,0 +1,592 @@
+{
+  "split": "review",
+  "encoder": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+  "device": "mps",
+  "cameras": "front + down, 480 x 480 RGB. One pair per call. No geometry inputs.",
+  "code": [
+    "1bd273513979731ad102ec8c22a809d631e5c558a16603d5c58923298c05d167",
+    "355cd7eaec590cdd8c627dd9d337993b1a54bbfb2a9d105cea74a96439c816f1"
+  ],
+  "count": 4764,
+  "step": "Small ViT on both cameras. One repeat per launch excluded from duration.",
+  "elapsed": 215.93276,
+  "driver_peak_mib": 99,
+  "cases": {
+    "transfer_building-01": {
+      "file": "fa1599c3518849b01759e0d528dcf7dec088a28f0f3d33a18c32804316f1821b",
+      "record": "38acf180a9cad8939768dc70350eb9139e914f5cac6684a6163ab42a6d395c4c"
+    },
+    "transfer_tree-04": {
+      "file": "ec54ab4c44934fb6f1d12208546e88e9fd727bd6d9b6651c6c97b7ff8f1d5348",
+      "record": "483458b208200c419ccdca13561616123dbe04b53267e3fb7d89639c649ca850"
+    },
+    "transfer_road-07": {
+      "file": "415cbdbef39b2b831cf716b918962bee3ef78a08be9f9f1ce9ab393a3b695d75",
+      "record": "1d241c7b25693ec28a9cc087185ad115f9697603a169424ee6699be53b1d53f9"
+    },
+    "transfer_water-02": {
+      "file": "e5d162a0f56b4571c7df2e6e9c038f33cf74ec9da12f89fa407c30be907f77ff",
+      "record": "34e41c25718672ac3c19d948acba1153da55a6e693a070d2f7abede26dabd3dd"
+    },
+    "transfer_sequence-05": {
+      "file": "168716c4873f6c600fb693a0c67af36650afb5a4d36c2562a116cfdf4470b476",
+      "record": "173aa1fefa41227a7b3f850fd0e55c253ae37c014d6f3193dd01020bda4eb847"
+    },
+    "transfer_absent-08": {
+      "file": "5d23cc3e178f939ef710752bbffb677da518fe95c4b4bf201c2a74b4b33de1a9",
+      "record": "0b282c492ffe26573780de2da7a1551bcbfc932acceeef22bac6b6c282a709e6"
+    },
+    "field_building-02": {
+      "file": "05199d205e5534df685bd7bd900294b7d5f5badc3dac5389fb68564690cb9c24",
+      "record": "579fb1dec02e80d778cf2896e9090b2f428621ecae65a7143cfad6b0de4115cf"
+    },
+    "field_tree-05": {
+      "file": "d65962e695653a3adeb36d3ea2299a570aa2c380ff69d3761c1c9a92a63eda94",
+      "record": "60d9674ebe83e44beeeb490f9f57b99c2a8811bbe94eb101b88b0b1a63d4f7e4"
+    },
+    "field_road-08": {
+      "file": "5753d1668568798b12814b74a17646a3485c5e83ce7e89f297839ce1f113e105",
+      "record": "ea11f0b9c86bab2db8f3861f7033e0ecc5c6b645153ffc2d5e16c1b41760c8dd"
+    },
+    "field_water-03": {
+      "file": "5a8fb6c97b753f1aff1a32a786f6ddcdc7819c84f2945e3271bfe79ed9784885",
+      "record": "a2fe8f89d2af576e2d476c86a8ff908a5e9507ff41e268fd185a6d9d48e416d1"
+    },
+    "field_sequence-06": {
+      "file": "baced0eec3c62963553ac44cac3b2fdd59b4523a5d89a1d2da88219859132027",
+      "record": "dbd32fa48b5c7a0a5bf0336a609d5c0f8589f326f59b9b39b3f15cfa6a6be836"
+    },
+    "field_absent-01": {
+      "file": "0b3fee247b2c6b64504ca8d017420697bb38976c3affa2e97f4ae91e8ac18e26",
+      "record": "efeec4e33f40ff3967516d5358571ce718a097603f2ae0dd1e46a6978c860f71"
+    },
+    "north_building-03": {
+      "file": "f7368975c5ffcb847a7e5f2acf57a0b0e4e14cf4d9f03db717d98f710ae06cd4",
+      "record": "314a4ed436d569728d5bc551516537d55f65a355f8d2443c096ccd53469c3e5b"
+    },
+    "north_tree-06": {
+      "file": "6115a5a0686a7803c1957cf9aab8dad375ddcaeb582ecf4d99c1d46b1b997685",
+      "record": "cb9236a4a54633326cd176100d2a33e0efed65d03f5902cf6dbd995afa8d9f0e"
+    },
+    "north_road-01": {
+      "file": "98405f1ead7a52d12d9619fa7a1979f81c52366a00f95956aed465694eb470fe",
+      "record": "1a07bbb1e25a6d4b10d591a05a0a4336ded9c3a15f4cb5e054a637184c3e288b"
+    },
+    "north_water-04": {
+      "file": "c02b120735aba15ac921809f858b3fc75158ab97478f3c67ba9140cccf977db5",
+      "record": "5b0fe7ac9dccd8a3f694f083355befec70d223572f568d9c802384aaa5c362de"
+    },
+    "north_sequence-07": {
+      "file": "5a6291f2a9e303ebe2046db259bb1a5dcccb73723ebe3f1114e9816e92a88b3e",
+      "record": "d0307c88fb7ed40b2ee3b1e27d91789468c135ff35dc5ca63a82c2574cb15d92"
+    },
+    "north_absent-02": {
+      "file": "6e1787c20caec4e17167db11b1114d4758384b08dad7abb5a00d24e6a8128d79",
+      "record": "a0edc237ad6a5a983ce0e3aea466f0f2801cdb979c3a65735f427d07f4801bfd"
+    },
+    "south_building-04": {
+      "file": "cd7c9ebc2f54e7b784a3d3ad9daf129941fc04ef5eb62497ba103954ccd17271",
+      "record": "d51c39a0df5ddcef33d08852b24aa1c6df9e303ea640cb17bd0fe7cf07d2ccc6"
+    },
+    "south_tree-07": {
+      "file": "9528d6f70b220078038a9166eebba83cea43a9d2529d9a829068d7e6e1c7cb22",
+      "record": "d05e1cdc4ac9c4f3e5d303868c94e4c645f438dc3b8adae772f3ebf5e79c100f"
+    },
+    "south_road-02": {
+      "file": "ecefcf1e783767464e5f588dab981fdd9c1f363bd596932a8e5622e11b28c7e1",
+      "record": "d7b1e8baadd027cc19395615929101c97a470f628d372ad41c9cdb353f402170"
+    },
+    "south_water-05": {
+      "file": "f473195ccc15d81afb16061bfa5379fe6e69c03fd7b9c12dbd1f7858ca9008c7",
+      "record": "38c41dfbee4892564659bdadac24d034c6d0783cea35d39ff7bc4a11bc4be977"
+    },
+    "south_sequence-08": {
+      "file": "6fd75fdd52b2de93934b1b7dcb09324fab3ccdb25d978da0b2232e572f212ccb",
+      "record": "ccc0187874f2709b10667fa6d7dcca877c35bdbf74e05668d085613624ed331c"
+    },
+    "south_absent-03": {
+      "file": "05160f7d7aeedc0d9d1f8aa58001daf561b58d2b8d9a65f4f88677957bf40ab8",
+      "record": "f2df00a1b99516a12a66ceaedc3495a60694e571e8e182ca8245e501073138c5"
+    },
+    "west_building-05": {
+      "file": "bf222bd9360d55e96172b335e731ceffb6e620a624711eb294095e6cee6e2fdf",
+      "record": "dce739d298520977a07cfdf6df0e8413497a23919c03c7bce7e0620b3b333866"
+    },
+    "west_tree-08": {
+      "file": "88f183d67cad5acc2e59422fdaf277bbb469414373b19ca80e186ca40205572d",
+      "record": "be986fbe82ae06687fb645cba5c6130af45431fa1aaeaadbe22b3d533f0dfb00"
+    },
+    "west_road-03": {
+      "file": "e8087210f61a05353c752d6b9dfe9cab204d56469569f69caab7f36560e13b72",
+      "record": "ad59b93c01fa3180eb297d6cc29811d9d68789a6b1bcd627ec47d4485f108609"
+    },
+    "west_water-06": {
+      "file": "6922674d3a69088f84f7705404c838e9090e77d2f650207e72308fc5a2e64f1f",
+      "record": "be8b477d7c4954d396eeb11d9dcb02095af6754f1ff8a5f6212a9597f5baee6f"
+    },
+    "west_sequence-01": {
+      "file": "ccd0990604f2829b967abc930371d418d8ddf60376655e5c3b6d6a013564f2ba",
+      "record": "e5e1fab65696a4f67d49e48b7f916e408f87d0c6edbc7e3ec582f09d4e234b81"
+    },
+    "west_absent-04": {
+      "file": "4048077376c9439340178841608ab1429ce9120cf5f452b3b93767aa6fb5d70f",
+      "record": "e2540f60ee6543a1fc41251120f7bd945e8bf563277eb972a6827a8b3cb05633"
+    },
+    "a_building-06": {
+      "file": "558ee0f57ad726fb541ad95b997addb67ed28f6962b922b6773b134b1e779233",
+      "record": "7823403b18f4f94cfe7d5490e57028ef53c75e8cdbdc4103d9dc42e7b1e83a36"
+    },
+    "a_tree-01": {
+      "file": "863383a15aed459d1ae91b32fb41d4f1fc9c77c60809927172fab0bc51d3aa9b",
+      "record": "ed03e1646b7739eba94c49a14ed9dafa8bac417c65eba04d6af6cde56db8b357"
+    },
+    "a_road-04": {
+      "file": "d2c8a7b774a04a7ca5984b08664a47aeb74b18ac66ab649ec341929a1009d6f6",
+      "record": "8283a0ac347577fed36e2f4d36d8b82341cd4bc56e256f001f1b7752bdb441c0"
+    },
+    "a_water-07": {
+      "file": "935637f282e1144900a91318ecf9f9677f08456b76ff89eb1399caa965b45950",
+      "record": "3949fd75b7b2cc4de37df4433595cde328b012c595b5a27112ba43164967c154"
+    },
+    "a_sequence-02": {
+      "file": "8582309e93f1f75e058e7a5682a91353c69906869f030f9c461f6fb6b2e8fd47",
+      "record": "10939d42310eb38fc88270244d8177b1560172e0fd847fcf40257962e5456449"
+    },
+    "a_absent-05": {
+      "file": "c55d68f3abc17b86f8a9f3cc19464e4ae80f2bee53fdb82b750c717bba51d357",
+      "record": "4560a8637dd8810ac49aa7262e2b7a22d1b51130e31bc38a7b576b90980fb337"
+    },
+    "b_building-07": {
+      "file": "ea5198b608d108359e3bf10ec0ccdbc15dd16e77d7c919e6c5be519540039ca1",
+      "record": "0ccde290b61f6f259823cd8ff52e74aaad3cf7e6a48847898ae0b74a0d250d7f"
+    },
+    "b_tree-02": {
+      "file": "35db1755f5485d0a3d106916e396dd15437088430c597481b8b8ea1f64269a1e",
+      "record": "182f3024dc2528d14c51e1295ab3435a0b2f0d28600e096653264922f59ed415"
+    },
+    "b_road-05": {
+      "file": "25d6f9117323d919502f93036a26b4d05e8d9bae862fded5c39a422dbeeb08a1",
+      "record": "3295d2522478c148b8be17e919a2a1b40d19e2eb7d7309862b90d7c8d808091f"
+    },
+    "b_water-08": {
+      "file": "20cfae45eab4792e9a6594f7d26e303f1394f95961b702d2c02766779bf07f40",
+      "record": "e6fffe74113823e1bb0cea873a253811cb19d37752718d29d0ac578205e913da"
+    },
+    "b_sequence-03": {
+      "file": "7074b84edb86f620949a0d3607d6ede4f8e7ed0830c0c26050469c09772fc57d",
+      "record": "f042e9301c5ff5d9767d447378f8f282e240e824b33772e6fc444b9cf8e5c308"
+    },
+    "b_absent-06": {
+      "file": "12fc7d7b46014f99473a89e6f10f57e740f999b4c188809e875fc7370e7ef18a",
+      "record": "d83850dc8a1102e42a96aadaed3716ce5bda675f4bfad8e8f29cd3ff978af3fd"
+    },
+    "c_building-08": {
+      "file": "2c3298be9cecf17ae5782f26e89e7aec713e5a206cd53bbaa1955e5c7b29b14c",
+      "record": "177438da5c0ea95dd00e2b2a9f00658ae5fe1a4c1eba1dd911ec8e9d24dfc4c7"
+    },
+    "c_tree-03": {
+      "file": "70117dce350b3730cb7123ff93ca3e1572fbc8ef1b7806183f19021b93428725",
+      "record": "b9c27fdd4f162aa42e624a8cfaf6ad00432ca72dfa306cd6adc084365bb67e89"
+    },
+    "c_road-06": {
+      "file": "1a35ab2f53b5a165e8c71b6fd553ae868d1cb99e35e427c0ebb235f84891fad1",
+      "record": "0bc041293d8b7f6ac7e265203dbf8ca58c0c7e377c2daa8cb0f715008f1e81b3"
+    },
+    "c_water-01": {
+      "file": "41c3eef303241e76e0d73bf02baa6628adaedc1997508178ff5acf46b636268c",
+      "record": "1057597444d38f9a497f82fa409c24d4eeb97b2cdcdfb9afe05397c56fcfb1d8"
+    },
+    "c_sequence-04": {
+      "file": "943f391e1b1f8b5b52e0724a7ab558786f2b5d47412247325d9492322ff654a3",
+      "record": "93c9662664ec1db0cff9578858db0cc4010faa7c94b3aff72190fcd453ba553b"
+    },
+    "c_absent-07": {
+      "file": "8fcfc67872de0c77446ccafb366d17f8f7b4550420475dabbaca139c3f0cdfc3",
+      "record": "06831163d7f1fedb3e4cd2879a1c46e7fa0f800ef1c6c5fb8800d0ed518d479c"
+    },
+    "east1_building-01": {
+      "file": "87e6e529193854deeba029c032676588f09ab259919cf57b485de27d57afa67d",
+      "record": "fd01932e99a139706b819955272d40a4cf50808fd037d140fd44bb89c9adb79c"
+    },
+    "east1_tree-04": {
+      "file": "e92ccd8269161cd52fb5439755b4d1b475100619de811596fb3215de12829e48",
+      "record": "1fc565154a7821c875d05d382e89deab2a76c82f75df42ce8618b2176346ac3c"
+    },
+    "east1_road-07": {
+      "file": "0d96da0ee7ab1ef3955fae26bdb44440c908269e88d90dde5776126d5b33b7a0",
+      "record": "db4d0029e119f82b2898a38425a666d57303e0cd8f5d36fda83a1e5fcfb52031"
+    },
+    "east1_water-02": {
+      "file": "6ac65ebf7dcf52a8c7c2515007e2a0a87c5a4146e5f68163294b3e04d5e3ce58",
+      "record": "b719e7c1379ceda13f1a0a75a603aa3867398d5d1d1c4c464f6cb35bf4de4b87"
+    },
+    "east1_sequence-05": {
+      "file": "364c882c9bb7dfb6a5efbe9b3554b1018c255770f8126d1d9f932935138099f8",
+      "record": "c7862955e8198fa9ad776154ecdf3537f9d9f999c58a8c0dde1c1e61079b4c00"
+    },
+    "east1_absent-08": {
+      "file": "14e1f041576484326cfb824bf2754873a4c04f8c53bd2d09df875b6bb7ff88bb",
+      "record": "cf0176ae0691a2cc23189403421f99d88da41f5c6bb41c8e08e342680533061a"
+    },
+    "east2_building-02": {
+      "file": "61b45110668bb3078045ebd9cdea56fcadb6b90e40c754c4427d570027118357",
+      "record": "b5b55632a739571c7600e9b2e45cb86addb15cd9d3b42e5b7f484b10f9c5e22a"
+    },
+    "east2_tree-05": {
+      "file": "e106911d1d71981e84d1324583d1e5063518e564ee783620c9593d6ca2e580c3",
+      "record": "02e588fc40028d7f8eae26d1009e487c94c6c633f881be9cf641384945c0c0ef"
+    },
+    "east2_road-08": {
+      "file": "d2ca5b7be30cf14d8531ece414babcc87abf972091ed5d8a5ace117791852863",
+      "record": "b63d9814b35dc6f5b036b8126c368bd491dd5a74a0030456356f7060b41448a0"
+    },
+    "east2_water-03": {
+      "file": "80d7cab34044a157fe41e07acf7b85bbd627414ccc91e037073a9bc47e5464aa",
+      "record": "1d5f9ab92975b3449dd58d3a1b2594bc3b2d70279f5ee9029fb96cd2a3cccd96"
+    },
+    "east2_sequence-06": {
+      "file": "854a137c56f760da12e85985f1f8b813a02232148406a0400dc0a06f0ac3f59c",
+      "record": "766fbb711392515a387d2e13166988a4374d895eb15062aa8f4258b166a7e8be"
+    },
+    "east2_absent-01": {
+      "file": "4daf8229f6f81799cb3433d3533721c04ad4dafec81f48f37f28265d3c8ba987",
+      "record": "5d05f749b0a3d3d7c05dde7e34f2d4a1cb568b42b78e5d2d3c1fe0262c8401d3"
+    },
+    "east3_building-03": {
+      "file": "efb359c22fad77a89cefa4b4e13a29ccadb5530c737b4af3e026a056458306e9",
+      "record": "7dd416fc6431b7407783505cc70d5c8d362c0074d1e15b56b5746c7abf94c328"
+    },
+    "east3_tree-06": {
+      "file": "e1fd3b8205696fedb7026e6f0462ce5aa425eb87e0cba0c04d150fcf8ce96a28",
+      "record": "787a527070fdac13697cbb8a5d750c84d871ec20e6c85d1b75fd40a5bc7de9cf"
+    },
+    "east3_road-01": {
+      "file": "526d87e04f218f804591a17853d4bb69dea33f5df9f785a1af21273fb194a7db",
+      "record": "8d111b8350e7664e3ae8115e7d12fd1bddedd8168dec6400dc6edeede5c8aed9"
+    },
+    "east3_water-04": {
+      "file": "e790036ccf5a3a877a965e0270c5c211a5434cc0b8455192f5114efd49ff9f87",
+      "record": "d374b514d2aaad36b601c1a37289d73ae15f615a0f816b1ea2f1f4901c705b03"
+    },
+    "east3_sequence-07": {
+      "file": "f8dcf15213859b88148cd4cca74ab04a5010322cbbb5a0f757a0349cde75603a",
+      "record": "6dc20168552742b780c65edf5fdb8825d2c4e455927948d729adfcfdf655cafd"
+    },
+    "east3_absent-02": {
+      "file": "b0c8b94618f7aa14d16d4ba2492db594c277e1ae93f44b8b5d06e9bffe523f17",
+      "record": "4eb3e713702c7baf0446ddab66948d47cf340640c455d65798b6c9b737ace2f8"
+    },
+    "transfer_building-05": {
+      "file": "bf096d2e61c01a79b77babe0cc42eeabb0dc3cf5723ef217a20fa429f3dd0c7b",
+      "record": "e3d7630f559865dda0dc7343747a33147cedd5003574fee42b563d14d84fdfcc"
+    },
+    "transfer_tree-08": {
+      "file": "176344e5cc8f6b51901528255044e79e8bbc0dcc396fbdb32d2bdee7509468fc",
+      "record": "25fec273131e9692076f200614aa99450c8acc31e8cbf77c66eeb30d8a99d7d9"
+    },
+    "transfer_road-03": {
+      "file": "21cec250481e68a6c425fc6cf38df8a62c209bb0d345bce3b41a6e1955ffc0bb",
+      "record": "d05fc96f973c291b7f55ff11c0e936b388c4d08ffa87c15b3136d758b3dc4d4b"
+    },
+    "transfer_water-06": {
+      "file": "ca666daa85bd83e8c1c2d573a03112a05a6c8c5a04a0d6d4c940ec73e025703d",
+      "record": "99f0c1a5d3cf15474e70a53406fd03338b77f173a474203f16fdde3844a78f5a"
+    },
+    "transfer_sequence-01": {
+      "file": "a9ea31b4c40156a79d24439a13b958016f0bf69a86ddcf7530a424e7ff8c51b6",
+      "record": "d10b24c78863ca79e096312430aedd5f00bacfee697e3bca9a814da92bf77310"
+    },
+    "transfer_absent-04": {
+      "file": "403009829233f2ef65925143d6cab2674c4d4117dbb2a6de1ca83399f81f715a",
+      "record": "688b0a6a2605c73bff71fa5b70929f9a568f801e16dd3154b08102d8cedcd4a7"
+    },
+    "field_building-06": {
+      "file": "cc77d65bee43d65a8bb391747c9196ce463d1ea0a1be27ef872a57ef94bdee55",
+      "record": "99c003b57458c2b85f1af74fcbc6f888ad0806cb1f8c86066762a8c76700bb19"
+    },
+    "field_tree-01": {
+      "file": "47198f9f915b28d6d4d1fbc050b90f52d3c39f399f8aa9a7f9d78f99b0798b96",
+      "record": "eb00270d896d80ef7eb28cdc216f0669902cf159833362abd2f1660427562b66"
+    },
+    "field_road-04": {
+      "file": "66bd7b43c406dee347901d32c3d2306ae0313625c69338d96f9bf4a88094a78c",
+      "record": "734b453b68e208328e4be627ee55606f37f9cb71079ff93872f77b4962bed71b"
+    },
+    "field_water-07": {
+      "file": "98d5bc1af80a38e53d514a9803157a545cd783bfad59cc09dbf9b784cf0c3a0a",
+      "record": "ae2564d8cf43a55c49c7a3e3edf456315e6f7bfe33c213c6aca76d8567ec8d02"
+    },
+    "field_sequence-02": {
+      "file": "755ff2f9809a19a3cc209b6042faccf98808c5689985832b7a4bf03b43fd035d",
+      "record": "6ce71899e263513a4145e0e7817748569d7f873237b25790f3f16e118f76d409"
+    },
+    "field_absent-05": {
+      "file": "780b67ed70ca92f51dc61f019b6dbd10e92d46d49bf469ab06c496ee835a7738",
+      "record": "b44e9dbc2917631de39ad076c597e314e4d109a7e25d33842db46a9ab227fda7"
+    },
+    "north_building-07": {
+      "file": "53b79c3fa5e0de8b78ba1d4d85783e40c02ea56720d546c7f2ad1ea708f27db3",
+      "record": "8c6d35f46190fd19f3a6bf4d79e19a49b9aaa196eacbbb938c2c99bfb917f3a5"
+    },
+    "north_tree-02": {
+      "file": "79cfe7bc3897e1bd6d8509ab6e122e850977e312f511c575b6de2244608512d0",
+      "record": "dd9651e7ccd4e0d17452085cdeb131921aeea3f00508f12f36d839255368d639"
+    },
+    "north_road-05": {
+      "file": "5143fdfae986cda7b0b83400a8df293cd3a660d3fa19605fa230810669447b38",
+      "record": "768156ca3d13486d862c56f3361e039a453526abf7be9a76238128c8b2281231"
+    },
+    "north_water-08": {
+      "file": "5be87f5f74b2c78278892a9024da242ef2cc5bd11d261b42a9d1b840380d4452",
+      "record": "f2065eafad82e4f057eae331895db50bf5ae10f088b58988457167903f3658e6"
+    },
+    "north_sequence-03": {
+      "file": "9a07595ccd508ee02676fc7ab47479a5e91f78ae9da0564202e838e9882383d3",
+      "record": "341180377e8349d8935584830c3e34a7807159de37bc7a4d842edf6051f47da4"
+    },
+    "north_absent-06": {
+      "file": "f748545cb28357feef2916de675ff89707c091c7cb718ef0c5aa98618b58e3f5",
+      "record": "9a9abff3ab42f1a33ec0b8b9d773f253cbbb024937c64b188d5cec4cb97a8922"
+    },
+    "south_building-08": {
+      "file": "4bb089ad102e278884ac08ac1d10760136383bf9dcb073f003cccc07dc6015e6",
+      "record": "28481b34ecccc17af466ded601074248995c0893c973d85872c57c2601b33e92"
+    },
+    "south_tree-03": {
+      "file": "3b38d44c0d3dc1646684714e1c3d462da515ff2db137f59073ca12645b935101",
+      "record": "eaa6553ffe01b91ba8c9a6cea48f1aca3da481ef5ec1a88527e866e22be35a2d"
+    },
+    "south_road-06": {
+      "file": "7075335c2c1eddcafeb2afebdf6c5436ac76c553983a6f50140602221997f3c1",
+      "record": "092525726f540b4fa796c8fe1ff348833302128e51756457d8e30043f2bd507e"
+    },
+    "south_water-01": {
+      "file": "7089855e965b2b2dcf061c26904d245af2f74f8a18b6a0b46195b817f400415f",
+      "record": "1f1f6362e671eed90ef30c341996faef6d61b4ba213271ce81ca4e836a5562eb"
+    },
+    "south_sequence-04": {
+      "file": "a58ea61e290200956e78edb66fdd022ab5a2eba48fd35fd2b4965e1843be0094",
+      "record": "92eaff471f0070fcedfedd7f85ea0aca12d600ae782f5b3d3350c00838a4e428"
+    },
+    "south_absent-07": {
+      "file": "2a33b56292f7ced1fa3090945506ff84b51fc905d07d01c9efc5a29652ee6058",
+      "record": "10c3660b27a8076d270126720b6300d6bef656f8865fecff9622da879feb3767"
+    },
+    "west_building-01": {
+      "file": "52fa0fc5188bb5b888e19c4b52727095548b8f24d5d42a2c78a98d93b9b58f3f",
+      "record": "e843ae8b5751106cc737f6bc91061ad25d3c45a10fe5b397daa768e683d25d8d"
+    },
+    "west_tree-04": {
+      "file": "5b64ea186ec3ea8107d9ab66b7fce32d4fde6bea3677a801aaa16cd782cf9cc0",
+      "record": "fe8fde2b9067f02fde17bf5bba9e93a8ea78bf2438c71493380304a50793f3fd"
+    },
+    "west_road-07": {
+      "file": "fd65d6e3b68918d9fcb0034addac6b925563f01e3c7438b47e8e31f2abcb1c72",
+      "record": "66e3628abd92e86dcd6a64fa1484fe307354fd0309a264c731ade019709ea368"
+    },
+    "west_water-02": {
+      "file": "4fadebf3192b4ecc17e0d93722c457712d0a87c2b44128fe33df6f24bdc66d9a",
+      "record": "9e9c2c09ff87dd18b4e9a1757af74d903a820b84bc1da0638152a9e0b5d78475"
+    },
+    "west_sequence-05": {
+      "file": "283ecb84f338fbd0631dfcbbfb917184ff0927bd63a101c33591610baf81151e",
+      "record": "8637ccc07ef6bf23266befdbeb2168e0b267ed7c91efe6009eb301dbf8210caa"
+    },
+    "west_absent-08": {
+      "file": "f27c0e0be5ad29de810db039303f88bc594e2ee82578294b8f89db1f8ff601a6",
+      "record": "084a399f8e4cdb6b825e3e7116b29bd6f5a850ffbbf233a8d2ca8582ba2cc0f3"
+    },
+    "a_building-02": {
+      "file": "57c6b7cf678ab3dcc11ff115a3dae3f2c5b93ca45290447391b9e86fabe5833a",
+      "record": "7a93ead45017b014de628252acada738d259f77b14dea8d9b83f86d5d45ec276"
+    },
+    "a_tree-05": {
+      "file": "38c2db0d170e89eb2bda3c8079d1cd018aa288fcc2792a2ab0cb10f28e98bceb",
+      "record": "62e9a4f7b4301d6896cb474692ffec4e2d53268878b506f95f1d4d69e2eec099"
+    },
+    "a_road-08": {
+      "file": "7151df406dfd626782182414c85106cbf7ea7c7fcb4f5bd47d904637b72314ea",
+      "record": "c632d03e6ae78c1d7cd13f2f1dd1cee79028e900faa6927bf0d383243caa8e69"
+    },
+    "a_water-03": {
+      "file": "b8af1998f1e7d3cc055ff42003ce3d7bddbe0f69160df04023a9d44af1c4a87f",
+      "record": "e97b08190447727f4bb2c616db612c87e00235068a682a84e64764ea6fef0d22"
+    },
+    "a_sequence-06": {
+      "file": "1a7a4b19fd3d6c542ffdb8f1143057fc9f26b6e2cd75b388acbfad775e68ab59",
+      "record": "a97249c4420981f37180a9c8fd7e56ec479a5260a8c77cd0686428c99fe9e243"
+    },
+    "a_absent-01": {
+      "file": "5a45e0e6f46ee1fe2018413ba0ce8b0b1914092e7fce34cb51fbde5e65ea02c5",
+      "record": "798dfc4cbfe809877a2d4ddd1fef9b7fd9dd7c093e9d26b792989049a5b3d1d8"
+    },
+    "b_building-03": {
+      "file": "0ff9a4358eeb2c6aa60f70fa2615b6ccdd2c1fb5e6a0fca18d79eb81dc74b4c3",
+      "record": "3b90bbd8502764956b0115306b1eff4a219d0cc14fcb3dee74c2c35232065f2c"
+    },
+    "b_tree-06": {
+      "file": "b2ea0c027c8a372b92248a4cae13f436a800ada403b56b677bbccb881296af1a",
+      "record": "8d095bd25153ac6cda3c7c830602e1f292e808f02f7dde9bce8b36d60a9f98ee"
+    },
+    "b_road-01": {
+      "file": "b1b1d10209c0e47258e306f06b1bfbcc093d79b59fa2eb69918bcdecf15e36d9",
+      "record": "afaf3361b16ce8824386154d50ff15fee39af5f2107c8e9fbf9593f868ea81be"
+    },
+    "b_water-04": {
+      "file": "b6434a35de578dc1b11a9083468eee490cdfc12534541f01fde28d089fccda27",
+      "record": "193416854f8b1105c62cd990cca7fd9a66beba3e170bf2e3cce8dede7b47ae34"
+    },
+    "b_sequence-07": {
+      "file": "d0d57e1b087f0f992cf396bc1468d332f484f83844230d1ae62fdac4ea639d74",
+      "record": "a2e5df221b7134d789ae2fed41b43ab070f467526e33862a2c8f56e780a1df09"
+    },
+    "b_absent-02": {
+      "file": "50455968dbb6dbb255856f7c1ff8a565f30e1f8c7e8b6100038d0aff8382ce07",
+      "record": "c165f0c878f76b7f39475253fa8b3b585493ed3be494aa04d0fb8b9120cd7e32"
+    },
+    "c_building-04": {
+      "file": "16c4db8f09e7125aef832b9ab220876f39c83959693aa67145d5cabcc4089351",
+      "record": "a5c57dc2a2d6ca5d1e1212aff02898fb3f1a771123665d70d3b0e011bdfdb958"
+    },
+    "c_tree-07": {
+      "file": "75b104fc7320ba33b6604b1794cced98d8a78ea969b3d06a450180d47d806fc8",
+      "record": "8a7a0edf9455a03f2653ab5f08addca14719df7d93f4e9b2a7eb4a9b0cc9cb4b"
+    },
+    "c_road-02": {
+      "file": "0057f9a00fed97c37a50e75745c547a2ef8e6e341bc1b8e0dd08863bca5e0628",
+      "record": "56bd3245435b7302fc24132b30c036c6dd0a413b45857a46b65ea95cdbe1a870"
+    },
+    "c_water-05": {
+      "file": "307741e5239946a5052fcf8743526a241b6aa0c6edd894a05ebad91a6170c30b",
+      "record": "225f0630acb0fa1cc26e9dda61a84b494e3f3de8e26409eb2ec2dda584f87491"
+    },
+    "c_sequence-08": {
+      "file": "f791108e262be7fece1d20b3e9c903aa3107fb1c75c1860954f2db36315baa83",
+      "record": "a329bc0437483ac746b14e9fdc743b56abe234898cee6abc38e8f9989d7a8f8b"
+    },
+    "c_absent-03": {
+      "file": "32136c25d1d289bd35051c4c35c8c41f40e631036d66dbef467b542bcbcdf6f2",
+      "record": "6d73534111dff825f8decf135c3b1912d24930eb3b897733b98b7a446f184e59"
+    },
+    "east1_building-05": {
+      "file": "6b13faa2138da501b81e9772448142ba620978aadd06b4778965de6b0478ca73",
+      "record": "54ef796540d8a8628632472401a10106c687259d6f79176d8566c615ef296e81"
+    },
+    "east1_tree-08": {
+      "file": "8447ab34214fa328f54dc0a21874f6b371f575e1b3e0fcef9f7a747dd2128d4a",
+      "record": "4460b944d21ddfdba4729d7826027338c3c7148c142f9689dd0824e42052b6e7"
+    },
+    "east1_road-03": {
+      "file": "73932448e2fdfe85e357b8295d5e46de61779221685ebf80da127c3533ed9489",
+      "record": "827bbca76dd3cbaa927d7a92a76f67e1ce2b3b4c9972e455911332597c3ff631"
+    },
+    "east1_water-06": {
+      "file": "1576eda6052d30f26ed00ea2ee6361a536ba65743a89909147e786886fade366",
+      "record": "ea852688698c1ea6415d00ee38198a0a74c2c7120f0ea9e7667be2499fff3116"
+    },
+    "east1_sequence-01": {
+      "file": "57fd2493c70e8a782555611d7706a4b0acc5e6d418f69241b665a198d6142a90",
+      "record": "f5cd4cb7b1faac0589df6ab05a52eb95368bb7d10af7a224f492dc99aba8b4c5"
+    },
+    "east1_absent-04": {
+      "file": "b5c692c74d630bf3b42c1089f2f6eda98079c64ae6b3ea192b3b6d7266d76863",
+      "record": "b978330525356e2ef97eb4a712bf283e6243af44d3d677e16ecf1621df231a55"
+    },
+    "east2_building-06": {
+      "file": "e1c809223edf6fdf1c4b4143714773d85ecbaced531709270bb5eb8f0a195b64",
+      "record": "75891a677610145f149fe6bafdbfc2f9a626004224eed2f2620c037e5b8d248e"
+    },
+    "east2_tree-01": {
+      "file": "6cd8a56f322ec4a7035f43b0865875e9b36436957652c97d43139174d0d9b396",
+      "record": "679d08f3c526a19633e9f8a510a7805891566a8a2a7e0bb7dc44e36ba156064d"
+    },
+    "east2_road-04": {
+      "file": "012d51d5fda233b76c511b28d689bd6e4bf0b0aa10722bdc3fa36d74f6e65694",
+      "record": "240a05675f1c102c543cb82dd4bebdf3cb6b33a99021dd72822149683b9312d9"
+    },
+    "east2_water-07": {
+      "file": "5bce72ab9e9bb255f14dad4c36bfec8c436a32cebda95d069533d34669b57df7",
+      "record": "b4eacec7635b444bdf540f90cb23fcd37485cafde76be7fba82956d8ffaf22e8"
+    },
+    "east2_sequence-02": {
+      "file": "9e0d8f0fbc370bed52b4e5c36ddf91bad27e6b61ff35bc9a93738b2afbe125fb",
+      "record": "c74c1f622b3cb922773f54ca93b32cfc4cccacf238c9b9d6b5f12289252eadd4"
+    },
+    "east2_absent-05": {
+      "file": "1f36f8cc68eb7ddee4dbfa73f11ebf56e2d1e937d88f2c214e909a0a06a8ac62",
+      "record": "67780441dc45dd432f298482236d45c687a71d5f22f02a0dcdc7453c9982defa"
+    },
+    "east3_building-07": {
+      "file": "f2df44cd3003d3c9dded541884264759be29a9b07b8673dbd208efb89a59292f",
+      "record": "346f92866ca6c70bcf3b3bb18461289c3ab6bc7f6b81ade11d0d66cf41822664"
+    },
+    "east3_tree-02": {
+      "file": "bef5facc686fb1b5b60a71b35dc7ba5c59d84e53233dfa9e85b5570457a1aa19",
+      "record": "d79723b245ceaac6730de1e89741cf0675f8c3140e1ee341ea0c9cd63367d5cb"
+    },
+    "east3_road-05": {
+      "file": "6d7ba7414860318ce4658f2ee10eb454ccbc7fa5450177f525008fc24c868e7f",
+      "record": "5d9cb7894d09b93c3aaf3ed48023bcb936de17b02d78a929b40cf1a540fc20a4"
+    },
+    "east3_water-08": {
+      "file": "a32c3b7657f2336d051b2020f653be96ad0c16f344ba57f0922cfa0339f3d2df",
+      "record": "b3e78dea3c03bc516a8c8f43a53e22394380cd159cc10f8d679c642b7f52b595"
+    },
+    "east3_sequence-03": {
+      "file": "c5d70927d2dcd92e1d78cf4594e218b8bc7d11b486cd5e0fe7434c3c944b0376",
+      "record": "fd158bc9dca5fc38897708330d019150eb0c658d0ca2bb1da84e25365f2cd065"
+    },
+    "east3_absent-06": {
+      "file": "8c25d007ee85bc94bf27cc806cf89def5ea68249f9a1d191d5d3ec5fadfea96b",
+      "record": "2bb7768ddcc37368e0c7b9db9a06cccb6eed36202b70a0bb6b27f65b73088b4a"
+    },
+    "transfer_building-02": {
+      "file": "193fd1330b4d1a5f82dc4b0c85b05a769ef529acebb646f4dd0752f63d0a40d1",
+      "record": "b5ba1ca000752b58bea7fce2c2629f4c1bbf8de691c70684ad7c78f5583c9b3e"
+    },
+    "field_tree-06": {
+      "file": "1a477e1580ed1593a2674488838220e8eb2810161788b7980eb498a843b934cb",
+      "record": "52559967a36a013d9ac431c473e7570e33cc08c993046cbfcafd32129753183c"
+    },
+    "north_road-02": {
+      "file": "282b70185061957b989ee01db8820322f06f7d5dc0b4f6afd784ee93bb6b8637",
+      "record": "c8460925a22b7f9cfb9b24043ea02da79a68200323782086d00bc7be3b84dbcd"
+    },
+    "south_water-06": {
+      "file": "d937a4963dcd059c34328bf2e56bbc6601c8cf14ab0fa7cb496f5cce394967b1",
+      "record": "5063ecfa5b32de277622a33aef335dd77cafa7cd22103016f878e3f042958334"
+    },
+    "west_sequence-02": {
+      "file": "28b07432b63ea661389ef553f05cc331e8210a24cf173721b0bbbfc3196c55b1",
+      "record": "6ac04af44f9e366afc83e503a3c635b0897dd6e23f698a17c8447880b1c59e32"
+    },
+    "a_absent-06": {
+      "file": "a5f500c939d0d17008d4bc0ce0a2cb9ac5c8aab6a7f65a82b26ca3285c2fdd94",
+      "record": "73f3a5cecaa84c934738268a2fbd982c6a86855fe24c38915910d197cbe15049"
+    },
+    "field_building-07": {
+      "file": "d56e0bf9578cfbd71fe903015585435aa376ff60e185f5603f6d40ea7249b5fc",
+      "record": "d9b3dc7df3d2f395a945e160a804630fc557d28851f2656777670ff4bb8b2e93"
+    },
+    "north_tree-03": {
+      "file": "58de1a5a93211fac4de8504506f4c7d055e55913becb268c9467438f69602a47",
+      "record": "9069bd41447227b955b522c57e94e9698d12c61ed8bb896247c36aba4cc2b475"
+    },
+    "south_road-07": {
+      "file": "08daa6dc87a4e1bf8d192f5baf32dfd6301fc10d13962c6a300078d59e212dcc",
+      "record": "6201b0a9b096f324853db3e3dd9240f0207036727f731c377502f14ff48138ca"
+    },
+    "west_water-03": {
+      "file": "a1b74715ee2b170a60e691cdc6a8b90283f2505d5e9b3dea854249be958fdfa4",
+      "record": "fea2611cf6c2e71a115c0e9e8e01fc0323854505a7feacfac7aa4319e8d92f4f"
+    },
+    "a_sequence-07": {
+      "file": "617a9f2d0cee4121151856b690dcbbfb173d41a7afb6a36f31d0d128e83866a5",
+      "record": "5f27262b2eb40dde32614022229b634361b1031bd5d8fa542f532e1e4b610a78"
+    },
+    "b_absent-03": {
+      "file": "71ff21c1435bb6dc7a04ac8ec7e67aa72a169495326a005666801061b4dc2596",
+      "record": "4154daa3d3d847a7d8a6d086911785acdd0719ab0956a0dab4b9e7d0da800741"
+    }
+  }
+}

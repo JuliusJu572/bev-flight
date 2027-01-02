@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BEV Flight · Zürich</title>
+<style>/*THEME*/</style>
+</head>
+<body>
+<header><div class="wide">
+<a class="mark" id="home" href="../">
+<svg viewBox="0 0 38 34" width="38" height="34" role="img" aria-label="BEV Flight"><path fill="currentColor" d="M1 31 11 10 19 14 36 1 25 24 17 20Z"/><path d="M11 32 18 25 25 29 35 17" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+BEV Flight</a><span id="titleBar"></span><span class="space"></span>
+<a id="paper" href="../"></a><button type="button" id="lang">English</button>
+</div></header>
+<main class="wide">
+<noscript>请启用 JavaScript 读取航迹。 Enable JavaScript to read telemetry.</noscript>
+<section class="intro">
+<div><small id="tag"></small><h1 id="title"></h1><div id="lead"></div></div>
+<div id="regions" class="seg"></div>
+</section>
+<div id="sandbox" hidden></div>
+<div class="row finder">
+<label class="item"><span id="caseLabel"></span><select id="family"></select></label>
+<div class="stepper"><button class="icon" id="back" type="button">‹</button><select id="case"></select><button class="icon" id="next" type="button">›</button></div>
+<a href="#matrix" id="jump"></a>
+<div class="space"></div>
+<label class="run one"><b>A</b><select id="left"></select></label>
+<label class="run two"><b>B</b><select id="right"></select></label>
+</div>
+<section id="flight">
+<div id="scene">
+<div class="mapbox">
+<canvas id="map" width="720" height="438"></canvas>
+<div class="atop"><div id="layers" class="seg"></div><button id="focus" class="tiny"></button></div>
+<div id="foot"><span id="scale"></span><span class="space"></span><span>©swisstopo</span></div>
+<div class="veil" id="progress" aria-live="polite"></div>
+</div>
+<div class="transport">
+<div class="row">
+<button type="button" id="play" class="action"></button>
+<output id="clock"></output>
+<input id="scrub" type="range" min="0" max="10" step="1" value="0">
+<select id="rate"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+</div>
+<div id="legend"></div>
+</div>
+</div>
+<aside>
+<div id="meta"></div>
+<div class="outcomes"><div class="one" id="statA"></div><div class="two" id="statB"></div></div>
+<div id="facts"></div>
+<div id="switch" class="row"><span id="readout"></span><div class="space"></div><select id="metric"></select></div>
+<canvas id="graph" width="400" height="148"></canvas>
+<div id="plotKey"></div>
+</aside>
+</section>
+<div class="row tools"><div id="summary"></div><span class="space"></span><a id="3d" target="_blank" rel="noopener" hidden></a><button id="request"></button><button id="csv"></button><button id="link"></button></div>
+<div id="notes"></div>
+<details id="more"><summary id="moreTitle"></summary>
+<div class="tablewrap"><table id="extra"></table></div>
+<div class="row" id="revisions"></div>
+<div id="audit"></div>
+</details>
+<section id="matrix">
+<div class="row"><h2 id="matrixTitle"></h2><span class="space"></span><select id="colorBy"></select><button id="download"></button></div>
+<div id="totals"></div>
+<div id="keys"></div>
+<div id="grid"></div>
+<div class="row" id="gridHelp"></div>
+</section>
+<section id="effects">
+<div class="row"><h2 id="effTitle"></h2><span class="space"></span><select id="scope"></select></div>
+<div id="change"></div><div id="difference"></div>
+<details><summary id="all"></summary><div class="tablewrap"><table id="board"></table></div></details>
+</section>
+<footer id="credit"></footer>
+</main>
+<script>/*INDEX*/</script>
+<script>/*PLAYER*/</script>
+</body>
+</html>

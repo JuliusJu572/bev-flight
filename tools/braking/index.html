@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112f36">
+<title>BEV Flight · 苏黎世起步制动</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><nav><a id="home" href="https://juliusju572.github.io/bev-flight/#read-braking"><svg viewBox="0 0 30 28" width="27" height="26" aria-hidden="true"><path fill="#80e0bd" d="m15 2 14 24-14-8-14 8z"/><path stroke="#14343b" stroke-width="2" d="M15 9v14"/></svg>BEV FLIGHT</a><span class="tag">ZÜRICH　/　ROOFS 07</span><button id="lang" type="button">English</button></nav></header>
+<main>
+<div class="mast">
+<div><div class="eyebrow" data-i="kicker"></div><h1 data-i="title"></h1><p id="intro" data-i="intro"></p></div>
+<div id="stamp"><span>10 Hz</span><span data-i="same"></span></div>
+</div>
+<div class="replay">
+<div class="captions"><span class="dot a" data-i="first"></span><span class="dot b" data-i="second"></span><span class="units" data-i="units"></span></div>
+<div class="stages">
+<section id="planPanel" class="pane"><h2 data-i="plan"></h2>
+<canvas id="plan" width="520" height="340" role="img"></canvas>
+</section>
+<section class="pane"><div class="head"><h2 data-i="history"></h2><div id="plotMode"><button id="dist" aria-pressed="true" data-i="distance"></button><button id="vel" aria-pressed="false" data-i="speed"></button></div></div>
+<canvas id="measure" width="520" height="220" role="img"></canvas>
+<div class="readout">
+<div class="original"><small data-i="a"></small><strong id="left"></strong><span id="aState"></span></div>
+<div class="braked"><small data-i="b"></small><strong id="right"></strong><span id="bState"></span></div>
+</div>
+</section></div>
+<div id="player"><button id="play" type="button"></button><time id="seconds"></time><input id="t" type="range" min="0" max="30" step="1" value="16"><select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
+<div class="steps"><button data-step="0"></button><button data-step="12"></button><button data-step="16"></button><button data-step="23"></button><button data-step="30"></button></div>
+<p id="status" role="status"></p>
+</div>
+<div class="below">
+<section class="story"><div class="eyebrow" data-i="inspect"></div><h2 data-i="why"></h2><p data-i="lag"></p><p data-i="proof"></p><p data-i="limit"></p>
+<div class="sources"><a id="raw" href="https://github.com/JuliusJu572/bev-flight/blob/v0.2.0/reports/extended/control/departure.json" data-i="logs"></a><a href="https://github.com/JuliusJu572/bev-flight/blob/v0.2.0/src/bevflight/vision/launch_guard.py" data-i="code"></a><button id="csv" data-i="csv"></button></div>
+</section>
+<figure><canvas id="map" width="410" height="276" role="img"></canvas><figcaption data-i="caption"></figcaption></figure></div>
+<footer>BEV Flight / 2688-1252　·　©swisstopo　·　<span data-i="foot"></span></footer>
+</main>
+<script id="ledger" type="application/json">/*PAYLOAD*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

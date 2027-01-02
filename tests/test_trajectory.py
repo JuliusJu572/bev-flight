@@ -86,3 +86,21 @@ def test_tracking_feedforward_and_slew_rate():
     assert np.linalg.norm(plant.state.velocity) < 0.15
     with pytest.raises(ValueError):
         plant.step(Command(np.zeros(3), 0.0), 0.0)
+
+
+def test_speed_opening_scale_preserves_boundaries_and_default_samples():
+    e = space()
+    points = [(10.0, 10.0, 25.0), (64.0, 10.0, 25.0), (95.0, 60.0, 25.0), (127.0, 60.0, 25.0)]
+    ref = make_trajectory(points, e)
+    np.testing.assert_array_equal(
+        ref.position, make_trajectory(points, e, peak_window_scale=1.0).position
+    )
+    for k in [0.5, 1.0, 1.6]:
+        other = make_trajectory(points, e, peak_window_scale=k)
+        assert other.clear(e)
+        np.testing.assert_allclose(other.position[[0, -1]], np.array(points)[[0, -1]])
+        assert np.linalg.norm(other.velocity[-1]) < 1e-8
+        assert np.max(np.linalg.norm(other.acceleration, axis=1)) <= e.limits.accel + 1.0e-6
+    for k in [0.0, np.inf, np.nan, -2.0]:
+        with pytest.raises(ValueError):
+            make_trajectory(points, e, peak_window_scale=k)

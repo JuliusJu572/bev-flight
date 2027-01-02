@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2730">
+<link rel="icon" href="data:,">
+<title>任务设计 · BEV Flight</title>
+<style>
+:root{color-scheme:light;--ink:#132f37;--mint:#047a60;--muted:#506b6b;--line:#d0ded9;--page:#f5f7f3;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--night:#102c37;background:var(--page);font:16px/1.54 -apple-system,BlinkMacSystemFont,system-ui,"PingFang SC",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}a{color:#006b56;text-decoration:none}a:hover{text-decoration:underline}
+header,main,footer{width:min(94%,1248px);margin:auto}header,nav,footer,.line{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--line)}.brand{color:var(--night);font-weight:750;font-size:21px;letter-spacing:-.055em}.brand i{color:var(--mint);font-size:24px}
+nav{gap:24px;font:570 14px system-ui}nav button{min-height:30px;padding:5px 15px}
+button,select,input{font:inherit;color:inherit}select,button,input[type=number]{border:1px solid #c4d5cf;border-radius:8px;background:#fff;padding:9px 12px;min-height:36px;line-height:1.2;font-size:14px}
+button,select,input[type=checkbox]{cursor:pointer}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+button:hover,select:hover{border-color:#357165}input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0}
+button:disabled{opacity:.42;cursor:default}input[type=number]{width:100%;font:14px var(--mono);padding:8px}select{max-width:100%}button:focus-visible,:focus-visible{outline:3px solid #ee9635;outline-offset:2px}
+#save{background:var(--mint);font-weight:650;color:white;padding:11px 22px;border:0;border-radius:24px}button[aria-pressed=true]{color:#edfffa;background:var(--night);border-color:transparent}
+.title{padding:28px 0 24px;align-items:flex-end}.pre{display:block;text-transform:uppercase;font:600 12px/1.5 var(--mono);letter-spacing:.11em;color:var(--mint)}
+h1{font-size:clamp(29px,3vw,45px);line-height:1.3;letter-spacing:-.05em;margin:6px 0}.caption,.desc{color:var(--muted);max-width:72ch;font-size:14px}
+#case{min-width:176px;font-size:15px;padding:11px 14px;font-weight:570}
+.columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(370px,1fr);align-items:start;gap:20px}
+.panel{min-width:0;border-radius:17px;border:1px solid var(--line);background:#fff;padding:19px}
+.left{position:sticky;top:8px;padding:13px;background:var(--night);border:0;color:#eef6f4}
+#board{width:100%;height:auto;aspect-ratio:1;display:block;touch-action:none;cursor:crosshair;border-radius:8px;background:#193844}
+.mast{font:550 13px var(--mono);padding:2px 4px 12px;color:#d5efec}.mast strong{color:#87efc4}
+figcaption{font-size:13px;color:#c3d8d8;padding:11px 5px 1px}.reference{font:11px/1.5 var(--mono);color:#83c9c3;margin:5px 5px 0;display:flex;justify-content:space-between;gap:10px}
+aside{display:grid;gap:13px;min-width:0}h2{letter-spacing:-.027em;font-size:19px;line-height:1.3;margin-bottom:14px}h2 small{font:600 13px var(--mono);color:var(--mint);margin-right:8px}
+.actions{display:flex;flex-wrap:wrap;gap:5px}.actions button{font-weight:540;flex:1;white-space:nowrap;padding:9px}
+#points{display:grid;gap:6px;margin:14px 0}.point{display:grid;grid-template-columns:1fr 61px 61px 62px 29px;gap:6px;align-items:center;font:13px/1.35 var(--mono)}
+.point button{padding:5px 2px;text-align:center;font:12px system-ui;min-width:0}.point>span{text-align:center}
+.point label{font:12px system-ui;color:var(--muted);text-align:center}.point.warn button:first-child{border:2px solid #de6150}
+#check{font-size:13px;line-height:1.55;padding:10px 12px;border-radius:9px;color:#23614d;background:#e6f5ef}#check.warn{color:#87362d;background:#fff0e7}
+#target{flex:1;min-width:0}.inputRow{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:12px}label,.check{color:#37565c;font-size:13px;line-height:1.4}
+.grid input{margin-top:5px}.control{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:10px}
+.control button{padding:6px 10px;font-size:13px;min-height:31px}
+#rules{margin-top:12px;display:grid;gap:6px}.rule{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:8px;align-items:center}.rule span{font:12px system-ui;color:var(--muted)}
+pre{font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0;background:var(--night);color:#d5f2ef;padding:13px;border-radius:9px;overflow:auto;max-height:290px}
+summary{cursor:pointer;font-size:14px;color:#066b55;margin-top:13px}.steps{margin-bottom:14px}#live{color:var(--mint);font-size:14px}
+footer{padding:24px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);margin-top:32px}
+@media(max-width:880px){.columns{grid-template-columns:1fr}.left{position:relative;top:auto}header{padding:10px 0}nav{gap:12px}.title{padding:20px 0 14px}.panel{padding:14px}.left{padding:10px}nav a:nth-child(2){display:none}.columns{gap:12px}}
+@media(max-width:475px){.brand{font-size:18px}nav{font-size:13px;gap:10px}header{gap:6px}nav button{padding:4px 10px}#case{width:100%}.mast,.point{font-size:12px}.point{grid-template-columns:1fr 54px 54px 55px 22px;gap:4px}.point button{font-size:11px}.actions button{font-size:13px}.rule{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:4px}.rule label{font-size:12px}.grid{gap:8px}input[type=number]{padding:7px 4px}.reference{font-size:10px}}
+#bandToggle,#bandKey{font-size:13px;line-height:1.55;color:#405960}#bandToggle{display:flex;align-items:center;margin:11px 0 3px;cursor:pointer}#bandKey:not([hidden]){display:block;padding:8px 12px;border-radius:8px;background:#f8f4e9}.point.near button:first-child{border-color:#e8b13d}
+#flightSpeeds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}#flightSpeeds button{display:grid;justify-items:start;padding:9px 10px;font-size:14px;line-height:1.4}#flightSpeeds button span{font:12px var(--mono)}#flightSpeeds button[aria-pressed="true"]{background:#164a49;color:white;border-color:#164a49}#envelope{font-size:13px;line-height:1.55;color:#355d5d;padding:4px 0 12px}#envelope.fast{color:#884123}#rules label{display:flex;align-items:center;gap:4px}#rules input[type=number]{padding-inline:5px;min-width:0}
+</style>
+</head>
+<body>
+<header><a class="brand" id="home" href="index.html"><i>↗</i> BEV Flight</a><nav><a id="article" href="index.html">回到文章</a><a id="tour" href="city.html">自由相机</a><a href="https://github.com/JuliusJu572/bev-flight">GitHub</a><button id="language">EN</button></nav></header>
+<main>
+<div class="line title"><div><span class="pre">Zürich · Mission editor / 5 m</span><h1 id="heading">在苏黎世设计飞行任务</h1><p id="sub" class="desc"></p></div><select id="case" aria-label="选择任务"></select></div>
+<div class="columns">
+<figure class="panel left">
+<div class="line mast"><strong id="tile"></strong><span id="pos">LV95 · 1000 × 1000 m</span></div>
+<canvas width="1200" height="1200" id="board" role="img"></canvas>
+<figcaption id="guide"></figcaption>
+<label id="bandToggle"><input id="band" type="checkbox"><span id="bandText"></span></label>
+<span id="bandKey" hidden></span>
+<div class="reference"><span>©swisstopo</span><span>SWISSIMAGE · swissBUILDINGS3D</span></div>
+</figure>
+<aside>
+<div class="panel">
+<h2><small>01</small><span id="places"></span></h2>
+<div class="actions" id="actions"><button id="move"></button><button id="via"></button><button id="box"></button><button id="reset"></button></div>
+<label class="inputRow"><span id="purpose"></span><select id="target"><option value=""></option><option value="clay tennis courts"></option><option value="running track stadium"></option></select></label>
+<div id="points"></div><div id="check" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h2><small>02</small><span id="motion"></span></h2>
+<div id="flightSpeeds"></div><p id="envelope" aria-live="polite"></p>
+<div class="grid">
+<label><span id="slow"></span><input id="low" type="number" step="5"></label>
+<label><span id="shigh"></span><input id="high" type="number" step="5"></label>
+<label><span id="scruise"></span><input id="cruise" type="number" min=".5" max="20" step=".5"></label>
+<label><span id="sspeed"></span><input id="speed" type="number" min="0" max="12" step=".5"></label>
+<label><span id="syaw"></span><input id="yaw" type="number" min="-180" max="180" step="1"></label>
+<label><span id="spitch"></span><input id="pitch" type="number" min="-30" max="30" step="1"></label>
+</div>
+<p class="caption" id="reference"></p>
+</div>
+<div class="panel">
+<h2><small>03</small><span id="tasks"></span></h2>
+<div class="control"><label><input id="roof" type="checkbox"><span id="sroof"></span></label><button id="undo"></button></div>
+<div class="rule"><span id="enabled"></span><span id="weight"></span><span id="scale"></span><span id="buffer"></span></div>
+<div id="rules"></div>
+</div>
+<div class="panel">
+<h2><small>04</small><span id="export"></span></h2>
+<p class="caption steps" id="handoff"></p>
+<div class="line"><button id="save"></button><button id="copy"></button><span id="live" role="status"></span></div>
+<pre>bevflight zurich --mission mission.json --out runs/custom</pre>
+<details><summary id="spec"></summary><pre id="json"></pre></details>
+</div>
+</aside>
+</div>
+</main>
+<footer><span id="simulation"></span><a href="https://github.com/JuliusJu572/bev-flight/blob/main/LICENSE" id="license"></a></footer>
+<script src="plan-data.js"></script><script src="plan.js"></script>
+</body>
+</html>

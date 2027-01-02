@@ -1,0 +1,404 @@
+{
+  "profile": "lite",
+  "pack": null,
+  "device": "onnx",
+  "mode": "bev+oblique-8d3eafe214d2",
+  "cases": {
+    "building-03": {
+      "request": {
+        "tile": "2683-1247",
+        "start": [
+          397.5,
+          512.5,
+          85.0
+        ],
+        "yaw_deg": 30,
+        "scan_m": 205.0,
+        "prompt": "\u770b\u5230\u5efa\u7b51\u7269\u540e\u53f3\u8f6c\u98de\u884c140\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c160\u7c73",
+        "speed": 12.0,
+        "boxes": [],
+        "seed": 527215,
+        "perturb": false
+      },
+      "order": {
+        "cue": "building",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 140.0
+          },
+          {
+            "turn": "left",
+            "metres": 160.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 3760,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            421.2439831322737,
+            533.2087005474627,
+            85.0
+          ],
+          "incoming_rad": 0.7384127762519317,
+          "command_rad": -1.0471975511965976,
+          "metres": 140.0,
+          "goal": [
+            520.3424366994309,
+            428.7651440176413,
+            85.0
+          ],
+          "velocity": [
+            8.252229569567207,
+            7.587284896624719,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              447.5,
+              542.5,
+              30.18515968322754
+            ],
+            "score": 0.9963651895523071,
+            "base": 0.9958168268203735,
+            "verified": 0.9963651895523071,
+            "support": 0.9900398254394531,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "source": "BEV+oblique",
+            "cue": "building"
+          },
+          "end": [
+            513.5961155681953,
+            440.0474442128753,
+            85.00000000000001
+          ],
+          "along_m": 126.85608085218749,
+          "cross_m": 33.398664615879206,
+          "error_deg": 14.750103801983732,
+          "aligned_s": 10.6,
+          "valid": true
+        },
+        {
+          "time": 29.0,
+          "turn": "left",
+          "origin": [
+            513.5961155681953,
+            440.0474442128753,
+            85.00000000000001
+          ],
+          "incoming_rad": -1.0276160222550932,
+          "command_rad": 0.5235987755982989,
+          "metres": 160.0,
+          "goal": [
+            669.1671577917607,
+            490.5904948952168,
+            85.0
+          ],
+          "velocity": [
+            3.8990682917036428,
+            -6.490022562340302,
+            -1.2100495004902462e-14
+          ],
+          "landmark": null,
+          "end": [
+            669.1399740796152,
+            490.5744371893037,
+            85.00000000000001
+          ],
+          "along_m": 159.9684293617562,
+          "cross_m": 34.01426976128505,
+          "error_deg": 12.0040883402006,
+          "aligned_s": 17.5,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "building-03",
+        "group": "fixed",
+        "tile": "2683-1247",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 53.8,
+        "goal_error_m": 0.031572,
+        "distance_m": 410.375191,
+        "min_gap_m": 47.1,
+        "min_z_m": 85.0,
+        "peak_z_m": 85.0,
+        "final_speed_mps": 0.011824,
+        "peak_accel_mps2": 2.486632,
+        "peak_jerk_mps3": 3.051902,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 253.311912,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 2,
+        "course_travel_deg": 182.829067,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.188577,
+        "tilt_peak_deg": 14.228372,
+        "switch_speed_step_mps": 0.224694,
+        "switch_velocity_step_mps": 0.224712,
+        "switch_yaw_step_deg": 0.418188,
+        "switch_course_step_deg": 0.497496,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.076193,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.223052,
+        "horizontal_peak_mps": 11.972394,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 12.0,
+        "comfort_rms": 0.703729,
+        "comfort_p95": 1.2049,
+        "cruise_std_mps": 2.915296,
+        "cruise_share": 0.106754,
+        "speed_reversals": 5,
+        "expanded": 197,
+        "observations": 54,
+        "map_bytes": 922657,
+        "detail": ""
+      },
+      "end": [
+        669.1399740796152,
+        490.5744371893037,
+        85.00000000000001
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-8d3eafe214d2"
+      }
+    },
+    "road-01": {
+      "request": {
+        "tile": "2679-1249",
+        "start": [
+          687.5,
+          702.5,
+          55.0
+        ],
+        "yaw_deg": 180,
+        "scan_m": 255.0,
+        "prompt": "\u770b\u5230\u9053\u8def\u540e\u53f3\u8f6c\u98de\u884c150\u7c73\uff0c\u518d\u5de6\u8f6c\u98de\u884c120\u7c73",
+        "speed": 8.0,
+        "boxes": [],
+        "seed": 527415,
+        "perturb": false
+      },
+      "order": {
+        "cue": "road",
+        "legs": [
+          {
+            "turn": "right",
+            "metres": 150.0
+          },
+          {
+            "turn": "left",
+            "metres": 120.0
+          }
+        ],
+        "prefer": null
+      },
+      "status": "arrived",
+      "recognized": true,
+      "reference_distance_m": 0.0,
+      "box_frames": 0,
+      "cells_reweighted": 0,
+      "inspection_frames": 6,
+      "inspection_cells": 3390,
+      "legs": [
+        {
+          "time": 5.0,
+          "turn": "right",
+          "origin": [
+            663.805510482784,
+            708.1364603663948,
+            55.0
+          ],
+          "incoming_rad": 2.8778686005320795,
+          "command_rad": 1.5707963267948966,
+          "metres": 150.0,
+          "goal": [
+            627.805510482784,
+            858.1364603663948,
+            55.0
+          ],
+          "velocity": [
+            -7.566626812122655,
+            2.032108309796028,
+            0.0
+          ],
+          "landmark": {
+            "point": [
+              627.5,
+              712.5,
+              9.702990341186524
+            ],
+            "score": 0.624435305595398,
+            "base": 0.45295947790145874,
+            "verified": 0.624435305595398,
+            "support": 0.5368423461914062,
+            "box": 0.0,
+            "peak_box": 0.0,
+            "source": "BEV+oblique",
+            "cue": "road"
+          },
+          "end": [
+            628.2758968334077,
+            846.266558592683,
+            55.0
+          ],
+          "along_m": 138.13009822628828,
+          "cross_m": 35.52961364937631,
+          "error_deg": 14.424837092431334,
+          "aligned_s": 15.0,
+          "valid": true
+        },
+        {
+          "time": 24.0,
+          "turn": "left",
+          "origin": [
+            628.2758968334077,
+            846.266558592683,
+            55.0
+          ],
+          "incoming_rad": 1.6106962688838913,
+          "command_rad": 3.141592653589793,
+          "metres": 120.0,
+          "goal": [
+            508.2758968334077,
+            868.5711750935671,
+            55.0
+          ],
+          "velocity": [
+            -0.24042695581862877,
+            6.059549531317986,
+            0.0
+          ],
+          "landmark": null,
+          "end": [
+            508.29957396821135,
+            868.5725043887963,
+            55.0
+          ],
+          "along_m": 119.97632286519638,
+          "cross_m": 22.305945796113278,
+          "error_deg": 10.532153417413053,
+          "aligned_s": 15.0,
+          "valid": true
+        }
+      ],
+      "followed": true,
+      "flight": {
+        "case": "road-01",
+        "group": "fixed",
+        "tile": "2679-1249",
+        "status": "arrived",
+        "pass_mission": 1,
+        "safe": 1,
+        "collision_free": 1,
+        "band_m": 5.0,
+        "band_weight": 0.85,
+        "time_in_band_s": 0.0,
+        "distance_in_band_m": 0.0,
+        "share_in_band": 0.0,
+        "hard_offset_m": 0.0,
+        "fence_cells_on_chord": 0,
+        "within_20m_water": null,
+        "within_20m_road": null,
+        "within_10m_corridor": null,
+        "target_error_m": null,
+        "seam_max_jump": 0.0,
+        "time_s": 44.6,
+        "goal_error_m": 0.023714,
+        "distance_m": 305.708499,
+        "min_gap_m": 27.4,
+        "min_z_m": 55.0,
+        "peak_z_m": 55.0,
+        "final_speed_mps": 0.017071,
+        "peak_accel_mps2": 2.458756,
+        "peak_jerk_mps3": 2.750579,
+        "replans": 4,
+        "proposals": 5,
+        "retained_joins": 2,
+        "frontier_renewals": 2,
+        "risk_updates": 0,
+        "yaw_travel_deg": 184.613985,
+        "yaw_rate_p95_dps": 18.0,
+        "yaw_rate_peak_dps": 18.0,
+        "yaw_reversals_10deg": 1,
+        "course_travel_deg": 205.594438,
+        "yaw_accel_peak_dps2": 24.0,
+        "lateral_peak_mps2": 2.454848,
+        "tilt_peak_deg": 14.075245,
+        "switch_speed_step_mps": 0.159642,
+        "switch_velocity_step_mps": 0.159642,
+        "switch_yaw_step_deg": 0.310842,
+        "switch_course_step_deg": 0.158558,
+        "switch_course_samples": 8,
+        "switch_accel_step_mps2": 0.096225,
+        "peak_switch_dp_m": 0.0,
+        "peak_switch_dv_mps": 0.0,
+        "peak_switch_da_mps2": 0.0,
+        "peak_switch_command_step_mps": 0.160231,
+        "horizontal_peak_mps": 8.78454,
+        "climb_peak_mps": 0.0,
+        "descent_peak_mps": 0.0,
+        "cruise_target_mps": 8.0,
+        "comfort_rms": 0.586035,
+        "comfort_p95": 1.116491,
+        "cruise_std_mps": 0.942985,
+        "cruise_share": 0.803815,
+        "speed_reversals": 5,
+        "expanded": 236,
+        "observations": 45,
+        "map_bytes": 807404,
+        "detail": ""
+      },
+      "end": [
+        508.29957396821135,
+        868.5725043887963,
+        55.0
+      ],
+      "runtime": {
+        "profile": "lite",
+        "pack": null,
+        "device": "onnx",
+        "mode": "bev+oblique-8d3eafe214d2"
+      }
+    }
+  }
+}

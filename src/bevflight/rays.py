@@ -67,3 +67,94 @@ def visible_tops(grid: Grid, top: np.ndarray, origin, candidates: np.ndarray) ->
                 hidden |= (x != i) | (y != j)
     mask[y, x] = ~hidden
     return mask
+
+
+class RayMemory:
+    """Free air proved by rays to *observed* top-centre range returns.
+
+    This is deliberately restricted to the simulator's static solid columns
+    and exact poses. A ray to a visible top crosses any intervening column
+    above its surface. Interpolating to a conservative upper endpoint gives
+    a (possibly looser) upper bound on the crossed column. Sparse sampling
+    can miss evidence but never justifies filling in a whole shadow.
+
+    Do not use this inference with a generic RGB mask, a bare depth prior,
+    a moving scene, or a sensor whose rays target arbitrary sub-cell points.
+    No height, label or probability is filled into the semantic map.
+    """
+
+    def __init__(self, grid: Grid, keep: float = 225.0):
+        if keep <= 0 or not np.isfinite(keep):
+            raise ValueError("expected a positive finite ray memory radius")
+        self.grid = grid
+        self.keep = keep
+        self.ids = np.empty(0, np.intp)
+        self.bounds = np.empty(0, float)
+
+    @property
+    def nbytes(self):
+        return self.ids.nbytes + self.bounds.nbytes
+
+    def intersect(self, frame):
+        """Carry forward proved free space when a shadow becomes visible.
+
+        Only static, bounded direct measurements can intersect a ray bound.
+        An inconsistent measurement keeps its original upper obstacle limit.
+        A ray cannot change a semantic posterior or add an observation.
+        """
+        from dataclasses import replace
+
+        post = frame.posterior
+        if not len(self.ids) or post is None or post.lower is None:
+            return frame
+        ids = self.ids
+        tighter = (
+            frame.visible.flat[ids]
+            & (post.lower.flat[ids] <= self.bounds)
+            & (self.bounds < frame.top.flat[ids])
+        )
+        if not tighter.any():
+            return frame
+        ids = ids[tighter]
+        top = frame.top.astype(float, copy=True)
+        top.flat[ids] = self.bounds[tighter]
+        mean = post.mean.astype(float, copy=True)
+        mean.flat[ids] = np.minimum(mean.flat[ids], top.flat[ids])
+        ground = frame.ground.astype(float, copy=True)
+        ground.flat[ids] = np.minimum(ground.flat[ids], mean.flat[ids])
+        return replace(frame, top=top, ground=ground, posterior=replace(post, mean=mean))
+
+    def update(self, origin, visible, ceiling):
+        g = self.grid
+        if visible.shape != g.shape or visible.dtype != bool or ceiling.shape != g.shape:
+            raise ValueError("expected a visibility mask and ceiling on the original grid")
+        a, b, c = origin
+        sx, sy = g.index(a, b)
+        if not g.contains(sx, sy) or not np.isfinite(c) or not np.isfinite(ceiling[visible]).all():
+            raise ValueError("invalid ray origin or observed bound")
+        field = np.full(g.shape, np.inf)
+        field.flat[self.ids] = self.bounds
+        ax = (a - g.x0) / g.cell
+        ay = (b - g.y0) / g.cell
+        y, x = np.nonzero(visible)
+        dx, dy = x - ax, y - ay
+        # At most half a cell per sample on the dominant axis. An endpoint
+        # and the observer's own column convey no intervening information.
+        steps = (2 * np.maximum(abs(dx), abs(dy))).astype(int)
+        ii, jj = np.nonzero(np.arange(steps.max(initial=0))[None, :] < steps[:, None])
+        t = (jj + 1) / (steps[ii] + 1)
+        ix = np.floor(ax + t * dx[ii] + 0.5).astype(int)
+        iy = np.floor(ay + t * dy[ii] + 0.5).astype(int)
+        keep = ~visible[iy, ix] & ((ix != sx) | (iy != sy))
+        # The endpoint uncertainty is already included in ceiling. Allow
+        # 1 mm for the visibility comparison and float32 range rounding.
+        z = c + t * (ceiling[y[ii], x[ii]].astype(float) - c) + 0.001
+        np.minimum.at(field, (iy[keep], ix[keep]), z[keep])
+        field[visible] = np.inf
+        field[
+            (np.arange(g.width) - ax)[None, :] ** 2 + (np.arange(g.height) - ay)[:, None] ** 2
+            > (self.keep / g.cell) ** 2
+        ] = np.inf
+        self.ids = np.flatnonzero(np.isfinite(field))
+        self.bounds = field.ravel()[self.ids]
+        return field

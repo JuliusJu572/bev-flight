@@ -1,0 +1,96 @@
+{
+  "parent": "1c4d8530e043e437b9a240e2780ea2aedf83e4cd395d7fd5cfbfe5d438f98da9",
+  "methods": [
+    "neighbourhood",
+    "ensemble"
+  ],
+  "arms": {
+    "neighbourhood": "Same single focused camera. Re-rank unmapped features by neighbourhood.",
+    "ensemble": "Same guide, maximum water expert confidence on pool prompts only. Three networks give at most one vote per pose."
+  },
+  "first": "After inspection of the first 72 pairs. Diagnostic on reused areas.",
+  "second": "Both methods preselected for a second draw of 72 pairs. New poses, same geography. Same thresholds as before.",
+  "repeat": {
+    "pairs": 72,
+    "minimum_start_separation_m": 55.902,
+    "speeds": {
+      "8": 24,
+      "12": 24,
+      "20": 24
+    },
+    "changes": {
+      "river to pool": 12,
+      "river to lake": 12,
+      "lake to pool": 12,
+      "lake to river": 12,
+      "pool to lake": 12,
+      "pool to river": 12
+    },
+    "tiles": {
+      "2675-1250": 1,
+      "2675-1251": 1,
+      "2681-1245": 2,
+      "2683-1248": 2,
+      "2681-1244": 4,
+      "2673-1250": 3,
+      "2682-1247": 1,
+      "2683-1247": 1,
+      "2685-1251": 4,
+      "2682-1246": 2,
+      "2681-1246": 2,
+      "2688-1251": 1,
+      "2688-1250": 2,
+      "2673-1251": 2,
+      "2679-1250": 1,
+      "2682-1249": 3,
+      "2676-1251": 3,
+      "2674-1250": 2,
+      "2687-1251": 1,
+      "2683-1244": 2,
+      "2683-1250": 2,
+      "2688-1252": 1,
+      "2684-1245": 1,
+      "2688-1249": 1,
+      "2682-1244": 2,
+      "2674-1251": 2,
+      "2685-1244": 1,
+      "2686-1244": 3,
+      "2680-1246": 3,
+      "2685-1248": 1,
+      "2684-1244": 1,
+      "2687-1250": 1,
+      "2678-1251": 3,
+      "2680-1248": 1,
+      "2679-1249": 3,
+      "2680-1251": 3,
+      "2687-1252": 3
+    },
+    "varied_light": 36,
+    "chinese": 36,
+    "nearest_first_panel_m": 56.569,
+    "areas_not_in_first_panel": [],
+    "by_kind": {
+      "river": {
+        "tiles": 19,
+        "new": []
+      },
+      "lake": {
+        "tiles": 20,
+        "new": []
+      },
+      "pool": {
+        "tiles": 10,
+        "new": []
+      }
+    }
+  },
+  "sha256": {
+    "reports/hydro/connected-protocol.json": "a6d78fb0c7bacb8abec3a500a54ead19acb806026adef583b0c213f7d4570f35",
+    "reports/hydro/new-launches.json": "fdfb85cfcbb6bf8bb9a97fce15c697965e2b7a9459967575746d51409769e686",
+    "tools/basin_study.py": "66b34ea020090ab7f28d2a65e2597ea312de97dccfb876ed30ca87d44ced36ea",
+    "src/bevflight/basin.py": "8936674a80e098a91c1c0f21716fb0c17a5593a821a0c72efa18b07358936de4",
+    "tools/water_transfer.py": "26af22873a403ab9c50ea171fd34142d7efa7d8624332f65c0ed9b6765af3215",
+    "examples/zurich/inspection/surface.onnx": "8d3eafe214d2ea7cc86e64a842eccb954d4a9eef17f9246834a67fc58c503c40",
+    "examples/zurich/inspection/training.json": "9dee04bba217e6e08d2d62543176d6e9aecc9ec9a66c805c32b6553ccad3bc1a"
+  }
+}

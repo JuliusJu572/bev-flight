@@ -36,6 +36,14 @@ void main(){
    if(usePhoto>.5){
       vec2 uv=(p-footprint.xy)/footprint.zw;
       c=texture2D(orthophoto,vec2(uv.x,1.-uv.y)).rgb;
+      float vertical=1.-smoothstep(.13,.45,normal.z);
+      float foliage=smoothstep(.0,.07,c.g-.5*(c.r+c.b));
+      vec3 wall=mix(vec3(.53,.51,.48),c,.43);
+      float uWall=abs(normal.x)>abs(normal.y)?p.y:p.x;
+      vec2 pane=fract(vec2(uWall/3.45,pos.z/3.25));
+      float windows=step(.19,pane.x)*step(pane.x,.81)*step(.24,pane.y)*step(pane.y,.8);
+      wall=mix(wall,vec3(.16,.235,.255),.42*windows);
+      c=mix(c,wall,vertical*(1.-foliage)*.86);
       shade=.87+.23*dot(normal,normalize(vec3(-.32,.38,1.)));
    }else if(kind>1.5&&kind<2.5){
       float wave=sin(p.x*1.6+sin(p.y*.8+tick*.7)+tick*.9)*sin(p.y*3.+tick);
@@ -103,12 +111,12 @@ function makeRenderer(){
   const u={};for(const k of ["eye","rightAxis","downAxis","forwardAxis","tick","cell","usePhoto","footprint"])u[k]=gl.getUniformLocation(program,k);
   gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
   const photo=photoTexture(gl);
-  let activeRun,count=0,oldKey="";
+  let activeRun,count=0,oldKey="",cityViewer=null;
   return function(r,row,w,h){
     if(gl.isContextLost())return null;
     const g=r.grid,urban=r.truth.mesh;
     const stamp=urban?[Math.round(row[1]/48),Math.round(row[2]/48)].join("x"):"";
-    if(r!==activeRun||stamp!==oldKey){
+    if(!r.truth.city&&(r!==activeRun||stamp!==oldKey)){
       oldKey=stamp;
       const mesh=urban?cityMesh(r,row.slice(1,4)):buildMesh(r);
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);count=mesh.length/10;activeRun=r;
@@ -116,8 +124,10 @@ function makeRenderer(){
         gl.vertexAttribPointer(gl.getAttribLocation(program,k),n,gl.FLOAT,false,40,offset*4)
       }
     }
-    gl.uniform1f(u.usePhoto,photo(r.truth.photo)?1:0);
-    gl.uniform4f(u.footprint,g.x0-g.cell/2,g.y0-g.cell/2,g.cell*g.width,g.cell*g.height);
+    if(!r.truth.city){
+      gl.uniform1f(u.usePhoto,photo(r.truth.photo,r.truth.city?.photo_mime)?1:0);
+      gl.uniform4f(u.footprint,...meshBounds(r))
+    }
     if(target.width!==w||target.height!==2*h){target.width=w;target.height=2*h}
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const yaw=row[4],pitch=row[17]||0,roll=row[18]||0,C=Math.cos,S=Math.sin;
@@ -125,6 +135,19 @@ function makeRenderer(){
     const side=[S(yaw),-C(yaw),0],down=[S(pitch)*C(yaw),S(pitch)*S(yaw),-C(pitch)];
     const mix=(a,b,x,y)=>a.map((n,i)=>n*x+b[i]*y);
     const right=mix(side,down,C(roll),S(roll)),under=mix(down,side,C(roll),-S(roll));
+    if(r.truth.city){
+       if(!cityViewer){
+         cityViewer=City3D.renderer(gl,{density:20,atlas:atlasURL,refresh:()=>{feedKey="";draw()}});
+         cityViewer.enableDetail(false)
+       }
+       for(let j=0;j<2;j++){
+         const tilt=(j?90:12)*Math.PI/180;
+         const cam={eye:row.slice(1,4),right,down:mix(under,f,C(tilt),-S(tilt)),look:mix(f,under,C(tilt),S(tilt)),
+            scale:[.83909963,.83909963*w/h],focal:.419549815*w};
+         gl.viewport(0,(1-j)*h,w,h);cityViewer.scene(r.truth.city,cam,nearViews)
+       }
+       return target
+    }
     gl.uniform3fv(u.eye,row.slice(1,4));gl.uniform3fv(u.rightAxis,right);
     gl.uniform1f(u.tick,row[0]);gl.uniform1f(u.cell,r.grid.cell);
     for(let j=0;j<2;j++){
@@ -136,30 +159,94 @@ function makeRenderer(){
     return target
   }
 }
-let renderer,feedMode=["rgb","sem","depth"].includes(query.get("feed"))?query.get("feed"):"pov";
+let renderer,feedMode=["rgb","sem","depth","target","paired"].includes(query.get("feed"))?query.get("feed"):"pov";
 let strips=new Map(),feedKey="",feedClock=0;
 function positionControls(){
   const names=renderer===null?["rgb","sem","depth"]:["pov","rgb","sem","depth"];
+  if(run.maps[0]?.nadir)names.push("target");
+  if(run.rig)names.unshift("paired");
+  if(!names.includes(feedMode))feedMode=names[0];
   segments("feedTabs",names,feedMode,k=>{feedMode=k;feedKey="";positionControls();draw()});
   txt("frontLabel",pick("01   FRONT","01   前视"));
   txt("downLabel",pick("02   DOWN","02   下视"));
   $("front").setAttribute("aria-label",label("front"));
   $("down").setAttribute("aria-label",label("down"));
-  const learned=["onnx","temporal","single","two-stage","torch-bev"].includes(run.mode);
-  txt("source",feedMode==="pov"?pick("3D from pose · full scene","位姿重建 · 全场景示意"):
+  const learned=["onnx","temporal","single","two-stage","torch-bev","urban-one","urban-five"].includes(run.mode);
+  txt("source",feedMode==="pov"?pick("3D from pose · full scene","三维场景 · 位姿渲染"):
     feedMode==="rgb"?(learned?pick("Camera input","模型输入"):pick("Rendered RGB","仿真相机画面")):
     (learned?pick("Model prediction","模型预测"):pick("Synthetic labels","仿真真值")));
   txt("feedNote",feedMode==="depth"?pick("Near  ↔  Far","近  ↔  远"):feedMode==="pov"?pick("100° horizontal","水平视场 100°"):"96 × 64");
   $("feedNote").classList.toggle("heat",feedMode==="depth");
-  if(run.search?.length){
+  if(feedMode==="paired"){
+    txt("source",pick("Input pair · JPEG","双视角输入 · JPEG"));
+    txt("feedNote","480 × 480");
+  }
+  if(feedMode==="target"){
+    txt("source",pick("Nadir detector · JPEG preview","搜索下视图 · JPEG 预览"));
+    txt("feedNote","384 × 256");txt("downLabel",pick("02   SEARCH","02   搜索"));
+  }
+  if(run.search?.length&&!urbanMode()){
     txt("source",feedMode==="pov"?pick("Textured surface · simulation","实景贴图 · 仿真视角"):feedMode==="sem"?pick("Nadir predictions only","仅下视语义预测"):feedMode==="depth"?pick("Simulated range","仿真测距"):pick("Camera preview","相机缩略图"));
     if(feedMode==="sem")txt("frontLabel",pick("01  NO SEMANTIC HEAD","01  前视未做分割"));
     if(feedMode==="sem")txt("downLabel",pick("02  NADIR · CITYNET","02  下视 · 城市语义"))
   }
 }
+function drawPair(frameKey,key,t){
+  const frames=run.rig.frames;
+  const idx=Math.max(0,getIndex(frames,t));
+  const f=frames[idx],id="rig-"+index+"-"+idx;
+  const frozen=t>f.time+.999&&idx===frames.length-1;
+  const final=run.rig.confirmed,locked=final&&idx===frames.length-1;
+  const support=locked&&frames.some(frame=>frame.rays.some(v=>v.box_weight>=.015));
+  const source=locked?(support?"YOLO + BEV":"BEV"):run.rig.detector?"YOLO":"RGB";
+  const src=source+" · "+format(f.time)+" s";
+  txt("source",src+(frozen?pick(" · held"," · 定格"):""));
+  txt("feedNote",locked?pick("Confirmed","已确认"):pick("Votes ","命中 ")+f.hits);
+  key+="/"+idx;
+  if(feedKey===key)return;
+  if(!strips.has(id)){
+    const img=new Image();
+    img.onload=()=>{if(run.rig&&feedMode==="paired"){feedKey="";draw()}};
+    img.src="data:image/jpeg;base64,"+f.rgb;strips.set(id,img);
+    if(strips.size>8)strips.delete(strips.keys().next().value);
+  }
+  const sheet=strips.get(id);
+  if(!sheet.complete||!sheet.naturalWidth)return;
+  feedKey=key;
+  ["front","down"].forEach((name,j)=>{
+    const {ctx:c,w,h}=prepare($(name));
+    if(!w||!h)return;
+    const d=Math.min(w,h),left=(w-d)/2,top=(h-d)/2,s=d/480;
+    c.fillStyle="#0c2330";c.fillRect(0,0,w,h);
+    c.drawImage(sheet,0,480*j,480,480,left,top,d,d);
+    const used=f.rays.find(o=>o.camera===name);
+    f.boxes[j].forEach(([word,p,x,y,a,b])=>{
+      const selected=used&&used.box_weight>=.015&&word===used.word&&used.xyxy&&
+        [x,y,a,b].every((value,i)=>Math.abs(value-used.xyxy[i])<.002);
+      c.lineWidth=selected?1.6:1;
+      c.strokeStyle=selected?"#ffe583":"rgba(247,192,80,.64)";
+      c.strokeRect(left+x*s,top+y*s,(a-x)*s,(b-y)*s);
+    });
+    if(used){
+      const [u,v]=used.pixel;
+      disk(c,left+u*s,top+v*s,6,null,"#063733",4.5);
+      disk(c,left+u*s,top+v*s,6,null,"#64ffbd",2);
+      disk(c,left+u*s,top+v*s,1.4,"#fff");
+    }
+    if(w>145){
+      const shown=used?used.pixel.join(", "):f.boxes[j].length?String(f.boxes[j].length)+pick(" boxes"," 框"):"";
+      if(shown){
+        c.font="bold 10px system-ui";const tw=c.measureText(shown).width+8;
+        c.fillStyle="#08212cda";c.fillRect(2,h-19,tw,17);
+        type(c,shown,6,h-7,used?"#8dffd2":"#ffe599","left",10);
+      }
+    }
+  });
+}
 function drawFeeds(row,mi){
   const frameKey=index+"-"+mi;
   const key=[feedMode,frameKey,lang,$("front").clientWidth,devicePixelRatio].join("/");
+  if(feedMode==="paired"&&run.rig)return drawPair(frameKey,key,row[0]);
   if(feedMode!=="pov"&&feedKey===key)return;
   if(feedMode==="pov"&&feedKey===key&&Math.abs(row[0]-feedClock)<.025)return;
   feedClock=row[0];
@@ -174,11 +261,24 @@ function drawFeeds(row,mi){
     if(!strips.has(frameKey)){
        const img=new Image();
        img.onload=()=>{if((index+"-"+mapIndex)===frameKey){feedKey="";draw()}};
-       img.src="data:image/png;base64,"+run.feeds[mi];strips.set(frameKey,img);
+       const data=run.feeds[mi],mime=run.preview_metrics&&!data.startsWith("UklG")?"avif":run.preview_webp?"webp":"png";
+       img.src="data:image/"+mime+";base64,"+data;strips.set(frameKey,img);
        if(strips.size>8)strips.delete(strips.keys().next().value)
     }
     sheet=strips.get(frameKey);
     if(!sheet.complete||!sheet.naturalWidth)return
+  }
+  let targetFrame;
+  if(feedMode==="target"){
+    const id="d"+frameKey;
+    if(!strips.has(id)){
+        const img=new Image();
+        img.onload=()=>{if((index+"-"+mapIndex)===frameKey){feedKey="";draw()}};
+        img.src="data:image/jpeg;base64,"+run.maps[mi].nadir;strips.set(id,img);
+        if(strips.size>8)strips.delete(strips.keys().next().value);
+    }
+    targetFrame=strips.get(id);
+    if(!targetFrame.complete||!targetFrame.naturalWidth)return;
   }
   feedKey=key;
   for(let j=0;j<2;j++){
@@ -188,9 +288,11 @@ function drawFeeds(row,mi){
     c.fillStyle=sky;c.fillRect(0,0,w,h);
     if(feedMode==="pov"){
        c.drawImage(sheet,0,j*sheet.height/2,sheet.width,sheet.height/2,0,0,w,h)
+    }else if(j===1&&targetFrame){
+       c.drawImage(targetFrame,0,0,w,h)
     }else{
        c.imageSmoothingEnabled=false;
-       const col=["rgb","sem","depth"].indexOf(feedMode);
+       const col=Math.max(0,["rgb","sem","depth"].indexOf(feedMode));
        c.drawImage(sheet,col*sheet.width/3,j*sheet.height/2,sheet.width/3,sheet.height/2,0,0,w,h)
     }
     const shade=c.createLinearGradient(0,0,0,h);
@@ -202,7 +304,7 @@ function drawFeeds(row,mi){
       path(c,[[x,y+4*a],[x,y+11*a]],"#ffffffc7",1.1)
     }
     const detect=currentSearch()?.det;
-    if(detect&&j===1&&feedMode!=="pov"){
+    if(detect?.uv&&j===1&&feedMode!=="pov"){
        const [u,v]=detect.uv;
        const z=Math.max(7,detect.radius*w/384);
        disk(c,u*w/384,v*h/256,z,null,"#0d2739",4);

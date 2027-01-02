@@ -1,0 +1,38 @@
+{
+  "utc": "2027-01-02T04:18:45.283720+00:00",
+  "recipe": {
+    "arms": [
+      "joint",
+      "canton",
+      "specialist",
+      "unspread"
+    ],
+    "selection": {
+      "score": {
+        "pixels": 0.5512356183291264,
+        "objects": 0.5936904675858979,
+        "context": 0.6020301061283903
+      },
+      "chosen": "context"
+    },
+    "design": "Development reflight. Reuse two historical sets of 72 pairs. Each starts at the same pose with the same seed, and changes only one noun. No coordinates, type labels or hints from the evaluator.",
+    "control": "Three live pose-spaced votes. Same basin image heads and focused oblique verifier in every arm. Unspread retains the specialist probabilities without spatial support.",
+    "source": {
+      "reports/hydro/pairs.json": "f369bd6248537c0291765ba44044edf88af06fdc7ea489593863177ad8a023c3",
+      "reports/hydro/new-launches.json": "fdfb85cfcbb6bf8bb9a97fce15c697965e2b7a9459967575746d51409769e686",
+      "reports/hydro/protocol.json": "1c4d8530e043e437b9a240e2780ea2aedf83e4cd395d7fd5cfbfe5d438f98da9",
+      "reports/coverage/shore/forecasts.json": "5f7791206375b16647a7820232fb35085916fac230174a43e1b8cafc9eca6b6c",
+      "tools/shore_pairs.py": "f45a1faa85200fb6637aa4710b4c5da60a5cbebc15892d09c2bad1ad016ae32e",
+      "src/bevflight/vision/typed_cues.py": "45fa30fa18d2df7c867a713c209a2ad35b7e29aaa62b7640408f66fd8b317930",
+      "src/bevflight/vision/alignment.py": "9128c420b4731978c61cb1080a6b9ab29cd25846e284798a0c0305221fc2ceb9",
+      "src/bevflight/vision/shore.py": "28e0632071735a4ee1c2ae7ef43f38c7bfa107761f27dd7d7b7986c0e82fd506",
+      "src/bevflight/basin.py": "8936674a80e098a91c1c0f21716fb0c17a5593a821a0c72efa18b07358936de4",
+      "examples/zurich/alignment/joint/maps/tiles.json": "40ec14f1f82efaae640e378b65cb1cfd86b148550e257f90edf62ff0b86672e8",
+      "examples/zurich/alignment/canton/maps/tiles.json": "8fa34a66a9216939db1722c94a7a115e60eb644f9b6398a6f0c26e87b066ae39",
+      "examples/zurich/alignment/context/maps/tiles.json": "8e4c14c98812d99f65f377b3e512fffa73a34483ff75c0bbeba8d627799b7c49",
+      "examples/zurich/inspection/surface.onnx": "8d3eafe214d2ea7cc86e64a842eccb954d4a9eef17f9246834a67fc58c503c40",
+      "examples/zurich/inspection-context/surface.onnx": "14e09ad5b40b94c53cfb032d020381da1d4dede2366e97e8550116da0eba1c43",
+      "examples/zurich/inspection-focus/surface.onnx": "50f0b07686eeab9a50e3025214fb945ae337a42d69a20dfd8e2d5f7316193064"
+    }
+  }
+}

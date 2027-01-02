@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEV Flight · Zürich · RGB</title>
+<style>
+:root{color-scheme:dark;--bg:#10191c;--panel:#162327;--fine:#2a3b3e;--dim:#a7bcbd;--white:#f3f4ee;--mint:#76e6c9;--sun:#ffc16b;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);font:15px/1.59 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--white);margin:0}
+main{width:min(1200px,94vw);margin:auto;padding:20px 0 38px}
+header,.toolbar,.viewhead,.timeline,.space,.options,.subbar,.brand,.cell-label{display:flex;align-items:center;gap:12px}
+header,.toolbar,.viewhead,.space,.subbar{justify-content:space-between}
+header{border-bottom:1px solid var(--fine);padding-bottom:12px}
+.brand{font-family:var(--mono);font-weight:600;font-size:.84rem;letter-spacing:.08em}
+svg{width:30px;flex:none}h1{font-size:clamp(1.4rem,3.1vw,2.15rem);letter-spacing:-.025em;font-weight:650;line-height:1.25;margin:0}
+h2{font-size:1rem;line-height:1.4;font-weight:600;margin:0}
+p{margin:0;color:var(--dim)} strong{color:var(--white)}small,.small{font-size:13px;line-height:1.5}
+button{cursor:pointer;font:inherit;color:inherit;background:#18272b;border:1px solid #394c4f;border-radius:6px;padding:7px 12px;min-height:36px}
+button:hover{background:#263b40}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button[aria-pressed=true]{color:var(--mint);background:#1c3936;border-color:#32655c}
+button:disabled{opacity:.45;cursor:default}input{accent-color:var(--mint)}
+button.filled{background:var(--mint);color:#092422;font-weight:700;min-width:70px;border-color:var(--mint)}
+.toolbar{margin:20px 0 16px;align-items:flex-end;flex-wrap:wrap}
+.toolbar p{margin-top:8px;font-size:14px}.options{flex-wrap:wrap;gap:7px;font-size:.86rem}
+#time,#result,#vote,.number,.status,.hash{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mint,#time,#result,#vote,.cell-label{color:var(--mint)}.sun{color:var(--sun)}.muted{color:var(--dim)}
+.twin{display:grid;grid-template-columns:1fr 1fr .9fr;gap:14px}
+.twin>*{min-width:0}
+.view,.readout{border:1px solid var(--fine);border-radius:10px;overflow:hidden;background:var(--panel)}
+.view{align-self:start}.viewhead{padding:10px 13px}
+.viewhead small{font:12px var(--mono);color:var(--dim)}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;aspect-ratio:1/1;background:#0b1316;cursor:crosshair}
+.pixelbar{min-height:2.5rem;padding:10px 13px;font:12px/1.5 var(--mono);color:var(--dim);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swatch{display:inline-block;width:13px;height:13px;vertical-align:middle;border:1px solid #fff5}
+.readout{padding:16px 17px;display:flex;flex-direction:column;gap:10px}
+.readout h2{font-size:1.04rem}.steps{margin-top:auto}
+.steps #result{font-size:clamp(1rem,1.7vw,1.28rem);font-weight:500;line-height:1.6;letter-spacing:-.02em}
+.rays{display:grid;gap:9px}
+.rays button{display:block;text-align:left;width:100%;font-size:13px;padding:8px 10px;line-height:1.55;font-variant-numeric:tabular-nums}
+.rays button>span{display:block}.rays button[aria-pressed=true] .muted{color:#c1d7d2}
+.cell-label{font-size:.84rem;gap:6px;font-weight:600}
+.timeline{margin-top:14px;padding:12px 14px;border:1px solid var(--fine);border-radius:8px;background:var(--panel);flex-wrap:wrap}
+.seek{flex:1;min-width:140px;position:relative;display:flex;align-items:center}
+input[type=range]{width:100%;margin:0;height:32px}
+#time{font-size:17px;min-width:52px;text-align:center}
+#vote{font-size:14px}.subbar{margin:14px 1px 8px;flex-wrap:wrap;font-size:13px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots button{font:13px var(--mono);padding:3px 10px;min-height:31px}
+#dots .use{border-color:#509a8f;color:var(--mint)}
+#dots [aria-current=true]{background:var(--mint);color:#0f2626}
+.status{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#verified[role=alert]{color:#ff9287}
+#verified[data-ok=true]{color:var(--mint)}
+.note{margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--fine);display:grid;grid-template-columns:1.2fr 1fr;gap:32px;font-size:14px}
+.note h2{margin-bottom:5px}.hash{font-size:12px;display:block;color:#c2d1d1;overflow-wrap:anywhere;margin:8px 0}
+footer{border-top:1px solid var(--fine);margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--dim);font:12px/1.6 var(--mono);padding-top:11px}
+@media(max-width:995px){.twin{grid-template-columns:1fr 1fr}.readout{grid-column:span 2}.rays{grid-template-columns:1fr 1fr}.steps #result{font-size:1.32rem}.note{gap:16px}.twin{gap:10px}}
+@media(max-width:650px){main{padding:12px 0;width:94vw}.brand{font-size:.7rem;gap:7px;letter-spacing:.04em}.toolbar{margin-top:15px;gap:12px}.subbar{display:block}.options{gap:6px}.options button,button{font-size:.82rem;padding:6px 8px}.twin{gap:7px}.viewhead,.pixelbar{padding:6px 7px}.viewhead{gap:2px}.viewhead h2{font-size:13px}.viewhead small{font-size:10px}.pixelbar{gap:4px;font-size:11px}.readout{padding:11px}.rays{grid-template-columns:1fr}.rays button{padding:7px 9px}.note{grid-template-columns:1fr}.timeline{gap:6px;padding:9px}.timeline button{min-width:34px}.seek{order:5;flex:1 0 100%}#vote{margin-left:auto}.subbar p{margin-top:9px}#result{font-size:1.1rem!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#76e6c9" stroke-width="1.6" aria-hidden="true"><path d="m3 20 11-6 11 6-11 6ZM3 15l11-6 11 6M3 10l11-6 11 6M20 3l8 3-3 7"/></svg>BEV FLIGHT <span class="muted">/ ZÜRICH</span></div>
+ <button id="lang" type="button">English</button>
+</header>
+<div class="toolbar">
+ <div><h1 id="title"></h1><p id="prompt"></p></div>
+ <div class="options"><button id="box"></button><button id="dot"></button><button id="download"></button></div>
+</div>
+<div class="twin">
+ <article class="view">
+  <div class="viewhead"><h2 id="name0"></h2><small>480² · −12°</small></div>
+  <canvas id="cam0" width="480" height="480"></canvas>
+  <div class="pixelbar"><i class="swatch" id="swatch0"></i><span id="pixel0"></span></div>
+ </article>
+ <article class="view">
+  <div class="viewhead"><h2 id="name1"></h2><small>480² · −90°</small></div>
+  <canvas id="cam1" width="480" height="480"></canvas>
+  <div class="pixelbar"><i class="swatch" id="swatch1"></i><span id="pixel1"></span></div>
+ </article>
+ <section class="readout">
+  <div class="space"><h2 id="evidence"></h2><div class="cell-label" id="cell"></div></div>
+  <p id="row" class="small"></p>
+  <div id="rays" class="rays"></div>
+  <p class="small" id="help"></p>
+  <div class="steps">
+    <strong id="axes" class="small"></strong>
+    <div id="result"></div>
+    <p id="support" class="small"></p>
+  </div>
+ </section>
+</div>
+<div class="timeline">
+ <button id="play" class="filled"></button>
+ <button id="prev" aria-label="previous">‹</button>
+ <span id="time">0.0 s</span>
+ <button id="next" aria-label="next">›</button>
+ <div class="seek"><input type="range" min="0" id="slider" step="1"></div>
+ <span id="vote"></span>
+</div>
+<div class="subbar"><div id="dots"></div><p id="legend"></p></div>
+<section class="note">
+ <div><h2 id="why"></h2><p id="text"></p></div>
+ <div><h2 id="input"></h2><div class="status" id="verified" role="status"></div><code id="hash" class="hash"></code><p class="small" id="source"></p></div>
+</section>
+<footer><span id="meta"></span><span>© swisstopo · Zürich · LV95</span></footer>
+</main>
+<script>
+"use strict";
+const record=/*RECORD*/;
+const encoded=[/*RAW*/];
+const $=id=>document.getElementById(id);
+const s=(id,v)=>{$(id).textContent=v};
+const max=encoded.length-1;
+const params=new URLSearchParams(window.location.search);
+let zh=(params.get("lang")||record.language)!=="en";
+let box=Boolean(record.boxes.length),dot=true,idx=max,active=null,raw=null,play=null,cycle=0,checked="";
+const T=(a,b)=>zh?a:b;
+const view=i=>T(["前视","下视"][i],["Front","Down"][i]);
+const n=v=>Number(v).toFixed(2);
+const perc=v=>Number(100*v).toFixed(1)+"%";
+const coord=p=>p.map(v=>(v>0?"+":"")+n(v)).join(" / ")+" m";
+const byIndex=i=>record.proof.find(p=>p.time===record.frames[i].time);
+const detection=i=>record.boxes[i]?.boxes||[[],[]];
+const rays=i=>byIndex(i)?.observations||[];
+const camIndex=r=>r.camera==="front"?0:1;
+const pick=k=>rays(idx).find(r=>camIndex(r)===k);
+const cameras=[$("cam0"),$("cam1")];
+const ctx=cameras.map(c=>c.getContext("2d",{alpha:false}));
+const src=cameras.map(()=>new ImageData(480,480));
+const changes=(id,label,yes)=>{s(id,label);$(id).setAttribute("aria-pressed",String(yes))};
+const use=(tag,parent,text,cls)=>{const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent.appendChild(el);return el};
+function circle(c,u,v,current) {
+ c.save(); c.translate(u+.5,v+.5);
+ c.beginPath();c.arc(0,0,9,0,Math.PI*2);
+ for(let k=0;k<4;k++){c.moveTo(12,0);c.lineTo(19,0);c.rotate(Math.PI/2)}
+ c.lineWidth=4;c.strokeStyle="#00191fdd";c.stroke();
+ c.lineWidth=2;c.strokeStyle=current?"#fff":"#78fbe2";c.stroke();
+ c.fillStyle="#fff";c.fillRect(-1.5,-1.5,3,3);c.restore()
+}
+function paint() {
+ for(let k=0;k<2;k++){
+  const c=ctx[k], point=pick(k);
+  c.putImageData(src[k],0,0);
+  if(box) detection(idx)[k].forEach((b,j)=>{
+    const [word,q,x,y,u,v]=b;
+    const hit=point?.box_index===j;
+    c.save();c.lineWidth=hit?2:1;c.strokeStyle=hit?"#ffbd59":"#ffe2a27a";c.strokeRect(x,y,u-x,v-y);
+    if(hit){
+      const text=record.labels[word]+" · "+perc(q);
+      c.font="bold 13px system-ui";
+      const w=c.measureText(text).width+14, a=Math.min(480-w,Math.max(0,x));
+      let d=y>24?y-23:y+1;
+      if(point&&Math.abs(d+12-point.pixel[1])<34)d=Math.min(457,v+2);
+      c.fillStyle="#ffca76";c.fillRect(a,d,w,23);c.fillStyle="#081a1b";c.fillText(text,a+7,d+16)
+    }
+    c.restore()
+  });
+  if(dot&&point) circle(c,...point.pixel,active===k);
+ }
+}
+function pixel(k,u,v){
+ if(!raw)return;
+ const pos=(k*480*480+480*v+u)*3;
+ const a=raw.slice(pos,pos+3).join(", ");
+ s("pixel"+k,"("+u+", "+v+")  ·  RGB "+a.replaceAll(" ",""));
+ $("swatch"+k).style.backgroundColor="rgb("+a+")";
+}
+function resetPixel(k){const p=pick(k)?.pixel||[239,239];pixel(k,...p)}
+function description(){
+ const count=record.boxes.length;
+ document.documentElement.lang=zh?"zh-CN":"en";
+ document.title=T("两张相机原图","Two camera frames")+" · Zürich / BEV Flight";
+ s("title",T("这一次，机载相机看到了什么？","What did the aircraft see?"));
+ s("lang",T("English","中文"));
+ s("prompt",record.prompt);
+ $("box").hidden=!count;
+ changes("box",T("检测框","Boxes"),box);
+ changes("dot",T("选中像素","Selected pixels"),dot);
+ s("name0",view(0));s("name1",view(1));
+ s("download",T("下载这对 RGB","Save RGB pair"));
+ s("play",play?T("暂停","Pause"):T("播放","Play"));
+ $("slider").setAttribute("aria-label",T("曝光时刻","Exposure time"));
+ s("why",T("确认一次要看几个机位？","How many positions confirm a target?"));
+ s("text",T("两路光心重合，同一次曝光最多算一票。先用姿态和估计深度将射线放回三维空间，再在 5 米格内核对。五秒内至少三个机位，彼此至少相隔 3 米。模型还使用模拟的稀疏测距和带噪的可见柱高。","The cameras share an optical centre and count once per exposure. Depth and pose lift each pixel into 3D for comparison within a 5 m cell. Three positions at least 3 m apart must agree within five seconds. The model also uses simulated sparse range and noisy visible column heights."));
+ s("input",count?T("检测进程收到的字节","Bytes received by the detector"):T("识别模型收到的字节","Bytes at the recognition input"));
+ const info=count?T("两张原图按前视、下视顺序传给 YOLO。","YOLO receives front RGB first, then down RGB."):T("本次关闭 YOLO，保留逐像素语义与深度。","YOLO is off. This flight uses dense classes and depth.");
+ const prior=record.prior?T(" 使用巡测辅助"," Survey-assisted")+" ("+record.prior+").":T(" 识别未使用巡测先验。"," No survey prior enters recognition.");
+ const archive=record.from_archive?T(" 本页按记录姿态重新渲染，逐帧核对原检测摘要。"," Frames were regenerated and checked against the archived detector hashes."):"";
+ s("source",info+prior+archive);
+ s("legend",T("青色时刻参与了最终确认。点击画面可读原始像素。","Teal times contributed to confirmation. Tap either frame to read raw pixels."));
+ s("meta",[record.head,record.method,record.device?.toUpperCase(),(max+1)+" × 1,382,400 B"].filter(Boolean).join("  /  "));
+}
+function readout(){
+ const frame=record.frames[idx], proof=byIndex(idx), a=rays(idx), h=record.history[idx];
+ s("time",frame.time.toFixed(1)+" s");
+ s("vote",record.mark&&idx===max?T("已确认 · ","Confirmed · ")+record.proof.length+T(" 个机位"," poses"):T("当前票数 ","Votes ")+h.count);
+ $("prev").disabled=idx===0;$("next").disabled=idx===max;
+ $("slider").value=idx;
+ $("rays").replaceChildren();
+ s("evidence",proof?T("参与确认的射线","Rays used for the fix"):T("搜索中","Searching"));
+ s("cell",proof?T("网格 ","Cell ")+proof.cell:"");
+ const boxes=detection(idx);
+ const boxCount=record.boxes.length?T("前视 / 下视候选框 ","Front / down boxes ")+boxes[0].length+" / "+boxes[1].length+" · ":"";
+ s("row",boxCount+T("候选格 ","Candidate cells ")+h.eligible);
+ a.forEach((ray)=>{
+  const k=camIndex(ray), b=use("button",$("rays"),"");
+  b.setAttribute("aria-pressed",String(active===k));
+  use("span",b,view(k)+"  ("+ray.pixel.join(", ")+") · Z "+n(ray.optical_z)+" m","number");
+  const detected=ray.box_weight>=0.015;
+  use("span",b,detected?ray.word+" · "+perc(ray.conf):T("无有效框支持","No supporting box"),detected?"sun":"muted");
+  use("span",b,coord(ray.body),"number");
+  b.onclick=()=>{active=k;dot=true;changes("dot",T("选中像素","Selected pixels"),true);readout();paint();resetPixel(k)};
+ });
+ s("help",proof?T("Z 是光轴深度。每条射线的前、右、下分量按该次曝光的机体姿态计算。","Z is axial depth. Forward, right and down use the aircraft pose at that exposure."):T("这次曝光没有进入最终确认。翻看青色时刻，检查哪些像素真正触发了转向。","This exposure did not contribute to the final decision. Teal times show the selected rays."));
+ const complete=record.mark&&idx===max;
+ s("axes",complete?T("触发时的融合点 · 前 / 右 / 下","Fused at trigger · F / R / D"):T("当前决策","Decision so far"));
+ s("result",complete?coord(record.mark.body):idx<max?T("继续搜索","Keep searching"):T("未确认","No confirmation"));
+ const all=record.proof.flatMap(p=>p.observations);
+ s("support",complete?record.proof.length+T(" 个机位 · 有框射线 "," poses · boxed rays ")+all.filter(r=>r.box_weight>=.015).length+" / "+all.length:T("尚无已确认的机体坐标","No confirmed location yet"));
+ $("dots").replaceChildren();
+ const ids=new Set([0,max,idx,...record.frames.map((r,i)=>byIndex(i)?i:null).filter(i=>i!==null)]);
+ if(max<12)for(let i=0;i<=max;i++)ids.add(i);
+ for(const i of [...ids].sort((a,b)=>a-b)){
+  const b=use("button",$("dots"),String(record.frames[i].time)+"s",byIndex(i)?"use":"");
+  b.setAttribute("aria-current",String(i===idx));b.onclick=()=>jump(i);
+ }
+ s("hash",frame.rgb);
+}
+function notice(kind,msg){
+ const v=$("verified");v.dataset.ok=String(kind==="ok");v.setAttribute("role",kind==="bad"?"alert":"status");v.textContent=msg;
+}
+async function sha(bytes){
+ return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function draw(i){
+ const token=++cycle;
+ idx=Math.min(max,Math.max(0,i));
+ active=rays(idx).length?camIndex(rays(idx)[0]):null;
+ raw=null;$("download").disabled=true;
+ readout();
+ notice("",T("正在核对…","Checking…"));
+ try{
+  const frame=record.frames[idx], boxes=record.boxes[idx];
+  const bytes=Uint8Array.from(atob(encoded[idx]),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+  const data=new Uint8Array(await new Response(stream).arrayBuffer());
+  if(token!==cycle)return;
+  const size=480*480*3;
+  if(data.length!==2*size||boxes&&boxes.rgb!==frame.rgb)throw Error("Length / RGB digest");
+  const verified=Boolean(window.crypto?.subtle);
+  if(verified){
+   const digest=await Promise.all([sha(data.subarray(0,size)),sha(data.subarray(size)),sha(data)]);
+   if(token!==cycle)return;
+   if([frame.front,frame.down,frame.rgb].some((v,i)=>v!==digest[i]))throw Error("SHA-256")
+  }
+  raw=data;
+  for(let k=0;k<2;k++){
+    const pixels=src[k].data;
+    for(let j=0,l=k*size;j<pixels.length;j+=4){
+       pixels[j]=data[l++];pixels[j+1]=data[l++];pixels[j+2]=data[l++];pixels[j+3]=255;
+    }
+    resetPixel(k)
+  }
+  paint();
+  $("download").disabled=false;
+  if(verified){
+    notice("ok",boxes?T("✓ 两视图与检测进程的 SHA-256 一致","✓ Both views match the detector SHA-256"):T("✓ 两视图与相机记录的 SHA-256 一致","✓ Both views match the logged SHA-256"));
+    checked=frame.rgb;
+  }else notice("",T("当前浏览器无法独立计算 SHA-256","SHA-256 unavailable here. Open locally or over HTTPS."));
+ }catch(error){
+  if(token!==cycle)return;
+  stop();raw=null;
+  for(const c of ctx)c.clearRect(0,0,480,480);
+  notice("bad",T("读取或校验失败 · ","Could not verify · ")+error.message);
+ }
+}
+function stop(){if(play)clearInterval(play);play=null;s("play",T("播放","Play"))}
+function jump(i){stop();draw(i)}
+$("prev").onclick=()=>jump(idx-1);$("next").onclick=()=>jump(idx+1);
+$("play").onclick=()=>{
+ if(play){stop();return}
+ if(idx===max)draw(0);
+ play=setInterval(()=>{if(idx===max)stop();else draw(idx+1)},1000);
+ s("play",T("暂停","Pause"));
+};
+$("slider").max=max;
+$("slider").oninput=e=>jump(Number(e.target.value));
+$("lang").onclick=()=>{zh=!zh;description();draw(idx)};
+$("box").onclick=()=>{box=!box;description();if(raw)paint()};
+$("dot").onclick=()=>{dot=!dot;description();if(raw)paint()};
+$("download").onclick=()=>{
+ if(!raw)return;
+ const url=URL.createObjectURL(new Blob([raw],{type:"application/octet-stream"})),a=document.createElement("a");
+ a.href=url;a.download="front-down-"+String(idx).padStart(4,"0")+".rgb";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),10000)
+};
+cameras.forEach((c,k)=>{
+ function sample(e) {
+    const b=c.getBoundingClientRect(), q=v=>Math.min(479,Math.max(0,Math.floor(480*v)));
+    pixel(k,q((e.clientX-b.left)/b.width),q((e.clientY-b.top)/b.height))
+ }
+ c.onpointerdown=sample;c.onpointermove=e=>{if(e.pointerType==="mouse")sample(e)};
+ c.onpointerleave=e=>{if(e.pointerType==="mouse")resetPixel(k)}
+});
+document.addEventListener("keydown",e=>{
+ if(e.target===$("slider")||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==="ArrowRight")jump(idx+1);
+ if(e.key==="ArrowLeft")jump(idx-1);
+});
+description();draw(params.has("at")&&Number.isInteger(+params.get("at"))?+params.get("at"):max)
+</script>
+</body></html>

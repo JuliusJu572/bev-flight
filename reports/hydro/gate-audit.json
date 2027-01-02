@@ -1,0 +1,404 @@
+{
+  "layers": [
+    "in_frame",
+    "prior",
+    "water",
+    "rank",
+    "accepted"
+  ],
+  "gates": "Count cells within 10 m of a matching reference footprint with at least three pose-spaced votes in a five-second window. Reference labels are used only after the identical archive replay.",
+  "cases": {
+    "ensemble/lake-11/asked": {
+      "tile": "2680-1246",
+      "area": "outer",
+      "kind": "lake",
+      "outcome": "wrong_cell",
+      "trace_sha256": "34e45cf03c6a7df02b42f522d1f88fa5e324da48458511079a348316e1c9ac2e",
+      "poses": 5,
+      "cells": 64,
+      "near": 191,
+      "gap_m": 110.51018052650171,
+      "chosen": {
+        "xy": [
+          892.5,
+          322.5
+        ],
+        "nearest_type": "pool",
+        "nearest_m": 28.50438562747845,
+        "chart": 0.6723365187644958,
+        "votes": [
+          0.144558846950531,
+          0.12345319986343384,
+          0.07686445116996765
+        ]
+      },
+      "max_water_on_prior": 0.031814,
+      "max_votes": {
+        "in_frame": 2,
+        "prior": 2,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "wrong_location"
+    },
+    "ensemble/lake-24/asked": {
+      "tile": "2673-1251",
+      "area": "valley",
+      "kind": "lake",
+      "outcome": "unconfirmed",
+      "trace_sha256": "9d46ef8fb1cf75a5c95b615b3f0bf9ae4eb4ba05a5307f1bdc219a35b2a1c6ce",
+      "poses": 33,
+      "cells": 284,
+      "near": 651,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.0,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 97,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "prior"
+    },
+    "ensemble/lake-24/foil": {
+      "tile": "2673-1251",
+      "area": "valley",
+      "kind": "pool",
+      "outcome": "false_turn",
+      "trace_sha256": "d9cf3a7ab5dedf1dbfbc126ed885f2a86f678211549cc0bef2b91e776432ff5e",
+      "poses": 14,
+      "cells": 2,
+      "near": 26,
+      "gap_m": 265.91822051149484,
+      "chosen": {
+        "xy": [
+          332.5,
+          967.5
+        ],
+        "nearest_type": "lake",
+        "nearest_m": 0.0,
+        "chart": 0.6320000290870667,
+        "votes": [
+          0.07669227570295334,
+          0.06861630082130432,
+          0.07590904086828232
+        ]
+      },
+      "max_water_on_prior": 0.0,
+      "max_votes": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "unexpected_cue"
+    },
+    "ensemble/pool-02/asked": {
+      "tile": "2680-1251",
+      "area": "urban",
+      "kind": "pool",
+      "outcome": "unconfirmed",
+      "trace_sha256": "4ea4efc1aada4fc39010f2efbb878b454e8afc386b71496af237e0a488c29b73",
+      "poses": 22,
+      "cells": 165,
+      "near": 487,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.213389,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 6,
+        "water": 2,
+        "rank": 2,
+        "accepted": 2
+      },
+      "three": {
+        "in_frame": 78,
+        "prior": 58,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "water"
+    },
+    "ensemble/pool-06/asked": {
+      "tile": "2681-1244",
+      "area": "field",
+      "kind": "pool",
+      "outcome": "unconfirmed",
+      "trace_sha256": "4e33e6140e62fefbe7d8b394f4b825b3b24d8ec63feeb94ba82435717c173d76",
+      "poses": 31,
+      "cells": 206,
+      "near": 425,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.030773,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 6,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 286,
+        "prior": 59,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "water"
+    },
+    "ensemble/pool-13/asked": {
+      "tile": "2680-1251",
+      "area": "urban",
+      "kind": "pool",
+      "outcome": "unconfirmed",
+      "trace_sha256": "e2baf158d6d26d7f144af07b9e2b1b9708db607b2f2fdab2f7c591d47a96af2f",
+      "poses": 32,
+      "cells": 174,
+      "near": 555,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.074607,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 1,
+        "water": 1,
+        "rank": 1,
+        "accepted": 1
+      },
+      "three": {
+        "in_frame": 31,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "prior"
+    },
+    "ensemble/pool-18/asked": {
+      "tile": "2681-1244",
+      "area": "field",
+      "kind": "pool",
+      "outcome": "unconfirmed",
+      "trace_sha256": "d388870dbca34c17ba2a45c8eeaa9adcaeb399e7c3a5e1bd12506ce27f444ca8",
+      "poses": 27,
+      "cells": 206,
+      "near": 425,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.069338,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 6,
+        "water": 1,
+        "rank": 1,
+        "accepted": 1
+      },
+      "three": {
+        "in_frame": 368,
+        "prior": 60,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "water"
+    },
+    "new-ensemble/river-05/asked": {
+      "tile": "2681-1244",
+      "area": "field",
+      "kind": "river",
+      "outcome": "wrong_cell",
+      "trace_sha256": "15f595cf2449f4c69d3fb6adc8049b665e0851ec4f94e21d5874c5abf6aa9fcb",
+      "poses": 5,
+      "cells": 519,
+      "near": 1017,
+      "gap_m": 108.22430410956682,
+      "chosen": {
+        "xy": [
+          467.5,
+          287.5
+        ],
+        "nearest_type": "river",
+        "nearest_m": 108.22430410956682,
+        "chart": 0.9216594696044922,
+        "votes": [
+          0.593248724937439,
+          0.591763436794281,
+          0.596879243850708
+        ]
+      },
+      "max_water_on_prior": 0.0,
+      "max_votes": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "wrong_location"
+    },
+    "new-ensemble/lake-19/asked": {
+      "tile": "2687-1250",
+      "area": "east",
+      "kind": "lake",
+      "outcome": "unconfirmed",
+      "trace_sha256": "26ab23f0e91dcf8508a251797f81af9d7f606d93915ee231341ffb2eea2e7032",
+      "poses": 33,
+      "cells": 21,
+      "near": 88,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.0,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 85,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "prior"
+    },
+    "new-ensemble/lake-22/asked": {
+      "tile": "2681-1246",
+      "area": "urban",
+      "kind": "lake",
+      "outcome": "wrong_cell",
+      "trace_sha256": "6654c36f15089f8fb78cb84f63435747bed16ff6edc0190abfd3897c5d13b07f",
+      "poses": 5,
+      "cells": 32,
+      "near": 113,
+      "gap_m": 119.63486114005399,
+      "chosen": {
+        "xy": [
+          117.5,
+          557.5
+        ],
+        "nearest_type": "pool",
+        "nearest_m": 7.905694150420948,
+        "chart": 0.6577200889587402,
+        "votes": [
+          0.11040516197681427,
+          0.11732102930545807,
+          0.11972034722566605
+        ]
+      },
+      "max_water_on_prior": 0.0,
+      "max_votes": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 0,
+        "prior": 0,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "wrong_location"
+    },
+    "new-ensemble/pool-09/asked": {
+      "tile": "2681-1244",
+      "area": "field",
+      "kind": "pool",
+      "outcome": "unconfirmed",
+      "trace_sha256": "1eb58cba2e9384fab03a05aba5e058b2d6e61166879361cead3ef504d382889a",
+      "poses": 25,
+      "cells": 206,
+      "near": 425,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.072279,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 6,
+        "water": 2,
+        "rank": 2,
+        "accepted": 2
+      },
+      "three": {
+        "in_frame": 326,
+        "prior": 46,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "water"
+    },
+    "new-ensemble/pool-17/asked": {
+      "tile": "2681-1244",
+      "area": "field",
+      "kind": "pool",
+      "outcome": "unconfirmed",
+      "trace_sha256": "f2da76905fef5c2eacc8180d8864bab178a87c08bc07201903894fa3457579e6",
+      "poses": 36,
+      "cells": 206,
+      "near": 425,
+      "gap_m": null,
+      "chosen": null,
+      "max_water_on_prior": 0.030498,
+      "max_votes": {
+        "in_frame": 6,
+        "prior": 6,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "three": {
+        "in_frame": 267,
+        "prior": 56,
+        "water": 0,
+        "rank": 0,
+        "accepted": 0
+      },
+      "diagnostic": "water"
+    }
+  },
+  "sources": {
+    "ensemble": "011138821cbe00a6ed45b1fabd6327742e0b2affee3d319ef529a86fe9aafa4a",
+    "new-ensemble": "45bbb52f15bdc61e3a37490e17d3515f943b3bd355019bf4648acaba3903fe3f"
+  }
+}

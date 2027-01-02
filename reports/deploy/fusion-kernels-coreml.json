@@ -1,0 +1,620 @@
+{
+  "runtime": "1.32.0",
+  "available": [
+    "CoreMLExecutionProvider",
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "tile": "2681-1245",
+  "seed": 71,
+  "packs": {
+    "portable-fp16-r1": {
+      "requested": "CoreML",
+      "reuse_scan": true,
+      "manifest_sha256": "1ff5f1000fc6e9e5f15329085792aba334b9157963b20ccceb37a6464627af06",
+      "fusion_sha256": "ad2e701c4bed147c75a7958bd5339a81df9e6b5e1ce0092d688936e46a249b8d",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CoreMLExecutionProvider": 18,
+        "CPUExecutionProvider": 27
+      },
+      "coreml_kernels": 18,
+      "stages": {
+        "view": {
+          "calls": {
+            "CoreMLExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 10454
+          },
+          "operators": [
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "13764271370637548272_CoreML_13764271370637548272_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 9
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 7222,
+            "CPUExecutionProvider": 1482
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "15492762921412586826_CoreML_15492762921412586826_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "15492762921412586826_CoreML_15492762921412586826_1",
+              "input_tensor_types": [
+                "float16",
+                "float16"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CoreMLExecutionProvider": 3,
+            "CPUExecutionProvider": 9
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 3849,
+            "CPUExecutionProvider": 87
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "14793401578710636048_CoreML_14793401578710636048_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 9
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 3839,
+            "CPUExecutionProvider": 221
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Cast",
+              "input_tensor_types": [
+                "float16"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "103904667340385011_CoreML_103904667340385011_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "103904667340385011_CoreML_103904667340385011_1",
+              "input_tensor_types": [
+                "float16",
+                "float16",
+                "float16"
+              ],
+              "calls": 3
+            }
+          ]
+        }
+      }
+    },
+    "portable-fp32-r1": {
+      "requested": "CoreML",
+      "reuse_scan": true,
+      "manifest_sha256": "53cc6194a987981ba8125823e7312281bd4d2ff37b89727c3a1e49e189d3b90b",
+      "fusion_sha256": "43340e10a5f1fe467a6fbc58d2fe8043cac45e4d97178fa027443f56a5379034",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CoreMLExecutionProvider": 18,
+        "CPUExecutionProvider": 9
+      },
+      "coreml_kernels": 18,
+      "stages": {
+        "view": {
+          "calls": {
+            "CoreMLExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 58390
+          },
+          "operators": [
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "14238980887854200263_CoreML_14238980887854200263_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 52174,
+            "CPUExecutionProvider": 674
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "13760491445327776201_CoreML_13760491445327776201_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "13760491445327776201_CoreML_13760491445327776201_1",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CoreMLExecutionProvider": 3,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 56617,
+            "CPUExecutionProvider": 34
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "8683867067437264736_CoreML_8683867067437264736_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 57131,
+            "CPUExecutionProvider": 165
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "8077891169873105989_CoreML_8077891169873105989_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "8077891169873105989_CoreML_8077891169873105989_1",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        }
+      }
+    },
+    "portable-fp8-r1": {
+      "requested": "CoreML",
+      "reuse_scan": true,
+      "manifest_sha256": "e9af1ddd04fa784bfb6c48d96f6e5339319deb5939dfd7b2ddade62225c15292",
+      "fusion_sha256": "6b760d784b52d056284a24c0bbc5fe43be74566a18b06e7b3e15a375b09396c7",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CoreMLExecutionProvider": 18,
+        "CPUExecutionProvider": 9
+      },
+      "coreml_kernels": 18,
+      "stages": {
+        "view": {
+          "calls": {
+            "CoreMLExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 53538
+          },
+          "operators": [
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "9442047239123006547_CoreML_9442047239123006547_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 51186,
+            "CPUExecutionProvider": 1041
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "13068048783022887564_CoreML_13068048783022887564_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "13068048783022887564_CoreML_13068048783022887564_1",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CoreMLExecutionProvider": 3,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 54494,
+            "CPUExecutionProvider": 54
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "10700574085043610487_CoreML_10700574085043610487_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 54651,
+            "CPUExecutionProvider": 620
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "16367194515750766989_CoreML_16367194515750766989_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "16367194515750766989_CoreML_16367194515750766989_1",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        }
+      }
+    },
+    "portable-fp8fit-r1": {
+      "requested": "CoreML",
+      "reuse_scan": true,
+      "manifest_sha256": "2029de46c98ffaba3584a2e6cf94a2447132b9a5f7659e4c989114eaaa2e67a4",
+      "fusion_sha256": "e17b33076e84bc37e7a9a7ad8395c36c96711b0b37ee98cbf219664bf4862bb5",
+      "visible": [
+        1605,
+        1590,
+        1547
+      ],
+      "calls": {
+        "CoreMLExecutionProvider": 18,
+        "CPUExecutionProvider": 9
+      },
+      "coreml_kernels": 18,
+      "stages": {
+        "view": {
+          "calls": {
+            "CoreMLExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 41637
+          },
+          "operators": [
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "11153963966947977839_CoreML_11153963966947977839_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "scan": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 45523,
+            "CPUExecutionProvider": 1030
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "12012971830862609049_CoreML_12012971830862609049_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "12012971830862609049_CoreML_12012971830862609049_1",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "refined": {
+          "calls": {
+            "CoreMLExecutionProvider": 3,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 48657,
+            "CPUExecutionProvider": 62
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Min",
+              "input_tensor_types": [
+                "float",
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "3446966624171552770_CoreML_3446966624171552770_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        },
+        "fusion": {
+          "calls": {
+            "CoreMLExecutionProvider": 6,
+            "CPUExecutionProvider": 3
+          },
+          "kernel_trace_us": {
+            "CoreMLExecutionProvider": 33571,
+            "CPUExecutionProvider": 197
+          },
+          "operators": [
+            {
+              "provider": "CPUExecutionProvider",
+              "op": "Log",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "3524905541089302959_CoreML_3524905541089302959_0",
+              "input_tensor_types": [
+                "float"
+              ],
+              "calls": 3
+            },
+            {
+              "provider": "CoreMLExecutionProvider",
+              "op": "3524905541089302959_CoreML_3524905541089302959_1",
+              "input_tensor_types": [
+                "float",
+                "float",
+                "float"
+              ],
+              "calls": 3
+            }
+          ]
+        }
+      }
+    }
+  }
+}

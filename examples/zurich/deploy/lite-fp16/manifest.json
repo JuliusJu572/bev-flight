@@ -1,0 +1,42 @@
+{
+  "profile": "lite",
+  "precision": "fp16",
+  "rotations": 1,
+  "files": {
+    "view": {
+      "source_sha256": "a1bfc65a2d0153e9058a360c713869357f192557efedb383a09e72ec21301969",
+      "sha256": "4365dd6e413011174e5908a2c2f1960d48f5f6d09051e04903171ccda835c30c",
+      "bytes": 131445,
+      "input": [
+        2,
+        9,
+        64,
+        96
+      ],
+      "smoke_max_abs": [
+        0.0082273,
+        0.0269127
+      ],
+      "fp8_tensors": 0
+    },
+    "columns": {
+      "source_sha256": "cfcf2982f58262b1ab8aa27a6141d1212c63ee19e1171518f69681c19a4490cc",
+      "sha256": "20550d0e888928969a866b3623dd787563710a3510c6a5359373fbb19809fc32",
+      "bytes": 164550,
+      "input": [
+        1,
+        22,
+        96,
+        96
+      ],
+      "smoke_max_abs": [
+        0.0033607,
+        0.0245018,
+        0.053894
+      ],
+      "fp8_tensors": 0
+    }
+  },
+  "bytes": 295995,
+  "arithmetic": "float16 graph with float32 IO, provider may promote"
+}

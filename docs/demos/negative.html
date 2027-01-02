@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzIgMzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBkMjgzMSIvPjxwYXRoIGQ9Ik02IDIyTDE0IDE0TDE4IDE4TDI2IDEwTTE3IDEwTDI2IDEwTDI2IDE5IiBzdHJva2U9IiM1ZGZmY2UiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>BEV Flight · Replay</title>
+<link rel="stylesheet" href="player.css?v=3d92b5cfd0de">
+</head>
+<body>
+<div id="loading" role="status">BEV Flight &nbsp; · &nbsp; Loading replay &nbsp; / &nbsp; 正在加载回放</div>
+<div class="wrap">
+<header class="bar"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d2831"/><path d="M6 22L14 14L18 18L26 10M17 10L26 10L26 19" stroke="#5dffce" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>BEV Flight <span>REPLAY / 2.5D</span></div><button id="language">中文</button></header>
+<div class="head"><div><h1 id="scene"></h1><div id="mode" class="sub"></div></div><nav id="variants" class="group"></nav></div>
+<div class="board" id="board">
+<section class="panel view">
+ <div class="top"><div class="group dark" id="angles"></div><span class="pill" id="phase"></span><div class="group dark" id="layers"></div></div>
+ <div id="mapbox"><canvas id="map" role="img"></canvas><canvas id="orbit" role="img"></canvas><div id="hud"></div><div id="orbitTools"><button id="closer">+</button><button id="wider">−</button><button id="reset"></button></div><div id="credit" hidden>©swisstopo</div><div id="detection" hidden></div><div id="tip"></div></div>
+ <div class="leg">
+  <span><i style="color:#58f3c7"></i><b data-k="flown"></b></span>
+  <span><i style="color:#ffd180"></i><b data-k="ref"></b></span>
+  <span><i class="dashed" style="color:#e2eff8"></i>A*</span>
+  <span><i class="dashed" style="color:#aebbd2"></i><b data-k="forecast"></b></span>
+  <span id="extra"></span>
+ </div>
+ <div id="cell" hidden><b id="cellLabel"></b><span id="cellClasses"></span><i id="cellBar"></i><span id="cellStats"></span></div>
+</section>
+<section class="panel cameras">
+ <nav class="group dark" id="feedTabs"></nav>
+ <div class="pair">
+   <div class="feed"><canvas id="front" role="img"></canvas><b id="frontLabel"></b></div>
+   <div class="feed"><canvas id="down" role="img"></canvas><b id="downLabel"></b></div>
+ </div>
+ <div class="feedsrc"><span id="source"></span><span id="feedNote"></span></div>
+</section>
+</div>
+<section class="panel" id="playwrap">
+ <div class="play"><button id="play"></button><output><time id="now">0.0</time> <span id="end"></span></output>
+  <div class="scrub"><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><div id="pins"></div></div>
+  <nav class="arrows"><button id="back">‹</button><button id="next">›</button></nav>
+  <select id="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+ </div>
+ <div class="subbar"><span id="mapstatus"></span><span data-k="hint"></span></div>
+</section>
+<aside class="panel side">
+ <div class="stats">
+  <div><div class="sub" data-k="height"></div><strong id="z">—</strong><span>m</span></div>
+  <div><div class="sub" data-k="speed"></div><strong id="speed">—</strong><span>m/s</span></div>
+  <div><div class="sub" data-k="agl"></div><strong id="agl">—</strong><span>m</span></div>
+  <div><div class="sub" data-k="error"></div><strong id="err">—</strong><span>m</span></div>
+ </div>
+ <div class="separator"></div>
+ <section>
+  <div class="row"><h2 data-k="planning"></h2><span id="rev"></span></div>
+  <div id="event"></div>
+  <div class="line"><span data-k="frontier"></span><b id="cands"></b></div>
+  <div class="line"><span data-k="bridge"></span><b id="bridge"></b></div>
+  <div class="line"><span data-k="jump"></span><b id="jump"></b></div>
+ </section>
+ <div class="separator"></div>
+ <section><div class="dash"><div id="altHead" data-k="altitude"></div><small data-k="profile"></small></div><canvas class="chart" id="alt" role="img"></canvas></section>
+ <section><div class="dash"><div id="plotHead" data-k="step"></div><small id="maxStep"></small></div><canvas class="chart" id="delta" role="img"></canvas></section>
+</aside>
+<section class="panel traces">
+ <div class="trace-bar"><nav class="group" id="traceTabs"></nav><div class="sub" id="traceSummary"></div></div>
+ <canvas id="telemetry" role="img"></canvas><div id="legend"></div>
+</section>
+<div class="note"><div><p id="diagnostic"></p><p id="bad"></p></div><span class="mono">BEV FLIGHT &nbsp; / &nbsp; SIMULATION<br><a href="https://github.com/JuliusJu572/bev-flight/tree/v0.2.0" data-k="sourceCode" target="_blank" rel="noopener"></a></span></div>
+</div>
+<script src="player.js?v=ac0cd365aa42"></script>
+<script>
+startReplay({"file":"negative.bev"}).catch(e=>{
+ const box=document.getElementById("loading");box.hidden=false;box.textContent=e.message;
+ console.error(e)
+});
+</script>
+</body>
+</html>

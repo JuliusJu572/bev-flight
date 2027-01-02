@@ -216,6 +216,11 @@ class CameraSensor:
         self.history.append(evidence)
         fused = aggregate(s.grid, [e for frame in self.history for e in frame], s.limits.z_max)
         if self.refine is not None:
+            from .consensus import check_surface
+
+            fused = check_surface(
+                s.grid, s.limits, fused, cameras[1], depth[1], labels[1], evidence[1].free
+            )
             fused = self.refine(fused)
         # Stale observations should not count as new measurements of cells that
         # have already left this frame's footprint.
@@ -244,5 +249,7 @@ class CameraSensor:
             fused.top,
             fused.semantic,
             hold_reason=hold,
+            recheck=self.refine is not None,
+            refresh=None if fused.refresh is None else fused.refresh & visible,
             free_above=fused.free_above,
         )

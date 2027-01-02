@@ -1,0 +1,837 @@
+{
+  "profile": "lite",
+  "device": "onnx",
+  "first": {
+    "steady": {
+      "total": 8,
+      "passed": 8,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 146.9125,
+        "median": 156.0
+      },
+      "distance_m": {
+        "mean": 720.134839,
+        "median": 764.322115
+      },
+      "replans": {
+        "mean": 47.25,
+        "median": 49.5
+      },
+      "cruise_std_mps": {
+        "mean": 1.47932,
+        "median": 1.580325
+      },
+      "speed_reversals": {
+        "mean": 28.125,
+        "median": 29.0
+      },
+      "comfort_rms": {
+        "mean": 0.645142,
+        "median": 0.656387
+      },
+      "cruise_share": {
+        "mean": 0.476602,
+        "median": 0.445622
+      },
+      "speed_variation_mps": {
+        "mean": 79.942617,
+        "median": 91.277198
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.445831,
+        "median": 2.562973
+      },
+      "speed_error_left_rms": {
+        "mean": 0.170825,
+        "median": 0.148022
+      },
+      "speed_error_up_rms": {
+        "mean": 0.179027,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.776957,
+        "median": 0.787417
+      },
+      "accel_left_rms": {
+        "mean": 0.94183,
+        "median": 0.981103
+      },
+      "accel_up_rms": {
+        "mean": 0.065147,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.869569,
+        "median": 0.900557
+      },
+      "jerk_left_rms": {
+        "mean": 0.826471,
+        "median": 0.825377
+      },
+      "jerk_up_rms": {
+        "mean": 0.075503,
+        "median": 0.0
+      }
+    },
+    "fast": {
+      "total": 8,
+      "passed": 7,
+      "failed": [
+        "bend-1-level"
+      ],
+      "unsafe": [],
+      "time_s": {
+        "mean": 163.85,
+        "median": 168.1
+      },
+      "distance_m": {
+        "mean": 720.584266,
+        "median": 791.151112
+      },
+      "replans": {
+        "mean": 46.25,
+        "median": 46.0
+      },
+      "cruise_std_mps": {
+        "mean": 2.089885,
+        "median": 2.09209
+      },
+      "speed_reversals": {
+        "mean": 40.0,
+        "median": 42.5
+      },
+      "comfort_rms": {
+        "mean": 0.803477,
+        "median": 0.803457
+      },
+      "cruise_share": {
+        "mean": 0.084665,
+        "median": 0.086289
+      },
+      "speed_variation_mps": {
+        "mean": 139.227022,
+        "median": 136.475308
+      },
+      "speed_error_forward_rms": {
+        "mean": 3.201866,
+        "median": 3.281017
+      },
+      "speed_error_left_rms": {
+        "mean": 0.203919,
+        "median": 0.182787
+      },
+      "speed_error_up_rms": {
+        "mean": 0.142811,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 1.1284,
+        "median": 1.135711
+      },
+      "accel_left_rms": {
+        "mean": 0.926242,
+        "median": 0.984755
+      },
+      "accel_up_rms": {
+        "mean": 0.046189,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 1.387935,
+        "median": 1.351542
+      },
+      "jerk_left_rms": {
+        "mean": 0.93759,
+        "median": 0.971603
+      },
+      "jerk_up_rms": {
+        "mean": 0.058586,
+        "median": 0.0
+      }
+    },
+    "delayed": {
+      "total": 8,
+      "passed": 8,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 145.325,
+        "median": 146.75
+      },
+      "distance_m": {
+        "mean": 714.209527,
+        "median": 753.566228
+      },
+      "replans": {
+        "mean": 52.75,
+        "median": 55.5
+      },
+      "cruise_std_mps": {
+        "mean": 1.517131,
+        "median": 1.585911
+      },
+      "speed_reversals": {
+        "mean": 24.625,
+        "median": 26.0
+      },
+      "comfort_rms": {
+        "mean": 0.639197,
+        "median": 0.644277
+      },
+      "cruise_share": {
+        "mean": 0.479743,
+        "median": 0.424476
+      },
+      "speed_variation_mps": {
+        "mean": 73.916864,
+        "median": 71.46194
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.450701,
+        "median": 2.507643
+      },
+      "speed_error_left_rms": {
+        "mean": 0.128974,
+        "median": 0.096014
+      },
+      "speed_error_up_rms": {
+        "mean": 0.185441,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.746475,
+        "median": 0.743351
+      },
+      "accel_left_rms": {
+        "mean": 0.922405,
+        "median": 0.95897
+      },
+      "accel_up_rms": {
+        "mean": 0.071991,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.832261,
+        "median": 0.818798
+      },
+      "jerk_left_rms": {
+        "mean": 0.85515,
+        "median": 0.882875
+      },
+      "jerk_up_rms": {
+        "mean": 0.088916,
+        "median": 0.0
+      }
+    },
+    "early": {
+      "total": 8,
+      "passed": 8,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 147.4625,
+        "median": 154.25
+      },
+      "distance_m": {
+        "mean": 723.012461,
+        "median": 767.408542
+      },
+      "replans": {
+        "mean": 62.375,
+        "median": 68.5
+      },
+      "cruise_std_mps": {
+        "mean": 1.449916,
+        "median": 1.56642
+      },
+      "speed_reversals": {
+        "mean": 24.875,
+        "median": 26.0
+      },
+      "comfort_rms": {
+        "mean": 0.644077,
+        "median": 0.649471
+      },
+      "cruise_share": {
+        "mean": 0.483213,
+        "median": 0.431695
+      },
+      "speed_variation_mps": {
+        "mean": 76.042197,
+        "median": 87.219849
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.411612,
+        "median": 2.424407
+      },
+      "speed_error_left_rms": {
+        "mean": 0.132954,
+        "median": 0.09601
+      },
+      "speed_error_up_rms": {
+        "mean": 0.177137,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.749259,
+        "median": 0.81659
+      },
+      "accel_left_rms": {
+        "mean": 0.953902,
+        "median": 1.005326
+      },
+      "accel_up_rms": {
+        "mean": 0.072943,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.827843,
+        "median": 0.888326
+      },
+      "jerk_left_rms": {
+        "mean": 0.883484,
+        "median": 0.891912
+      },
+      "jerk_up_rms": {
+        "mean": 0.086305,
+        "median": 0.0
+      }
+    },
+    "wide": {
+      "total": 8,
+      "passed": 7,
+      "failed": [
+        "bend-1-level"
+      ],
+      "unsafe": [],
+      "time_s": {
+        "mean": 142.75,
+        "median": 141.75
+      },
+      "distance_m": {
+        "mean": 675.658295,
+        "median": 730.900408
+      },
+      "replans": {
+        "mean": 50.0,
+        "median": 45.0
+      },
+      "cruise_std_mps": {
+        "mean": 1.387755,
+        "median": 1.397543
+      },
+      "speed_reversals": {
+        "mean": 26.0,
+        "median": 24.0
+      },
+      "comfort_rms": {
+        "mean": 0.639498,
+        "median": 0.621188
+      },
+      "cruise_share": {
+        "mean": 0.441919,
+        "median": 0.430343
+      },
+      "speed_variation_mps": {
+        "mean": 72.956847,
+        "median": 68.738328
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.47825,
+        "median": 2.486434
+      },
+      "speed_error_left_rms": {
+        "mean": 0.10118,
+        "median": 0.096893
+      },
+      "speed_error_up_rms": {
+        "mean": 0.191939,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.739244,
+        "median": 0.741094
+      },
+      "accel_left_rms": {
+        "mean": 0.915147,
+        "median": 0.929941
+      },
+      "accel_up_rms": {
+        "mean": 0.06192,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.848409,
+        "median": 0.858334
+      },
+      "jerk_left_rms": {
+        "mean": 0.823624,
+        "median": 0.825707
+      },
+      "jerk_up_rms": {
+        "mean": 0.061711,
+        "median": 0.0
+      }
+    }
+  },
+  "others": {
+    "steady": {
+      "total": 24,
+      "passed": 24,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 134.058333,
+        "median": 132.4
+      },
+      "distance_m": {
+        "mean": 722.554695,
+        "median": 718.711582
+      },
+      "replans": {
+        "mean": 36.083333,
+        "median": 38.0
+      },
+      "cruise_std_mps": {
+        "mean": 1.354871,
+        "median": 1.511531
+      },
+      "speed_reversals": {
+        "mean": 19.708333,
+        "median": 24.0
+      },
+      "comfort_rms": {
+        "mean": 0.575619,
+        "median": 0.578805
+      },
+      "cruise_share": {
+        "mean": 0.602881,
+        "median": 0.592286
+      },
+      "speed_variation_mps": {
+        "mean": 59.253381,
+        "median": 59.442975
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.068981,
+        "median": 2.19865
+      },
+      "speed_error_left_rms": {
+        "mean": 0.111339,
+        "median": 0.088129
+      },
+      "speed_error_up_rms": {
+        "mean": 0.219465,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.707123,
+        "median": 0.725572
+      },
+      "accel_left_rms": {
+        "mean": 0.877398,
+        "median": 0.917568
+      },
+      "accel_up_rms": {
+        "mean": 0.105837,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.723196,
+        "median": 0.765127
+      },
+      "jerk_left_rms": {
+        "mean": 0.760344,
+        "median": 0.774021
+      },
+      "jerk_up_rms": {
+        "mean": 0.105888,
+        "median": 0.0
+      }
+    },
+    "fast": {
+      "total": 24,
+      "passed": 21,
+      "failed": [
+        "closures-3-level",
+        "relief-2-level",
+        "relief-3-level"
+      ],
+      "unsafe": [],
+      "time_s": {
+        "mean": 149.7,
+        "median": 157.8
+      },
+      "distance_m": {
+        "mean": 746.836999,
+        "median": 762.464246
+      },
+      "replans": {
+        "mean": 37.5,
+        "median": 39.0
+      },
+      "cruise_std_mps": {
+        "mean": 2.09212,
+        "median": 2.059258
+      },
+      "speed_reversals": {
+        "mean": 33.75,
+        "median": 34.5
+      },
+      "comfort_rms": {
+        "mean": 0.764652,
+        "median": 0.766589
+      },
+      "cruise_share": {
+        "mean": 0.11761,
+        "median": 0.101885
+      },
+      "speed_variation_mps": {
+        "mean": 125.963405,
+        "median": 132.447959
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.91245,
+        "median": 2.871411
+      },
+      "speed_error_left_rms": {
+        "mean": 0.174515,
+        "median": 0.14859
+      },
+      "speed_error_up_rms": {
+        "mean": 0.201562,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 1.151719,
+        "median": 1.146945
+      },
+      "accel_left_rms": {
+        "mean": 0.863385,
+        "median": 0.871002
+      },
+      "accel_up_rms": {
+        "mean": 0.12306,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 1.331547,
+        "median": 1.334594
+      },
+      "jerk_left_rms": {
+        "mean": 0.872957,
+        "median": 0.895361
+      },
+      "jerk_up_rms": {
+        "mean": 0.163948,
+        "median": 0.0
+      }
+    },
+    "delayed": {
+      "total": 24,
+      "passed": 24,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 135.575,
+        "median": 135.0
+      },
+      "distance_m": {
+        "mean": 729.820458,
+        "median": 718.213115
+      },
+      "replans": {
+        "mean": 42.333333,
+        "median": 44.5
+      },
+      "cruise_std_mps": {
+        "mean": 1.3651,
+        "median": 1.438668
+      },
+      "speed_reversals": {
+        "mean": 19.208333,
+        "median": 22.5
+      },
+      "comfort_rms": {
+        "mean": 0.584744,
+        "median": 0.601748
+      },
+      "cruise_share": {
+        "mean": 0.609099,
+        "median": 0.641605
+      },
+      "speed_variation_mps": {
+        "mean": 61.009096,
+        "median": 56.426182
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.077262,
+        "median": 2.157641
+      },
+      "speed_error_left_rms": {
+        "mean": 0.120848,
+        "median": 0.097798
+      },
+      "speed_error_up_rms": {
+        "mean": 0.210923,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.723892,
+        "median": 0.710476
+      },
+      "accel_left_rms": {
+        "mean": 0.897851,
+        "median": 0.962066
+      },
+      "accel_up_rms": {
+        "mean": 0.103556,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.715395,
+        "median": 0.74002
+      },
+      "jerk_left_rms": {
+        "mean": 0.791801,
+        "median": 0.799613
+      },
+      "jerk_up_rms": {
+        "mean": 0.107832,
+        "median": 0.0
+      }
+    }
+  },
+  "all": {
+    "steady": {
+      "total": 32,
+      "passed": 32,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 137.271875,
+        "median": 134.75
+      },
+      "distance_m": {
+        "mean": 721.949731,
+        "median": 735.051663
+      },
+      "replans": {
+        "mean": 38.875,
+        "median": 40.5
+      },
+      "cruise_std_mps": {
+        "mean": 1.385983,
+        "median": 1.55034
+      },
+      "speed_reversals": {
+        "mean": 21.8125,
+        "median": 24.0
+      },
+      "comfort_rms": {
+        "mean": 0.592999,
+        "median": 0.619916
+      },
+      "cruise_share": {
+        "mean": 0.571311,
+        "median": 0.544038
+      },
+      "speed_variation_mps": {
+        "mean": 64.42569,
+        "median": 65.792007
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.163194,
+        "median": 2.255384
+      },
+      "speed_error_left_rms": {
+        "mean": 0.126211,
+        "median": 0.09786
+      },
+      "speed_error_up_rms": {
+        "mean": 0.209356,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.724581,
+        "median": 0.749664
+      },
+      "accel_left_rms": {
+        "mean": 0.893506,
+        "median": 0.928127
+      },
+      "accel_up_rms": {
+        "mean": 0.095664,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.759789,
+        "median": 0.766979
+      },
+      "jerk_left_rms": {
+        "mean": 0.776876,
+        "median": 0.801268
+      },
+      "jerk_up_rms": {
+        "mean": 0.098292,
+        "median": 0.0
+      }
+    },
+    "fast": {
+      "total": 32,
+      "passed": 28,
+      "failed": [
+        "closures-3-level",
+        "relief-2-level",
+        "relief-3-level",
+        "bend-1-level"
+      ],
+      "unsafe": [],
+      "time_s": {
+        "mean": 153.2375,
+        "median": 159.1
+      },
+      "distance_m": {
+        "mean": 740.273816,
+        "median": 784.742894
+      },
+      "replans": {
+        "mean": 39.6875,
+        "median": 40.5
+      },
+      "cruise_std_mps": {
+        "mean": 2.091561,
+        "median": 2.076377
+      },
+      "speed_reversals": {
+        "mean": 35.3125,
+        "median": 36.5
+      },
+      "comfort_rms": {
+        "mean": 0.774358,
+        "median": 0.775938
+      },
+      "cruise_share": {
+        "mean": 0.109374,
+        "median": 0.098168
+      },
+      "speed_variation_mps": {
+        "mean": 129.279309,
+        "median": 133.817008
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.984804,
+        "median": 2.917203
+      },
+      "speed_error_left_rms": {
+        "mean": 0.181866,
+        "median": 0.14859
+      },
+      "speed_error_up_rms": {
+        "mean": 0.186874,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 1.145889,
+        "median": 1.145122
+      },
+      "accel_left_rms": {
+        "mean": 0.879099,
+        "median": 0.884324
+      },
+      "accel_up_rms": {
+        "mean": 0.103842,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 1.345644,
+        "median": 1.342797
+      },
+      "jerk_left_rms": {
+        "mean": 0.889115,
+        "median": 0.896307
+      },
+      "jerk_up_rms": {
+        "mean": 0.137607,
+        "median": 0.0
+      }
+    },
+    "delayed": {
+      "total": 32,
+      "passed": 32,
+      "failed": [],
+      "unsafe": [],
+      "time_s": {
+        "mean": 138.0125,
+        "median": 135.25
+      },
+      "distance_m": {
+        "mean": 725.917725,
+        "median": 719.128252
+      },
+      "replans": {
+        "mean": 44.9375,
+        "median": 50.0
+      },
+      "cruise_std_mps": {
+        "mean": 1.403108,
+        "median": 1.546651
+      },
+      "speed_reversals": {
+        "mean": 20.5625,
+        "median": 23.5
+      },
+      "comfort_rms": {
+        "mean": 0.598358,
+        "median": 0.616725
+      },
+      "cruise_share": {
+        "mean": 0.57676,
+        "median": 0.58828
+      },
+      "speed_variation_mps": {
+        "mean": 64.236038,
+        "median": 64.799209
+      },
+      "speed_error_forward_rms": {
+        "mean": 2.170622,
+        "median": 2.259313
+      },
+      "speed_error_left_rms": {
+        "mean": 0.122879,
+        "median": 0.097798
+      },
+      "speed_error_up_rms": {
+        "mean": 0.204553,
+        "median": 0.0
+      },
+      "accel_forward_rms": {
+        "mean": 0.729538,
+        "median": 0.734922
+      },
+      "accel_left_rms": {
+        "mean": 0.90399,
+        "median": 0.962066
+      },
+      "accel_up_rms": {
+        "mean": 0.095665,
+        "median": 0.0
+      },
+      "jerk_forward_rms": {
+        "mean": 0.744612,
+        "median": 0.761128
+      },
+      "jerk_left_rms": {
+        "mean": 0.807639,
+        "median": 0.854275
+      },
+      "jerk_up_rms": {
+        "mean": 0.103103,
+        "median": 0.0
+      }
+    }
+  }
+}

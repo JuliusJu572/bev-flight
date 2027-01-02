@@ -9,6 +9,11 @@ from .model import Grid, Land
 
 _FIELDS = [
     ("id", "i8"),
+    ("class_bits", "u4"),
+    ("lower", "f8"),
+    ("mean", "f4"),
+    ("sigma", "f4"),
+    ("count", "u1"),
     ("ground", "f8"),
     ("top", "f8"),
     ("weight", "f4"),
@@ -47,7 +52,18 @@ class MapMemory:
         m.time = self.time
         a = self.fine
         y, x = np.divmod(a["id"], self.grid.width)
-        for k in ("ground", "top", "weight", "last_seen", "probs"):
+        for k in (
+            "ground",
+            "top",
+            "weight",
+            "last_seen",
+            "probs",
+            "class_bits",
+            "mean",
+            "sigma",
+            "count",
+            "lower",
+        ):
             getattr(m, k)[y, x] = a[k]
         m.approx[y, x] = a["approx"]
         f = self.factor
@@ -57,7 +73,18 @@ class MapMemory:
         )
         by, bx = np.divmod(a["id"][row], self.cols)
         y, x = by * f + offset // f, bx * f + offset % f
-        for k in ("ground", "top", "weight", "last_seen", "probs"):
+        for k in (
+            "ground",
+            "top",
+            "weight",
+            "last_seen",
+            "probs",
+            "class_bits",
+            "mean",
+            "sigma",
+            "count",
+            "lower",
+        ):
             getattr(m, k)[y, x] = a[k][row]
         m.approx[y, x] = True
         return m
@@ -88,7 +115,19 @@ class MapMemory:
         )
         a = np.empty(int(near.sum()), dtype=_FINE)
         a["id"] = y[near] * g.width + x[near]
-        for k in ("ground", "top", "weight", "last_seen", "probs", "approx"):
+        for k in (
+            "ground",
+            "top",
+            "weight",
+            "last_seen",
+            "probs",
+            "approx",
+            "class_bits",
+            "mean",
+            "sigma",
+            "count",
+            "lower",
+        ):
             a[k] = getattr(m, k)[y[near], x[near]]
         self.fine = a
         ids, index, counts = np.unique(
@@ -100,12 +139,22 @@ class MapMemory:
         b["id"] = ids
         offsets = ((y % f) * f + x % f).astype(np.uint64)
         np.bitwise_or.at(b["mask"], index, np.uint64(1) << offsets)
+        # A probability mean cannot distinguish a tiny softmax tail from a
+        # real minority roof. Retain every fine cell's winning class, even
+        # across repeated compression and partial remeasurement.
+        winners = m.probs[y, x].argmax(axis=1).astype(np.uint32)
+        support = (np.uint32(1) << winners) | m.class_bits[y, x]
+        np.bitwise_or.at(b["class_bits"], index, support)
         b["weight"] = 1.0
-        for k in ("top", "last_seen"):
+        b["lower"] = -np.inf
+        for k in ("top", "last_seen", "mean", "sigma"):
             b[k].fill(-np.inf)
             np.maximum.at(b[k], index, getattr(m, k)[y, x])
         for k in ("ground", "probs"):
             np.add.at(b[k], index, getattr(m, k)[y, x])
             b[k] /= counts if k == "ground" else counts[:, None]
+        # Coarse summaries never claim stronger support than their weakest cell.
+        b["count"].fill(255)
+        np.minimum.at(b["count"], index, m.count[y, x])
         self.coarse = b
         self.time = m.time

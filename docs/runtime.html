@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112c37"><link rel="icon" href="data:,">
+<title>部署实验 · BEV Flight</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+main{padding-bottom:12px}
+nav a{text-decoration:none}
+.headline{gap:18px}
+#identity{font:500 12px/1.75 var(--mono);color:var(--sub);text-align:right}
+#intro{max-width:67ch}
+.menu{display:flex;align-items:flex-end;gap:10px 14px;flex-wrap:wrap;margin:15px 0}
+.menu label{display:flex;flex-direction:column;gap:4px;font-weight:550;font-size:12px;color:var(--sub);min-width:0}
+.menu select{min-width:135px}
+#region{max-width:290px}
+#effort{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#fit{color:#0c6955;font-size:14px;font-weight:640}
+.dataview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(375px,1fr);border-radius:19px;overflow:hidden;background:#112e3a;box-shadow:0 8px 22px #07202709;color:#f7faf7}
+#scatterzone{background:#102733;min-width:0;padding:19px 19px 14px;display:flex;flex-direction:column}
+#cloud{flex:1;min-height:280px;width:100%;display:block;overflow:visible;touch-action:pan-y}
+#legend{display:flex;gap:9px 16px;font:500 12px var(--mono);color:#c0d1d5;flex-wrap:wrap;padding:4px 0 8px;align-items:center}
+.dot{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:6px}
+#legend .off{opacity:.65}
+#axes{color:#f4faf6;font-size:14px;font-weight:550}
+#scatterzone p{font-size:12px;color:#a1b9c1;margin-top:8px}
+#detail{min-width:0;padding:19px 24px;background:linear-gradient(125deg,#163845,#15313d);display:flex;flex-direction:column;gap:13px}
+#detail .row{align-items:baseline;gap:2px 8px}
+#name{letter-spacing:-.02em;font-size:19px;font-weight:620}
+#engine{font-size:12px;color:#bfdad7;margin-top:3px}
+#flag{font:550 12px/1.6 var(--mono);color:var(--lime)}
+#flag.warn{color:#ffc981}
+#facts,.tripple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;font-size:12px;color:#c6d8db}
+#facts b,.tripple b{font:600 clamp(19px,2vw,24px)/1.15 var(--mono);color:white;letter-spacing:-.045em;display:block;margin-bottom:2px}
+#stack{display:flex;border-radius:7px;overflow:hidden;height:10px;margin:8px 0}
+#stack i{height:100%}
+#times{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:#d4e3e1}
+#sampleTitle{font-size:12px;color:#d4e3e1}
+#bars{height:51px;width:100%;display:block;margin-top:5px}
+#more{color:#bad0d4;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#detailsource{font-size:12px;color:var(--lime)}
+#namePicker{width:100%;font-size:13px;background:#112c37;color:#fcfdf9;padding:7px;border:1px solid #52737d;font-family:var(--mono)}
+.caption{margin:13px 0 19px;color:var(--sub);line-height:1.65;font-size:14px}
+em{font-style:normal;color:var(--accent);font-weight:650}
+section+section{margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
+summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--accent)}
+#cases{max-height:445px}
+#cases thead{position:sticky;top:0;z-index:2}
+#cases button{background:none;border:none;text-align:left;padding:2px 0;font:600 12px/1.4 var(--mono);color:var(--accent)}
+#cases tr[data-key]{cursor:pointer}
+#cases tr:hover,#cases tr.active{background:#e2f4ed}
+#cases tr.dim{color:#788c8c}
+#cut{background:#eef1ed;border:1px solid var(--line);border-radius:15px;padding:15px 20px;color:#26494d;font-size:13px;margin-top:15px}
+#cut strong{font-weight:650}
+#frames{display:grid;grid-template-columns:1.04fr 1.18fr;gap:16px}
+.panel{background:#fff;padding:19px 22px;border-radius:15px;border:1px solid var(--line);min-width:0}
+.switchTitle{font:600 12px/1.5 var(--mono);color:var(--accent);letter-spacing:.055em}
+#delta{font:620 clamp(28px,3.3vw,43px)/1.15 var(--mono);letter-spacing:-.075em;margin:7px 0}
+#cellCount{color:var(--sub);font-size:13px}
+.triplet{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px 23px;margin-top:14px}
+.triplet span{font-size:13px;color:var(--sub)}
+.triplet b,.triplet small{font:580 16px var(--mono);text-align:right}
+.triplet small{font-size:12px;color:var(--sub)}
+.pair{display:grid;grid-template-columns:70px minmax(20px,1fr) 98px;align-items:center;gap:8px;margin-top:9px}
+.pair .band{height:22px;position:relative;background:#f0f2ee;border-radius:4px;overflow:hidden}
+.band i{position:absolute;height:9px;left:0;background:#9caeae;top:0}
+.band i:last-child{background:#0c8d70;bottom:0;top:auto}
+.pair small{font:550 12px var(--mono);text-align:right}
+.pair>span{font-size:13px}
+#searchpanel{display:grid;grid-template-columns:1.2fr 1fr;gap:17px}
+#searchpanel .sheet{align-self:start}
+#release{font-size:14px;color:var(--sub)}
+#searchpanel b{color:var(--ink)}
+#release p+p{margin-top:10px}
+#sources{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:905px){.dataview{grid-template-columns:1fr 1fr}#identity{text-align:left}.panel,#detail,#scatterzone{padding:15px}#searchpanel{grid-template-columns:1fr}.pair{grid-template-columns:62px minmax(20px,1fr) 94px}}
+@media(max-width:750px){.dataview,#frames{grid-template-columns:1fr}#cloud{height:245px;min-height:245px}#identity{text-align:left}.menu{gap:10px}.menu label{flex:1 0 38%}.menu select{min-width:0;width:100%;padding:8px 6px;font-size:13px}#region{max-width:100%}.menu button{flex:1 0 45%}#detail{gap:12px;padding:16px}#logo{font-size:20px}.triplet{gap:9px}#flag{font-size:11px}.pair small{font-size:11px}.pair{grid-template-columns:59px 1fr 86px;gap:5px}.triplet b{font-size:14px}.headline{gap:9px}}
+</style></head>
+<body>
+<header><a class="brand" id="home" href="index.html"><i>↗</i>BEV Flight</a><nav><a id="article"></a><a id="flights"></a><a id="github">GitHub</a><button id="lang"></button></nav></header>
+<main>
+<section>
+<div class="headline row"><div><div class="kicker">ZÜRICH ─ 01 / 03 · DEPLOYMENT</div><h1 id="title"></h1><p id="intro"></p></div><div id="identity"></div></div>
+<div class="row"><div class="menu" id="filters"></div><div id="effort"><span id="fit"></span><button id="best"></button></div></div>
+<div class="dataview">
+<div id="scatterzone"><div id="axes"></div><svg id="cloud" role="img"></svg><div id="legend"></div><p id="hint"></p></div>
+<div id="detail" aria-live="polite"><select id="namePicker"></select>
+<div><div class="row"><h2 id="name"></h2><span id="flag"></span></div><div id="engine"></div></div><div id="facts"></div>
+<div><div id="sampleTitle"></div><svg id="bars" role="img"></svg><div id="stack"></div><div id="times"></div></div><div id="more"></div><a id="detailsource"></a>
+</div>
+</div>
+<div id="cut"></div><p class="caption" id="protocol"></p>
+<details><summary id="browse"></summary><div id="cases" class="sheet"></div></details>
+</section>
+<section>
+<div class="kicker">02 / 03 · TEMPORAL FUSION</div>
+<h2 id="frameTitle"></h2><p class="caption" id="frameNote"></p>
+<div class="menu" id="slices"></div>
+<div id="frames" aria-live="polite"><div class="panel"><div class="switchTitle" id="units"></div><div id="delta"></div><div id="cellCount"></div><div class="triplet" id="score"></div></div>
+<div class="panel"><div class="row"><div class="switchTitle" id="kinds"></div><span id="markers"></span></div><div id="pairing"></div></div></div>
+<p id="strataNote" class="caption"></p>
+</section>
+<section id="search">
+<div class="kicker">03 / 03 · A*</div><h2 id="searchTitle"></h2><p id="searchNote" class="caption"></p>
+<div id="searchpanel"><div class="sheet" id="astar"></div><div id="release"></div></div>
+</section>
+</main>
+<footer><div id="sources"></div><span>BEV Flight · ©swisstopo</span></footer>
+<script src="runtime-data.js"></script><script src="runtime.js"></script>
+</body></html>

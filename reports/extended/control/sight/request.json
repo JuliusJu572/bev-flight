@@ -1,0 +1,65 @@
+{
+  "case": "transfer/low_gate-03",
+  "task": {
+    "tile": "2676-1248",
+    "crop": [
+      265,
+      165,
+      750,
+      910
+    ],
+    "start": [
+      577.5,
+      737.5,
+      110.0
+    ],
+    "band": [
+      110,
+      110
+    ],
+    "cruise_mps": 20.0,
+    "timeout_s": 240.0,
+    "launch": {
+      "yaw_offset_deg": -15,
+      "speed_mps": 0.0,
+      "pitch_deg": 2
+    },
+    "forbid_roofs": false,
+    "no_fly_boxes": [
+      [
+        500,
+        580,
+        555,
+        625
+      ]
+    ],
+    "rules": [
+      {
+        "kind": "tree",
+        "effect": "avoid",
+        "weight": 0.55,
+        "scale": 5.0,
+        "buffer": 0.0
+      },
+      {
+        "kind": "building",
+        "effect": "avoid",
+        "weight": 2.2,
+        "scale": 9.0,
+        "buffer": 0.0
+      }
+    ],
+    "via": [],
+    "goal": [
+      437.5,
+      337.5,
+      110.0
+    ]
+  },
+  "seed": 126044382,
+  "perturb": false,
+  "ceiling_mps": 21.0,
+  "policy": "sightline",
+  "comparison": "elastic",
+  "declined": null
+}

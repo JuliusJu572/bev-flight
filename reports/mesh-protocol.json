@@ -1,0 +1,70 @@
+{
+  "declared_utc": "2027-01-01T13:22:00.355712+00:00",
+  "selection": "For clean and perturbed development cases require six-class image mIoU >= 0.50, BEV mIoU >= 0.55, depth AbsRel <= 0.05, mean top MAE <= 0.22 m, no measured surface above the bound. Prefer higher worst-condition BEV mIoU. Include image-only and reprojected scores separately. Recheck the deployed model on the second holdout without retuning.",
+  "candidates": {
+    "compact": {
+      "qualifies": true,
+      "min_five_miou": 0.602164021968271
+    },
+    "small": {
+      "qualifies": true,
+      "min_five_miou": 0.6085359802748385
+    },
+    "base": {
+      "qualifies": true,
+      "min_five_miou": 0.6100741728684741
+    },
+    "large": {
+      "qualifies": true,
+      "min_five_miou": 0.6178532336303305
+    }
+  },
+  "selected": "large",
+  "development": [
+    "2681-1245",
+    "2679-1250",
+    "2680-1248",
+    "2683-1247",
+    "2682-1247"
+  ],
+  "second_holdout": [
+    "2677-1251",
+    "2678-1251",
+    "2680-1247",
+    "2680-1251",
+    "2681-1246",
+    "2682-1249",
+    "2683-1244",
+    "2685-1251"
+  ],
+  "rule": "Keep all 8 new tiles hidden from model selection. Report both geographic checks independently. No pooling with the development scores or the first check. Use the same 16 clips, seed 6842, 5 timestamps, 5 cameras, first two scored. No test-time updates.",
+  "renderer": "surveyed LoD2 walls and roofs, 0.5 m photos, 4 m terrain mesh, clipped 5 m column bounds",
+  "sha256": {
+    "reports/urban-protocol-extended.json": "040cb99dbe7222c46d10c406d84ba4268eb63375dde6f5f4884357785ce3bd3c",
+    "reports/urban-tiles.json": "0de5c2ebda7a6d5d749753557f3015d48eb8f6c26e2fb7f4e1fea3ac3ca0fc6c",
+    "src/bevflight/zurich.py": "03e2fca2b426a7a3a314e6a0a714bfdaa7bb8d6efe5178df90bded8b8650f8fd",
+    "src/bevflight/zurich_splits.py": "7bd8871fc30ae56aabe57772aa1d8bed6824612d4b4100ec8c0a5f5524e36930",
+    "src/bevflight/city_material.glsl": "c53b8d5e3c533dcb6627622e6fb4b72f476452c5b5c774734bdd70499efdae6f",
+    "src/bevflight/vision/city_renderer.py": "e3f63857469396bbbd35b6d4468b1d99a76ff691d592f2c89d612d701db6e752",
+    "src/bevflight/vision/context.py": "e48aa89d39821d134879340cb6a59f2a575d4536f4d56d2749cada61840bb005",
+    "src/bevflight/vision/range_model.py": "c4caeb7d3cfba8ca6128061f6c021bd78e3b9d8e0a10b071224a3558c5febdae",
+    "src/bevflight/vision/scan.py": "fd65910b01c16921a4d09f83322e23490048bff9a62d69656f65e02c132da49e",
+    "src/bevflight/vision/temporal_columns.py": "3f3f6d06eb7bd6c10690ae2e39a37b8d1d7880272c9e6a64361aa34c09327b2a",
+    "src/bevflight/vision/transfer.py": "bcff698064feb696bed430a03788141b72ebeb3027441ae1add6e4b817f83df9",
+    "src/bevflight/vision/urban.py": "5326d9c865ecdad01c41018551dbf4f8045df49ee9bbf1cb92acafead2f93500",
+    "src/bevflight/vision/urban_features.py": "19ac08d59df0b19cee431e0e1ea0147969fd34be15af038171238b51b9dd6c68",
+    "src/bevflight/vision/urban_model.py": "2124869de560c1c1cc00d5bb90e8dd65087e6fb2608925860bdf1071d2b5cba1",
+    "tools/check_zurich.py": "205a8bca43274c04092e533d19225b6bb6b35ec0c056d8d0c2ba0cd6cbc29d00",
+    "tools/evaluate_context.py": "8fc9d599aae8d8a9b63f9afbf0c9b959227426575ca90a03015ad7719b9eb5e5",
+    "tools/evaluate_urban.py": "ae89a9aa375d9fd2e2ca819bcf6ea97cf6a1e6e0d5fc30d87fb66069db6266ce",
+    "tools/freeze_mesh.py": "8c1c0d7d484ebce5d1473cb07cb707b079f3bad976d33752e1b18cbf40cd7ae1",
+    "reports/urban-city-compact.json": "46813e958d665ed28faf67a054e15def3e4bc2e87afe93cdd54d87669fb47ced",
+    "reports/urban-city-small.json": "bd1a79641ca3a8ffd23591a9daf969cf6c9bed1cc47789730a0b56ff159bb591",
+    "reports/urban-city-base.json": "19c6ecd8b21fff49853f8fa5ef8b1b011781586f9791aac898105daa30a2d6a5",
+    "reports/urban-city-large.json": "586862e57eab02c5a27160a4f4a94b1d1e0125c6930c8236223520a3d3e6cf16",
+    "examples/zurich/mesh/refined.safetensors": "de4a7ae898c5fce169dbf877670e3e0a24fe00a0d30b2839ea003c9515f23ae7",
+    "examples/zurich/mesh/scan.safetensors": "c65eb3aaa3fdfdf22fa801248cc7247607b0396760b10b6dd0f302c69234234e",
+    "examples/zurich/large/columns.safetensors": "e0f5c0e5c8490f6bb5eb03d56b84dc3a3646c7f27bf1d4babaed49482c20f6e5",
+    "examples/zurich/large/view.safetensors": "cbe45080cf3acc487244623d567de66ef388bd241096d194f49714d1614e1563"
+  }
+}

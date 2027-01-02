@@ -124,6 +124,7 @@ def prompt_words(prompt):
             ("足球场", "football pitch", "soccer field", "football field"),
             ("soccer field", "football pitch"),
         ),
+        (("红土网球", "网球场", "tennis court"), ("clay tennis courts", "tennis court")),
         (("学校", "school"), ("school", "school building")),
         (("树林", "林地", "森林", "woodland", "forest"), ("woodland", "forest")),
     ]:
@@ -176,9 +177,13 @@ class CitySensor:
         self.table = np.asarray(
             [Land.OTHER, Land.BUILDING, Land.TREE, Land.WATER, Land.ROAD, Land.FIELD], np.uint8
         )
-        if boxes is None and self.words[0] not in ("soccer field", "woodland"):
+        if boxes is None and self.words[0] not in (
+            "soccer field",
+            "woodland",
+            "clay tennis courts",
+        ):
             raise ValueError(
-                "Local weights support soccer fields and woodland. For other terms use --detector world."
+                "Local cues cover clay tennis courts, soccer fields and woodland. For other terms use --detector world."
             )
 
     def __call__(self, state, time):
@@ -200,7 +205,11 @@ class CitySensor:
         if self.boxes is not None:
             self.detection = box_target(cam, image, self.boxes(image.rgb))
         if self.detection is None and (self.boxes is None or self.hybrid):
-            if self.words[0] == "soccer field":
+            if self.words[0] == "clay tennis courts":
+                from .vision.courts import clay_courts
+
+                self.detection = clay_courts(cam, image)
+            elif self.words[0] == "soccer field":
                 self.detection = markings(cam, image, p, h)
             elif self.words[0] == "woodland":
                 # A patch of woodland is a valid region target. Use its interior.

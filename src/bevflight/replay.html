@@ -82,23 +82,35 @@ output{font-size:13px;white-space:nowrap}#end{color:var(--muted)}.arrows{gap:5px
 @media(max-width:560px){.top{flex-wrap:wrap}.top .pill{order:3;width:100%;margin-left:5px;margin-top:5px}#hud{font-size:9px;left:6px;bottom:6px}#orbitTools{right:6px;bottom:6px}#orbitTools button{padding:0 7px;min-height:26px}#orbitTools #reset{font-size:10px}}
 #detection{position:absolute;top:10px;right:10px;pointer-events:none;background:#061e2dd9;padding:7px 10px;font-weight:590;font-size:12px;color:#fff;border-radius:7px;white-space:pre-line;text-align:right}
  @media(max-width:580px){#detection{font-size:10px;top:5px;right:6px}#credit{font-size:9px;top:5px;left:6px}}
- </style>
+ .note a{color:var(--sea)}#feedTabs button{padding-inline:5px}@media(max-width:970px){#feedTabs button{font-size:11px;padding-inline:3px}}
+#loading{position:fixed;background:#102733f2;color:#fff;inset:0;display:grid;place-items:center;z-index:10;font-size:15px}
+#cell{display:flex;align-items:center;gap:8px 14px;padding:10px 16px;background:#132e40;color:#d6e5eb;font-size:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#cell b{color:#67ebc5;font-size:12px}#cellStats{margin-left:auto}#cellBar{height:6px;flex:1;min-width:58px;max-width:210px;border-radius:3px;background:#536874}
+@media(max-width:590px){#cell{padding:8px;font-size:11px;gap:4px 10px}#cellStats{margin-left:0}#cellBar{order:3;max-width:none;min-width:100%}}
+#layers{flex-wrap:wrap;justify-content:flex-end}#extra{max-width:100%;white-space:normal}
+@media(max-width:720px){#layers button{padding:6px 8px}.top{flex-wrap:wrap;justify-content:flex-start}.top .pill{margin-left:auto}#layers{width:100%;order:3;justify-content:space-between}#layers button{flex:1;min-width:max-content}}
+</style>
 </head>
 <body>
+<div id="loading" role="status">BEV Flight &nbsp; · &nbsp; Loading replay &nbsp; / &nbsp; 正在加载回放</div>
 <div class="wrap">
 <header class="bar"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d2831"/><path d="M6 22L14 14L18 18L26 10M17 10L26 10L26 19" stroke="#5dffce" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>BEV Flight <span>REPLAY / 2.5D</span></div><button id="language">中文</button></header>
 <div class="head"><div><h1 id="scene"></h1><div id="mode" class="sub"></div></div><nav id="variants" class="group"></nav></div>
 <div class="board" id="board">
 <section class="panel view">
  <div class="top"><div class="group dark" id="angles"></div><span class="pill" id="phase"></span><div class="group dark" id="layers"></div></div>
- <div id="mapbox"><canvas id="map" role="img"></canvas><canvas id="orbit" role="img"></canvas><div id="hud"></div><div id="orbitTools"><button id="closer">+</button><button id="wider">−</button><button id="reset"></button></div><div id="credit" hidden>© swisstopo</div><div id="detection" hidden></div><div id="tip"></div></div>
+ <div id="mapbox"><canvas id="map" role="img"></canvas><canvas id="orbit" role="img"></canvas><div id="hud"></div><div id="orbitTools"><button id="closer">+</button><button id="wider">−</button><button id="reset"></button></div><div id="credit" hidden>©swisstopo</div><div id="detection" hidden></div><div id="tip"></div></div>
  <div class="leg">
   <span><i style="color:#58f3c7"></i><b data-k="flown"></b></span>
-  <span><i style="color:#ffd180"></i><b data-k="ref"></b></span>
+  <span id="planLegend"><i style="color:#ffd180"></i><b data-k="ref"></b></span>
+  <span id="liveLegend" hidden><i class="dashed" style="color:#e8c183"></i><b id="intentLabel"></b></span>
+  <span id="permitLegend" hidden><i style="color:#a7ccff"></i><b id="approvedLabel"></b></span>
+  <span id="stopLegend" hidden><i style="color:#ff9999"></i><b id="brakeLabel"></b></span>
   <span><i class="dashed" style="color:#e2eff8"></i>A*</span>
   <span><i class="dashed" style="color:#aebbd2"></i><b data-k="forecast"></b></span>
   <span id="extra"></span>
  </div>
+ <div id="cell" hidden><b id="cellLabel"></b><span id="cellClasses"></span><i id="cellBar"></i><span id="cellStats"></span></div>
 </section>
 <section class="panel cameras">
  <nav class="group dark" id="feedTabs"></nav>
@@ -113,7 +125,7 @@ output{font-size:13px;white-space:nowrap}#end{color:var(--muted)}.arrows{gap:5px
  <div class="play"><button id="play"></button><output><time id="now">0.0</time> <span id="end"></span></output>
   <div class="scrub"><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><div id="pins"></div></div>
   <nav class="arrows"><button id="back">‹</button><button id="next">›</button></nav>
-  <select id="rate"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+  <select id="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
  </div>
  <div class="subbar"><span id="mapstatus"></span><span data-k="hint"></span></div>
 </section>
@@ -128,6 +140,10 @@ output{font-size:13px;white-space:nowrap}#end{color:var(--muted)}.arrows{gap:5px
  <section>
   <div class="row"><h2 data-k="planning"></h2><span id="rev"></span></div>
   <div id="event"></div>
+  <div id="sightNote" hidden>
+   <div class="line"><span id="sightTitle"></span><b id="sightRange"></b></div>
+   <div class="line"><span id="clockTitle"></span><b id="clockRate"></b></div>
+  </div>
   <div class="line"><span data-k="frontier"></span><b id="cands"></b></div>
   <div class="line"><span data-k="bridge"></span><b id="bridge"></b></div>
   <div class="line"><span data-k="jump"></span><b id="jump"></b></div>
@@ -140,37 +156,160 @@ output{font-size:13px;white-space:nowrap}#end{color:var(--muted)}.arrows{gap:5px
  <div class="trace-bar"><nav class="group" id="traceTabs"></nav><div class="sub" id="traceSummary"></div></div>
  <canvas id="telemetry" role="img"></canvas><div id="legend"></div>
 </section>
-<div class="note"><div><p id="diagnostic"></p><p id="bad"></p></div><span class="mono">BEV FLIGHT &nbsp; / &nbsp; SIMULATION</span></div>
+<div class="note"><div><p id="diagnostic"></p><p id="bad"></p></div><span class="mono">BEV FLIGHT &nbsp; / &nbsp; SIMULATION<br><a href="https://github.com/JuliusJu572/bev-flight/tree/v0.2.0" data-k="sourceCode" target="_blank" rel="noopener"></a></span></div>
 </div>
 <script>
 "use strict";
-const DATA=__FLIGHT_DATA__;
+async function startReplay(encoded){
+if(encoded&&Object.hasOwn(encoded,"catalogue")){
+ const trial=encoded.catalogue||"";
+ if(!/^[a-z0-9_-]{1,64}$/.test(trial))throw Error("Select a trial / 请选择一趟飞行");
+ encoded={file:"trial-"+trial+".bev"}
+}
+let DATA=encoded;
+if(encoded?.file){
+  if(location.protocol==="file:")throw Error("Use the local web server or a standalone replay / 请用本地服务器打开网页，或使用单文件回放");
+  const external=/^trial-(?:[ctfnsw]|d-across(?:_blocked)?)-[a-z0-9_-]+\.bev$/.test(encoded.file);
+  const web=external&&location.origin==="https://juliusju572.github.io"&&location.pathname.startsWith("/bev-flight/");
+  const checkout=external&&location.pathname.endsWith("/docs/demos/district.html");
+  const dataURL=(web?"https://raw.githubusercontent.com/JuliusJu572/bev-flight/v0.2.0/recordings/":checkout?"../../recordings/":"")+encoded.file;
+  const response=await fetch(dataURL,{credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!response.ok)throw Error(encoded.file+" "+response.status);
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(web){
+    const digests=await (await fetch("recordings.json")).json();
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)), x=>x.toString(16).padStart(2,"0")).join("");
+    if(sha!==digests[encoded.file])throw Error("Different log / 记录校验失败");
+  }
+  const stream=new Blob([bytes]).stream();
+  DATA=await new Response(bytes[0]===31&&bytes[1]===139?stream.pipeThrough(new DecompressionStream("gzip")):stream).json();
+}
+if(typeof encoded==="string"){
+  if(!("DecompressionStream" in window))throw Error("Use a recent browser with gzip support / 请升级浏览器");
+  const s=atob(encoded), bytes=new Uint8Array(s.length);
+  for(let i=0;i<bytes.length;i++)bytes[i]=s.charCodeAt(i);
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  DATA=await new Response(stream).json();
+}
+if(DATA.display_tile){
+  if(window.BEV_DISPLAY?.city?.tile!==DATA.display_tile)
+    throw Error("Keep the shared/ directory next to the gallery HTML / 请一并保留 shared 目录");
+  Object.assign(DATA.runs[0].truth,window.BEV_DISPLAY);
+  delete window.BEV_DISPLAY;
+}
+__CITY_JS__
+__MAPS_JS__
+if(DATA.atlas){
+  for(const run of DATA.runs)await restoreMaps(run);
+  const root="../atlas/",[main,...neighbors]=DATA.atlas;
+  const [data,region]=await Promise.all([City3D.fetchTile(root,main.key),City3D.fetchRegion(root)]);
+  data.region=region;
+  data.detail=region.detail.includes(main.key);
+  // Sequential loads bound the peak on four-tile replays.
+  data.adjacent=[];
+  for(const n of neighbors)data.adjacent.push({...n,data:await City3D.fetchTile(root,n.key)});
+  Object.assign(DATA.runs[0].truth,{photo:true,city:data});
+}
+for(const r of DATA.runs)if(r.truth.city){
+  await City3D.restore(r.truth.city,r.truth.photo);
+  for(const n of r.truth.city.adjacent||[])await City3D.restore(n.data,n.photo);
+}
+for(const r of DATA.runs)if(r.truth.shared_display){
+  r.truth.city=DATA.runs[0].truth.city;
+  r.truth.mesh=DATA.runs[0].truth.mesh;
+  r.truth.photo=DATA.runs[0].truth.photo;
+}
+document.getElementById("loading").hidden=true;
 
 const $=id=>document.getElementById(id), query=new URLSearchParams(location.search);
+const atlasURL=/^https?:$/.test(location.protocol)&&location.pathname.includes("/demos/")&&query.get("hd")!=="0"?"../atlas/":null;
+let cityWorld=null;
+// Both WebGL contexts share decoded neighbourhood data. The aircraft always
+// uses the sensor observations in its log, never these optional display tiles.
+let nearViews=DATA.runs[0].truth.city?.adjacent||[],nearCatalog,nearChoice="",nearSwap;
+const nearFailed=new Set();
+function loadStreets(row){
+ const data=run.truth.city;
+ if(data?.adjacent?.length||!atlasURL||!data||navigator.connection?.saveData||nearSwap||
+    (layer!=="world"&&feedMode!=="pov"))return;
+ function refresh(){nearSwap=null;feedKey="";draw()}
+ if(!nearCatalog){
+   nearSwap=fetch(atlasURL+"index.json").then(r=>r.ok?r.json():null)
+     .then(info=>{nearCatalog=info?.tiles||[]}).catch(()=>{nearCatalog=[]}).finally(refresh);
+   return
+ }
+ const [tx,ty]=data.tile.split("-").map(Number),x=row[1],y=row[2];
+ const key=[data.tile,Math.round(x/32),Math.round(y/32),Math.round(row[4]*4),innerWidth<620].join("/");
+ if(key===nearChoice)return;
+ nearChoice=key;
+ const fx=x+Math.cos(row[4])*175,fy=y+Math.sin(row[4])*175;
+ const desired=[];
+ for(const id of nearCatalog){
+    if(id===data.tile||nearFailed.has(id))continue;
+    const [a,b]=id.split("-").map(Number),dx=a-tx,dy=b-ty;
+    if(Math.max(Math.abs(dx),Math.abs(dy))>1)continue;
+    const distance=(u,v)=>Math.hypot(Math.max(0,Math.abs(u-1000*dx-500)-500),
+                                      Math.max(0,Math.abs(v-1000*dy-500)-500));
+    const weight=.56*distance(x,y)+.44*distance(fx,fy)-(nearViews.some(n=>n.key===id)?54:0);
+    if(weight<392)desired.push({key:id,dx,dy,weight})
+ }
+ // At a corner the two edge neighbours alone leave a diagonal hole.
+ const limit=innerWidth<620?1:(navigator.deviceMemory||8)<6?2:3;
+ const keep=desired.sort((a,b)=>a.weight-b.weight).slice(0,limit);
+ nearViews=nearViews.filter(n=>keep.some(q=>q.key===n.key));
+ const add=keep.find(q=>!nearViews.some(n=>n.key===q.key));
+ if(add){
+   nearSwap=City3D.fetchTile(atlasURL,add.key).then(block=>nearViews.push({...add,data:block}))
+     .catch(()=>nearFailed.add(add.key)).finally(()=>{nearChoice="";refresh()})
+ }
+}
+async function streetsReady(){
+ for(let i=0;i<5&&nearSwap;i++)await nearSwap;
+ if(cityWorld)await cityWorld.ready();
+ feedKey="";draw();
+ return !!cityWorld?.hasDetail()
+}
 let lang=query.get("lang")==="zh"?"zh":query.get("lang")==="en"?"en":DATA.language;
 const pick=(en,zh)=>lang==="zh"?zh:en;
 const words={
+ baseline:["First run","首次飞行"],checked:["Revised","调整后"],aided:["Aerial prior","航拍辅助"],onboard:["Onboard only","仅机载"],oldend:["Original approach","原进场"],newend:["Near-side approach","近侧进场"],
+ main:["Flight","主航迹"],v8:["Cruise · 8 m/s","巡航 · 8 m/s"],v12:["Rapid · 12 m/s","快速 · 12 m/s"],v20:["High · 20 m/s","高速 · 20 m/s"],
+ sourceCode:["Source · NC license","源码 · 非商业许可"],
+ "urban-five":["RGB + range · 5-frame BEV","图像与测距 · 五帧 BEV"],"urban-one":["RGB + range · single frame","图像与测距 · 单帧 BEV"],
+ paired:["Onboard","双视角"],target:["Search","搜索"],five:["5 frames","五帧"],one:["Single frame","单帧"],comfort:["Cruise through Zürich","苏黎世 · 稳定巡航"],stadium:["Zürich · Stadium","苏黎世 · 体育场"],checkpoint:["Checkpoint hover","巡检点悬停"],patrol:["Zürich · Patrol","苏黎世 · 多点巡检"],
+ "clay tennis courts":["Clay courts","红土网球场"],"running track stadium":["Athletics stadium","环形跑道体育场"],"checkpoint patrol":["Checkpoint patrol","多点巡检"],
  zurich:["Zürich · Find the pitch","苏黎世 · 寻找足球场"],city:["Aerial RGB + simulated range · CityNet","正射影像与仿真测距 · CityNet"],"city-world":["YOLO-World + range","YOLO-World 与测距"],"city-hybrid":["YOLO-World + CityNet","YOLO-World 与城市语义"],"target confirmed":["Target confirmed","目标已确认"],"scan leg":["Next scan leg","下一条搜索航段"],search_exhausted:["Search exhausted","未找到目标"],
  "torch-bev":["PyTorch · RGB → depth + semantics → BEV","PyTorch 双阶段 · 图像 → 深度和语义 → BEV"],
  "two-stage":["ONNX · RGB → depth + semantics → BEV","ONNX 双阶段 · 图像 → 深度和语义 → BEV"],
  chase:["3D follow","3D 跟飞"],map2d:["2D map","俯视图"],
- cruising:["Cruise","巡航"],velocity:["Velocity","速度"],acceleration:["Acceleration","加速度"],jerk:["Jerk","加加速度"],effort:["Comfort","舒适度"],
+ yawTrace:["Heading","航向"],cruising:["Cruise","巡航"],velocity:["Velocity","速度"],acceleration:["Acceleration","加速度"],jerk:["Jerk","加加速度"],effort:["Comfort","舒适度"],
+arrival:["Hover reserve","悬停余量"],link:["Second route","走廊复核"],sightline:["Sight distance","视距调速"],"sight distance":["Retimed","视距调速"],elastic:["Constrained curve","约束平滑"],renewal:["Risk review","风险复核"],repair:["Survey + repair","巡测与绕行"],passage:["Survey","巡测基线"],brake:["Departure guard","起飞复核"],
+standard:["Original price","原代价"],heading:["Heading price","转向计价"],local:["Onboard","仅本次观测"],aerial:["Orthophoto","外部航片"],
+"interval-heading":["Interval","周期前馈"],"interval-local":["Onboard + interval","本次观测 + 周期前馈"],"interval-aerial":["Photo + interval","航片 + 周期前馈"],
+"glide-heading":["Retimed","局部调速"],"glide-local":["Onboard + retiming","本次观测 + 调速"],"glide-aerial":["Photo + retiming","航片 + 调速"],
+asked:["Requested cue","原指令"],foil:["Changed noun","换词后"],
+cells:["Cell costs","逐格代价"],connected:DATA.runs.some(item=>item.id==="connected"&&item.releases?.length)?["Remaining distance","可通行距离"]:["Linked corridor","连通走廊"],
+capped:["Mission speed cap","任务限速"],headroom:["Airframe limit","机体限速"],
 steady:["Cruise + comfort","舒适巡航"],fast:["Original timing","原速度规划"],front:["Forward camera","前视相机"],down:["Downward camera","下视相机"],pov:["3D","3D"],rgb:["RGB","原图"],sem:["Labels","语义"],depth:["Depth","深度"],skyline:["Long-range skyline","长航线越楼"],greenway:["Low greenway","低空林间长航线"],estuary:["River and rooftops","河口与建筑禁飞"],foothills:["Cross the foothills","山麓长航线"],
  flown:["Flown","已飞轨迹"],ref:["Reference","平滑参考"],forecast:["Estimate only","未知段估价"],
  height:["World z","世界高度"],speed:["Speed","实际速度"],agl:["Est. AGL","估算离地高"],error:["Path error","跟踪误差"],
- planning:["Planner","在线规划"],frontier:["Candidates / expanded","候选点 / 扩展数"],bridge:["Blend duration","过渡时长"],jump:["Reference |Δv|","参考速度跳变"],
+ planning:["Planner","在线规划"],frontier:["Candidates / expanded","候选点 / 扩展数"],bridge:["Keep / blend","保留段 / 过渡段"],jump:["Reference |Δv|","参考速度跳变"],
  altitude:["Altitude · m","高度 · m"],profile:["Aircraft / surface","飞行器 / 下方表面"],step:["Command |Δv|","速度指令步差"],
  hint:["Tick marks jump to a new plan","点击刻度跳到重规划时刻"],
- seen:["Observed","已观测"],world:["Truth","全图真值"],cost:["Mission cost","任务代价"],smooth:["C² handoff","C² 拼接"],raw:["Hard switch","直接切换"],rules:["Rules on","任务开启"],plain:["No rules","任务关闭"],
+ risk:["5 m band","5 米风险带"],seen:["Observed","已观测"],world:["Truth","全图真值"],cost:["Mission cost","任务代价"],smooth:["C² handoff","C² 拼接"],raw:["Hard switch","直接切换"],rules:["Preferences on","启用偏好"],plain:["Preferences off","关闭偏好"],follow:["Follow water","沿河偏好"],no_follow:["No river preference","取消沿河偏好"],
  visible:["Visible columns","局部真值"],camera:["Exact pixels","相机真值"],global:["Full map","全图真值"],noisy:["Noisy observations","带噪观测"],onnx:["ONNX · 3 frames","ONNX 三帧"],temporal:["Torch · 3 frames","Torch 三帧"],single:["Torch · 1 frame","Torch 单帧"],
- initial:["First plan","首次规划"],blocked:["Path obstructed","原参考受阻"],frontierReason:["Frontier reached","接近观测边界"],
- "new cells":["New map evidence","新区域进入视野"],"goal visible":["Goal in view","检测到终点区域"],deviation:["Tracking deviation","跟踪偏差"],"after braking":["Restart after braking","制动后重启"],
+ horizon:["Lookahead consumed","已飞完观测航程"],"new risk":["New risk ahead","前方新增风险"],initial:["First plan","首次规划"],blocked:["Path obstructed","原参考受阻"],frontierReason:["Extend before braking","制动前续接航段"],
+ "new shortcut":["Recheck a detour","重查绕行路径"],"new cells":["New map evidence","新区域进入视野"],"goal visible":["Goal in view","检测到终点区域"],deviation:["Tracking deviation","跟踪偏差"],"turn left":["Turn left","向左转"],"turn right":["Turn right","向右转"],"after braking":["Restart after braking","制动后重启"],
  arrived:["Arrived","到达终点"],timeout:["Time limit","任务超时"],collision:["Collision","发生碰撞"],zone_violation:["Violation","进入禁飞区"],outside:["Outside grid","超出地图"],no_path:["No path","无可行路径"],perception_stop:["Sensor hold","感知触发停止"],
  play:["Play","播放"],pause:["Pause","暂停"],back:["Previous plan","上一处规划"],next:["Next plan","下一处规划"],rate:["Playback speed","回放倍速"],seek:["Flight time","飞行时间"],map:["Top view of flight","飞行俯视图"],
  clear:["Open sky","开阔空域"],district:["City blocks","街区穿行"],crossing:["Over the roof","越过屋顶"],river:["Follow the river","沿河飞行"],canal:["Canal and no-fly zones","沿河走廊与禁飞区"],campus:["No flights over buildings","禁止飞越建筑"],grove:["Low-level slalom","超低空绕障"],orchard:["Between the trees","林间避障"],airspace:["Restricted airspace","划定禁飞区"],offset:["Off-grid endpoints","非网格端点"],port:["Port approach","港口进近"],terraces:["Road above hills","丘陵道路"],ridge:["Across the ridge","穿越山脊"],basin:["Closed basin","封闭盆地"],sealed:["Impassable wall","封闭高墙"],detour:["Around a tower","绕过高楼"]
 };
-const label=k=>words[k]?pick(...words[k]):k;
-const landZh=["其他","道路","水域","树木","建筑","草地","土壤","岩石","田地","桥梁","铁路","铺装","停车区","灌木","墙体","高塔","沙地","平台"];
+function label(k){
+ if(k==="world"&&run?.truth?.city)return pick("3D city","三维城市");
+ if(k==="seen"&&run?.truth?.city)return pick("Predicted BEV","预测 BEV");
+ return words[k]?pick(...words[k]):k;
+}
+const landZh=["其他","道路","水域","树木","建筑","草地","土壤","岩石","运动场","桥梁","铁路","铺装","停车区","灌木","墙体","高塔","沙地","平台"];
 const palette=["#4d6571","#647384","#176e9b","#307866","#c29e83","#294e48","#614f49","#655f67","#617052","#91a6af","#474b57","#7b786d","#5f6a75","#46826a","#a9908b","#bd6a63","#a58c63","#657f9a"];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const embed=query.has("embed");
@@ -178,8 +317,56 @@ if(embed)document.body.classList.add("embedded");
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const format=(n,d=1)=>n==null?"—":n.toFixed(d);
 function txt(id,val){const el=$(id),v=String(val);if(el.textContent!==v)el.textContent=v}
-let run,clock=0,playing=!reduced&&!query.has("paused"),layer=["seen","world","cost"].includes(query.get("view"))?query.get("view"):"seen";
+let run,clock=0,playing=!reduced&&!query.has("paused"),layer=["seen","world","cost","risk"].includes(query.get("view"))?query.get("view"):"seen";
 let index=0,visible=new Set(),cells=new Map(),air=new Map(),blocked=new Set(),mapIndex=-1,cache="",step=[],surface=[],mapInfo=null;
+const evidence=new Map(),evidenceKinds=[0,4,3,2,1,8],roofs=new Set();
+const probabilityRGB=["#9cabb5","#ffbf88","#69cf8c","#44b9fa","#dddfe4","#dbca61"];
+const urbanMode=()=>run?.mode.startsWith("urban-");
+const localMap=()=>layer==="seen"||(urbanMode()&&(layer==="cost"||layer==="risk"));
+function bandLegend(){
+ return pick("Current z · amber passable / red occupied / pink banned","当前高度 · 黄可通行 / 红占用 / 粉禁飞")
+}
+function bandInfo(id,q){
+ if(blocked.has(id))return pick("No overflight","禁飞区");
+ if(q.band===255)return pick("Occupied at this altitude","此高度被占用");
+ if(!q.band)return pick("Outside the 5 m band","风险带外");
+ return pick("Passable · proximity +","可通过 · 近障代价 +")+format(run.proximity*(q.band/254)**2,2)
+}
+function bandColor(q){
+ if(!q)return [0.14,0.23,0.28];
+ if(q.band===255)return [0.95,0.2,0.12];
+ if(!q.band)return [0.14,0.44,0.46];
+ const f=q.band/254;return [1,.91-.38*f,.35-.27*f]
+}
+function readEvidence(frame){
+ evidence.clear();
+ if(!frame?.evidence)return;
+ const s=atob(frame.evidence),b=frame.band?atob(frame.band):"";
+ let k=0;
+ for(const id of visible){
+    const p=Array.from({length:6},(_,j)=>s.charCodeAt(k+j));
+    const sum=p.reduce((a,b)=>a+b,0)||1;
+    const h=(s.charCodeAt(k+6)+256*s.charCodeAt(k+7))/10-100;
+    evidence.set(id,{p:p.map(v=>v/sum),h,sigma:s.charCodeAt(k+8)/60,n:s.charCodeAt(k+9),cost:s.charCodeAt(k+10)/32,band:b.charCodeAt(k/11)||0});
+    k+=11;
+ }
+}
+function classText(q,n=2){
+ const name=j=>j===5?pick("sports ground","运动场"):pick(DATA.kinds[evidenceKinds[j]],landZh[evidenceKinds[j]]);
+ return q.p.map((v,j)=>[v,j]).sort((a,b)=>b[0]-a[0]).slice(0,n).filter(([v])=>v>=.005).map(([v,j])=>name(j)+" "+Math.round(v*100)+"%").join("  ·  ");
+}
+function cellMeter(row){
+ const g=run.grid,x=Math.round((row[1]-g.x0)/g.cell),y=Math.round((row[2]-g.y0)/g.cell);
+ const q=evidence.get(x+y*g.width);
+ $("cell").hidden=!q;
+ if(!q)return;
+ txt("cellLabel",pick("Below · ","正下方 · ")+q.n+pick(q.n===1?" frame":" frames"," 帧"));
+ txt("cellClasses",classText(q));
+ txt("cellStats",layer==="risk"?bandInfo(x+y*g.width,q):pick("Top ","顶高 ")+format(q.h)+" ± "+format(q.sigma,2)+" m   ·   "+pick("Soft cost ","偏好代价 ")+format(q.cost,2));
+ let end=0;
+ const stops=q.p.map((p,j)=>{const start=end;end+=100*p;return probabilityRGB[j]+" "+start+"% "+end+"%"});
+ $("cellBar").style.background="linear-gradient(90deg,"+stops.join(",")+")";
+}
 let end=0,prev=performance.now(),active=true,stalled=0,eventIndex=-1;
 const groundLayer=document.createElement("canvas");
 if(query.has("compact"))document.body.classList.add("compact");
@@ -205,11 +392,35 @@ function getIndex(rows,t){
  while(low<high){let mid=(low+high)>>1;if(rows[mid].time>t+1e-7)high=mid;else low=mid+1}
  return low-1
 }
+// A long proposal and the finite command held by the tracker are different.
+function releaseAt(t=clock){
+ const samples=run.releases;
+ if(!samples?.length)return null;
+ const v=samples[getIndex(samples,t)];
+ if(!v||t>=v.time+1-1e-7||t>=end-1e-7)return null;
+ const i=Math.max(0,Math.floor((t-v.time)/v.dt+1e-7));
+ if(i>=v.path.length-1)return null;
+ return {path:v.path.slice(i,v.through+1),brake:v.terminal?[]:v.path.slice(v.through),
+   seconds:v.through*v.dt,stop:(v.path.length-1-v.through)*v.dt,terminal:v.terminal}
+}
+function grantLabels(){
+ const now=releaseAt();
+ $("planLegend").hidden=!!now;
+ $("liveLegend").hidden=$("permitLegend").hidden=!now;
+ $("stopLegend").hidden=!now||now.terminal;
+ if(!now)return;
+ txt("intentLabel",pick("Proposed course","远端意图"));
+ txt("approvedLabel",(now.terminal?pick("Arrival ","到点段 "):pick("Released ","已放行 "))+format(now.seconds,1)+" s");
+ txt("brakeLabel",pick("Backup stop +","备停 +")+format(now.stop,1)+" s");
+}
 function currentSearch(){return run.search?.length?run.search[getIndex(run.search,clock)]:null}
 function currentGoal(){return currentSearch()?.goal||run.goal}
 function switchRun(i,first=false){
  index=i;run=DATA.runs[i];
- if(first&&run.truth.photo&&!query.has("view"))layer="world";
+ if(first&&run.rig&&!query.has("feed"))feedMode="paired";
+ if(layer==="risk"&&!run.maps[0]?.band)layer="seen";
+ if(first&&run.truth.photo&&(run.truth.city||!urbanMode())&&!query.has("view")&&!run.rig)layer="world";
+ roofs.clear();(run.rules.roof_cells||[]).forEach(id=>roofs.add(id));
  end=run.ticks.at(-1)[0];clock=first?clamp(Number(query.get("at"))||0,0,end):Math.min(clock,end);
  const g=run.grid;blocked=new Set(run.truth.blocked);mapIndex=-1;cells.clear();visible.clear();air.clear();cache="";eventIndex=-1;
  step=run.ticks.map((t,i)=>i?Math.hypot(...t.slice(13,16).map((x,j)=>x-run.ticks[i-1][j+13])):0);
@@ -226,17 +437,39 @@ function translate(){
    const s=label(k==="alt"?"altitude":k==="delta"?"step":k);$(k).setAttribute("aria-label",s);if(k!=="map")$(k).title=s
  }
  let title=label(run.scene);
- if(run.prompt&&run.prompt!=="找到足球场")title=pick("Zürich · ","苏黎世 · ")+run.prompt;
+ if(urbanMode()){
+    const names={custom:["Custom mission","自定义任务"],bend:["Follow the fork","沿弯曲支流飞行"],river:["Along the Limmat","沿利马特河飞行"],canal:["River bend and closed airspace","河道转弯与禁飞区"],grove:["Fixed-height slalom","固定高度穿行"],crossing:["Joining new plans","重规划轨迹拼接"],skyline:["Fusing five frames","五帧融合"],estuary:["Roof exclusion near the Sihl","锡尔河畔禁飞屋顶"],campus:["No flights over roofs","禁止飞越屋顶"],comfort:["Steady cruise","稳定巡航"],closures:["Three closures","三段禁飞区"],relief:["Changing altitude","大高差飞行"]};
+    title=pick("Zürich · ","苏黎世 · ")+(run.display_title?pick(...run.display_title):run.prompt?label(run.prompt):names[run.scene]?pick(...names[run.scene]):label(run.scene));
+ }else if(run.prompt&&run.prompt!=="找到足球场")title=pick("Zürich · ","苏黎世 · ")+run.prompt;
  txt("scene",title);document.title=title+" · BEV Flight";
  txt("mode",label(run.mode)+"  /  "+run.grid.cell+" m "+pick("cells","栅格")+"  /  z "+(run.limits.z_max===run.limits.z_min?run.limits.z_min:run.limits.z_min+"–"+run.limits.z_max)+" m");
  txt("diagnostic",pick("Drag the main view to orbit. The observed map shows what the planner knew. The camera preview, truth and cost use the full scene. Pink marks a blend or the other run, red shows the previous plan briefly.","拖动主视图旋转。已观测层展示规划器当时知道的地图。相机三维预览、真值与任务代价使用全场景。紫色标注拼接段或另一趟飞行的位置，旧计划短暂显示为红线。"));
- if(run.search?.length)txt("diagnostic",pick("Search uses a down-facing RGB image and simulated range. Before confirmation the gold marker is a survey waypoint. The ground ring appears after localization. The textured mesh is for display only.","搜索输入是下视图与仿真测距。确认前的金色标记是扫描航点，确认后地面圆环显示反投影位置。实景网格仅供展示。"));
+ if(run.search?.[0]?.cue)txt("diagnostic",pick("Directions are relative to the previous leg. The first gold marker limits the scan. A turn requires three observations of the same BEV cell from different positions.","指令以此前航向为基准。最初的金色标记是搜索边界。同一格在三个不同位置重复命中才触发转弯。"));
+ else if(run.search?.length)txt("diagnostic",pick("Search uses a down-facing RGB image and simulated range. Before confirmation the gold marker is a survey waypoint. The ground ring appears after localization. The textured mesh is for display only.","搜索输入是下视图与仿真测距。确认前的金色标记是扫描航点，确认后地面圆环显示反投影位置。实景网格仅供展示。"));
+ if(run.rig){
+   const accepted=run.rig.frames.filter(f=>f.rays.length);
+   const rays=accepted.flatMap(f=>f.rays), boxed=rays.filter(r=>r.box_weight>=.015);
+   const evidence=!rays.length?pick("No confirmed pixels. ","没有确认目标。"):
+      pick(`Turn evidence from ${accepted.length} poses. ${boxed.length} of ${rays.length} pixels had box support. `,
+           `转向依据来自 ${accepted.length} 个机位。最终采用 ${rays.length} 个像素，其中 ${boxed.length} 个有检测框支持。`);
+   const fallback=rays.length&&!boxed.length?
+      pick(run.rig.detector?"The detector ran. Dense semantics and range supplied the point. ":"The detector was off. ",
+      run.rig.detector?"检测器已运行，这次依靠稠密语义与测距定位。":"这次没有启动检测器。"):"";
+   txt("diagnostic",evidence+fallback+pick("Gold boxes are proposals. Green rings show the selected pixels in hindsight. Both full camera views freeze at confirmation. RGB, labels and depth show central crops.","金框是候选，绿色圆环事后标出采纳的像素。两路完整画面在确认时定格。原图、语义与深度显示中央裁剪。"));
+ }
+ else if(urbanMode())txt("diagnostic",pick("Drag to orbit or hover over a visible 2D cell for the class mix and height spread. The cost layer shows current soft preferences in orange and supplied exclusions in red. The textured scene and 3D camera views are reconstructions. RGB, labels and depth show the model pipeline.","拖动可旋转视角，悬停在俯视图的可见格上可查类别概率和顶高离散度。橙色显示当前偏好代价，红色是给定禁区。实景贴图与三维相机是仿真重建，原图、语义和深度来自模型输入与输出。"));
+ if(run.limits.body_model){
+   const v=run.metrics.cruise_target_mps;
+   $("mode").textContent+="  /  "+pick("Target ","目标 ")+v+" m/s"+(v>12?pick(" · External sim sensor"," · 独立仿真传感器"):"");
+   if(v>12)$("diagnostic").textContent=pick("High speed assumes independent simulated sensing. DJI Air 3 Sport mode disables obstacle avoidance. ","高速使用独立的模拟感知输入。DJI Air 3 运动挡不支持自动避障。")+$("diagnostic").textContent;
+ }
  txt("bad",run.detail?label(run.metrics.status)+" · "+run.detail:"");
  txt("maxStep",pick("Peak ","峰值 ")+format(Math.max(...step),2)+" m/s");
  segments("variants",DATA.runs.map(r=>r.id),run.id,(k,i)=>switchRun(i));
- segments("layers",["seen","world","cost"],layer,k=>{layer=k;translate();draw()});
+ segments("layers",run.maps[0]?.band?["seen","world","cost","risk"]:["seen","world","cost"],layer,k=>{layer=k;translate();draw()});
  [...$("pins").children].forEach((b,i)=>{const e=run.events[i];b.title=format(e.time)+" s · "+label(e.reason==="frontier"?"frontierReason":e.reason);b.setAttribute("aria-label",b.title)});
- feedKey="";angleControls();positionControls();telemetryControls();cache="";setPlay(playing);$("credit").hidden=!run.truth.photo
+ feedKey="";angleControls();positionControls();telemetryControls();cache="";setPlay(playing);$("credit").hidden=!run.truth.photo;
+ $("credit").textContent="©swisstopo"+(run.survey_prior?" · Kanton Zürich, GIS-ZH / AV 401.1":"")
 }
 function setPlay(active){
  playing=active;stalled=0;prev=performance.now();
@@ -251,6 +484,7 @@ function updateMap(mi){
  if(frame){for(let i=0;i<frame.visible.length;i+=2){for(let id=frame.visible[i];id<=frame.visible[i+1];id++)visible.add(id)}
   frame.air.forEach(([i,z])=>air.set(i,z))
  }
+ readEvidence(frame)
 }
 function path(c,points,colour,size,dash=[]){
  if(points.length<2)return;
@@ -272,18 +506,23 @@ function gridInfo(w,h){
  const Y=y=>top+(g.height-.5-(y-g.y0)/g.cell)*u;
  return {u,left,top,X,Y,right:w-left,bottom:h-top}
 }
+const localPalette=evidenceKinds.map(i=>[1,3,5].map(k=>parseInt(palette[i].slice(k,k+2),16)));
+function mixHex(p){
+ const rgb=[0,1,2].map(i=>Math.round(p.reduce((acc,v,j)=>acc+v*localPalette[j][i],0)));
+ return "rgb("+rgb.join(",")+")"
+}
 function worldCell(id){
- if(layer==="seen")return cells.get(id);
+ if(localMap())return cells.get(id);
  return [id,run.truth.ground[id],run.truth.top[id],run.truth.labels[id],0]
 }
 function terrain(w,h){
- const key=[index,lang,w,h,layer,layer==="seen"?mapIndex:0,devicePixelRatio,...currentGoal()].join("-");
+ const key=[index,lang,w,h,layer,localMap()?mapIndex:0,devicePixelRatio,...currentGoal()].join("-");
  if(key===cache)return;cache=key;
  const {ctx:c}=prepare(groundLayer,w,h);
  const {width:cols,height:rows}=run.grid;
  const {u,left,top,right,bottom,X,Y}=mapInfo;
  c.fillStyle="#0d202d";c.fillRect(0,0,w,h);
- const maxCost=run.truth.cost.reduce((a,b)=>Math.max(a,b),.001);
+ const maxCost=urbanMode()?Math.max(.001,...run.rules.rules.map(r=>r.weight)):run.truth.cost.reduce((a,b)=>Math.max(a,b),.001);
  const prior=run.rules.no_fly_boxes;
  const knownBox=(id)=>prior.some(([a,b,d,e])=>{
      const g=run.grid,x=(id%cols)*g.cell+g.x0,y=Math.floor(id/cols)*g.cell+g.y0,q=g.cell/2;
@@ -293,10 +532,11 @@ function terrain(w,h){
    const id=j*cols+i,p=worldCell(id);
    const x=left+i*u,y=bottom-(j+1)*u;
    const k=p?.[3],seen=visible.has(id),a=layer==="seen"&&!seen;
-   const block=layer==="seen"?knownBox(id):blocked.has(id);
+   const block=layer==="seen"?(roofs.has(id)||knownBox(id)):blocked.has(id);
    const hot=layer==="cost"&&maxCost>.001;
    const haze=p?clamp((p[2]-p[1])/85,0,.30):0;
-   c.fillStyle=p?palette[k]:air.has(id)?"#223c49":"#152e3d";
+   const q=localMap()&&evidence.get(id);
+   c.fillStyle=q?mixHex(q.p):p?palette[k]:air.has(id)?"#223c49":"#152e3d";
    c.fillRect(x,y,u+.3,u+.3);
    if(p){
       if(haze>0){c.fillStyle="rgba(244,221,175,"+haze+")";c.fillRect(x,y,u+.1,u+.1)}
@@ -314,13 +554,17 @@ function terrain(w,h){
       if(a){c.fillStyle=p[4]?"#041b2ba8":"#071c286e";c.fillRect(x,y,u+.3,u+.3)}
       if(p[4])path(c,[[x,y+u],[x+u,y]],"#b9cdda38",.9);
       if(hot){
-        const cst=run.truth.cost[id]/maxCost;
+        const cst=Math.min(1,(urbanMode()?q?.cost||0:run.truth.cost[id])/maxCost);
         c.fillStyle="rgba(7,25,35,.34)";c.fillRect(x,y,u+.4,u+.4);
         if(cst>.005){c.fillStyle="rgba(236,125,56,"+(cst*.79)+")";c.fillRect(x,y,u+.4,u+.4)}
       }
    }else if(u>6)disk(c,x+u/2,y+u/2,.65,"#54708070");
+   if(layer==="risk"&&p){
+     c.fillStyle="rgb("+bandColor(q).map(v=>Math.round(255*v)).join(",")+")";
+     c.fillRect(x,y,u+.3,u+.3)
+   }
    if(block){
-     c.fillStyle="#b5434dcc";c.fillRect(x,y,u+.3,u+.3);
+     c.fillStyle=layer==="risk"?"#f144a6":"#b5434dcc";c.fillRect(x,y,u+.3,u+.3);
      path(c,[[x,y+u],[x+u,y]],"#ffd8c973",Math.max(.65,u*.09))
    }
  }
@@ -351,7 +595,7 @@ function terrain(w,h){
  const [sx,sy]=run.start,[gx,gy]=currentGoal();
  disk(c,X(sx),Y(sy),5,"#142537","#e8fff9",2);
  disk(c,X(gx),Y(gy),8,"#102332b3","#ffdf9d",1.9);disk(c,X(gx),Y(gy),3,"#ffdf9d");
- txt("extra",layer==="seen"?pick("Hatching · coarse memory","斜纹 · 压缩记忆"):layer==="cost"&&maxCost>.001?pick("Orange · penalty / Red · ban","橙 · 高代价 / 红 · 禁飞"):pick("Evaluation layer","仅用于评估"))
+ txt("extra",layer==="risk"?bandLegend():layer==="seen"?pick("Hatching · coarse memory","斜纹 · 压缩记忆"):layer==="cost"&&maxCost>.001?pick("Orange · penalty / Red · ban","橙 · 高代价 / 红 · 禁飞"):pick("Evaluation layer","仅用于评估"))
 }
 
 __VIEWS_JS__
@@ -380,11 +624,24 @@ function drawMap(tick,e){
    }
    const i=Math.max(0,Math.floor((clock-e.time)/e.dt));
    const future=e.path.slice(i).map(toPoint);
-   path(c,future,"#311f17b8",4.8*s);
-   path(c,future,"#ffd180",2.5*s);nodes.forEach(([x,y],j)=>{if(j%2===0)disk(c,x,y,2.4*s,"#f1f5ff","#102638",.9)});
+   const permit=releaseAt();
+   if(permit){
+     path(c,future,"#ffcd86cc",2.1*s,[6*s,5*s]);
+     path(c,permit.path.map(toPoint),"#a7ccff",5*s);
+     if(permit.brake.length){
+       const stop=permit.brake.map(toPoint);
+       path(c,stop,"#ff9999",3.5*s);
+       const [x,y]=stop.at(-1);disk(c,x,y,4*s,null,"#ff9999",1.7);
+     }
+   }else{
+     path(c,future,"#311f17b8",4.8*s);
+     path(c,future,"#ffd180",2.5*s)
+   }
+   nodes.forEach(([x,y],j)=>{if(j%2===0)disk(c,x,y,2.4*s,"#f1f5ff","#102638",.9)});
    if(e.seam&&e.seam.duration>0){
-     const bridge=e.path.slice(0,Math.round(e.seam.duration/e.dt)+1).map(toPoint);
-     if(clock<e.time+e.seam.duration+.5)path(c,bridge,"#e5b2ff",3.8*s)
+     const keep=e.seam.retained||0;
+     const bridge=e.path.slice(Math.round(keep/e.dt),Math.round((keep+e.seam.duration)/e.dt)+1).map(toPoint);
+     if(clock<e.time+keep+e.seam.duration+.5)path(c,bridge,"#e5b2ff",3.8*s)
    }
    const age=clock-e.time;
    if(age<1.6&&age>=0&&e.path.length){
@@ -394,10 +651,10 @@ function drawMap(tick,e){
  }
  const trail=run.ticks.slice(0,Math.floor(clock/(run.ticks[1]?.[0]||1))+1).map(p=>[X(p[1]),Y(p[2])]);
  trail.push([px,py]);path(c,trail,"#03262fbe",6.5*s);path(c,trail,"#58f3c7",3.45*s);
- if(DATA.runs.length>1){
-   const other=DATA.runs[1-index];
+ for(const other of DATA.runs){
+   if(other===run)continue;
    const p=other.ticks[Math.min(other.ticks.length-1,Math.round(clock/(other.ticks[1]?.[0]||1)))];
-   disk(c,X(p[1]),Y(p[2]),6*s,"#18243690","#f4b8e6bd",1.5)
+   disk(c,X(p[1]),Y(p[2]),6*s,"#18243690",other.id==="v20"?"#ffd1ad":"#f4b8e6bd",1.5)
  }
  c.save();c.translate(px,py);c.rotate(-tick[4]);c.scale(s,s);
  c.shadowColor="#061621bf";c.shadowBlur=6;
@@ -435,7 +692,7 @@ function draw(){
     const diff=two[j]-v;
     return v+a*(j===4?Math.atan2(Math.sin(diff),Math.cos(diff)):diff)
  });
- drawScene(row,e);drawFeeds(row,mi);plotTrace();
+ loadStreets(row);drawScene(row,e);drawFeeds(row,mi);plotTrace();cellMeter(row);
  chart("alt",ticks.map(t=>t[3]),"#046d60",surface);
  chart("delta",step,"#b35328");
  txt("now",format(clock));$("seek").value=clock;
@@ -447,15 +704,34 @@ function draw(){
  const search=currentSearch();
  $("detection").hidden=!search;
  if(search){
-   const state=search.locked?pick("Target confirmed","目标已确认"):pick("Scanning","正在搜索");
+   const state=search.cue?(search.leg?pick("Leg ","指令段 ")+search.leg+"/"+search.turns:pick("Cue · ","等待地标 · ")+label(search.cue)):run.prompt==="checkpoint patrol"?pick("Checkpoints","巡检点"):search.locked?pick("Target confirmed","目标已确认"):pick("Scanning","正在搜索");
    const pos=search.locked?search.goal:search.det?.point;
-   txt("detection",state+"  "+search.hits+"/"+search.required+(pos?"\nX "+format(pos[0])+"   Y "+format(pos[1])+" m":""));
+   const rig=run.rig,at=rig?.frames.at(-1).time,hit=rig?.confirmed;
+   let info=state+(search.leg&&search.cue?"":"  "+search.hits+"/"+search.required)+(pos?"\nX "+format(pos[0])+"   Y "+format(pos[1])+" m":"");
+   if(hit&&clock>=at&&search.leg){
+     const [f,r,d]=hit.body;
+     info=state+"  ·  "+pick("Fix at ","定位于 ")+format(at)+" s"+
+       "\n"+pick("F / R / D  ","前 / 右 / 下  ")+[f,r,d].map(x=>format(x)).join(" / ")+" m"+
+       "\n"+pick("Target  ","目标  ")+"X "+format(hit.point[0])+"  Y "+format(hit.point[1])+"  Z "+format(hit.point[2])+" m";
+   }
+   txt("detection",info);
  }
- txt("phase",search&&!done?(search.locked?pick("Approach","转向目标"):pick("Area search","区域搜索")):phase);$("phase").classList.toggle("bad",done&&run.metrics.status!=="arrived");
+ txt("phase",search&&!done&&run.prompt!=="checkpoint patrol"?(search.cue&&search.leg?pick("Turn sequence","执行转向"):search.locked?pick("Approach","转向目标"):pick("Area search","区域搜索")):phase);$("phase").classList.toggle("bad",done&&run.metrics.status!=="arrived");
+ if($("permitLegend")&&(run.releases?.length||!$("permitLegend").hidden))grantLabels();
  txt("rev",String(ei+1).padStart(2,"0")+" / "+String(run.events.length).padStart(2,"0"));
  txt("event",e?label(e.reason==="frontier"?"frontierReason":e.reason)+" · "+format(e.time)+" s":"—");
+ const adjust=e?.reason==="sight distance"?run.clock_notes?.find(q=>Math.abs(q.time-e.time)<1e-6):null;
+ if($("sightNote")){
+   $("sightNote").hidden=!adjust;
+   if(adjust){
+     txt("sightTitle",pick("Vision / trigger","可见段 / 触发距离"));
+     txt("sightRange",(adjust.unseen_m==null?"—":format(adjust.unseen_m,2))+" / "+format(adjust.trigger_m,2)+" m");
+     txt("clockTitle",pick("Rate / delay","时间倍率 / 延时"));
+     txt("clockRate",format(adjust.rate,2)+"× / +"+format(adjust.delay_s,1)+" s");
+   }
+ }
  txt("cands",e?e.candidates+" / "+e.expanded:"—");
- txt("bridge",e?.seam?format(e.seam.duration,2)+" s":"—");
+ txt("bridge",e?.seam?format(e.seam.retained||0,1)+" / "+format(e.seam.duration,1)+" s":"—");
  txt("jump",e?.seam?format(e.seam.after[1],3)+" m/s":"—");
  txt("mapstatus",pick("Seen ","已建图 ")+cells.size+" / "+run.grid.width*run.grid.height+"  ·  +"+(m?.new||0)+"  ·  "+format((m?.bytes||0)/1024,1)+" KiB");
  if(ei!==eventIndex){[...$("pins").children].forEach((b,j)=>b.classList.toggle("on",j===ei));eventIndex=ei}
@@ -482,7 +758,10 @@ $("map").addEventListener("pointermove",ev=>{
  const name=p?pick(DATA.kinds[p[3]],landZh[p[3]]):pick("Unknown","未观测");
  let text=name+"   ("+x+", "+y+") m";
  if(p)text+="\n"+pick("Ground / top ","地面 / 顶高 ")+format(p[1])+" / "+format(p[2])+" m";
- if(layer==="cost")text+="\n"+(blocked.has(id)?pick("No overflight","禁止飞越"):pick("Penalty ","代价 ")+format(run.truth.cost[id],2));
+ const q=evidence.get(id);
+ if(localMap()&&q)text+="\n"+classText(q,3)+"\n"+q.n+pick(" obs · top "," 帧 · 顶高 ")+format(q.h)+" ± "+format(q.sigma,2)+" m";
+ if(layer==="risk"&&q)text+="\n"+bandInfo(id,q);
+ if(layer==="cost")text+="\n"+(blocked.has(id)?pick("No overflight","禁止飞越"):pick("Penalty ","代价 ")+format(urbanMode()?q?.cost:run.truth.cost[id],2));
  if(layer==="seen"&&p?.[4])text+="\n"+pick("Coarse estimate","压缩估计");
  if(layer==="seen"&&air.has(id))text+="\n"+pick("Ray bound ","射线高度界 ")+format(air.get(id))+" m";
  el.textContent=text;el.style.display="block";
@@ -505,13 +784,22 @@ window.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")seek(clock+1);
  if(e.key==="ArrowLeft")seek(clock-1)
 });
-switchRun(0,true);layout();media.addEventListener("change",layout);
+switchRun(Math.max(0,DATA.runs.findIndex(r=>r.id===query.get("variant"))),true);layout();media.addEventListener("change",layout);
 window.addEventListener("resize",()=>{cache="";draw()});
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{active=es[0].isIntersecting}).observe($("mapbox"));
 if(embed&&"ResizeObserver" in window)new ResizeObserver(()=>{
   parent.postMessage({demo:location.pathname.split("/").pop(),bevHeight:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*")
 }).observe(document.querySelector(".wrap"));
 requestAnimationFrame(playLoop);
+window.player={seek,switchRun,layout,draw,setPlay,detail:streetsReady,feed(k){feedMode=k;feedKey="";positionControls();draw()},get run(){return run},get data(){return DATA},get time(){return clock},
+  camera(yaw,tilt,scale){chaseYaw=yaw;chaseTilt=tilt;zoom=scale},
+  layer(k){if(!["seen","world","cost","risk"].includes(k))return;if(k==="risk"&&!run.maps[0]?.band)return;layer=k;translate();draw()}};
+document.documentElement.dataset.ready="true";
+}
+startReplay(__FLIGHT_DATA__).catch(e=>{
+ const box=document.getElementById("loading");box.hidden=false;box.textContent=e.message;
+ console.error(e)
+});
 </script>
 </body>
 </html>

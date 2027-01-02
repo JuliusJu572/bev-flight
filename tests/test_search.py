@@ -31,7 +31,8 @@ def test_closed_slabs_and_diagonal_corner_cutting():
 
 
 def test_sloped_segment_can_collide_even_with_valid_endpoints():
-    v = mapped(np.array([[0.0, 15.0]]))
+    # The footprint reaches the 18 m roof while still climbing at 16.5 m.
+    v = mapped(np.array([[0.0, 18.0]]))
     a, b = (0.0, 0.0, 15.0), (5.0, 0.0, 20.0)
     assert v.envelope.clear(a, a) and v.envelope.clear(b, b)
     assert not v.envelope.clear(a, b)
@@ -143,3 +144,112 @@ def test_unseen_obstacles_do_not_influence_decisions():
         outputs.append(plan(CostVolume(m, s.limits), s.initial, s.goal))
     assert outputs[0].nodes == outputs[1].nodes
     assert outputs[0].cost == outputs[1].cost
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_tightening_keeps_exact_cost_and_never_changes_executable_limits(partial):
+    from bevflight.planner import SearchBudget
+
+    known = np.ones((6, 11), bool)
+    if partial:
+        known[:, 8:] = False
+    top = np.zeros_like(known, dtype=float)
+    top[:, 4] = 19
+    top[3, 4] = 60
+    v = mapped(top, limits=Limits(z_max=35), known=known)
+    initial = FlightState((5, 15, 10), velocity=(2, 0, 0))
+    goal = (45, 15, 15)
+    exact = plan(v, initial, goal, heuristic=False)
+    tight = plan(v, initial, goal, refine_after=1)
+    assert tight.frontier == partial
+    assert tight.cost == pytest.approx(exact.cost, abs=1e-9)
+    assert v.envelope.clear_path(tight.points)
+    with pytest.raises(SearchBudget):
+        plan(v, initial, goal, refine_after=1, max_expansions=2)
+
+
+def test_five_metre_band_is_crossable_but_surface_contact_is_not():
+    # A single row and a single level. There is no way around the centre.
+    limits = Limits(z_min=20.0, z_max=20.0)
+    state = FlightState((0.0, 0.0, 20.0))
+    goal = (20.0, 0.0, 20.0)
+    v = mapped(np.array([[0.0, 0.0, 19.9, 0.0, 0.0]]), limits=limits)
+    assert v.free.all()
+    assert v.weights.influence == 5
+    assert v.extra[0, 0, 0] == 0
+    assert 0 < v.extra[0, 0, 1] < v.extra[0, 0, 2] < v.weights.proximity
+    assert v.extra[0, 0, 2] == pytest.approx(v.weights.proximity * (1 - 0.1 / 5) ** 2)
+    p = plan(v, state, goal)
+    assert v.envelope.clear_path(p.points)
+    assert any(x == 2 for x, *_ in p.nodes)
+    # Removing the penalty must leave exactly the same feasible cells.
+    floor = mapped(np.zeros((1, 5)), limits=limits)
+    assert p.cost > plan(floor, state, goal).cost
+    v = mapped(np.array([[0.0, 0.0, 20.0, 0.0, 0.0]]), limits=limits)
+    assert not v.free[0, 0, 2]
+    with pytest.raises(NoPath):
+        plan(v, state, goal)
+
+
+def test_unknown_class_does_not_remove_the_contact_barrier():
+    from bevflight.model import Land
+
+    g = Grid(5, 1)
+    z = np.array([[0.0, 0.0, 21.0, 0.0, 0.0]])
+    prob = np.zeros((*g.shape, len(Land)))
+    prob[..., Land.OTHER] = 1
+    world = WorldMap(g)
+    world.update(Observation(np.ones(g.shape, bool), z * 0, z, prob), 0.0)
+    volume = CostVolume(world, Limits(z_min=20, z_max=20))
+    assert not volume.free[0, 0, 2]
+    assert volume.free[0, 0, 1]
+    assert volume.extra[0, 0, 1] == pytest.approx(0.85 * (1 - 1.5 / 5) ** 2)
+    assert volume.extra[0, 0, 0] == 0
+
+
+@pytest.mark.parametrize("partial", [True, False])
+def test_native_sparse_search_matches_reference_path_and_budget(partial):
+    pytest.importorskip("_bevflight_astar")
+    from bevflight.airframe import vehicle_limits
+    from bevflight.planner import SearchBudget, reverse_dijkstra
+
+    rng = np.random.default_rng(81174)
+    for k in range(22):
+        top = rng.uniform(0, 32, (15, 23))
+        visible = np.ones_like(top, bool)
+        if partial:
+            visible[:, 15:] = False
+        top[7, 1] = top[7, -2] = 0.0
+        speed = (8.0, 12.0, 20.0)[k % 3]
+        v = mapped(top, limits=vehicle_limits((15.0, 40.0), speed), known=visible)
+        launch = FlightState((5.0, 35.0, 20.0), (float(k % 4), 0.0, 0.0), 0.18 * k)
+        target = (105.0, 35.0, 15.0 + 5 * (k % 6))
+        penalty = rng.uniform(size=top.shape)
+        kwargs = dict(
+            refine_after=(0, 2, 32)[k % 3],
+            frontier_penalty=penalty,
+            heuristic_weight=(1.0, 1.12)[k % 2],
+        )
+        seeds = np.where(visible, np.inf, penalty)
+        seeds[0, 0] = 0.0
+        np.testing.assert_array_equal(
+            reverse_dijkstra(v, seeds, 2), reverse_dijkstra(v, seeds, 2, fused=False)
+        )
+        try:
+            expected = plan(v, launch, target, native=False, **kwargs)
+        except NoPath:
+            with pytest.raises(NoPath):
+                plan(v, launch, target, native=True, **kwargs)
+        else:
+            actual = plan(v, launch, target, native=True, **kwargs)
+            assert actual.nodes == expected.nodes
+            assert actual.cost == expected.cost and actual.expanded == expected.expanded
+            assert (
+                actual.tail_cost == expected.tail_cost
+                and actual.comfort_cost == expected.comfort_cost
+            )
+            np.testing.assert_array_equal(actual.points, expected.points)
+            with pytest.raises(SearchBudget):
+                plan(
+                    v, launch, target, native=True, max_expansions=expected.expanded - 1, **kwargs
+                )

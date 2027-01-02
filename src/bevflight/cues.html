@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123a40'/%3E%3Cpath d='M6 20L13 13L17 17L25 9M17 9H25V17' stroke='%2372edc2' fill='none' stroke-width='2.4'/%3E%3C/svg%3E">
+<title>地标确认实验 · BEV Flight</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+<a id="back" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true" width="31"><rect width="30" height="30" rx="8" fill="#123a40"/><path d="M6 20L13 13L17 17L25 9M17 9H25V17" stroke="#72edc2" fill="none" stroke-width="2.4" stroke-linejoin="round"/></svg>BEV FLIGHT</a>
+<div class="kicker">ZÜRICH &nbsp; / &nbsp; VISUAL CUES</div>
+<button id="lang" type="button">EN</button>
+</header>
+<section class="hero">
+<div><h1 id="title"></h1><p id="subtitle"></p></div>
+<a class="download" id="download" download="zurich-landmarks.csv"></a>
+</section>
+<div class="filters"><label><span id="where"></span><select id="slice"></select></label><label><span id="what"></span><select id="result"></select></label><label class="grow"><span id="which"></span><select id="pick"></select></label><div class="pager"><button id="prev">←</button><span id="num"></span><button id="next">→</button></div></div>
+<section class="task"><div id="order"></div><div id="setting"></div></section>
+<section id="workspace">
+<div id="ground">
+<div class="bar"><div class="buttons" id="layers"></div><button id="zoom"></button></div>
+<div class="scene">
+<canvas id="map"></canvas>
+<div id="north">▲ N</div>
+<div class="credit">©swisstopo &nbsp; · &nbsp; Kanton Zürich, GIS-ZH / AV 401.1</div>
+<div id="meter"></div>
+<div id="loading" role="status"></div>
+</div>
+<div class="timebar"><button id="play">▶</button><div class="scrub"><div id="marks"></div><input id="clock" type="range" min="0" step=".1" value="0"></div><output id="stamp"></output><button id="rate">4×</button></div>
+<div class="legend" id="legend"></div>
+<div id="reader" aria-live="polite"></div>
+</div>
+<aside>
+<div class="rail" id="arms"></div>
+<div class="details">
+<div class="source"><div id="armName"></div><strong id="verdict"></strong></div>
+<p id="diagnosis"></p>
+<div id="proof"></div>
+<div class="bar small"><span id="oblique"></span><div id="votes" class="buttons"></div></div>
+<div id="metrics"></div>
+<div class="buttons tools"><button id="jump"></button><button id="focus"></button><a id="inspect"></a></div>
+</div>
+</aside>
+</section>
+<section class="below"><div>
+<h2 id="observe"></h2><p id="method"></p><div id="steps"></div></div><div><h2 id="results"></h2><div class="scroll"><table id="summary"></table></div><p id="counts"></p></div></section>
+<footer><span id="notice"></span><span><a id="code">GitHub ↗</a> &nbsp; <a id="full"></a></span></footer>
+</main>
+<script>const Q=__INDEX__;</script>
+<script>__LOGIC__</script>
+</body>
+</html>

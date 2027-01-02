@@ -1,0 +1,59 @@
+{
+  "mode": "targeted",
+  "source": {
+    "focused.json": "3f5e1b8a4183d26e492733399c840cb39a8acfe7834932b7d3954ba8064c6e58",
+    "training.json": "45fa5a345f8083d833727ca90d7c2d6f50b7972ba7e9a73de7153c643506f637",
+    "rgb.json": "cdf4e2796ca33feed3db605997db5a6b777b30062a8cc8ae9c32d5f1f842aea2",
+    "training-source.json": "01112238dae8e40786b65952aa963ca9ee2979c3fce64e4e4b29765afb2a95ec"
+  },
+  "initial": "94a0a96edd6267c1761eba02c37323333543be8fd75c8e730a8ba561d309b5e5",
+  "seed": 207931,
+  "labels": [
+    "none",
+    "river",
+    "lake",
+    "pool"
+  ],
+  "fit": [
+    "2677-1250",
+    "2678-1250",
+    "2679-1248",
+    "2686-1251",
+    "2680-1250",
+    "2681-1248",
+    "2683-1246",
+    "2681-1247",
+    "2683-1252",
+    "2677-1249",
+    "2678-1249",
+    "2680-1249",
+    "2681-1249",
+    "2682-1245",
+    "2683-1245",
+    "2684-1252"
+  ],
+  "validation": [
+    "2682-1248",
+    "2684-1248",
+    "2685-1252"
+  ],
+  "sampler": "Two draws per class, uniform across eligible source shards, square root of clipped area for choosing a frame, then a crop containing the requested class, or a random crop for background.",
+  "chosen": 8,
+  "selection": "0.7 mean IoU for three water types + 0.3 water IoU on the same calibration images as the paired controls",
+  "epochs": 12,
+  "steps": 192,
+  "batch": 8,
+  "crop": 64,
+  "device": "mps",
+  "torch": "2.16.0",
+  "limit_gib": 2.1,
+  "trainable_parameters": 261953,
+  "learned": "f182f10319186e9c589725f1f9cded56a52db1f11bc737d183fa7f070028aeed",
+  "export": {
+    "sha256": "aa4948e710e33bf166952bdffe3a3caf0b009e6d25a06fd8b97c6e30b5e34e9e",
+    "bytes": 1173511,
+    "pixels": 774144,
+    "flips": 0,
+    "max_abs": 4.1961669921875e-05
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "case": "review/low-18",
+  "task": {
+    "tile": "2673-1251",
+    "crop": [
+      335,
+      145,
+      955,
+      900
+    ],
+    "start": [
+      782.5,
+      317.5,
+      25.0
+    ],
+    "band": [
+      25,
+      25
+    ],
+    "cruise_mps": 12.0,
+    "timeout_s": 240.0,
+    "launch": {
+      "yaw_offset_deg": -15.0,
+      "speed_mps": 0.0,
+      "pitch_deg": 2.0
+    },
+    "forbid_roofs": false,
+    "no_fly_boxes": [],
+    "rules": [
+      {
+        "kind": "building",
+        "effect": "avoid",
+        "weight": 2.2,
+        "scale": 9.0,
+        "buffer": 0.0
+      }
+    ],
+    "via": [],
+    "goal": [
+      507.5,
+      727.5,
+      25.0
+    ]
+  },
+  "seed": 5800611,
+  "perturb": true,
+  "ceiling_mps": 12.0,
+  "policy": "connected",
+  "comparison": "elastic",
+  "declined": null
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101f28">
+<title>Zürich · BEV Flight</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;color:white;background:#101f28;font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif}body{position:relative;--mint:#67f2ca;--frost:rgba(8,25,35,.87);--border:1px solid #eaffff30}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+button,a,select{background:transparent;color:inherit;font:inherit;border:0;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,select{padding:9px 14px;border-radius:9px}button:hover,a:hover,select:hover{background:#ecffff1b}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button[aria-pressed=true]{background:var(--mint);color:#09292c}select{appearance:none;padding-right:32px;max-width:100%;background:linear-gradient(45deg,transparent 50%,white 50%) right 16px center/5px 5px no-repeat,linear-gradient(135deg,white 50%,transparent 50%) right 11px center/5px 5px no-repeat}option{color:#102634;background:white}
+.panel{background:var(--frost);backdrop-filter:blur(20px);border:var(--border);box-shadow:0 6px 30px #03121c2b;border-radius:15px}
+header{position:absolute;left:26px;top:24px;right:26px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+nav,.places{display:flex;align-items:center;gap:4px;padding:6px;pointer-events:auto}
+.brand{display:flex;align-items:center;gap:9px;padding:7px 12px;border-radius:10px;font-weight:740;letter-spacing:-.3px}
+.brand svg{width:23px;height:22px;stroke:var(--mint);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.line{height:24px;border-right:var(--border)}
+.bar{position:absolute;bottom:28px;left:26px;right:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.meta{padding:18px 21px 16px;min-width:310px}
+.meta h1{margin:4px 0 13px;font-size:25px;line-height:1.24;letter-spacing:-.8px}
+.tag,.num,.coord,#info,#credit,#status,.dial{font:12px/1.6 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.tag{color:#7be3cd;letter-spacing:1.3px}
+.coord{display:grid;grid-template-columns:repeat(3,auto);gap:8px 20px}.coord b{font-size:15px;font-weight:500}.coord small{color:#b5cdd2;font-size:11px;letter-spacing:.5px;display:block}
+#status{color:#aed0da;margin-top:12px;border-top:var(--border);padding-top:10px}#status b{color:#73f8c8}
+.dock{display:flex;gap:5px;padding:6px;align-items:center}.dock button{min-width:42px}
+#credit{position:absolute;bottom:4px;right:22px;text-shadow:0 1px 4px #000,0 0 5px #000a;font-size:11px;padding:1px 4px;border-radius:4px;background:#0d223260}
+#notice{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:15px;padding:15px 25px;max-width:85vw}#notice[hidden]{display:none}
+#info{position:absolute;right:26px;top:92px;padding:16px 19px;width:min(365px,calc(100vw - 40px));line-height:1.7;max-height:62vh;overflow:auto}#info p{margin:0 0 8px}#info p:last-child{margin:8px 0 0;color:#b6cdd8}
+.dial{position:absolute;left:30px;top:96px;pointer-events:none;display:grid;justify-items:center;gap:2px;text-shadow:0 1px 4px black}
+.rose{height:62px;width:62px;border:1px solid #fffd;border-radius:50%;background:#10252f80;display:grid;place-items:center}
+.rose svg{height:50px;width:50px;overflow:visible}
+#cursor{position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;border:1px solid #fff;box-shadow:0 1px 3px #000a;pointer-events:none;transform:translate(-50%,-50%)}
+#touch{display:none}
+@media(max-width:790px){
+ header{left:10px;right:10px;top:12px;gap:6px;align-items:start;flex-wrap:wrap}nav,.places{padding:4px}.brand span{display:none}.brand{padding:7px 9px}button,select{padding:8px 10px;font-size:12px}select{padding-right:24px;max-width:43vw}.bar{bottom:27px;left:10px;right:10px;flex-direction:column-reverse;align-items:stretch;gap:7px}.meta{padding:10px 14px;min-width:0}.meta h1{margin:2px 0 8px;font-size:19px}.coord{gap:6px}.coord b{display:block;font-size:13px}.coord small{font-size:10px}#status{margin-top:6px;padding-top:6px;font-size:10px}.dock{align-self:flex-end;padding:4px;gap:0}#info{right:10px;top:76px;z-index:2}.dial{left:16px;top:80px}.rose{width:48px;height:48px}.rose svg{width:40px;height:40px}#credit{right:10px;font-size:10px}.tag{font-size:10px}
+}
+@media(pointer:coarse){#touch{display:flex;gap:2px;position:absolute;right:12px;top:40%;transform:translateY(-50%);flex-direction:column}#touch button{font-size:17px;padding:8px 14px;touch-action:none}}
+@media(max-height:560px){.dial,.meta .tag,#status,.coord{display:none}.meta h1{font-size:16px;margin:0}.bar{flex-direction:row;align-items:end}.meta{min-width:0;padding:11px}}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas><div id="cursor"></div>
+<header>
+<nav class="panel">
+<a id="home" class="brand" href="index.html"><svg viewBox="0 0 24 24"><path d="M3 19l7-7 4 3 7-10m-7 0h7v7"/></svg><span>BEV Flight</span></a>
+<div class="line"></div><button id="back"></button><button id="language"></button>
+</nav>
+<div class="panel places"><select id="sites"></select><div class="line"></div><button id="help" aria-expanded="false">?</button></div>
+</header>
+<div class="dial"><div class="rose"><svg id="needle" viewBox="0 0 60 60"><path d="M30 11L37 32L30 29L23 32Z" fill="#76fbd0"/><path d="M30 49L37 28L30 31L23 28Z" fill="#fff"/><text x="30" y="8" text-anchor="middle" fill="#fff" font-size="11">N</text></svg></div><span id="direction"></span></div>
+<div class="bar">
+<section class="panel meta">
+<div class="tag">ZÜRICH · LV95 / LN02</div>
+<h1 id="place"></h1>
+<div class="coord"><div><small id="east"></small><b id="x"></b></div><div><small id="north"></small><b id="y"></b></div><div><small id="height"></small><b id="z"></b></div></div>
+<div id="status"></div>
+</section>
+<div class="panel dock"><button id="reset"></button><button id="down"></button><button id="hd" aria-pressed="true">HD</button><button id="tour" aria-pressed="false"></button><button id="expand" aria-label="Fullscreen">⛶</button></div>
+</div>
+<div id="touch" class="panel"><button data-key="w">↑</button><button data-key="s">↓</button><button data-key="e">＋</button><button data-key="q">−</button></div>
+<aside id="info" class="panel" hidden></aside>
+<a id="credit" href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices" target="_blank" rel="noopener">©swisstopo · SWISSIMAGE / swissBUILDINGS3D / swissALTI3D</a>
+<div id="notice" class="panel" role="status" aria-live="polite">Loading Zürich…</div>
+<script>
+"use strict";
+__CITY_JS__
+__WALK_JS__
+</script>
+</body>
+</html>

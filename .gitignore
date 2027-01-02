@@ -38,3 +38,126 @@ runs/
 !examples/zurich/city.onnx
 !examples/zurich/surface.npz
 !examples/zurich/city.safetensors
+!examples/zurich/*/reference.npz
+!examples/zurich/*/surface.npz
+!examples/zurich/view.safetensors
+!examples/zurich/columns.safetensors
+!examples/zurich/view.onnx
+!examples/zurich/columns.onnx
+
+!examples/zurich/adapted/*.safetensors
+!examples/zurich/balanced/*.safetensors
+!examples/zurich/balanced/*.onnx
+
+!examples/zurich/base/*.safetensors
+!examples/zurich/large/*.safetensors
+!examples/zurich/scan/*.safetensors
+!examples/zurich/scan/*.onnx
+
+# User-provided third-party simulators and local data archives
+env_airsim_*/
+env_airsim_*.zip
+*.pak
+*.umap
+
+!examples/zurich/*/collision.npz
+!examples/zurich/mesh/*.safetensors
+!examples/zurich/mesh/*.onnx
+!examples/zurich/*/trees.bin
+!examples/zurich/*/geometry.gz
+
+
+!examples/zurich/compact/*.safetensors
+!examples/zurich/compact/*.onnx
+!examples/zurich/horizon/elevation.gz
+
+# Historical upper envelopes for the development of the model heads.
+!examples/training-upper/*.npz
+
+# Reproducible local releases. No frozen external backbone or YOLO weights.
+!examples/zurich/deploy/*/*.onnx
+!examples/zurich/inspection/*.onnx
+!examples/zurich/inspection/*.safetensors
+
+# Forecasts exported from the RGB-only chart decoder.
+!examples/zurich/charts/*.npz
+!examples/zurich/charts/decoder.safetensors
+!examples/zurich/inspection-context/*.onnx
+!examples/zurich/inspection-context/*.safetensors
+
+# Optional temporal readouts, inference graphs and original learned tensors
+!examples/zurich/fusion*/*.onnx
+!examples/zurich/fusion*/*.safetensors
+!examples/zurich/field/*.npz
+!examples/zurich/outer/*.npz
+!examples/zurich/survey-map/*.npz
+!examples/zurich/valley/*.npz
+!examples/zurich/valley-cover/*.npz
+!examples/zurich/training-cover/*.npz
+!examples/zurich/registration/*.onnx
+!examples/zurich/registration/*.safetensors
+!examples/zurich/east/*.npz
+!examples/zurich/east-cover/*.npz
+!examples/zurich/inspection-wide/*.onnx
+!examples/zurich/inspection-wide/*.safetensors
+!examples/zurich/fusion-sorties/labels.npz
+
+# Small patrol-derived priors and original models, no external encoder weights
+!examples/zurich/sweeps/*/*.onnx
+!examples/zurich/sweeps/*/*.safetensors
+!examples/zurich/sweeps/*/*/*.npz
+
+# Type-sensitive landmark audit and camera outputs
+!examples/zurich/inspection-focus/surface.onnx
+!examples/zurich/inspection-focus/surface.safetensors
+!reports/hydro/subtypes.npz
+
+# Six-byte probabilities for every measured acquisition speed and region
+!examples/zurich/sweeps/rolling/*/*/*.npz
+!examples/zurich/sweeps/guarded/*/*/*/*.npz
+!examples/zurich/sweeps/extended/*/relief/*.npz
+
+# Conditional posterior models and 8-byte prior archives
+!examples/zurich/alignment/*/*.safetensors
+!examples/zurich/alignment/*/*.onnx
+!examples/zurich/alignment/*/maps/*.npz
+
+# Geographic transfer panel, separate from the 74 earlier tiles
+!examples/zurich/transfer24-cover/*.npz
+
+# Compact heads, student maps and the separate Zurich review
+!examples/zurich/distil/*/*.onnx
+!examples/zurich/distil/*/*.safetensors
+!examples/zurich/distil/*/maps/*.npz
+!examples/zurich/paired/*/*.onnx
+!examples/zurich/paired/*/*.safetensors
+!examples/zurich/transfer24/*/*.npz
+!reports/transfer24/subtypes.npz
+# Only separate, noisy, previously surveyed 5 m height and count records
+!examples/zurich/returns/*/returns.npz
+
+# A single transfer example and eight complete comparison logs
+!examples/transfer/2687-1247/*.npz
+!reports/extended/control/gap/*.npz
+
+# The second transfer tile and all clocks at the occluded bend
+!examples/transfer/2676-1248/*.npz
+!reports/extended/control/sight/*.npz
+
+# A road-gap trial from the eastern review set
+!examples/east/2687-1250/*.npz
+!reports/extended/control/road-link/*.npz
+
+# Additional on-board surface study, separate from the first transfer protocol
+!examples/zurich/surfaces/*/*.onnx
+!examples/zurich/surfaces/*/*.safetensors
+
+# A level return around a blocked passage
+!examples/valley/2673-1251/*.npz
+!reports/extended/control/barrier/*.npz
+
+# A multi-stop flight on a bounded climb
+!examples/transfer/2674-1248/*.npz
+!reports/extended/control/arrival/*.npz
+!examples/zurich/registration/*/columns.onnx
+!examples/zurich/registration/*/weights.safetensors

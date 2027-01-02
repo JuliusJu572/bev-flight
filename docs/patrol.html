@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d38">
+<title>自主巡测 · Zürich · BEV Flight</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="patrol.css">
+</head>
+<body>
+<header><a id="home" class="brand"><i>↗</i>BEV Flight</a><nav><a id="story"></a><a id="more"></a><a id="catalogue"></a><button id="lang"></button></nav></header>
+<main>
+<div class="headline row"><div><p class="kicker">ZÜRICH &nbsp; / &nbsp; MAPPING FLIGHTS</p><h1 id="heading">先飞一趟，画自己的地图</h1><p id="intro"></p></div><div id="count"></div></div>
+<section id="board">
+ <div id="filters">
+ <div id="tileGroup"><button id="previous">‹</button><select id="tile"></select><button id="next">›</button></div>
+ <select id="edition"></select><div id="modes" class="mode"></div>
+ </div>
+ <div id="pair">
+  <div id="map"><canvas id="view"></canvas><output id="busy"></output><div id="badge"><b>↑ N</b><span id="grid"></span></div><div id="scale">100 m</div><span id="stamp"></span></div>
+  <div id="panel">
+   <div><p id="chapter"></p><h2 id="title"></h2></div>
+   <div id="controls"><div class="choices" id="style"></div><select id="case" hidden></select><div class="choices" id="model"></div></div>
+   <div id="stats"></div>
+   <div id="body"></div>
+   <div id="legend"></div>
+   <div id="probe"><canvas id="patch" width="184" height="184"></canvas><div><b id="cell"></b><div id="measure"></div></div></div>
+   <p id="guide"></p>
+  </div>
+ </div>
+ <div id="telemetry">
+  <div class="row"><strong id="signal"></strong><div id="tick"></div><button id="nextRisk"></button></div>
+  <canvas id="velocity" height="100" role="img"></canvas>
+ </div>
+ <div id="bar"><button id="play"></button><select id="rate"><option>1×</option><option>4×</option><option>8×</option><option selected>16×</option><option>32×</option></select>
+ <span id="time"></span><input id="progress" type="range" step=".1" min="0" max="1" value="0">
+ <button id="finish"></button></div>
+</section>
+<p id="method"></p>
+<section id="compare" hidden><div class="row"><h2 id="compareTitle"></h2><button id="seeHandoff"></button></div>
+ <div class="sheet" id="common"></div><p id="compareNote"></p>
+</section>
+<section id="outcome" hidden>
+ <div class="row"><h2 id="result"></h2><div class="choices" id="set"></div></div>
+ <div id="scores" class="sheet"></div>
+ <p id="denom"></p>
+</section>
+<section class="explain"><h2 id="how"></h2><div id="steps"></div></section>
+</main>
+<footer><span id="credit">©swisstopo · LV95 · Zürich</span><a href="https://github.com/JuliusJu572/bev-flight">GitHub ↗</a></footer>
+<script src="patrol-data.js"></script>
+<script src="patrol.js"></script>
+</body></html>

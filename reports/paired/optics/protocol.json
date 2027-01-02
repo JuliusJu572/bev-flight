@@ -1,0 +1,57 @@
+{
+  "utc": "2027-01-02T08:35:09.450769+00:00",
+  "recipe": {
+    "relation": "Exploratory extension after review observations. All primary outcomes and protocols remain in force. No out-of-sample claim for the old review.",
+    "dependence": "Two encoders times three camera-fusion modes on identical requests. Count requests once. The adaptive-pupil arm comes from paired_columns.py.",
+    "arms": {
+      "adaptive": [
+        "pupil",
+        false,
+        false
+      ],
+      "small": [
+        "small",
+        false,
+        false
+      ],
+      "registered-pupil": [
+        "pupil",
+        true,
+        false
+      ],
+      "registered-small": [
+        "small",
+        true,
+        false
+      ],
+      "patrol-pupil": [
+        "pupil",
+        true,
+        true
+      ],
+      "patrol-small": [
+        "small",
+        true,
+        true
+      ]
+    },
+    "prior": "patrol only. Previous continuous RGB/range survey. No canton coverage, no preflight class layer, no survey input to YOLO, no prior in the other four arms.",
+    "rule": "Each location requires three physically separated poses, same location and independent post-flight first-hit audit. No exceptions for weak detections. Keep aborted flights.",
+    "panels": {
+      "review": 144,
+      "transfer": 168
+    },
+    "upstream": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+    "files": {
+      "reports/transfer24/protocol.json": "76a456afbd6f10ead091510ff289b3bd97233a776e1e678a9e539c4b3e2eda66",
+      "tools/optical_study.py": "c900e0c538644c037d6cfed9c730c259d2586ccb1e84373e2d9a050b7f0a6105",
+      "tools/rgb_evidence.py": "1bd273513979731ad102ec8c22a809d631e5c558a16603d5c58923298c05d167",
+      "tools/square_teacher.py": "355cd7eaec590cdd8c627dd9d337993b1a54bbfb2a9d105cea74a96439c816f1",
+      "src/bevflight/vision/temporal_grounding.py": "259c8d1b2e755353c7094ebd505c419c87f32bf1f20cd0e04af2b946e0b2569a",
+      "src/bevflight/vision/transfer.py": "bcff698064feb696bed430a03788141b72ebeb3027441ae1add6e4b817f83df9",
+      "reports/paired/square/taps.json": "07e4ae7a0b5686c42dc3482bd0043d6c5435a6aab2226c5c2d70de37fc517d63",
+      "reports/paired/square/small.json": "14266c880d9e41469bb91d1e2fe9b831e1e0557f9a6969d86a61dd93e2af3a9b",
+      "reports/paired/square/pupil.json": "081f71ade1f898dedf8f3041f574bf871f276c689b5fabf93a378288d8eb0d4e"
+    }
+  }
+}

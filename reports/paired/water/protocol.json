@@ -1,0 +1,79 @@
+{
+  "utc": "2027-01-02T07:41:10.051960+00:00",
+  "recipe": {
+    "arms": [
+      "word",
+      "visual",
+      "assisted",
+      "temporal",
+      "aligned"
+    ],
+    "prompts": "Two existing 72-pair development panels. Geographic transfer evaluated separately.",
+    "image_input": "Same two rigid synchronized cameras. Cache keyed on exposure, pose and actual RGB.",
+    "chosen": {
+      "depth": "square-pupil",
+      "names": "names-targeted",
+      "scores": {
+        "natural": 0.2165748567544958,
+        "balanced": 0.2250233605389611,
+        "targeted": 0.30720735236574237
+      }
+    },
+    "prior": {
+      "method": "context",
+      "only_in": [
+        "assisted",
+        "aligned"
+      ]
+    },
+    "temporal": {
+      "design": "Separate calibrated posterior on five world-aligned column observations",
+      "only_in": [
+        "temporal",
+        "aligned"
+      ]
+    },
+    "criterion": "Both correct turn within 10 m of requested type and safe stop on a one-noun foil. Keep the original generic class score. No unsafe flights. Each family must exceed 90%.",
+    "diagnostic": "At least three and at least 2/3 of supporting poses have a ray within 5 m of the fused XYZ whose first-hit class and named subtype match.",
+    "files": {
+      "examples/zurich/alignment/context/maps/tiles.json": "8e4c14c98812d99f65f377b3e512fffa73a34483ff75c0bbeba8d627799b7c49",
+      "examples/zurich/paired/columns-five/columns.onnx": "4d97bb209aa6ea6a41f0efae4040a9aa50ca50dc1f79cbe46aa5a30e8a8e3cdf",
+      "examples/zurich/paired/columns-five/model.json": "ba8cb0a9a23819f9c3187d237a7f821956beb7aad13d94b9496940ac03b0ee91",
+      "examples/zurich/paired/names-balanced/names.onnx": "a736610f5b7c4319865c39430bbb692f27af669bcb6595800ed8eeca86599953",
+      "examples/zurich/paired/names-natural/names.onnx": "956dc9d6182d5e71d42ccc17c2e4093021519f1040255abcc2adb8203531e019",
+      "examples/zurich/paired/names-targeted/names.onnx": "aa4948e710e33bf166952bdffe3a3caf0b009e6d25a06fd8b97c6e30b5e34e9e",
+      "reports/hydro/new-launches.json": "fdfb85cfcbb6bf8bb9a97fce15c697965e2b7a9459967575746d51409769e686",
+      "reports/hydro/pairs.json": "f369bd6248537c0291765ba44044edf88af06fdc7ea489593863177ad8a023c3",
+      "reports/paired/columns/five.json": "397e393b201df7b317ff6c2146a8ff7d87d14c700eeed6a7c2ca184cc694b62a",
+      "reports/paired/protocol.json": "590d2312bc0e1b466cd9db6ab55498b3a77343c3e058e958c241b571f6852d5b",
+      "reports/paired/square-protocol.json": "573452be01c7e8cb5d91cf3f2b8eb270b1ecb09aabfb2d29655b2aefce303446",
+      "reports/paired/water/focused.json": "3f5e1b8a4183d26e492733399c840cb39a8acfe7834932b7d3954ba8064c6e58",
+      "reports/paired/water/names-balanced.json": "d8d82781e7577d4ae256792e873eb7faf1f126c22b1760e91fc45f3e70bf4da9",
+      "reports/paired/water/names-natural.json": "cef84763779404312b3a3b93e16762c34db6c70faf187c742d65581672afd580",
+      "reports/paired/water/names-targeted.json": "7a24482643a10df2acf3182916d61222dce15480345cede5e5cd3525953c6591",
+      "reports/paired/water/training.json": "45fa5a345f8083d833727ca90d7c2d6f50b7972ba7e9a73de7153c643506f637",
+      "src/bevflight/surface_flight.py": "39905a8c5708965ec255e60d284757d11c6f35e5898af914adf1336645ad8d13",
+      "src/bevflight/survey_cli.py": "33b8ebc2e1c89149f1c913f237e462e435f5943813f7987e7159a5ff60ab661c",
+      "src/bevflight/vision/named_water.py": "3af96c3d06f314995d34f65ad784bd02e264e809077e3490f3af694b2fdcd341",
+      "src/bevflight/vision/precision.py": "7ccebd9b1a54978d80f7d3febd1cef8b902e3be24a839ba8f258a4922afc59f4",
+      "src/bevflight/vision/rig_columns.py": "2068c376e498dfe32e002f66b4ee095a0b60e804ee9cf40d9c840c5032bf063a",
+      "src/bevflight/vision/rig_fusion.py": "540841e64650d87d91284ef540b7c91ca613baf2bd3e520f4cbdfcae56774463",
+      "src/bevflight/vision/surface_fusion.py": "080763bbaf33a869f6c55743cfdfcfc67521ba77543d7504fe744405b6ed1969",
+      "src/bevflight/vision/typed_cues.py": "45fa30fa18d2df7c867a713c209a2ad35b7e29aaa62b7640408f66fd8b317930",
+      "src/bevflight/water.py": "ad496a440ecca73fba265ba83e1c8e5f67f5fdec32cd8a395ba2aa43ae7a8245",
+      "src/bevflight/water_cli.py": "d50f28cd5005946da22f299f7ab3e0fa6859bd439afbbd00b243457893ff62bb",
+      "tools/focus_shards.py": "430fa08715df992634dc1b591d3fcac08239b678c95c47c0e78acf8eb9c651f2",
+      "tools/name_model.py": "d578f8987e32fb5c26f7b9c390b8800c699efced393530bfabe1e7654858c15b",
+      "tools/rare_names.py": "6a5f611c20ad231c95722def86736cf95f22d5b08da70a9773f11d1fe64accc8",
+      "tools/reflight_cache.py": "ae9d188969e13d0be4c72a6e2e0245aeb1ebb8ae6d6006008484283517f1c05f",
+      "tools/shore_pairs.py": "f45a1faa85200fb6637aa4710b4c5da60a5cbebc15892d09c2bad1ad016ae32e",
+      "tools/surface_targets.py": "0145d51712c6364b41d3ca040bd13305687bddbb4b52d0d2efa3a54d1ee45bc0",
+      "tools/train_surface_names.py": "36a84968e9e2bb479400c0d485f03fdfd4f3c58c7b0dc7eff94a2f1d1ef4dafd",
+      "tools/transfer_alignment.py": "0d6703c5b537b74f658ab410d290199556d3930f63c174e87ab43345ac62525a",
+      "tools/transfer_paired.py": "f34ac822a604122dbb193a2ec6ed7709dbe71057cd6d6c10c857adec4903a7de",
+      "tools/transfer_water.py": "db61f8ea625a96ba33d7e3ca650989b6a1a3976df8047e2436ea99239142d251",
+      "tools/water_shutters.py": "c627c8840fd3d0fadd8639e9bc016c558ab70fe267ba38728e1c591f3b320e0c",
+      "tools/water_study.py": "443a9088b6c01e11eb9aa85d2f45265d8cecd31e11c2b8f9b9805bf62c571ca4"
+    }
+  }
+}

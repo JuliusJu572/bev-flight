@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from math import isfinite
 from pathlib import Path
 
 import numpy as np
 
 from .comfort import measured
-from .costs import CostVolume
+from .costs import CostVolume, distance_field
 from .exploration import Search
 from .geometry import crossed_cells, min_gap
-from .mapping import Observation
-from .model import FlightState
+from .mapping import Observation, WorldMap
+from .model import FlightState, Land
 from .navigation import Navigator, Policy, Revision
 from .planner import NoPath
 from .stitch import brake
@@ -44,6 +44,49 @@ class MapTick:
     new: int
     stored_bytes: int
     views: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None
+    evidence: bytes | None = None
+    nadir: bytes | None = None
+    band: bytes | None = None
+
+
+def pack_band(m: WorldMap, z: float, radius: float, influence: float) -> bytes:
+    """Visible cells at the aircraft's current z. 255 means occupied.
+
+    1..254 are traversable. Encode closeness linearly, before squaring
+    and weighting, so the thin outer edge is still visible in the player.
+    """
+    d = distance_field(m, np.array([z]), influence, radius)[0, m.visible]
+    strength = np.ceil(254 * np.clip(1.0 - d / influence, 0.0, 1.0))
+    return np.where(d <= 1e-8, 255, strength).astype(np.uint8).tobytes()
+
+
+def pack_evidence(m: WorldMap, scene: Scene, *, position=None, topology=True) -> bytes:
+    """Replay only. One 11-byte record per visible cell, in row-major order."""
+    ids = (Land.OTHER, Land.BUILDING, Land.TREE, Land.WATER, Land.ROAD, Land.FIELD)
+    region = m.visible
+    data = np.empty((region.sum(), 11), np.uint8)
+    data[:, :6] = np.rint(255 * np.clip(m.probs[region][:, ids], 0, 1))
+    z = np.rint((m.mean[region] + 100) * 10).clip(0, 65535).astype(np.uint16)
+    data[:, 6] = z & 255
+    data[:, 7] = z >> 8
+    data[:, 8] = np.rint(m.sigma[region] * 60).clip(0, 255)
+    data[:, 9] = m.count[region]
+    # Semantic preferences are separate from the current 3D risk band,
+    # dynamic costs and hard constraints.
+    task = scene.mission.field(
+        m.grid,
+        m.labels,
+        m.known,
+        probs=m.probs,
+        approx=m.approx,
+        class_bits=m.class_bits,
+        probabilistic=True,
+        observer_position=position,
+        topology=topology,
+        cost_only=True,
+    )
+    data[:, 10] = np.rint(task.cost[region] * 32).clip(0, 255)
+    return data.tobytes()
 
 
 @dataclass
@@ -61,7 +104,13 @@ class Run:
     stop_reference: Trajectory | None = None
     search: Search | None = None
 
+    proposals: int = 0
+    chart_digest: str | None = None
+    corridor_guide: object | None = None
+
     def metrics(self) -> dict:
+        from .heading import airframe_metrics, heading_metrics
+
         p = np.array([tick.state.position for tick in self.ticks])
         v = np.array([tick.state.velocity for tick in self.ticks])
         a = np.array([tick.acceleration for tick in self.ticks])
@@ -105,6 +154,20 @@ class Run:
             replans=max(0, len(self.revisions) - 1),
             observations=len(self.maps),
             expanded=sum(r.plan.expanded for r in self.revisions),
+            proposals=self.proposals,
+            frontier_renewals=sum(r.reason in ("frontier", "horizon") for r in self.revisions),
+            risk_updates=sum(r.reason in ("blocked", "new risk") for r in self.revisions),
+            retained_joins=sum(s.retained > 0 for s in seams),
+            **heading_metrics(t, np.array([tick.state.yaw for tick in self.ticks]), v),
+            **airframe_metrics(
+                t,
+                [x.state.yaw for x in self.ticks],
+                [x.state.pitch for x in self.ticks],
+                [x.state.roll for x in self.ticks],
+                v,
+                a,
+                changes,
+            ),
             map_bytes=max((m.stored_bytes for m in self.maps), default=0),
             **measured(
                 t,
@@ -171,6 +234,8 @@ def simulate(
     model: str | Path | None = None,
     device: str = "cpu",
     search: Search | None = None,
+    corridor_guide=None,
+    chart_digest=None,
 ) -> Run:
     """Advance a fresh navigator and plant. The sensor may be a user-supplied adapter."""
     if not all(isfinite(v) and v > 0 for v in (dt, sensor_period)):
@@ -180,11 +245,28 @@ def simulate(
         raise ValueError("sensor period must be a positive multiple of dt")
     if sensor is None:
         sensor = make_sensor(scene, mode, seed, model, device=device)
+    if policy is None:
+        policy = Policy().for_limits(scene.limits, search=search is not None)
+        if scene.limits.clearance == 0:
+            policy = policy.rolling(
+                scene.footprint.front if scene.footprint else scene.sensor_range
+            )
     actor = Navigator(
         scene.grid, search.goal if search else scene.goal, scene.limits, policy, scene.mission
     )
+    actor.corridor_guide = corridor_guide
+    if getattr(search, "turn_preview", False):
+        actor.motion_limits = replace(scene.limits, nominal=search.scan_target(scene.limits))
     plant = Plant(scene.initial, scene.limits)
-    run = Run(scene, mode, seed, actor.policy, search=search)
+    run = Run(
+        scene,
+        mode,
+        seed,
+        actor.policy,
+        search=search,
+        corridor_guide=corridor_guide,
+        chart_digest=chart_digest,
+    )
     previous = plant.state.position
     agl = None
     pending = ""
@@ -229,7 +311,12 @@ def simulate(
                 if change_goal == "search_exhausted":
                     reason = change_goal
                 elif change_goal:
-                    actor.retarget(search.goal, change_goal)
+                    actor.retarget(search.goal, change_goal, guide=getattr(search, "guide", None))
+                if isinstance(search, Search) and search.turn_lead > 0:
+                    start = (
+                        search.waypoints[search.leg - 1] if search.leg else scene.initial.position
+                    )
+                    actor.survey_start = None if search.locked else start
             m, change = actor.memory.ingest(frame, time, state.position)
             agl = m.agl(here)
             if keep_maps:
@@ -255,8 +342,19 @@ def simulate(
                     visible,
                     air,
                     int(change.new.sum()),
-                    actor.memory.nbytes,
+                    actor.memory.nbytes
+                    + getattr(sensor, "history_bytes", 0)
+                    + getattr(corridor_guide, "nbytes", 0),
                     getattr(sensor, "last_frame", None) if keep_maps else None,
+                    pack_evidence(
+                        m, scene, position=here, topology=bool(actor.policy.event_horizon)
+                    )
+                    if keep_maps and frame.posterior is not None
+                    else None,
+                    getattr(sensor, "nadir", None) if keep_maps else None,
+                    pack_band(m, here[2], scene.limits.radius, actor.policy.weights.influence)
+                    if keep_maps and frame.posterior is not None
+                    else None,
                 )
             )
             try:
@@ -273,7 +371,9 @@ def simulate(
                     if last
                     else (np.asarray(here), np.asarray(state.velocity), plant.acceleration)
                 )
-                env = CostVolume(m, scene.limits, actor.policy.weights, scene.mission).envelope
+                env = CostVolume(
+                    m, scene.limits, actor.policy.weights, scene.mission, actor.hazard
+                ).envelope
                 run.stop_reference = brake(left, env)
             del m
         ref = actor.revision
@@ -308,4 +408,5 @@ def simulate(
             break
         previous = here
         plant.step(cmd, dt)
+    run.proposals = actor.proposals
     return run
